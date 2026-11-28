@@ -1,0 +1,4397 @@
+{
+  "schema": "teaql.cpp.model_json_corpus.v1",
+  "cases": [
+    {
+      "name": "empty_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{}"
+    },
+    {
+      "name": "empty_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{}"
+    },
+    {
+      "name": "empty_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{}"
+    },
+    {
+      "name": "id_zero_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":0}"
+    },
+    {
+      "name": "id_zero_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":0}"
+    },
+    {
+      "name": "id_zero_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":0}"
+    },
+    {
+      "name": "version_zero_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":0}"
+    },
+    {
+      "name": "version_zero_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":0}"
+    },
+    {
+      "name": "version_zero_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":0}"
+    },
+    {
+      "name": "count_zero_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"count\":0}"
+    },
+    {
+      "name": "count_zero_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"count\":0}"
+    },
+    {
+      "name": "count_zero_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Count\":0}"
+    },
+    {
+      "name": "long_value_zero_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":0}"
+    },
+    {
+      "name": "long_value_zero_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":0}"
+    },
+    {
+      "name": "long_value_zero_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":0}"
+    },
+    {
+      "name": "id_negative_zero_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":-0}"
+    },
+    {
+      "name": "id_negative_zero_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":-0}"
+    },
+    {
+      "name": "id_negative_zero_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":-0}"
+    },
+    {
+      "name": "version_negative_zero_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":-0}"
+    },
+    {
+      "name": "version_negative_zero_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":-0}"
+    },
+    {
+      "name": "version_negative_zero_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":-0}"
+    },
+    {
+      "name": "count_negative_zero_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"count\":-0}"
+    },
+    {
+      "name": "count_negative_zero_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"count\":-0}"
+    },
+    {
+      "name": "count_negative_zero_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Count\":-0}"
+    },
+    {
+      "name": "long_value_negative_zero_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":-0}"
+    },
+    {
+      "name": "long_value_negative_zero_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":-0}"
+    },
+    {
+      "name": "long_value_negative_zero_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":-0}"
+    },
+    {
+      "name": "id_safe_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":9007199254740991}"
+    },
+    {
+      "name": "id_safe_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":9007199254740991}"
+    },
+    {
+      "name": "id_safe_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":9007199254740991}"
+    },
+    {
+      "name": "version_safe_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":9007199254740991}"
+    },
+    {
+      "name": "version_safe_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":9007199254740991}"
+    },
+    {
+      "name": "version_safe_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":9007199254740991}"
+    },
+    {
+      "name": "count_safe_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"count\":9007199254740991}"
+    },
+    {
+      "name": "count_safe_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"count\":9007199254740991}"
+    },
+    {
+      "name": "count_safe_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Count\":9007199254740991}"
+    },
+    {
+      "name": "long_value_safe_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":9007199254740991}"
+    },
+    {
+      "name": "long_value_safe_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":9007199254740991}"
+    },
+    {
+      "name": "long_value_safe_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":9007199254740991}"
+    },
+    {
+      "name": "id_unsafe_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":9007199254740992}"
+    },
+    {
+      "name": "id_unsafe_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":9007199254740992}"
+    },
+    {
+      "name": "id_unsafe_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":9007199254740992}"
+    },
+    {
+      "name": "version_unsafe_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":9007199254740992}"
+    },
+    {
+      "name": "version_unsafe_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":9007199254740992}"
+    },
+    {
+      "name": "version_unsafe_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":9007199254740992}"
+    },
+    {
+      "name": "count_unsafe_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"count\":9007199254740992}"
+    },
+    {
+      "name": "count_unsafe_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"count\":9007199254740992}"
+    },
+    {
+      "name": "count_unsafe_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Count\":9007199254740992}"
+    },
+    {
+      "name": "long_value_unsafe_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":9007199254740992}"
+    },
+    {
+      "name": "long_value_unsafe_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":9007199254740992}"
+    },
+    {
+      "name": "long_value_unsafe_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":9007199254740992}"
+    },
+    {
+      "name": "id_full_unsigned_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":18446744073709551615}"
+    },
+    {
+      "name": "id_full_unsigned_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":18446744073709551615}"
+    },
+    {
+      "name": "id_full_unsigned_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":18446744073709551615}"
+    },
+    {
+      "name": "version_full_unsigned_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":18446744073709551615}"
+    },
+    {
+      "name": "version_full_unsigned_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":18446744073709551615}"
+    },
+    {
+      "name": "version_full_unsigned_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":18446744073709551615}"
+    },
+    {
+      "name": "count_full_unsigned_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"count\":18446744073709551615}"
+    },
+    {
+      "name": "count_full_unsigned_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"count\":18446744073709551615}"
+    },
+    {
+      "name": "count_full_unsigned_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Count\":18446744073709551615}"
+    },
+    {
+      "name": "long_value_full_unsigned_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":18446744073709551615}"
+    },
+    {
+      "name": "long_value_full_unsigned_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":18446744073709551615}"
+    },
+    {
+      "name": "long_value_full_unsigned_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":18446744073709551615}"
+    },
+    {
+      "name": "id_full_signed_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":-9223372036854775808}"
+    },
+    {
+      "name": "id_full_signed_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":-9223372036854775808}"
+    },
+    {
+      "name": "id_full_signed_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":-9223372036854775808}"
+    },
+    {
+      "name": "version_full_signed_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":-9223372036854775808}"
+    },
+    {
+      "name": "version_full_signed_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":-9223372036854775808}"
+    },
+    {
+      "name": "version_full_signed_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":-9223372036854775808}"
+    },
+    {
+      "name": "count_full_signed_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"count\":-9223372036854775808}"
+    },
+    {
+      "name": "count_full_signed_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"count\":-9223372036854775808}"
+    },
+    {
+      "name": "count_full_signed_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Count\":-9223372036854775808}"
+    },
+    {
+      "name": "long_value_full_signed_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":-9223372036854775808}"
+    },
+    {
+      "name": "long_value_full_signed_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":-9223372036854775808}"
+    },
+    {
+      "name": "long_value_full_signed_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":-9223372036854775808}"
+    },
+    {
+      "name": "id_true_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":true}"
+    },
+    {
+      "name": "id_true_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":true}"
+    },
+    {
+      "name": "id_true_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":true}"
+    },
+    {
+      "name": "version_true_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":true}"
+    },
+    {
+      "name": "version_true_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":true}"
+    },
+    {
+      "name": "version_true_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":true}"
+    },
+    {
+      "name": "count_true_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"count\":true}"
+    },
+    {
+      "name": "count_true_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"count\":true}"
+    },
+    {
+      "name": "count_true_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Count\":true}"
+    },
+    {
+      "name": "long_value_true_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":true}"
+    },
+    {
+      "name": "long_value_true_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":true}"
+    },
+    {
+      "name": "long_value_true_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":true}"
+    },
+    {
+      "name": "id_fraction_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":1.5}"
+    },
+    {
+      "name": "id_fraction_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":1.5}"
+    },
+    {
+      "name": "id_fraction_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":1.5}"
+    },
+    {
+      "name": "version_fraction_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":1.5}"
+    },
+    {
+      "name": "version_fraction_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":1.5}"
+    },
+    {
+      "name": "version_fraction_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":1.5}"
+    },
+    {
+      "name": "count_fraction_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"count\":1.5}"
+    },
+    {
+      "name": "count_fraction_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"count\":1.5}"
+    },
+    {
+      "name": "count_fraction_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Count\":1.5}"
+    },
+    {
+      "name": "long_value_fraction_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":1.5}"
+    },
+    {
+      "name": "long_value_fraction_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":1.5}"
+    },
+    {
+      "name": "long_value_fraction_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":1.5}"
+    },
+    {
+      "name": "id_integral_exponent_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":1e0}"
+    },
+    {
+      "name": "id_integral_exponent_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":1e0}"
+    },
+    {
+      "name": "id_integral_exponent_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":1e0}"
+    },
+    {
+      "name": "version_integral_exponent_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":1e0}"
+    },
+    {
+      "name": "version_integral_exponent_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":1e0}"
+    },
+    {
+      "name": "version_integral_exponent_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":1e0}"
+    },
+    {
+      "name": "count_integral_exponent_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"count\":1e0}"
+    },
+    {
+      "name": "count_integral_exponent_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"count\":1e0}"
+    },
+    {
+      "name": "count_integral_exponent_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Count\":1e0}"
+    },
+    {
+      "name": "long_value_integral_exponent_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":1e0}"
+    },
+    {
+      "name": "long_value_integral_exponent_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":1e0}"
+    },
+    {
+      "name": "long_value_integral_exponent_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":1e0}"
+    },
+    {
+      "name": "id_null_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":null}"
+    },
+    {
+      "name": "id_null_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":null}"
+    },
+    {
+      "name": "id_null_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":null}"
+    },
+    {
+      "name": "version_null_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":null}"
+    },
+    {
+      "name": "version_null_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":null}"
+    },
+    {
+      "name": "version_null_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":null}"
+    },
+    {
+      "name": "count_null_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"count\":null}"
+    },
+    {
+      "name": "count_null_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"count\":null}"
+    },
+    {
+      "name": "count_null_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Count\":null}"
+    },
+    {
+      "name": "long_value_null_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":null}"
+    },
+    {
+      "name": "long_value_null_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":null}"
+    },
+    {
+      "name": "long_value_null_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":null}"
+    },
+    {
+      "name": "id_text_0_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\"0\"}"
+    },
+    {
+      "name": "id_text_0_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\"0\"}"
+    },
+    {
+      "name": "id_text_0_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":\"0\"}"
+    },
+    {
+      "name": "version_text_0_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":\"0\"}"
+    },
+    {
+      "name": "version_text_0_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":\"0\"}"
+    },
+    {
+      "name": "version_text_0_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":\"0\"}"
+    },
+    {
+      "name": "long_value_text_0_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":\"0\"}"
+    },
+    {
+      "name": "long_value_text_0_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":\"0\"}"
+    },
+    {
+      "name": "long_value_text_0_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":\"0\"}"
+    },
+    {
+      "name": "id_text_1_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\"-0\"}"
+    },
+    {
+      "name": "id_text_1_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\"-0\"}"
+    },
+    {
+      "name": "id_text_1_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":\"-0\"}"
+    },
+    {
+      "name": "version_text_1_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":\"-0\"}"
+    },
+    {
+      "name": "version_text_1_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":\"-0\"}"
+    },
+    {
+      "name": "version_text_1_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":\"-0\"}"
+    },
+    {
+      "name": "long_value_text_1_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":\"-0\"}"
+    },
+    {
+      "name": "long_value_text_1_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":\"-0\"}"
+    },
+    {
+      "name": "long_value_text_1_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":\"-0\"}"
+    },
+    {
+      "name": "id_text_2_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\"00\"}"
+    },
+    {
+      "name": "id_text_2_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\"00\"}"
+    },
+    {
+      "name": "id_text_2_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":\"00\"}"
+    },
+    {
+      "name": "version_text_2_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":\"00\"}"
+    },
+    {
+      "name": "version_text_2_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":\"00\"}"
+    },
+    {
+      "name": "version_text_2_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":\"00\"}"
+    },
+    {
+      "name": "long_value_text_2_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":\"00\"}"
+    },
+    {
+      "name": "long_value_text_2_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":\"00\"}"
+    },
+    {
+      "name": "long_value_text_2_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":\"00\"}"
+    },
+    {
+      "name": "id_text_3_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\"01\"}"
+    },
+    {
+      "name": "id_text_3_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\"01\"}"
+    },
+    {
+      "name": "id_text_3_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":\"01\"}"
+    },
+    {
+      "name": "version_text_3_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":\"01\"}"
+    },
+    {
+      "name": "version_text_3_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":\"01\"}"
+    },
+    {
+      "name": "version_text_3_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":\"01\"}"
+    },
+    {
+      "name": "long_value_text_3_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":\"01\"}"
+    },
+    {
+      "name": "long_value_text_3_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":\"01\"}"
+    },
+    {
+      "name": "long_value_text_3_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":\"01\"}"
+    },
+    {
+      "name": "id_text_4_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\"-01\"}"
+    },
+    {
+      "name": "id_text_4_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\"-01\"}"
+    },
+    {
+      "name": "id_text_4_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":\"-01\"}"
+    },
+    {
+      "name": "version_text_4_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":\"-01\"}"
+    },
+    {
+      "name": "version_text_4_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":\"-01\"}"
+    },
+    {
+      "name": "version_text_4_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":\"-01\"}"
+    },
+    {
+      "name": "long_value_text_4_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":\"-01\"}"
+    },
+    {
+      "name": "long_value_text_4_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":\"-01\"}"
+    },
+    {
+      "name": "long_value_text_4_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":\"-01\"}"
+    },
+    {
+      "name": "id_text_5_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\"+1\"}"
+    },
+    {
+      "name": "id_text_5_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\"+1\"}"
+    },
+    {
+      "name": "id_text_5_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":\"+1\"}"
+    },
+    {
+      "name": "version_text_5_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":\"+1\"}"
+    },
+    {
+      "name": "version_text_5_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":\"+1\"}"
+    },
+    {
+      "name": "version_text_5_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":\"+1\"}"
+    },
+    {
+      "name": "long_value_text_5_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":\"+1\"}"
+    },
+    {
+      "name": "long_value_text_5_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":\"+1\"}"
+    },
+    {
+      "name": "long_value_text_5_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":\"+1\"}"
+    },
+    {
+      "name": "id_text_6_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\" 1\"}"
+    },
+    {
+      "name": "id_text_6_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\" 1\"}"
+    },
+    {
+      "name": "id_text_6_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":\" 1\"}"
+    },
+    {
+      "name": "version_text_6_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":\" 1\"}"
+    },
+    {
+      "name": "version_text_6_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":\" 1\"}"
+    },
+    {
+      "name": "version_text_6_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":\" 1\"}"
+    },
+    {
+      "name": "long_value_text_6_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":\" 1\"}"
+    },
+    {
+      "name": "long_value_text_6_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":\" 1\"}"
+    },
+    {
+      "name": "long_value_text_6_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":\" 1\"}"
+    },
+    {
+      "name": "id_text_7_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\"1 \"}"
+    },
+    {
+      "name": "id_text_7_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\"1 \"}"
+    },
+    {
+      "name": "id_text_7_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":\"1 \"}"
+    },
+    {
+      "name": "version_text_7_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":\"1 \"}"
+    },
+    {
+      "name": "version_text_7_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":\"1 \"}"
+    },
+    {
+      "name": "version_text_7_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":\"1 \"}"
+    },
+    {
+      "name": "long_value_text_7_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":\"1 \"}"
+    },
+    {
+      "name": "long_value_text_7_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":\"1 \"}"
+    },
+    {
+      "name": "long_value_text_7_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":\"1 \"}"
+    },
+    {
+      "name": "id_text_8_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\"18446744073709551615\"}"
+    },
+    {
+      "name": "id_text_8_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\"18446744073709551615\"}"
+    },
+    {
+      "name": "id_text_8_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":\"18446744073709551615\"}"
+    },
+    {
+      "name": "version_text_8_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":\"18446744073709551615\"}"
+    },
+    {
+      "name": "version_text_8_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":\"18446744073709551615\"}"
+    },
+    {
+      "name": "version_text_8_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":\"18446744073709551615\"}"
+    },
+    {
+      "name": "long_value_text_8_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":\"18446744073709551615\"}"
+    },
+    {
+      "name": "long_value_text_8_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":\"18446744073709551615\"}"
+    },
+    {
+      "name": "long_value_text_8_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":\"18446744073709551615\"}"
+    },
+    {
+      "name": "id_text_9_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\"18446744073709551616\"}"
+    },
+    {
+      "name": "id_text_9_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\"18446744073709551616\"}"
+    },
+    {
+      "name": "id_text_9_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":\"18446744073709551616\"}"
+    },
+    {
+      "name": "version_text_9_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":\"18446744073709551616\"}"
+    },
+    {
+      "name": "version_text_9_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":\"18446744073709551616\"}"
+    },
+    {
+      "name": "version_text_9_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":\"18446744073709551616\"}"
+    },
+    {
+      "name": "long_value_text_9_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":\"18446744073709551616\"}"
+    },
+    {
+      "name": "long_value_text_9_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":\"18446744073709551616\"}"
+    },
+    {
+      "name": "long_value_text_9_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":\"18446744073709551616\"}"
+    },
+    {
+      "name": "id_text_10_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\"9223372036854775807\"}"
+    },
+    {
+      "name": "id_text_10_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\"9223372036854775807\"}"
+    },
+    {
+      "name": "id_text_10_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":\"9223372036854775807\"}"
+    },
+    {
+      "name": "version_text_10_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":\"9223372036854775807\"}"
+    },
+    {
+      "name": "version_text_10_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":\"9223372036854775807\"}"
+    },
+    {
+      "name": "version_text_10_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":\"9223372036854775807\"}"
+    },
+    {
+      "name": "long_value_text_10_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":\"9223372036854775807\"}"
+    },
+    {
+      "name": "long_value_text_10_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":\"9223372036854775807\"}"
+    },
+    {
+      "name": "long_value_text_10_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":\"9223372036854775807\"}"
+    },
+    {
+      "name": "id_text_11_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\"-9223372036854775808\"}"
+    },
+    {
+      "name": "id_text_11_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\"-9223372036854775808\"}"
+    },
+    {
+      "name": "id_text_11_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":\"-9223372036854775808\"}"
+    },
+    {
+      "name": "version_text_11_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":\"-9223372036854775808\"}"
+    },
+    {
+      "name": "version_text_11_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":\"-9223372036854775808\"}"
+    },
+    {
+      "name": "version_text_11_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":\"-9223372036854775808\"}"
+    },
+    {
+      "name": "long_value_text_11_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":\"-9223372036854775808\"}"
+    },
+    {
+      "name": "long_value_text_11_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":\"-9223372036854775808\"}"
+    },
+    {
+      "name": "long_value_text_11_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":\"-9223372036854775808\"}"
+    },
+    {
+      "name": "id_text_12_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\"-9223372036854775809\"}"
+    },
+    {
+      "name": "id_text_12_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\"-9223372036854775809\"}"
+    },
+    {
+      "name": "id_text_12_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":\"-9223372036854775809\"}"
+    },
+    {
+      "name": "version_text_12_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":\"-9223372036854775809\"}"
+    },
+    {
+      "name": "version_text_12_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":\"-9223372036854775809\"}"
+    },
+    {
+      "name": "version_text_12_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":\"-9223372036854775809\"}"
+    },
+    {
+      "name": "long_value_text_12_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":\"-9223372036854775809\"}"
+    },
+    {
+      "name": "long_value_text_12_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":\"-9223372036854775809\"}"
+    },
+    {
+      "name": "long_value_text_12_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":\"-9223372036854775809\"}"
+    },
+    {
+      "name": "id_text_13_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\"1e3\"}"
+    },
+    {
+      "name": "id_text_13_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\"1e3\"}"
+    },
+    {
+      "name": "id_text_13_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":\"1e3\"}"
+    },
+    {
+      "name": "version_text_13_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":\"1e3\"}"
+    },
+    {
+      "name": "version_text_13_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":\"1e3\"}"
+    },
+    {
+      "name": "version_text_13_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":\"1e3\"}"
+    },
+    {
+      "name": "long_value_text_13_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":\"1e3\"}"
+    },
+    {
+      "name": "long_value_text_13_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":\"1e3\"}"
+    },
+    {
+      "name": "long_value_text_13_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":\"1e3\"}"
+    },
+    {
+      "name": "id_text_14_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\"PRIVATE-CANARY\"}"
+    },
+    {
+      "name": "id_text_14_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\"PRIVATE-CANARY\"}"
+    },
+    {
+      "name": "id_text_14_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Id\":\"PRIVATE-CANARY\"}"
+    },
+    {
+      "name": "version_text_14_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"version\":\"PRIVATE-CANARY\"}"
+    },
+    {
+      "name": "version_text_14_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"version\":\"PRIVATE-CANARY\"}"
+    },
+    {
+      "name": "version_text_14_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Version\":\"PRIVATE-CANARY\"}"
+    },
+    {
+      "name": "long_value_text_14_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"longValue\":\"PRIVATE-CANARY\"}"
+    },
+    {
+      "name": "long_value_text_14_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"long_value\":\"PRIVATE-CANARY\"}"
+    },
+    {
+      "name": "long_value_text_14_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"LongValue\":\"PRIVATE-CANARY\"}"
+    },
+    {
+      "name": "integer_boundary_0_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"count\":-2147483649}"
+    },
+    {
+      "name": "integer_boundary_0_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"count\":-2147483649}"
+    },
+    {
+      "name": "integer_boundary_0_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Count\":-2147483649}"
+    },
+    {
+      "name": "integer_boundary_1_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"count\":-2147483648}"
+    },
+    {
+      "name": "integer_boundary_1_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"count\":-2147483648}"
+    },
+    {
+      "name": "integer_boundary_1_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Count\":-2147483648}"
+    },
+    {
+      "name": "integer_boundary_2_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"count\":2147483647}"
+    },
+    {
+      "name": "integer_boundary_2_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"count\":2147483647}"
+    },
+    {
+      "name": "integer_boundary_2_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Count\":2147483647}"
+    },
+    {
+      "name": "integer_boundary_3_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"count\":2147483648}"
+    },
+    {
+      "name": "integer_boundary_3_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"count\":2147483648}"
+    },
+    {
+      "name": "integer_boundary_3_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Count\":2147483648}"
+    },
+    {
+      "name": "integer_boundary_4_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"count\":\"1\"}"
+    },
+    {
+      "name": "integer_boundary_4_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"count\":\"1\"}"
+    },
+    {
+      "name": "integer_boundary_4_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Count\":\"1\"}"
+    },
+    {
+      "name": "integer_boundary_5_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"count\":1.0}"
+    },
+    {
+      "name": "integer_boundary_5_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"count\":1.0}"
+    },
+    {
+      "name": "integer_boundary_5_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Count\":1.0}"
+    },
+    {
+      "name": "integer_boundary_6_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"count\":-0.0}"
+    },
+    {
+      "name": "integer_boundary_6_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"count\":-0.0}"
+    },
+    {
+      "name": "integer_boundary_6_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Count\":-0.0}"
+    },
+    {
+      "name": "decimal_0_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"amount\":\"0\"}"
+    },
+    {
+      "name": "decimal_0_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"amount\":\"0\"}"
+    },
+    {
+      "name": "decimal_0_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Amount\":\"0\"}"
+    },
+    {
+      "name": "decimal_1_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"amount\":\"-0\"}"
+    },
+    {
+      "name": "decimal_1_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"amount\":\"-0\"}"
+    },
+    {
+      "name": "decimal_1_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Amount\":\"-0\"}"
+    },
+    {
+      "name": "decimal_2_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"amount\":\"-0.00\"}"
+    },
+    {
+      "name": "decimal_2_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"amount\":\"-0.00\"}"
+    },
+    {
+      "name": "decimal_2_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Amount\":\"-0.00\"}"
+    },
+    {
+      "name": "decimal_3_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"amount\":\"1.2300\"}"
+    },
+    {
+      "name": "decimal_3_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"amount\":\"1.2300\"}"
+    },
+    {
+      "name": "decimal_3_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Amount\":\"1.2300\"}"
+    },
+    {
+      "name": "decimal_4_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"amount\":\"1.\"}"
+    },
+    {
+      "name": "decimal_4_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"amount\":\"1.\"}"
+    },
+    {
+      "name": "decimal_4_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Amount\":\"1.\"}"
+    },
+    {
+      "name": "decimal_5_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"amount\":\"01\"}"
+    },
+    {
+      "name": "decimal_5_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"amount\":\"01\"}"
+    },
+    {
+      "name": "decimal_5_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Amount\":\"01\"}"
+    },
+    {
+      "name": "decimal_6_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"amount\":\"+1\"}"
+    },
+    {
+      "name": "decimal_6_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"amount\":\"+1\"}"
+    },
+    {
+      "name": "decimal_6_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Amount\":\"+1\"}"
+    },
+    {
+      "name": "decimal_7_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"amount\":\"1e3\"}"
+    },
+    {
+      "name": "decimal_7_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"amount\":\"1e3\"}"
+    },
+    {
+      "name": "decimal_7_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Amount\":\"1e3\"}"
+    },
+    {
+      "name": "decimal_8_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"amount\":\"79228162514264337593543950335\"}"
+    },
+    {
+      "name": "decimal_8_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"amount\":\"79228162514264337593543950335\"}"
+    },
+    {
+      "name": "decimal_8_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Amount\":\"79228162514264337593543950335\"}"
+    },
+    {
+      "name": "decimal_9_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"amount\":\"79228162514264337593543950336\"}"
+    },
+    {
+      "name": "decimal_9_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"amount\":\"79228162514264337593543950336\"}"
+    },
+    {
+      "name": "decimal_9_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Amount\":\"79228162514264337593543950336\"}"
+    },
+    {
+      "name": "decimal_10_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"amount\":\"0.1234567890123456789012345678\"}"
+    },
+    {
+      "name": "decimal_10_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"amount\":\"0.1234567890123456789012345678\"}"
+    },
+    {
+      "name": "decimal_10_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Amount\":\"0.1234567890123456789012345678\"}"
+    },
+    {
+      "name": "decimal_11_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"amount\":\"0.12345678901234567890123456789\"}"
+    },
+    {
+      "name": "decimal_11_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"amount\":\"0.12345678901234567890123456789\"}"
+    },
+    {
+      "name": "decimal_11_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Amount\":\"0.12345678901234567890123456789\"}"
+    },
+    {
+      "name": "decimal_12_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"amount\":\"1.00000000000000000000000000000\"}"
+    },
+    {
+      "name": "decimal_12_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"amount\":\"1.00000000000000000000000000000\"}"
+    },
+    {
+      "name": "decimal_12_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Amount\":\"1.00000000000000000000000000000\"}"
+    },
+    {
+      "name": "ratio_0_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"ratio\":0}"
+    },
+    {
+      "name": "ratio_0_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"ratio\":0}"
+    },
+    {
+      "name": "ratio_0_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Ratio\":0}"
+    },
+    {
+      "name": "weight_0_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"weight\":0}"
+    },
+    {
+      "name": "weight_0_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"weight\":0}"
+    },
+    {
+      "name": "weight_0_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Weight\":0}"
+    },
+    {
+      "name": "ratio_1_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"ratio\":-0.0}"
+    },
+    {
+      "name": "ratio_1_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"ratio\":-0.0}"
+    },
+    {
+      "name": "ratio_1_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Ratio\":-0.0}"
+    },
+    {
+      "name": "weight_1_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"weight\":-0.0}"
+    },
+    {
+      "name": "weight_1_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"weight\":-0.0}"
+    },
+    {
+      "name": "weight_1_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Weight\":-0.0}"
+    },
+    {
+      "name": "ratio_2_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"ratio\":0.1}"
+    },
+    {
+      "name": "ratio_2_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"ratio\":0.1}"
+    },
+    {
+      "name": "ratio_2_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Ratio\":0.1}"
+    },
+    {
+      "name": "weight_2_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"weight\":0.1}"
+    },
+    {
+      "name": "weight_2_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"weight\":0.1}"
+    },
+    {
+      "name": "weight_2_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Weight\":0.1}"
+    },
+    {
+      "name": "ratio_3_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"ratio\":1}"
+    },
+    {
+      "name": "ratio_3_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"ratio\":1}"
+    },
+    {
+      "name": "ratio_3_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Ratio\":1}"
+    },
+    {
+      "name": "weight_3_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"weight\":1}"
+    },
+    {
+      "name": "weight_3_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"weight\":1}"
+    },
+    {
+      "name": "weight_3_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Weight\":1}"
+    },
+    {
+      "name": "ratio_4_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"ratio\":16777217}"
+    },
+    {
+      "name": "ratio_4_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"ratio\":16777217}"
+    },
+    {
+      "name": "ratio_4_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Ratio\":16777217}"
+    },
+    {
+      "name": "weight_4_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"weight\":16777217}"
+    },
+    {
+      "name": "weight_4_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"weight\":16777217}"
+    },
+    {
+      "name": "weight_4_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Weight\":16777217}"
+    },
+    {
+      "name": "ratio_5_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"ratio\":3.4028234663852886e38}"
+    },
+    {
+      "name": "ratio_5_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"ratio\":3.4028234663852886e38}"
+    },
+    {
+      "name": "ratio_5_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Ratio\":3.4028234663852886e38}"
+    },
+    {
+      "name": "weight_5_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"weight\":3.4028234663852886e38}"
+    },
+    {
+      "name": "weight_5_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"weight\":3.4028234663852886e38}"
+    },
+    {
+      "name": "weight_5_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Weight\":3.4028234663852886e38}"
+    },
+    {
+      "name": "ratio_6_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"ratio\":3.4028236e38}"
+    },
+    {
+      "name": "ratio_6_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"ratio\":3.4028236e38}"
+    },
+    {
+      "name": "ratio_6_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Ratio\":3.4028236e38}"
+    },
+    {
+      "name": "weight_6_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"weight\":3.4028236e38}"
+    },
+    {
+      "name": "weight_6_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"weight\":3.4028236e38}"
+    },
+    {
+      "name": "weight_6_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Weight\":3.4028236e38}"
+    },
+    {
+      "name": "ratio_7_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"ratio\":1e-60}"
+    },
+    {
+      "name": "ratio_7_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"ratio\":1e-60}"
+    },
+    {
+      "name": "ratio_7_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Ratio\":1e-60}"
+    },
+    {
+      "name": "weight_7_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"weight\":1e-60}"
+    },
+    {
+      "name": "weight_7_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"weight\":1e-60}"
+    },
+    {
+      "name": "weight_7_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Weight\":1e-60}"
+    },
+    {
+      "name": "ratio_8_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"ratio\":1e308}"
+    },
+    {
+      "name": "ratio_8_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"ratio\":1e308}"
+    },
+    {
+      "name": "ratio_8_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Ratio\":1e308}"
+    },
+    {
+      "name": "weight_8_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"weight\":1e308}"
+    },
+    {
+      "name": "weight_8_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"weight\":1e308}"
+    },
+    {
+      "name": "weight_8_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Weight\":1e308}"
+    },
+    {
+      "name": "ratio_9_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"ratio\":1e309}"
+    },
+    {
+      "name": "ratio_9_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"ratio\":1e309}"
+    },
+    {
+      "name": "ratio_9_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Ratio\":1e309}"
+    },
+    {
+      "name": "weight_9_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"weight\":1e309}"
+    },
+    {
+      "name": "weight_9_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"weight\":1e309}"
+    },
+    {
+      "name": "weight_9_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Weight\":1e309}"
+    },
+    {
+      "name": "ratio_10_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"ratio\":\"1\"}"
+    },
+    {
+      "name": "ratio_10_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"ratio\":\"1\"}"
+    },
+    {
+      "name": "ratio_10_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Ratio\":\"1\"}"
+    },
+    {
+      "name": "weight_10_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"weight\":\"1\"}"
+    },
+    {
+      "name": "weight_10_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"weight\":\"1\"}"
+    },
+    {
+      "name": "weight_10_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Weight\":\"1\"}"
+    },
+    {
+      "name": "ratio_11_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"ratio\":true}"
+    },
+    {
+      "name": "ratio_11_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"ratio\":true}"
+    },
+    {
+      "name": "ratio_11_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Ratio\":true}"
+    },
+    {
+      "name": "weight_11_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"weight\":true}"
+    },
+    {
+      "name": "weight_11_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"weight\":true}"
+    },
+    {
+      "name": "weight_11_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Weight\":true}"
+    },
+    {
+      "name": "ratio_12_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"ratio\":null}"
+    },
+    {
+      "name": "ratio_12_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"ratio\":null}"
+    },
+    {
+      "name": "ratio_12_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Ratio\":null}"
+    },
+    {
+      "name": "weight_12_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"weight\":null}"
+    },
+    {
+      "name": "weight_12_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"weight\":null}"
+    },
+    {
+      "name": "weight_12_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Weight\":null}"
+    },
+    {
+      "name": "time_0_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"clock\":\"00:00:00\"}"
+    },
+    {
+      "name": "time_0_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"clock\":\"00:00:00\"}"
+    },
+    {
+      "name": "time_0_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Clock\":\"00:00:00\"}"
+    },
+    {
+      "name": "time_1_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"clock\":\"23:59:59\"}"
+    },
+    {
+      "name": "time_1_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"clock\":\"23:59:59\"}"
+    },
+    {
+      "name": "time_1_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Clock\":\"23:59:59\"}"
+    },
+    {
+      "name": "time_2_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"clock\":\"23:59:60\"}"
+    },
+    {
+      "name": "time_2_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"clock\":\"23:59:60\"}"
+    },
+    {
+      "name": "time_2_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Clock\":\"23:59:60\"}"
+    },
+    {
+      "name": "time_3_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"clock\":\"24:00:00\"}"
+    },
+    {
+      "name": "time_3_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"clock\":\"24:00:00\"}"
+    },
+    {
+      "name": "time_3_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Clock\":\"24:00:00\"}"
+    },
+    {
+      "name": "time_4_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"clock\":\"12:34:56.0\"}"
+    },
+    {
+      "name": "time_4_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"clock\":\"12:34:56.0\"}"
+    },
+    {
+      "name": "time_4_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Clock\":\"12:34:56.0\"}"
+    },
+    {
+      "name": "time_5_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"clock\":\"12:34:56.1\"}"
+    },
+    {
+      "name": "time_5_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"clock\":\"12:34:56.1\"}"
+    },
+    {
+      "name": "time_5_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Clock\":\"12:34:56.1\"}"
+    },
+    {
+      "name": "time_6_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"clock\":\"12:34:56.12\"}"
+    },
+    {
+      "name": "time_6_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"clock\":\"12:34:56.12\"}"
+    },
+    {
+      "name": "time_6_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Clock\":\"12:34:56.12\"}"
+    },
+    {
+      "name": "time_7_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"clock\":\"12:34:56.123\"}"
+    },
+    {
+      "name": "time_7_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"clock\":\"12:34:56.123\"}"
+    },
+    {
+      "name": "time_7_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Clock\":\"12:34:56.123\"}"
+    },
+    {
+      "name": "time_8_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"clock\":\"12:34:56.1234\"}"
+    },
+    {
+      "name": "time_8_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"clock\":\"12:34:56.1234\"}"
+    },
+    {
+      "name": "time_8_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Clock\":\"12:34:56.1234\"}"
+    },
+    {
+      "name": "time_9_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"clock\":\"12:34:56.123456\"}"
+    },
+    {
+      "name": "time_9_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"clock\":\"12:34:56.123456\"}"
+    },
+    {
+      "name": "time_9_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Clock\":\"12:34:56.123456\"}"
+    },
+    {
+      "name": "time_10_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"clock\":\"12:34:56.123456789\"}"
+    },
+    {
+      "name": "time_10_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"clock\":\"12:34:56.123456789\"}"
+    },
+    {
+      "name": "time_10_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Clock\":\"12:34:56.123456789\"}"
+    },
+    {
+      "name": "time_11_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"clock\":\"12:34:56.1234567890\"}"
+    },
+    {
+      "name": "time_11_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"clock\":\"12:34:56.1234567890\"}"
+    },
+    {
+      "name": "time_11_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Clock\":\"12:34:56.1234567890\"}"
+    },
+    {
+      "name": "time_12_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"clock\":\"12:34:56.\"}"
+    },
+    {
+      "name": "time_12_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"clock\":\"12:34:56.\"}"
+    },
+    {
+      "name": "time_12_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Clock\":\"12:34:56.\"}"
+    },
+    {
+      "name": "time_13_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"clock\":\"1:02:03\"}"
+    },
+    {
+      "name": "time_13_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"clock\":\"1:02:03\"}"
+    },
+    {
+      "name": "time_13_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Clock\":\"1:02:03\"}"
+    },
+    {
+      "name": "time_14_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"clock\":\"12:34:56Z\"}"
+    },
+    {
+      "name": "time_14_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"clock\":\"12:34:56Z\"}"
+    },
+    {
+      "name": "time_14_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Clock\":\"12:34:56Z\"}"
+    },
+    {
+      "name": "date_0_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"day\":\"0001-01-01\"}"
+    },
+    {
+      "name": "date_0_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"day\":\"0001-01-01\"}"
+    },
+    {
+      "name": "date_0_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Day\":\"0001-01-01\"}"
+    },
+    {
+      "name": "date_1_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"day\":\"9999-12-31\"}"
+    },
+    {
+      "name": "date_1_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"day\":\"9999-12-31\"}"
+    },
+    {
+      "name": "date_1_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Day\":\"9999-12-31\"}"
+    },
+    {
+      "name": "date_2_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"day\":\"0000-01-01\"}"
+    },
+    {
+      "name": "date_2_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"day\":\"0000-01-01\"}"
+    },
+    {
+      "name": "date_2_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Day\":\"0000-01-01\"}"
+    },
+    {
+      "name": "date_3_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"day\":\"10000-01-01\"}"
+    },
+    {
+      "name": "date_3_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"day\":\"10000-01-01\"}"
+    },
+    {
+      "name": "date_3_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Day\":\"10000-01-01\"}"
+    },
+    {
+      "name": "date_4_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"day\":\"2024-02-29\"}"
+    },
+    {
+      "name": "date_4_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"day\":\"2024-02-29\"}"
+    },
+    {
+      "name": "date_4_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Day\":\"2024-02-29\"}"
+    },
+    {
+      "name": "date_5_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"day\":\"2023-02-29\"}"
+    },
+    {
+      "name": "date_5_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"day\":\"2023-02-29\"}"
+    },
+    {
+      "name": "date_5_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Day\":\"2023-02-29\"}"
+    },
+    {
+      "name": "date_6_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"day\":\"2024-2-29\"}"
+    },
+    {
+      "name": "date_6_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"day\":\"2024-2-29\"}"
+    },
+    {
+      "name": "date_6_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Day\":\"2024-2-29\"}"
+    },
+    {
+      "name": "date_7_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"day\":\"2024-02-29T00:00:00Z\"}"
+    },
+    {
+      "name": "date_7_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"day\":\"2024-02-29T00:00:00Z\"}"
+    },
+    {
+      "name": "date_7_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Day\":\"2024-02-29T00:00:00Z\"}"
+    },
+    {
+      "name": "datetime_0_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"2024-02-29T12:00:00Z\"}"
+    },
+    {
+      "name": "datetime_0_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"2024-02-29T12:00:00Z\"}"
+    },
+    {
+      "name": "datetime_0_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"2024-02-29T12:00:00Z\"}"
+    },
+    {
+      "name": "datetime_1_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"2024-02-29t12:00:00z\"}"
+    },
+    {
+      "name": "datetime_1_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"2024-02-29t12:00:00z\"}"
+    },
+    {
+      "name": "datetime_1_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"2024-02-29t12:00:00z\"}"
+    },
+    {
+      "name": "datetime_2_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"2024-02-29 12:00:00Z\"}"
+    },
+    {
+      "name": "datetime_2_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"2024-02-29 12:00:00Z\"}"
+    },
+    {
+      "name": "datetime_2_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"2024-02-29 12:00:00Z\"}"
+    },
+    {
+      "name": "datetime_3_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"2024-02-29T12:00:00.1Z\"}"
+    },
+    {
+      "name": "datetime_3_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"2024-02-29T12:00:00.1Z\"}"
+    },
+    {
+      "name": "datetime_3_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"2024-02-29T12:00:00.1Z\"}"
+    },
+    {
+      "name": "datetime_4_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"2024-02-29T12:00:00.123456Z\"}"
+    },
+    {
+      "name": "datetime_4_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"2024-02-29T12:00:00.123456Z\"}"
+    },
+    {
+      "name": "datetime_4_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"2024-02-29T12:00:00.123456Z\"}"
+    },
+    {
+      "name": "datetime_5_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"2024-02-29T12:00:00.1230000000Z\"}"
+    },
+    {
+      "name": "datetime_5_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"2024-02-29T12:00:00.1230000000Z\"}"
+    },
+    {
+      "name": "datetime_5_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"2024-02-29T12:00:00.1230000000Z\"}"
+    },
+    {
+      "name": "datetime_6_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"2024-02-29T12:00:00.1230000001Z\"}"
+    },
+    {
+      "name": "datetime_6_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"2024-02-29T12:00:00.1230000001Z\"}"
+    },
+    {
+      "name": "datetime_6_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"2024-02-29T12:00:00.1230000001Z\"}"
+    },
+    {
+      "name": "datetime_7_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"2024-02-29T12:00:00+08:00\"}"
+    },
+    {
+      "name": "datetime_7_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"2024-02-29T12:00:00+08:00\"}"
+    },
+    {
+      "name": "datetime_7_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"2024-02-29T12:00:00+08:00\"}"
+    },
+    {
+      "name": "datetime_8_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"2024-02-29T12:00:00-08:00\"}"
+    },
+    {
+      "name": "datetime_8_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"2024-02-29T12:00:00-08:00\"}"
+    },
+    {
+      "name": "datetime_8_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"2024-02-29T12:00:00-08:00\"}"
+    },
+    {
+      "name": "datetime_9_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"2024-02-29T12:00:00\\u221208:00\"}"
+    },
+    {
+      "name": "datetime_9_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"2024-02-29T12:00:00\\u221208:00\"}"
+    },
+    {
+      "name": "datetime_9_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"2024-02-29T12:00:00\\u221208:00\"}"
+    },
+    {
+      "name": "datetime_10_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"2024-02-29T12:00:00+24:00\"}"
+    },
+    {
+      "name": "datetime_10_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"2024-02-29T12:00:00+24:00\"}"
+    },
+    {
+      "name": "datetime_10_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"2024-02-29T12:00:00+24:00\"}"
+    },
+    {
+      "name": "datetime_11_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"2024-02-29T12:00:00+00:60\"}"
+    },
+    {
+      "name": "datetime_11_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"2024-02-29T12:00:00+00:60\"}"
+    },
+    {
+      "name": "datetime_11_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"2024-02-29T12:00:00+00:60\"}"
+    },
+    {
+      "name": "datetime_12_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"2024-02-29T23:59:60Z\"}"
+    },
+    {
+      "name": "datetime_12_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"2024-02-29T23:59:60Z\"}"
+    },
+    {
+      "name": "datetime_12_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"2024-02-29T23:59:60Z\"}"
+    },
+    {
+      "name": "datetime_13_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"0000-01-01T00:00:00Z\"}"
+    },
+    {
+      "name": "datetime_13_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"0000-01-01T00:00:00Z\"}"
+    },
+    {
+      "name": "datetime_13_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"0000-01-01T00:00:00Z\"}"
+    },
+    {
+      "name": "datetime_14_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"9999-12-31T23:59:59.999Z\"}"
+    },
+    {
+      "name": "datetime_14_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"9999-12-31T23:59:59.999Z\"}"
+    },
+    {
+      "name": "datetime_14_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"9999-12-31T23:59:59.999Z\"}"
+    },
+    {
+      "name": "datetime_15_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"0001-01-01T00:00:00+01:00\"}"
+    },
+    {
+      "name": "datetime_15_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"0001-01-01T00:00:00+01:00\"}"
+    },
+    {
+      "name": "datetime_15_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"0001-01-01T00:00:00+01:00\"}"
+    },
+    {
+      "name": "datetime_16_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"9999-12-31T23:59:59-01:00\"}"
+    },
+    {
+      "name": "datetime_16_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"9999-12-31T23:59:59-01:00\"}"
+    },
+    {
+      "name": "datetime_16_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"9999-12-31T23:59:59-01:00\"}"
+    },
+    {
+      "name": "datetime_17_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"2024-02-29T12:00:00\"}"
+    },
+    {
+      "name": "datetime_17_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"2024-02-29T12:00:00\"}"
+    },
+    {
+      "name": "datetime_17_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"2024-02-29T12:00:00\"}"
+    },
+    {
+      "name": "datetime_18_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"at\":\"2024-02-29T12:00:00Zextra\"}"
+    },
+    {
+      "name": "datetime_18_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"at\":\"2024-02-29T12:00:00Zextra\"}"
+    },
+    {
+      "name": "datetime_18_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"At\":\"2024-02-29T12:00:00Zextra\"}"
+    },
+    {
+      "name": "raw_0_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"raw\":null}"
+    },
+    {
+      "name": "raw_0_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"raw\":null}"
+    },
+    {
+      "name": "raw_0_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Raw\":null}"
+    },
+    {
+      "name": "dynamic_0_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"_alias\":null}"
+    },
+    {
+      "name": "dynamic_0_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"_alias\":null}"
+    },
+    {
+      "name": "dynamic_0_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"_alias\":null}"
+    },
+    {
+      "name": "raw_1_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"raw\":{}}"
+    },
+    {
+      "name": "raw_1_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"raw\":{}}"
+    },
+    {
+      "name": "raw_1_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Raw\":{}}"
+    },
+    {
+      "name": "dynamic_1_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"_alias\":{}}"
+    },
+    {
+      "name": "dynamic_1_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"_alias\":{}}"
+    },
+    {
+      "name": "dynamic_1_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"_alias\":{}}"
+    },
+    {
+      "name": "raw_2_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"raw\":[]}"
+    },
+    {
+      "name": "raw_2_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"raw\":[]}"
+    },
+    {
+      "name": "raw_2_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Raw\":[]}"
+    },
+    {
+      "name": "dynamic_2_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"_alias\":[]}"
+    },
+    {
+      "name": "dynamic_2_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"_alias\":[]}"
+    },
+    {
+      "name": "dynamic_2_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"_alias\":[]}"
+    },
+    {
+      "name": "raw_3_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"raw\":0}"
+    },
+    {
+      "name": "raw_3_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"raw\":0}"
+    },
+    {
+      "name": "raw_3_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Raw\":0}"
+    },
+    {
+      "name": "dynamic_3_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"_alias\":0}"
+    },
+    {
+      "name": "dynamic_3_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"_alias\":0}"
+    },
+    {
+      "name": "dynamic_3_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"_alias\":0}"
+    },
+    {
+      "name": "raw_4_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"raw\":-0.0}"
+    },
+    {
+      "name": "raw_4_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"raw\":-0.0}"
+    },
+    {
+      "name": "raw_4_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Raw\":-0.0}"
+    },
+    {
+      "name": "dynamic_4_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"_alias\":-0.0}"
+    },
+    {
+      "name": "dynamic_4_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"_alias\":-0.0}"
+    },
+    {
+      "name": "dynamic_4_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"_alias\":-0.0}"
+    },
+    {
+      "name": "raw_5_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"raw\":9007199254740991}"
+    },
+    {
+      "name": "raw_5_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"raw\":9007199254740991}"
+    },
+    {
+      "name": "raw_5_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Raw\":9007199254740991}"
+    },
+    {
+      "name": "dynamic_5_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"_alias\":9007199254740991}"
+    },
+    {
+      "name": "dynamic_5_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"_alias\":9007199254740991}"
+    },
+    {
+      "name": "dynamic_5_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"_alias\":9007199254740991}"
+    },
+    {
+      "name": "raw_6_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"raw\":9007199254740992}"
+    },
+    {
+      "name": "raw_6_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"raw\":9007199254740992}"
+    },
+    {
+      "name": "raw_6_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Raw\":9007199254740992}"
+    },
+    {
+      "name": "dynamic_6_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"_alias\":9007199254740992}"
+    },
+    {
+      "name": "dynamic_6_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"_alias\":9007199254740992}"
+    },
+    {
+      "name": "dynamic_6_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"_alias\":9007199254740992}"
+    },
+    {
+      "name": "raw_7_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"raw\":9007199254740992.0}"
+    },
+    {
+      "name": "raw_7_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"raw\":9007199254740992.0}"
+    },
+    {
+      "name": "raw_7_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Raw\":9007199254740992.0}"
+    },
+    {
+      "name": "dynamic_7_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"_alias\":9007199254740992.0}"
+    },
+    {
+      "name": "dynamic_7_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"_alias\":9007199254740992.0}"
+    },
+    {
+      "name": "dynamic_7_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"_alias\":9007199254740992.0}"
+    },
+    {
+      "name": "raw_8_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"raw\":9007199254740992e0}"
+    },
+    {
+      "name": "raw_8_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"raw\":9007199254740992e0}"
+    },
+    {
+      "name": "raw_8_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Raw\":9007199254740992e0}"
+    },
+    {
+      "name": "dynamic_8_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"_alias\":9007199254740992e0}"
+    },
+    {
+      "name": "dynamic_8_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"_alias\":9007199254740992e0}"
+    },
+    {
+      "name": "dynamic_8_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"_alias\":9007199254740992e0}"
+    },
+    {
+      "name": "raw_9_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"raw\":18446744073709551616}"
+    },
+    {
+      "name": "raw_9_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"raw\":18446744073709551616}"
+    },
+    {
+      "name": "raw_9_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Raw\":18446744073709551616}"
+    },
+    {
+      "name": "dynamic_9_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"_alias\":18446744073709551616}"
+    },
+    {
+      "name": "dynamic_9_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"_alias\":18446744073709551616}"
+    },
+    {
+      "name": "dynamic_9_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"_alias\":18446744073709551616}"
+    },
+    {
+      "name": "raw_10_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"raw\":{\"a\":1,\"a\":2}}"
+    },
+    {
+      "name": "raw_10_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"raw\":{\"a\":1,\"a\":2}}"
+    },
+    {
+      "name": "raw_10_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Raw\":{\"a\":1,\"a\":2}}"
+    },
+    {
+      "name": "dynamic_10_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"_alias\":{\"a\":1,\"a\":2}}"
+    },
+    {
+      "name": "dynamic_10_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"_alias\":{\"a\":1,\"a\":2}}"
+    },
+    {
+      "name": "dynamic_10_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"_alias\":{\"a\":1,\"a\":2}}"
+    },
+    {
+      "name": "raw_11_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"raw\":{\"~a/b\":[{\"x\":1,\"x\":2}]}}"
+    },
+    {
+      "name": "raw_11_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"raw\":{\"~a/b\":[{\"x\":1,\"x\":2}]}}"
+    },
+    {
+      "name": "raw_11_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Raw\":{\"~a/b\":[{\"x\":1,\"x\":2}]}}"
+    },
+    {
+      "name": "dynamic_11_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"_alias\":{\"~a/b\":[{\"x\":1,\"x\":2}]}}"
+    },
+    {
+      "name": "dynamic_11_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"_alias\":{\"~a/b\":[{\"x\":1,\"x\":2}]}}"
+    },
+    {
+      "name": "dynamic_11_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"_alias\":{\"~a/b\":[{\"x\":1,\"x\":2}]}}"
+    },
+    {
+      "name": "raw_12_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"raw\":\"Unicode: \u7cbe\u786e\u503c\"}"
+    },
+    {
+      "name": "raw_12_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"raw\":\"Unicode: \u7cbe\u786e\u503c\"}"
+    },
+    {
+      "name": "raw_12_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"Raw\":\"Unicode: \u7cbe\u786e\u503c\"}"
+    },
+    {
+      "name": "dynamic_12_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"_alias\":\"Unicode: \u7cbe\u786e\u503c\"}"
+    },
+    {
+      "name": "dynamic_12_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"_alias\":\"Unicode: \u7cbe\u786e\u503c\"}"
+    },
+    {
+      "name": "dynamic_12_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"_alias\":\"Unicode: \u7cbe\u786e\u503c\"}"
+    },
+    {
+      "name": "keys_and_reference_0_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"reference_code\":\"value\"}"
+    },
+    {
+      "name": "keys_and_reference_0_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"reference_code\":\"value\"}"
+    },
+    {
+      "name": "keys_and_reference_0_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"reference_code\":\"value\"}"
+    },
+    {
+      "name": "keys_and_reference_1_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"reference_code\":null}"
+    },
+    {
+      "name": "keys_and_reference_1_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"reference_code\":null}"
+    },
+    {
+      "name": "keys_and_reference_1_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"reference_code\":null}"
+    },
+    {
+      "name": "keys_and_reference_2_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"reference_code\":\"a\",\"reference_code\":\"b\"}"
+    },
+    {
+      "name": "keys_and_reference_2_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"reference_code\":\"a\",\"reference_code\":\"b\"}"
+    },
+    {
+      "name": "keys_and_reference_2_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"reference_code\":\"a\",\"reference_code\":\"b\"}"
+    },
+    {
+      "name": "keys_and_reference_3_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"reference_code\":\"a\",\"referenceCode\":\"b\"}"
+    },
+    {
+      "name": "keys_and_reference_3_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"reference_code\":\"a\",\"referenceCode\":\"b\"}"
+    },
+    {
+      "name": "keys_and_reference_3_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"reference_code\":\"a\",\"referenceCode\":\"b\"}"
+    },
+    {
+      "name": "keys_and_reference_4_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"ReferenceCode\":\"a\"}"
+    },
+    {
+      "name": "keys_and_reference_4_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"ReferenceCode\":\"a\"}"
+    },
+    {
+      "name": "keys_and_reference_4_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"ReferenceCode\":\"a\"}"
+    },
+    {
+      "name": "keys_and_reference_5_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"referenceCode\":\"a\",\"\\u0072eferenceCode\":\"b\"}"
+    },
+    {
+      "name": "keys_and_reference_5_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"referenceCode\":\"a\",\"\\u0072eferenceCode\":\"b\"}"
+    },
+    {
+      "name": "keys_and_reference_5_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"referenceCode\":\"a\",\"\\u0072eferenceCode\":\"b\"}"
+    },
+    {
+      "name": "keys_and_reference_6_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"_alias\":0,\"_alias\":1}"
+    },
+    {
+      "name": "keys_and_reference_6_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"_alias\":0,\"_alias\":1}"
+    },
+    {
+      "name": "keys_and_reference_6_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"_alias\":0,\"_alias\":1}"
+    },
+    {
+      "name": "keys_and_reference_7_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"_\":1}"
+    },
+    {
+      "name": "keys_and_reference_7_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"_\":1}"
+    },
+    {
+      "name": "keys_and_reference_7_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"_\":1}"
+    },
+    {
+      "name": "keys_and_reference_8_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"_alias\":null}"
+    },
+    {
+      "name": "keys_and_reference_8_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"_alias\":null}"
+    },
+    {
+      "name": "keys_and_reference_8_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"_alias\":null}"
+    },
+    {
+      "name": "keys_and_reference_9_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"#dirty\":true}"
+    },
+    {
+      "name": "keys_and_reference_9_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"#dirty\":true}"
+    },
+    {
+      "name": "keys_and_reference_9_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"#dirty\":true}"
+    },
+    {
+      "name": "keys_and_reference_10_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"#type\":\"WireRoot\"}"
+    },
+    {
+      "name": "keys_and_reference_10_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"#type\":\"WireRoot\"}"
+    },
+    {
+      "name": "keys_and_reference_10_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"#type\":\"WireRoot\"}"
+    },
+    {
+      "name": "keys_and_reference_11_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"root_record_id\":1}"
+    },
+    {
+      "name": "keys_and_reference_11_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"root_record_id\":1}"
+    },
+    {
+      "name": "keys_and_reference_11_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"root_record_id\":1}"
+    },
+    {
+      "name": "keys_and_reference_12_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"unknown\":\"PRIVATE-CANARY\"}"
+    },
+    {
+      "name": "keys_and_reference_12_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"unknown\":\"PRIVATE-CANARY\"}"
+    },
+    {
+      "name": "keys_and_reference_12_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"unknown\":\"PRIVATE-CANARY\"}"
+    },
+    {
+      "name": "keys_and_reference_13_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\"1\",\"root_record\":\"2\"}"
+    },
+    {
+      "name": "keys_and_reference_13_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\"1\",\"root_record\":\"2\"}"
+    },
+    {
+      "name": "keys_and_reference_13_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"id\":\"1\",\"root_record\":\"2\"}"
+    },
+    {
+      "name": "keys_and_reference_14_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\"1\",\"root_record\":null}"
+    },
+    {
+      "name": "keys_and_reference_14_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\"1\",\"root_record\":null}"
+    },
+    {
+      "name": "keys_and_reference_14_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"id\":\"1\",\"root_record\":null}"
+    },
+    {
+      "name": "keys_and_reference_15_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\"1\",\"root_record\":{\"id\":\"2\",\"version\":\"1\"}}"
+    },
+    {
+      "name": "keys_and_reference_15_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\"1\",\"root_record\":{\"id\":\"2\",\"version\":\"1\"}}"
+    },
+    {
+      "name": "keys_and_reference_15_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"id\":\"1\",\"root_record\":{\"id\":\"2\",\"version\":\"1\"}}"
+    },
+    {
+      "name": "keys_and_reference_16_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":\"1\",\"root_record\":{}}"
+    },
+    {
+      "name": "keys_and_reference_16_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":\"1\",\"root_record\":{}}"
+    },
+    {
+      "name": "keys_and_reference_16_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"id\":\"1\",\"root_record\":{}}"
+    },
+    {
+      "name": "keys_and_reference_17_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"root_record\":{\"id\":\"2\"}}"
+    },
+    {
+      "name": "keys_and_reference_17_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"root_record\":{\"id\":\"2\"}}"
+    },
+    {
+      "name": "keys_and_reference_17_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"root_record\":{\"id\":\"2\"}}"
+    },
+    {
+      "name": "malformed_0_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": ""
+    },
+    {
+      "name": "malformed_0_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": ""
+    },
+    {
+      "name": "malformed_0_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": ""
+    },
+    {
+      "name": "malformed_1_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{"
+    },
+    {
+      "name": "malformed_1_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{"
+    },
+    {
+      "name": "malformed_1_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{"
+    },
+    {
+      "name": "malformed_2_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{} {}"
+    },
+    {
+      "name": "malformed_2_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{} {}"
+    },
+    {
+      "name": "malformed_2_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{} {}"
+    },
+    {
+      "name": "malformed_3_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":1,}"
+    },
+    {
+      "name": "malformed_3_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":1,}"
+    },
+    {
+      "name": "malformed_3_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"id\":1,}"
+    },
+    {
+      "name": "malformed_4_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":NaN}"
+    },
+    {
+      "name": "malformed_4_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":NaN}"
+    },
+    {
+      "name": "malformed_4_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"id\":NaN}"
+    },
+    {
+      "name": "malformed_5_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":Infinity}"
+    },
+    {
+      "name": "malformed_5_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":Infinity}"
+    },
+    {
+      "name": "malformed_5_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"id\":Infinity}"
+    },
+    {
+      "name": "malformed_6_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":01}"
+    },
+    {
+      "name": "malformed_6_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":01}"
+    },
+    {
+      "name": "malformed_6_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"id\":01}"
+    },
+    {
+      "name": "malformed_7_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":+1}"
+    },
+    {
+      "name": "malformed_7_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":+1}"
+    },
+    {
+      "name": "malformed_7_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"id\":+1}"
+    },
+    {
+      "name": "malformed_8_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":1e309}"
+    },
+    {
+      "name": "malformed_8_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":1e309}"
+    },
+    {
+      "name": "malformed_8_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"id\":1e309}"
+    },
+    {
+      "name": "malformed_9_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":-}"
+    },
+    {
+      "name": "malformed_9_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":-}"
+    },
+    {
+      "name": "malformed_9_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"id\":-}"
+    },
+    {
+      "name": "malformed_10_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":1e}"
+    },
+    {
+      "name": "malformed_10_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":1e}"
+    },
+    {
+      "name": "malformed_10_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"id\":1e}"
+    },
+    {
+      "name": "malformed_11_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"id\":1.}"
+    },
+    {
+      "name": "malformed_11_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"id\":1.}"
+    },
+    {
+      "name": "malformed_11_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"id\":1.}"
+    },
+    {
+      "name": "malformed_12_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"reference_code\":\"\\ud800\"}"
+    },
+    {
+      "name": "malformed_12_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"reference_code\":\"\\ud800\"}"
+    },
+    {
+      "name": "malformed_12_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"reference_code\":\"\\ud800\"}"
+    },
+    {
+      "name": "malformed_13_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "[]"
+    },
+    {
+      "name": "malformed_13_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "[]"
+    },
+    {
+      "name": "malformed_13_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "[]"
+    },
+    {
+      "name": "malformed_14_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "null"
+    },
+    {
+      "name": "malformed_14_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "null"
+    },
+    {
+      "name": "malformed_14_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "null"
+    },
+    {
+      "name": "malformed_15_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "true"
+    },
+    {
+      "name": "malformed_15_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "true"
+    },
+    {
+      "name": "malformed_15_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "true"
+    },
+    {
+      "name": "malformed_16_camel",
+      "entity": "WireProbe",
+      "profile": "camel",
+      "payload": "{\"raw\":{\"a\":1,\"\\u0061\":2}}"
+    },
+    {
+      "name": "malformed_16_snake",
+      "entity": "WireProbe",
+      "profile": "snake",
+      "payload": "{\"raw\":{\"a\":1,\"\\u0061\":2}}"
+    },
+    {
+      "name": "malformed_16_pascal",
+      "entity": "WireProbe",
+      "profile": "pascal",
+      "payload": "{\"raw\":{\"a\":1,\"\\u0061\":2}}"
+    },
+    {
+      "name": "root_graph_0_camel",
+      "entity": "WireRoot",
+      "profile": "camel",
+      "payload": "{\"id\":\"1\",\"version\":\"2\"}"
+    },
+    {
+      "name": "root_graph_1_camel",
+      "entity": "WireRoot",
+      "profile": "camel",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"singleProbe\":null}"
+    },
+    {
+      "name": "root_graph_2_camel",
+      "entity": "WireRoot",
+      "profile": "camel",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"singleProbe\":{}}"
+    },
+    {
+      "name": "root_graph_3_camel",
+      "entity": "WireRoot",
+      "profile": "camel",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"singleProbe\":\"7\"}"
+    },
+    {
+      "name": "root_graph_4_camel",
+      "entity": "WireRoot",
+      "profile": "camel",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"singleProbe\":{\"id\":\"7\",\"version\":\"2\"}}"
+    },
+    {
+      "name": "root_graph_5_camel",
+      "entity": "WireRoot",
+      "profile": "camel",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"probeList\":[]}"
+    },
+    {
+      "name": "root_graph_6_camel",
+      "entity": "WireRoot",
+      "profile": "camel",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"probeList\":[{}]}"
+    },
+    {
+      "name": "root_graph_7_camel",
+      "entity": "WireRoot",
+      "profile": "camel",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"probeList\":null}"
+    },
+    {
+      "name": "root_graph_8_camel",
+      "entity": "WireRoot",
+      "profile": "camel",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"probeList\":[{\"id\":\"7\",\"version\":\"2\"}]}"
+    },
+    {
+      "name": "root_graph_0_snake",
+      "entity": "WireRoot",
+      "profile": "snake",
+      "payload": "{\"id\":\"1\",\"version\":\"2\"}"
+    },
+    {
+      "name": "root_graph_1_snake",
+      "entity": "WireRoot",
+      "profile": "snake",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"single_probe\":null}"
+    },
+    {
+      "name": "root_graph_2_snake",
+      "entity": "WireRoot",
+      "profile": "snake",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"single_probe\":{}}"
+    },
+    {
+      "name": "root_graph_3_snake",
+      "entity": "WireRoot",
+      "profile": "snake",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"single_probe\":\"7\"}"
+    },
+    {
+      "name": "root_graph_4_snake",
+      "entity": "WireRoot",
+      "profile": "snake",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"single_probe\":{\"id\":\"7\",\"version\":\"2\"}}"
+    },
+    {
+      "name": "root_graph_5_snake",
+      "entity": "WireRoot",
+      "profile": "snake",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"probe_list\":[]}"
+    },
+    {
+      "name": "root_graph_6_snake",
+      "entity": "WireRoot",
+      "profile": "snake",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"probe_list\":[{}]}"
+    },
+    {
+      "name": "root_graph_7_snake",
+      "entity": "WireRoot",
+      "profile": "snake",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"probe_list\":null}"
+    },
+    {
+      "name": "root_graph_8_snake",
+      "entity": "WireRoot",
+      "profile": "snake",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"probe_list\":[{\"id\":\"7\",\"version\":\"2\"}]}"
+    },
+    {
+      "name": "root_graph_0_pascal",
+      "entity": "WireRoot",
+      "profile": "pascal",
+      "payload": "{\"id\":\"1\",\"version\":\"2\"}"
+    },
+    {
+      "name": "root_graph_1_pascal",
+      "entity": "WireRoot",
+      "profile": "pascal",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"SingleProbe\":null}"
+    },
+    {
+      "name": "root_graph_2_pascal",
+      "entity": "WireRoot",
+      "profile": "pascal",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"SingleProbe\":{}}"
+    },
+    {
+      "name": "root_graph_3_pascal",
+      "entity": "WireRoot",
+      "profile": "pascal",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"SingleProbe\":\"7\"}"
+    },
+    {
+      "name": "root_graph_4_pascal",
+      "entity": "WireRoot",
+      "profile": "pascal",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"SingleProbe\":{\"id\":\"7\",\"version\":\"2\"}}"
+    },
+    {
+      "name": "root_graph_5_pascal",
+      "entity": "WireRoot",
+      "profile": "pascal",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"ProbeList\":[]}"
+    },
+    {
+      "name": "root_graph_6_pascal",
+      "entity": "WireRoot",
+      "profile": "pascal",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"ProbeList\":[{}]}"
+    },
+    {
+      "name": "root_graph_7_pascal",
+      "entity": "WireRoot",
+      "profile": "pascal",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"ProbeList\":null}"
+    },
+    {
+      "name": "root_graph_8_pascal",
+      "entity": "WireRoot",
+      "profile": "pascal",
+      "payload": "{\"id\":\"1\",\"version\":\"2\",\"ProbeList\":[{\"id\":\"7\",\"version\":\"2\"}]}"
+    }
+  ]
+}

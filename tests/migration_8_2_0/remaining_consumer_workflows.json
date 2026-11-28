@@ -1,0 +1,85 @@
+{
+  "schema": "teaql.cpp.remaining_consumer_workflows.v1",
+  "profiles": [
+    "native",
+    "modules",
+    "installed",
+    "installed_modules"
+  ],
+  "workflows": [
+    {
+      "name": "matching_core",
+      "model_family": "matching",
+      "oracle_family": "matching",
+      "oracle": "m6_matching_original_checked_worker.json",
+      "oracle_source": "generated_matching_8_2_0_original.rs",
+      "expected_stdout": null
+    },
+    {
+      "name": "matching_public",
+      "model_family": "matching",
+      "oracle_family": "matching_generated",
+      "oracle": "m6_matching_original_checked_worker.json",
+      "oracle_source": "generated_matching_8_2_0_original.rs",
+      "expected_stdout": null
+    },
+    {
+      "name": "matching_sqlite",
+      "model_family": "matching",
+      "oracle_family": null,
+      "oracle": null,
+      "oracle_source": null,
+      "expected_stdout": "Generated matching workflow 8.2.0 passed"
+    },
+    {
+      "name": "rollup_publication",
+      "model_family": "rollup",
+      "oracle_family": "generated_rollup",
+      "oracle": "m6_publication_original_checked_worker.json",
+      "oracle_source": "query_publication_8_2_0_original.rs",
+      "expected_stdout": null
+    },
+    {
+      "name": "rollup_execution",
+      "model_family": "rollup",
+      "oracle_family": "generated_rollup_execution",
+      "oracle": "m6_publication_execution_original_initial_worker.json",
+      "oracle_source": "query_publication_execution_8_2_0_original.rs",
+      "expected_stdout": null
+    },
+    {
+      "name": "rollup_sqlite",
+      "model_family": "rollup",
+      "oracle_family": "live_resolution",
+      "oracle": "m6_live_resolution_original_schema_worker.json",
+      "oracle_source": "query_live_resolution_8_2_0_original.rs",
+      "expected_stdout": null
+    },
+    {
+      "name": "rollup_bindings",
+      "model_family": "rollup",
+      "oracle_family": null,
+      "oracle": null,
+      "oracle_source": null,
+      "expected_stdout": "Generated roll-up binding, allocation domains and publication failures passed"
+    },
+    {
+      "name": "business_id",
+      "model_family": "business_id_delivery",
+      "oracle_family": "generated_business_id",
+      "oracle": "m6_remaining_consumers_business_id_delivery_configured_original_worker.json",
+      "oracle_source": "generated_business_id_delivery_8_2_0_original.rs",
+      "expected_stdout": null,
+      "input": {
+        "TEAQL_GENERATED_BUSINESS_ID_CASES": "tests/parity/generated_business_id_corpus_8_2_0.json"
+      },
+      "source": "tests/migration_8_2_0/consumers/business_id_delivery.cpp",
+      "native_driver": "run_business_id_delivery_workflow.py",
+      "source_model_repair": "record -> serial_record; old model and raw oracle remain unchanged",
+      "public_test_environment": {
+        "TEAQL_BUSINESS_ID_KEY_V1_HEX": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      }
+    }
+  ],
+  "whole_goal_complete": false
+}

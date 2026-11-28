@@ -81,6 +81,14 @@ Expr Expr::count_all(Memory r) {
     return function(r, ExprFunction::Count, {});
 }
 
+Expr Expr::identity(const Expr& expr) {
+    return function(expr.memory_resource(), ExprFunction::Identity, {&expr, 1});
+}
+
+Expr Expr::count_distinct(const Expr& expr) {
+    return function(expr.memory_resource(), ExprFunction::CountDistinct, {&expr, 1});
+}
+
 Expr Expr::binary(Expr left, BinaryOp op, Expr right) {
     Expr result(left.memory_resource(), Kind::Binary);
     result.op = op;
@@ -181,7 +189,8 @@ Expr Expr::subquery(Expr left,
     result.args.emplace_back(std::move(left));
     result.subquery_data = detail::make_box<SubQueryExpr>(r, entity, query);
     auto& inner = result.subquery_data->query;
-    if (op == BinaryOp::NotIn || op == BinaryOp::NotInLarge) {
+    if ((op == BinaryOp::NotIn || op == BinaryOp::NotInLarge) && inner.group_by_fields.empty() &&
+        inner.aggregates.empty() && !inner.has_layered_statistics()) {
         inner.and_filter(is_not_null(r, field));
     }
     inner.projection.clear();

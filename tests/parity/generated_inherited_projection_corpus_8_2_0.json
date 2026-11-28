@@ -1,0 +1,35 @@
+{
+  "schema": "teaql.cpp.generated_inherited_projection_cases.v1",
+  "cases": [
+    {
+      "id": "en/partial",
+      "language": "en",
+      "mode": "partial"
+    },
+    {
+      "id": "en/root_bound",
+      "language": "en",
+      "mode": "root_bound"
+    },
+    {
+      "id": "en/root_code_bound",
+      "language": "en",
+      "mode": "root_code_bound"
+    },
+    {
+      "id": "fr/partial",
+      "language": "fr",
+      "mode": "partial"
+    },
+    {
+      "id": "fr/root_bound",
+      "language": "fr",
+      "mode": "root_bound"
+    },
+    {
+      "id": "fr/root_code_bound",
+      "language": "fr",
+      "mode": "root_code_bound"
+    }
+  ]
+}

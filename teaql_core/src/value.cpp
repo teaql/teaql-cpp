@@ -1,4 +1,5 @@
 #include <teaql/core/value.hpp>
+#include <teaql/core/detail/binary.hpp>
 #include <teaql/memory/scoped.hpp>
 
 namespace teaql {
@@ -46,6 +47,8 @@ Value::Value(Memory r, const Value& value) : Value(r) {
             using T = std::decay_t<decltype(item)>;
             if constexpr (std::same_as<T, String>) {
                 data = String(item, r);
+            } else if constexpr (std::same_as<T, Binary>) {
+                data = Binary(item, r);
             } else if constexpr (std::same_as<T, Json>) {
                 data = Json(r, item);
             } else if constexpr (std::same_as<T, List>) {
@@ -173,6 +176,8 @@ Json Value::to_json_value(Memory r) const {
                 return Json(r, v.to_string(r));
             } else if constexpr (std::same_as<T, Timestamp>) {
                 return Json(r, v.as_millis());
+            } else if constexpr (std::same_as<T, Binary>) {
+                return Json(r, detail::binary_base64(r, v));
             } else if constexpr (std::same_as<T, List>) {
                 Json result(r);
                 Json::Array array(r);

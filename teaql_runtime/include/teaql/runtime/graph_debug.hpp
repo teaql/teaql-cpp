@@ -1,4 +1,5 @@
 #pragma once
+#include <teaql/core/mutation_debug.hpp>
 #include <teaql/runtime/graph.hpp>
 #include <teaql/core/mutation_debug.hpp>
 #include <teaql/core/dynamic_fields_debug.hpp>
@@ -72,7 +73,7 @@ inline void graph_debug_element(DebugWriter& writer,
 }
 
 inline void write_debug(DebugWriter& writer, GraphOperation value) {
-    constexpr std::string_view names[]{"Upsert", "Create", "Reference", "Remove"};
+    constexpr std::string_view names[]{"Upsert", "Create", "Reference", "Remove", "Recover"};
     auto index = static_cast<std::size_t>(value);
     if (index >= std::size(names)) {
         throw std::invalid_argument("Invalid graph diagnostic kind");
@@ -81,7 +82,7 @@ inline void write_debug(DebugWriter& writer, GraphOperation value) {
 }
 
 inline void write_debug(DebugWriter& writer, GraphMutationKind value) {
-    constexpr std::string_view names[]{"Create", "Update", "Delete", "Reference"};
+    constexpr std::string_view names[]{"Create", "Update", "Delete", "Reference", "Recover"};
     auto index = static_cast<std::size_t>(value);
     if (index >= std::size(names)) {
         throw std::invalid_argument("Invalid graph diagnostic kind");
@@ -100,15 +101,7 @@ inline void write_debug(DebugWriter& writer, GraphTransactionBoundary value) {
 
 inline void write_debug(DebugWriter& writer, const EntityValues& value) {
     writer.tuple("EntityValues", [&](auto& out) {
-        out.sequence(
-            value.fields,
-            [](auto& inner, const auto& pair) {
-                inner.text(pair.first);
-                inner.raw(": ");
-                write_debug(inner, pair.second);
-            },
-            "{",
-            "}");
+        write_debug(out, value.mutation_values());
     });
 }
 

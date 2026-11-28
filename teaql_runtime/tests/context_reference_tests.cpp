@@ -1,4 +1,5 @@
 #include <teaql/runtime/context.hpp>
+#include <teaql/runtime/runtime_logging.hpp>
 #include <array>
 #include <cstring>
 #include <cstdlib>
@@ -433,10 +434,14 @@ static void object_publication_allocation_failures() {
 
 static void independent_tables_and_page_boundary_failure() {
     ContextLimits limits;
-    limits.global.max_objects = 2;
+    // The default RuntimeLogger and its cache consume two managed Global objects.
+    // Keep two further Global identities for the application objects below.
+    limits.global.max_objects = 4;
     limits.user.max_objects = 65;
     GlobalContext global(std::pmr::new_delete_resource(), 128, limits);
     auto user = global.make_user_context(128);
+    check(global.allocation_stats().issued_objects == 2,
+          "default logging resources remain visible in the Global object quota");
     auto shared = user->make_global<int>(100);
     auto shared2 = user->make_global<int>(200);
     limited(MemoryLimitError::Kind::Objects, [&] {
@@ -465,7 +470,7 @@ static void independent_tables_and_page_boundary_failure() {
     check(user->allocation_stats().issued_objects == 65 &&
               user->allocation_stats().live_objects == 64 &&
               user->allocation_stats().bitmap_bytes == 16 &&
-              global.allocation_stats().issued_objects == 2 &&
+              global.allocation_stats().issued_objects == 4 &&
               global.allocation_stats().bitmap_bytes == 8,
           "User and Global reservations and bitmaps grow independently");
     limited(MemoryLimitError::Kind::Objects, [&] {
@@ -475,7 +480,7 @@ static void independent_tables_and_page_boundary_failure() {
     check(user->get(first) == 0 && user->get(shared) == 100 && user->get(shared2) == 200,
           "clearing a User bit leaves other User and Global objects live");
     user->destroy(shared);
-    check(user->get(shared2) == 200 && global.allocation_stats().live_objects == 1,
+    check(user->get(shared2) == 200 && global.allocation_stats().live_objects == 3,
           "clearing a Global bit leaves its adjacent Global object live");
     user->close();
     check(user->allocation_stats().bitmap_bytes == 0 && global.allocation_stats().bitmap_bytes == 8,
@@ -729,12 +734,20 @@ static void context_initialization_failures() {
         TrackingResource upstream;
         {
             GlobalContext global(&upstream, 128);
+            // Isolate Context allocation failures from the separately tested
+            // poisoned default-logger cache. The injected logger stays managed.
+            auto resource = global.memory_resource();
+            RuntimeLoggingOptions logging(std::allocator_arg, Allocator(resource));
+            logging.environment.emplace(resource);
+            logging.environment->emplace(String("TEAQL_LOG_ENDPOINT", resource),
+                                         String("off", resource));
+            auto& logger = global.make_resource<RuntimeLogger>(logging);
             auto bootstrap = global.make_ref<int>(41);
             upstream.fail_attempt = upstream.allocation_attempts + offset;
             std::unique_ptr<UserContext> user;
             bool failed = false;
             try {
-                user = global.make_user_context(128);
+                user = global.make_user_context(logger, 128);
             } catch (const std::bad_alloc&) {
                 failed = true;
             }
@@ -750,7 +763,7 @@ static void context_initialization_failures() {
                 auto issued = global.issued_contexts();
                 failed_before_registration |= issued == 0;
                 failed_after_registration |= issued != 0;
-                auto replacement = global.make_user_context(128);
+                auto replacement = global.make_user_context(logger, 128);
                 check(replacement->identity() == issued + 1 &&
                           replacement->get(replacement->rebind_global(bootstrap)) == 41,
                       "retry preserves Global objects and never reuses failed Context identities");
@@ -862,7 +875,14 @@ static void global_string_allocation_failures() {
         TrackingResource upstream;
         {
             GlobalContext global(&upstream, 128);
-            auto user = global.make_user_context(128);
+            // Keep this allocator fault matrix independent of the default
+            // logger cache's Global arena growth. The scoped logger is User-owned.
+            auto resource = global.memory_resource();
+            RuntimeLoggingOptions logging(std::allocator_arg, Allocator(resource));
+            logging.environment.emplace(resource);
+            logging.environment->emplace(String("TEAQL_LOG_ENDPOINT", resource),
+                                         String("off", resource));
+            auto user = global.make_user_context(logging, 128);
             auto local = user->make_ref<int>(17);
             auto retained = user->make_global<int>(23);
             auto input = user->save_string(String(16384, 's', user->memory_resource()));

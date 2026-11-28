@@ -86,7 +86,7 @@ public:
             }
             if (!*next.item) {
                 auto error = copy_or_take_error(source, *next.item);
-                stop();
+                stop(&wake);
                 return std::optional<Item>(Item::err(resource_, std::move(error)));
             }
             auto item = source.take_item();
@@ -94,7 +94,7 @@ public:
                 resource_, std::move(item).value().rows, root_);
             if (!decoded) {
                 auto error = DataServiceError<Error>::entity(resource_, std::move(decoded).error());
-                stop();
+                stop(&wake);
                 return std::optional<Item>(Item::err(resource_, std::move(error)));
             }
             entities_.emplace(std::move(decoded).value());
@@ -111,10 +111,18 @@ public:
         stop();
     }
 
+    void cancel_and_wait(WakeSignal& wake) noexcept {
+        stop(&wake);
+    }
+
 private:
-    void stop() noexcept {
+    void stop(WakeSignal* wake = nullptr) noexcept {
+        if (wake) {
+            source_.get().cancel_in_context(*wake);
+        } else {
+            source_.get().cancel();
+        }
         forwarding_.reset();
-        source_.get().cancel();
         entities_.reset();
         ended_ = true;
     }
@@ -170,6 +178,15 @@ public:
             source_ = nullptr;
         }
         input_.cancel();
+    }
+
+    void cancel_and_wait(WakeSignal& wake) noexcept {
+        if (source_) {
+            source_->cancel_in_context(wake);
+            source_ = nullptr;
+        }
+        input_.cancel_in_context(wake);
+        forwarding_.reset();
     }
 
 private:

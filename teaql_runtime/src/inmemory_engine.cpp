@@ -1,6 +1,10 @@
 #include <teaql/runtime/inmemory_engine.hpp>
+#include <teaql/core/detail/debug.hpp>
+#include <teaql/runtime/detail/inmemory_sum.hpp>
 #include <algorithm>
+#include <charconv>
 #include <numeric>
+#include <set>
 
 namespace teaql {
 namespace {
@@ -35,6 +39,22 @@ int compare_values(const Value& a, const Value& b) {
             return -compare_signed_unsigned(*right, *left);
         }
     }
+    if (auto* left = std::get_if<Decimal>(&a.data)) {
+        if (auto* right = std::get_if<std::int64_t>(&b.data)) {
+            return compare(*left, Decimal::from_i64(*right));
+        }
+        if (auto* right = std::get_if<std::uint64_t>(&b.data)) {
+            return compare(*left, Decimal::from_u64(*right));
+        }
+    }
+    if (auto* right = std::get_if<Decimal>(&b.data)) {
+        if (auto* left = std::get_if<std::int64_t>(&a.data)) {
+            return compare(Decimal::from_i64(*left), *right);
+        }
+        if (auto* left = std::get_if<std::uint64_t>(&a.data)) {
+            return compare(Decimal::from_u64(*left), *right);
+        }
+    }
     if (a.data.index() == b.data.index()) {
         return std::visit(
             [&](const auto& left) -> int {
@@ -42,7 +62,8 @@ int compare_values(const Value& a, const Value& b) {
                 const auto& right = std::get<T>(b.data);
                 if constexpr (std::is_same_v<T, bool> || std::is_same_v<T, std::int64_t> ||
                               std::is_same_v<T, std::uint64_t> || std::is_same_v<T, double> ||
-                              std::is_same_v<T, Decimal> || std::is_same_v<T, String>) {
+                              std::is_same_v<T, Decimal> || std::is_same_v<T, String> ||
+                              std::is_same_v<T, Value::Binary>) {
                     return compare(left, right);
                 } else if constexpr (std::is_same_v<T, Date>) {
                     return compare(left.epoch_days(), right.epoch_days());
@@ -183,10 +204,46 @@ void stable_sort_rows(Memory r, Vector<CompactRow>& rows, std::span<const OrderB
     rows = std::move(sorted);
 }
 
-Value compute_aggregate(Memory r,
-                        const Aggregate& agg,
-                        const Vector<CompactRow>& rows,
-                        std::span<const std::size_t> indices) {
+Result<Value, InMemoryQueryError> compute_aggregate(Memory r,
+                                                    const Aggregate& agg,
+                                                    const Vector<CompactRow>& rows,
+                                                    std::span<const std::size_t> indices) {
+    using R = Result<Value, InMemoryQueryError>;
+    if (agg.function == AggregateFunction::Sum) {
+        return detail::exact_memory_sum(r, agg, rows, indices);
+    }
+    if (agg.function == AggregateFunction::CountDistinct) {
+        std::pmr::set<String> keys(r);
+        for (auto index : indices) {
+            const auto* value = rows[index].get(agg.field);
+            if (!value || value->is_null()) {
+                continue;
+            }
+            auto key = std::visit(
+                [&](const auto& number) -> String {
+                    using T = std::decay_t<decltype(number)>;
+                    if constexpr (std::same_as<T, std::int64_t> || std::same_as<T, std::uint64_t>) {
+                        char buffer[32];
+                        auto converted =
+                            std::to_chars(std::begin(buffer), std::end(buffer), number);
+                        String result("n:", r);
+                        result.append(buffer, converted.ptr);
+                        return result;
+                    } else if constexpr (std::same_as<T, Decimal>) {
+                        String result("n:", r);
+                        result += number.normalize().to_string(r);
+                        return result;
+                    } else if constexpr (std::same_as<T, double>) {
+                        return number == 0.0 ? String("f:0", r) : detail::debug_value(r, *value);
+                    } else {
+                        return detail::debug_value(r, *value);
+                    }
+                },
+                value->data);
+            keys.emplace(std::move(key));
+        }
+        return R::ok(r, Value(r, static_cast<std::int64_t>(keys.size())));
+    }
     double sum = 0.0;
     std::uint64_t count = 0;
     const Value* extreme = nullptr;
@@ -198,7 +255,6 @@ Value compute_aggregate(Memory r,
                 ++count;
             }
             break;
-        case AggregateFunction::Sum:
         case AggregateFunction::Avg:
             if (v) {
                 if (auto number = v->try_f64()) {
@@ -223,20 +279,20 @@ Value compute_aggregate(Memory r,
     }
     switch (agg.function) {
     case AggregateFunction::Count:
-        return Value(r, static_cast<std::int64_t>(count));
-    case AggregateFunction::Sum:
-        return count ? Value(r, sum) : Value(r);
+        return R::ok(r, Value(r, static_cast<std::int64_t>(count)));
     case AggregateFunction::Avg:
-        return count ? Value(r, sum / static_cast<double>(count)) : Value(r);
+        return R::ok(r, count ? Value(r, sum / static_cast<double>(count)) : Value(r));
     case AggregateFunction::Min:
     case AggregateFunction::Max:
-        return extreme ? Value(r, *extreme) : Value(r);
+        return R::ok(r, extreme ? Value(r, *extreme) : Value(r));
     default:
-        return Value(r);
+        return R::ok(r, Value(r));
     }
 }
 
-Vector<CompactRow> aggregate(Memory r, const SelectQuery& query, const Vector<CompactRow>& rows) {
+Result<Vector<CompactRow>, InMemoryQueryError>
+aggregate(Memory r, const SelectQuery& query, const Vector<CompactRow>& rows) {
+    using R = Result<Vector<CompactRow>, InMemoryQueryError>;
     Vector<Value::List> keys(r);
     Vector<Vector<std::size_t>> groups(r);
     if (query.group_by_fields.empty()) {
@@ -266,12 +322,15 @@ Vector<CompactRow> aggregate(Memory r, const SelectQuery& query, const Vector<Co
             record.insert_or_assign(String(query.group_by_fields[j], r), Value(r, keys[i][j]));
         }
         for (const auto& agg : query.aggregates) {
-            record.insert_or_assign(String(agg.alias, r),
-                                    compute_aggregate(r, agg, rows, groups[i]));
+            auto value = compute_aggregate(r, agg, rows, groups[i]);
+            if (!value) {
+                return R::err(r, std::move(value).error());
+            }
+            record.insert_or_assign(String(agg.alias, r), std::move(value).value());
         }
         result.emplace_back(record);
     }
-    return result;
+    return R::ok(r, std::move(result));
 }
 }
 
@@ -306,8 +365,11 @@ bool ExprEvaluator::eval(Memory r, const Expr& expr, const CompactRow& row) {
     case Expr::Kind::Value:
     case Expr::Kind::LikePattern:
         return resolve(r, expr, row).try_bool() == true;
-    case Expr::Kind::SubQuery:
     case Expr::Kind::Function:
+        return expr.function_kind == ExprFunction::Identity && expr.args.size() == 1
+                   ? eval(r, expr.args.front(), row)
+                   : false;
+    case Expr::Kind::SubQuery:
         return false;
     }
     return false;
@@ -322,16 +384,20 @@ Value ExprEvaluator::resolve(Memory r, const Expr& expr, const CompactRow& row) 
     case Expr::Kind::Value:
     case Expr::Kind::LikePattern:
         return Value(r, expr.literal);
-    case Expr::Kind::SubQuery:
     case Expr::Kind::Function:
+        return expr.function_kind == ExprFunction::Identity && expr.args.size() == 1
+                   ? resolve(r, expr.args.front(), row)
+                   : Value(r);
+    case Expr::Kind::SubQuery:
         return Value(r);
     default:
         return Value(r, eval(r, expr, row));
     }
 }
 
-QueryResult
+Result<QueryResult, InMemoryQueryError>
 InMemoryQueryEngine::execute(Memory r, const SelectQuery& query, Vector<CompactRow> input) {
+    using R = Result<QueryResult, InMemoryQueryError>;
     auto started = std::chrono::system_clock::now();
     Vector<CompactRow> rows(std::move(input), r);
     if (query.predicate) {
@@ -340,31 +406,38 @@ InMemoryQueryEngine::execute(Memory r, const SelectQuery& query, Vector<CompactR
         });
     }
     if (!query.aggregates.empty()) {
-        rows = aggregate(r, query, rows);
-    } else {
-        if (!query.order_by.empty()) {
-            stable_sort_rows(r, rows, query.order_by);
+        auto aggregated = aggregate(r, query, rows);
+        if (!aggregated) {
+            return R::err(r, std::move(aggregated).error());
         }
-        if (query.slice) {
-            // Preserve Rust's `as usize` conversion on the executing target.
-            auto first = std::min(static_cast<std::size_t>(query.slice->offset), rows.size());
-            auto count = rows.size() - first;
-            if (query.slice->limit) {
-                count = std::min(static_cast<std::size_t>(*query.slice->limit), count);
-            }
-            rows.erase(rows.begin() + first + count, rows.end());
-            rows.erase(rows.begin(), rows.begin() + first);
+        rows = std::move(aggregated).value();
+        if (query.having_predicate) {
+            std::erase_if(rows, [&](const CompactRow& row) {
+                return !ExprEvaluator::eval(r, *query.having_predicate, row);
+            });
         }
-        if (!query.projection.empty()) {
-            for (auto& row : rows) {
-                auto record = row.into_map(r);
-                std::erase_if(record, [&](const auto& entry) {
-                    return std::find(query.projection.begin(),
-                                     query.projection.end(),
-                                     entry.first) == query.projection.end();
-                });
-                row = CompactRow(std::allocator_arg, Allocator(r), record);
-            }
+    }
+    if (!query.order_by.empty()) {
+        stable_sort_rows(r, rows, query.order_by);
+    }
+    if (query.slice) {
+        // Preserve Rust's `as usize` conversion on the executing target.
+        auto first = std::min(static_cast<std::size_t>(query.slice->offset), rows.size());
+        auto count = rows.size() - first;
+        if (query.slice->limit) {
+            count = std::min(static_cast<std::size_t>(*query.slice->limit), count);
+        }
+        rows.erase(rows.begin() + first + count, rows.end());
+        rows.erase(rows.begin(), rows.begin() + first);
+    }
+    if (query.aggregates.empty() && !query.projection.empty()) {
+        for (auto& row : rows) {
+            auto record = row.into_map(r);
+            std::erase_if(record, [&](const auto& entry) {
+                return std::find(query.projection.begin(), query.projection.end(), entry.first) ==
+                       query.projection.end();
+            });
+            row = CompactRow(std::allocator_arg, Allocator(r), record);
         }
     }
     ExecutionMetadata metadata(std::allocator_arg,
@@ -376,10 +449,10 @@ InMemoryQueryEngine::execute(Memory r, const SelectQuery& query, Vector<CompactR
     metadata.result_count = rows.size();
     QueryResult result(std::allocator_arg, Allocator(r), std::move(metadata));
     result.rows = std::move(rows);
-    return result;
+    return R::ok(r, std::move(result));
 }
 
-QueryResult
+Result<QueryResult, InMemoryQueryError>
 InMemoryQueryEngine::execute(Memory r, const SelectQuery& query, std::span<const CompactRow> rows) {
     return execute(r, query, Vector<CompactRow>(rows.begin(), rows.end(), r));
 }

@@ -1,0 +1,4205 @@
+{
+  "schema": "teaql.cpp.transaction_stream_corpus.v1",
+  "cases": [
+    {
+      "name": "c0_o0_f0_r0_k0_unpolled_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r0_k0_unpolled_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r0_k0_unpolled_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r0_k0_once_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r0_k0_once_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r0_k0_once_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r0_k0_end_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r0_k0_end_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r0_k0_end_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r0_k2_unpolled_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r0_k2_unpolled_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r0_k2_unpolled_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r0_k2_once_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r0_k2_once_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r0_k2_once_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r0_k2_end_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r0_k2_end_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r0_k2_end_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r5_k0_unpolled_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r5_k0_unpolled_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r5_k0_unpolled_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r5_k0_once_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r5_k0_once_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r5_k0_once_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r5_k0_end_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r5_k0_end_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r5_k0_end_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r5_k2_unpolled_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r5_k2_unpolled_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r5_k2_unpolled_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r5_k2_once_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r5_k2_once_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r5_k2_once_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r5_k2_end_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r5_k2_end_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f0_r5_k2_end_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r0_k0_unpolled_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r0_k0_unpolled_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r0_k0_unpolled_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r0_k0_once_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r0_k0_once_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r0_k0_once_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r0_k0_end_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r0_k0_end_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r0_k0_end_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r0_k2_unpolled_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r0_k2_unpolled_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r0_k2_unpolled_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r0_k2_once_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r0_k2_once_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r0_k2_once_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r0_k2_end_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r0_k2_end_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r0_k2_end_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r5_k0_unpolled_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r5_k0_unpolled_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r5_k0_unpolled_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r5_k0_once_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r5_k0_once_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r5_k0_once_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r5_k0_end_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r5_k0_end_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r5_k0_end_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r5_k2_unpolled_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r5_k2_unpolled_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r5_k2_unpolled_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r5_k2_once_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r5_k2_once_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r5_k2_once_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r5_k2_end_success",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r5_k2_end_error",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o0_f1_r5_k2_end_pending",
+      "input": {
+        "capture": false,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r0_k0_unpolled_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r0_k0_unpolled_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r0_k0_unpolled_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r0_k0_once_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r0_k0_once_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r0_k0_once_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r0_k0_end_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r0_k0_end_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r0_k0_end_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r0_k2_unpolled_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r0_k2_unpolled_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r0_k2_unpolled_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r0_k2_once_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r0_k2_once_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r0_k2_once_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r0_k2_end_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r0_k2_end_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r0_k2_end_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r5_k0_unpolled_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r5_k0_unpolled_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r5_k0_unpolled_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r5_k0_once_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r5_k0_once_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r5_k0_once_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r5_k0_end_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r5_k0_end_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r5_k0_end_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r5_k2_unpolled_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r5_k2_unpolled_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r5_k2_unpolled_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r5_k2_once_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r5_k2_once_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r5_k2_once_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r5_k2_end_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r5_k2_end_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f0_r5_k2_end_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r0_k0_unpolled_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r0_k0_unpolled_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r0_k0_unpolled_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r0_k0_once_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r0_k0_once_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r0_k0_once_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r0_k0_end_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r0_k0_end_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r0_k0_end_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r0_k2_unpolled_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r0_k2_unpolled_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r0_k2_unpolled_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r0_k2_once_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r0_k2_once_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r0_k2_once_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r0_k2_end_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r0_k2_end_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r0_k2_end_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r5_k0_unpolled_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r5_k0_unpolled_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r5_k0_unpolled_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r5_k0_once_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r5_k0_once_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r5_k0_once_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r5_k0_end_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r5_k0_end_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r5_k0_end_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r5_k2_unpolled_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r5_k2_unpolled_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r5_k2_unpolled_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r5_k2_once_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r5_k2_once_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r5_k2_once_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r5_k2_end_success",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r5_k2_end_error",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c0_o1_f1_r5_k2_end_pending",
+      "input": {
+        "capture": false,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r0_k0_unpolled_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r0_k0_unpolled_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r0_k0_unpolled_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r0_k0_once_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r0_k0_once_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r0_k0_once_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r0_k0_end_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r0_k0_end_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r0_k0_end_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r0_k2_unpolled_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r0_k2_unpolled_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r0_k2_unpolled_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r0_k2_once_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r0_k2_once_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r0_k2_once_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r0_k2_end_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r0_k2_end_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r0_k2_end_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r5_k0_unpolled_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r5_k0_unpolled_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r5_k0_unpolled_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r5_k0_once_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r5_k0_once_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r5_k0_once_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r5_k0_end_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r5_k0_end_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r5_k0_end_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r5_k2_unpolled_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r5_k2_unpolled_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r5_k2_unpolled_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r5_k2_once_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r5_k2_once_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r5_k2_once_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r5_k2_end_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r5_k2_end_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f0_r5_k2_end_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r0_k0_unpolled_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r0_k0_unpolled_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r0_k0_unpolled_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r0_k0_once_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r0_k0_once_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r0_k0_once_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r0_k0_end_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r0_k0_end_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r0_k0_end_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r0_k2_unpolled_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r0_k2_unpolled_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r0_k2_unpolled_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r0_k2_once_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r0_k2_once_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r0_k2_once_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r0_k2_end_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r0_k2_end_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r0_k2_end_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r5_k0_unpolled_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r5_k0_unpolled_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r5_k0_unpolled_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r5_k0_once_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r5_k0_once_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r5_k0_once_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r5_k0_end_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r5_k0_end_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r5_k0_end_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r5_k2_unpolled_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r5_k2_unpolled_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r5_k2_unpolled_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r5_k2_once_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r5_k2_once_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r5_k2_once_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r5_k2_end_success",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r5_k2_end_error",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o0_f1_r5_k2_end_pending",
+      "input": {
+        "capture": true,
+        "observed": false,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r0_k0_unpolled_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r0_k0_unpolled_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r0_k0_unpolled_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r0_k0_once_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r0_k0_once_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r0_k0_once_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r0_k0_end_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r0_k0_end_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r0_k0_end_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r0_k2_unpolled_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r0_k2_unpolled_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r0_k2_unpolled_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r0_k2_once_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r0_k2_once_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r0_k2_once_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r0_k2_end_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r0_k2_end_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r0_k2_end_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r5_k0_unpolled_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r5_k0_unpolled_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r5_k0_unpolled_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r5_k0_once_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r5_k0_once_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r5_k0_once_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r5_k0_end_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r5_k0_end_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r5_k0_end_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r5_k2_unpolled_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r5_k2_unpolled_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r5_k2_unpolled_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r5_k2_once_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r5_k2_once_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r5_k2_once_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r5_k2_end_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r5_k2_end_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f0_r5_k2_end_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": false,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r0_k0_unpolled_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r0_k0_unpolled_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r0_k0_unpolled_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r0_k0_once_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r0_k0_once_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r0_k0_once_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r0_k0_end_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r0_k0_end_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r0_k0_end_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r0_k2_unpolled_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r0_k2_unpolled_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r0_k2_unpolled_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r0_k2_once_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r0_k2_once_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r0_k2_once_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r0_k2_end_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r0_k2_end_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r0_k2_end_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 0,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r5_k0_unpolled_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r5_k0_unpolled_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r5_k0_unpolled_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r5_k0_once_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r5_k0_once_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r5_k0_once_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r5_k0_end_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r5_k0_end_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r5_k0_end_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 0,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r5_k2_unpolled_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r5_k2_unpolled_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r5_k2_unpolled_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r5_k2_once_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r5_k2_once_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r5_k2_once_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r5_k2_end_success",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r5_k2_end_error",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "error",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "c1_o1_f1_r5_k2_end_pending",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "pending",
+        "fault": "none",
+        "known": true
+      }
+    },
+    {
+      "name": "fault_start_unpolled",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "start",
+        "known": true
+      }
+    },
+    {
+      "name": "fault_start_once",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "start",
+        "known": true
+      }
+    },
+    {
+      "name": "fault_start_end",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "start",
+        "known": true
+      }
+    },
+    {
+      "name": "fault_finish_unpolled",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "finish",
+        "known": true
+      }
+    },
+    {
+      "name": "fault_finish_once",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "finish",
+        "known": true
+      }
+    },
+    {
+      "name": "fault_finish_end",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "finish",
+        "known": true
+      }
+    },
+    {
+      "name": "fault_sink_unpolled",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "sink",
+        "known": true
+      }
+    },
+    {
+      "name": "fault_sink_once",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "sink",
+        "known": true
+      }
+    },
+    {
+      "name": "fault_sink_end",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "sink",
+        "known": true
+      }
+    },
+    {
+      "name": "unknown_unpolled",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "unpolled",
+        "outcome": "success",
+        "fault": "none",
+        "known": false
+      }
+    },
+    {
+      "name": "unknown_once",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "once",
+        "outcome": "success",
+        "fault": "none",
+        "known": false
+      }
+    },
+    {
+      "name": "unknown_end",
+      "input": {
+        "capture": true,
+        "observed": true,
+        "factory": true,
+        "rows": 5,
+        "chunk": 2,
+        "consume": "end",
+        "outcome": "success",
+        "fault": "none",
+        "known": false
+      }
+    }
+  ]
+}

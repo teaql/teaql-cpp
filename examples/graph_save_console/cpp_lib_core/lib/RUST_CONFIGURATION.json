@@ -1,0 +1,20 @@
+{
+  "compiler_environment_sha256" : "afa808980be2eb3a04c99c96c6ea13fbbd8102faf6a4ce3bc814aedb7505d83e",
+  "compiler_lock_sha256" : "8886e42a75951a0b0b161bb5c79f6f28e4beb36aa41e350f284b5d5df76d03d9",
+  "configuration_artifacts_sha256" : "dd09220f6f0306db77cc3e956887f495bd7b75d38175c52f725742509d98ccc0",
+  "configuration_observer_sha256" : "e8ba3c82809b8c8e7ec05099c82bb6ad10adbc0925f8b623bddf391048f0e965",
+  "configuration_resolution_sha256" : "064016fce1d6f37910ba1168b577ffbda4d35083086aca1e2d57a001181b6725",
+  "dependency_lock_sha256" : "6952bebcf3f4b322454a410dba1cb2710afac0064796cb6146533fb34870255e",
+  "generator_commit" : "2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7",
+  "mir_sha256" : "ab8582088bcb19227c3e5c8f3b8f86bff85e1e7c03587fa967743c77b2c7c1c8",
+  "model_sha256" : "188af13dd58b18e03753976cbb1657d83d41babfc9270dabd3933b2bf9fc7187",
+  "native_artifacts_sha256" : "dd09220f6f0306db77cc3e956887f495bd7b75d38175c52f725742509d98ccc0",
+  "native_observer_sha256" : "405cdfcf8ac78babfbc31fe137444751b45e718b3b554cc0b18e7996566f1d0d",
+  "resolution_sha256" : "a7ffc6b4260377afbb5f254e4d45f2b70c59de07cb897bb4c34ddebe7522b8b5",
+  "runtime_commit" : "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "scalar_artifacts_sha256" : "dd09220f6f0306db77cc3e956887f495bd7b75d38175c52f725742509d98ccc0",
+  "scalar_observer_sha256" : "329fd4356effc0856b8cf3243868cadf9ae5fa8f5a975a1a0a06610ea53bbad9",
+  "schema" : "teaql.rust_configuration.model_generation.v4",
+  "source_manifest_sha256" : "4e9285c56dc22aa13183eca2a08ebf6b80aae32d1678c6c42c58923fea2ee288",
+  "target" : "x86_64-unknown-linux-gnu"
+}

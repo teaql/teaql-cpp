@@ -21,20 +21,11 @@ const PropertyDescriptor& require_version(Memory r, const EntityDescriptor& enti
     fail(r, SqlCompileError::Code::MissingVersionProperty, entity.name);
 }
 
-std::int64_t next_version(std::int64_t value) {
-    // Rust's checked builds panic here. Never invoke C++ signed-overflow UB or
-    // invent a SqlCompileError variant for this arithmetic precondition.
-    if (value == std::numeric_limits<std::int64_t>::max()) {
-        throw std::overflow_error("mutation version increment overflow");
+std::int64_t checked_version(Memory resource, mutation_version::Transition result) {
+    if (!result) {
+        throw SqlCompileError::from_mutation_version(resource, result.error());
     }
-    return value + 1;
-}
-
-std::int64_t negate_version(std::int64_t value) {
-    if (value == std::numeric_limits<std::int64_t>::min()) {
-        throw std::overflow_error("mutation version negation overflow");
-    }
-    return -value;
+    return result.value();
 }
 
 String join(Memory r, const Vector<String>& parts, std::string_view separator) {
@@ -229,7 +220,9 @@ CompiledQuery SqlDialect::compile_update_with_guard(Memory r,
     }
     if (auto expected = command.expected_version_value) {
         const auto& version = require_version(r, entity);
-        params.push_field(entity, version.name, Value(r, next_version(*expected)));
+        params.push_field(entity,
+                          version.name,
+                          Value(r, checked_version(r, mutation_version::updated(r, *expected))));
         assignments.emplace_back(equal_binding(*this, r, version, params.size()));
     }
     if (assignments.empty()) {
@@ -323,7 +316,10 @@ CompiledQuery SqlDialect::compile_batch_update(Memory r,
                 const auto& key = command.batch_ids.at(i);
                 params.push_field(entity, id.name, key);
                 auto id_placeholder = placeholder(r, params.size());
-                params.push_field(entity, version->name, Value(r, next_version(*expected)));
+                params.push_field(
+                    entity,
+                    version->name,
+                    Value(r, checked_version(r, mutation_version::updated(r, *expected))));
                 auto value_placeholder = placeholder(r, params.size());
                 body += " WHEN ";
                 body += id_placeholder;
@@ -391,10 +387,11 @@ CompiledQuery SqlDialect::compile_delete_with_guard(Memory r,
     SqlBindings params(r);
     Vector<String> predicates(r);
     if (command.soft_delete) {
+        auto deleted =
+            command.expected_version_value
+                ? checked_version(r, mutation_version::deleted(r, *command.expected_version_value))
+                : -1;
         const auto& version = require_version(r, entity);
-        auto deleted = command.expected_version_value
-                           ? negate_version(next_version(*command.expected_version_value))
-                           : -1;
         params.push_field(entity, version.name, Value(r, deleted));
         params.push_field(entity, id.name, command.id);
         predicates.emplace_back(equal_binding(*this, r, id, params.size()));
@@ -453,22 +450,32 @@ CompiledQuery SqlDialect::compile_recover_with_guard(Memory r,
                                                      const EntityDescriptor& entity,
                                                      const RecoverCommand& command,
                                                      const Expr* guard) const {
-    if (command.expected_version >= 0) {
-        SqlCompileError error(
-            std::allocator_arg, Allocator(r), SqlCompileError::Code::InvalidRecoverVersion);
-        error.version = command.expected_version;
-        throw error;
-    }
+    auto successor = checked_version(r, mutation_version::recovered(r, command.expected_version));
     const auto& id = require_id(r, entity);
     const auto& version = require_version(r, entity);
     SqlBindings params(r);
-    params.push_field(
-        entity, version.name, Value(r, next_version(negate_version(command.expected_version))));
+    params.push_field(entity, version.name, Value(r, successor));
+    Vector<String> assignments(r);
+    assignments.emplace_back(equal_binding(*this, r, version, 1));
+    for (const auto& [field, value] : command.values.fields) {
+        const auto* property = entity.property_by_name(field);
+        if (!property) {
+            fail(r, SqlCompileError::Code::UnknownField, field);
+        }
+        if (property->is_id || property->is_version) {
+            fail(r,
+                 SqlCompileError::Code::InvalidFunctionArguments,
+                 "recovery cannot change identity or supply its successor version");
+        }
+        params.push_field(entity, field, value);
+        assignments.emplace_back(equal_binding(*this, r, *property, params.size()));
+    }
     params.push_field(entity, id.name, command.id);
+    auto id_index = params.size();
     params.push_field(entity, version.name, Value(r, command.expected_version));
     Vector<String> predicates(r);
-    predicates.emplace_back(equal_binding(*this, r, id, 2));
-    predicates.emplace_back(equal_binding(*this, r, version, 3));
+    predicates.emplace_back(equal_binding(*this, r, id, id_index));
+    predicates.emplace_back(equal_binding(*this, r, version, id_index + 1));
     if (guard) {
         predicates.emplace_back(compile_expr(r, entity, *guard, params));
     }
@@ -476,7 +483,7 @@ CompiledQuery SqlDialect::compile_recover_with_guard(Memory r,
         r,
         *this,
         [&] {
-            return version_update_sql(*this, r, entity, version, predicates);
+            return update_sql(*this, r, entity, assignments, predicates);
         },
         params);
 }

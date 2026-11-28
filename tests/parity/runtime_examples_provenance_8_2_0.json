@@ -1,0 +1,229 @@
+{
+  "baseline": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "note": "Locked Rust 8.2.0 example models and business operations with explicit query comments and continuation from returned saved state. These are application-only adaptations; the unchanged stock example failures remain retained.",
+  "source_hashes": {
+    ".reference/teaql_rs_8_2_0/examples/src/lib.rs": "f299e3f045a6bf38c7be2fcb22ac89f9c33af4c9204cc38c780cefafb9f9c9cd",
+    "tests/parity/runtime_examples_8_2_0_original.rs": "cd94afce3daaa6354655bdb3615ef8e0dc303a363fdea19a8e359d5c18e2ae3c",
+    "tests/parity/rust_field_layout/src/bin/original_like_privacy_5_0_6.rs": "b293ead8f720c253047747af509a2923c7d325224677639aff40b306ecde139d"
+  },
+  "schema": [
+    {
+      "audit": "Create the example order",
+      "operation": "Select",
+      "purpose": "runtime: load state for an audited graph mutation"
+    },
+    {
+      "audit": "Create the example order",
+      "operation": "Insert",
+      "purpose": null
+    },
+    {
+      "audit": "Create the example order",
+      "operation": "Select",
+      "purpose": "verify the persisted mutation result"
+    },
+    {
+      "audit": "Create the example order",
+      "operation": "Select",
+      "purpose": "runtime: load state for an audited graph mutation"
+    },
+    {
+      "audit": "Submit the example order",
+      "operation": "Select",
+      "purpose": "runtime: load state for an audited graph mutation"
+    },
+    {
+      "audit": "Submit the example order",
+      "operation": "Update",
+      "purpose": null
+    },
+    {
+      "audit": "Submit the example order",
+      "operation": "Select",
+      "purpose": "verify the persisted mutation result"
+    },
+    {
+      "audit": "Submit the example order",
+      "operation": "Select",
+      "purpose": "runtime: load state for an audited graph mutation"
+    },
+    {
+      "audit": "Delete the example order",
+      "operation": "Delete",
+      "purpose": null
+    },
+    {
+      "audit": "Delete the example order",
+      "operation": "Select",
+      "purpose": "verify the persisted mutation result"
+    },
+    {
+      "audit": "Delete the example order",
+      "operation": "Select",
+      "purpose": "runtime: load state for an audited graph mutation"
+    },
+    {
+      "audit": null,
+      "operation": "Select",
+      "purpose": "Inspect the soft-deleted example order"
+    }
+  ],
+  "relations": [
+    {
+      "audit": "Seed the product before creating an order line that references it",
+      "operation": "Select",
+      "purpose": "runtime: load state for an audited graph mutation"
+    },
+    {
+      "audit": "Seed the product before creating an order line that references it",
+      "operation": "Insert",
+      "purpose": null
+    },
+    {
+      "audit": "Seed the product before creating an order line that references it",
+      "operation": "Select",
+      "purpose": "verify the persisted mutation result"
+    },
+    {
+      "audit": "Seed the product before creating an order line that references it",
+      "operation": "Select",
+      "purpose": "runtime: load state for an audited graph mutation"
+    },
+    {
+      "audit": "Seed the product before creating an order line that references it",
+      "operation": "Select",
+      "purpose": "runtime: load state for an audited graph mutation"
+    },
+    {
+      "audit": "Seed the product before creating an order line that references it",
+      "operation": "Insert",
+      "purpose": null
+    },
+    {
+      "audit": "Seed the product before creating an order line that references it",
+      "operation": "Select",
+      "purpose": "verify the persisted mutation result"
+    },
+    {
+      "audit": "Seed the product before creating an order line that references it",
+      "operation": "Select",
+      "purpose": "runtime: load state for an audited graph mutation"
+    },
+    {
+      "audit": "Create the example order graph",
+      "operation": "Select",
+      "purpose": "runtime: load state for an audited graph mutation"
+    },
+    {
+      "audit": "Create the example order graph",
+      "operation": "Select",
+      "purpose": "runtime: load state for an audited graph mutation"
+    },
+    {
+      "audit": "Create the example order graph",
+      "operation": "Select",
+      "purpose": "runtime: load state for an audited graph mutation"
+    },
+    {
+      "audit": "Create the example order graph",
+      "operation": "Insert",
+      "purpose": null
+    },
+    {
+      "audit": "Create the example order graph",
+      "operation": "Select",
+      "purpose": "verify the persisted mutation result"
+    },
+    {
+      "audit": "Create the example order graph",
+      "operation": "Insert",
+      "purpose": null
+    },
+    {
+      "audit": "Create the example order graph",
+      "operation": "Select",
+      "purpose": "verify the persisted mutation result"
+    },
+    {
+      "audit": "Create the example order graph",
+      "operation": "Insert",
+      "purpose": null
+    },
+    {
+      "audit": "Create the example order graph",
+      "operation": "Select",
+      "purpose": "verify the persisted mutation result"
+    },
+    {
+      "audit": "Create the example order graph",
+      "operation": "Select",
+      "purpose": "runtime: load state for an audited graph mutation"
+    },
+    {
+      "audit": null,
+      "operation": "Select",
+      "purpose": "Display the saved example order"
+    },
+    {
+      "audit": null,
+      "operation": "Select",
+      "purpose": "Display the saved example order"
+    },
+    {
+      "audit": null,
+      "operation": "Select",
+      "purpose": "Display the saved example order"
+    },
+    {
+      "audit": null,
+      "operation": "Select",
+      "purpose": "Display the saved example order"
+    },
+    {
+      "audit": null,
+      "operation": "Select",
+      "purpose": "Display the saved example order"
+    }
+  ],
+  "business_rows": {
+    "schema": [
+      {
+        "id": 1,
+        "lines": [],
+        "lines_loaded": false,
+        "name": "submitted",
+        "version": -3
+      }
+    ],
+    "relations": [
+      {
+        "id": 1,
+        "lines": [
+          {
+            "id": 10,
+            "name": "first-line",
+            "order_id": 1,
+            "product": {
+              "id": 100,
+              "name": "keyboard"
+            },
+            "product_id": 100
+          },
+          {
+            "id": 11,
+            "name": "second-line",
+            "order_id": 1,
+            "product": {
+              "id": 101,
+              "name": "mouse"
+            },
+            "product_id": 101
+          }
+        ],
+        "lines_loaded": true,
+        "name": "graph-order",
+        "version": 1
+      }
+    ]
+  }
+}

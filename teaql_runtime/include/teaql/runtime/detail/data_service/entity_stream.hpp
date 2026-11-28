@@ -1,5 +1,6 @@
 #pragma once
 #include <teaql/runtime/detail/data_service/entity_service.hpp>
+#include <teaql/runtime/detail/data_service/statistics.hpp>
 #include <teaql/runtime/detail/data_service/diagnostic_query.hpp>
 
 namespace teaql::detail {
@@ -59,6 +60,11 @@ public:
         source_.get().cancel();
     }
 
+    void cancel_and_wait(WakeSignal& wake) noexcept {
+        source_.get().cancel_in_context(wake);
+        forwarding_.reset();
+    }
+
 private:
     Memory resource_;
     ResourceBorrow<QueryStream<Error>> source_;
@@ -80,7 +86,7 @@ public:
                           const SelectQuery& query)
         : service_(std::allocator_arg, a, service), query_(std::allocator_arg, a, query) {}
 
-    std::optional<R> poll(WakeSignal&) {
+    std::optional<R> poll(WakeSignal& wake) {
         auto r = service_.memory_resource();
         auto prepared = EntityDataServiceAccess::prepare_select(service_, query_);
         if (!prepared) {
@@ -102,6 +108,12 @@ public:
                         r,
                         "streaming relation or aggregate enhancement is not supported; stream a root query or use execute_for_list")));
         }
+        auto statistical =
+            EntityDataServiceAccess::prepare_statistics(service_, std::move(query_), false);
+        if (!statistical) {
+            return R::err(r, DataServiceError<Error>::runtime(r, std::move(statistical).error()));
+        }
+        query_ = std::move(statistical).value();
         const auto& cs = EntityDataServiceAccess::context_service(service_);
         const bool capture = cs.metadata.capture_execution_metadata();
         auto intent = EntityDataServiceAccess::request_intent(service_, query_);
@@ -138,12 +150,13 @@ public:
                               DataServiceError<Error>::runtime(
                                   r, RuntimeError::dynamic_field(r, plan.error())));
             }
-            auto source = executor.query_stream_with_dynamic_fields(
+            auto source = executor.query_stream_with_dynamic_fields_in_context(
+                wake,
                 r,
                 std::move(request),
                 size,
                 std::move(plan).value(),
-                capture ? EntityDataServiceAccess::observer(service_)
+                capture ? EntityDataServiceAccess::observer_for_captured_request(service_)
                         : std::optional<ExecutionObserver>{});
             if (!source) {
                 return R::err(r,
@@ -155,12 +168,13 @@ public:
                 throw std::invalid_argument("Dynamic entity stream returned a null handle");
             }
         } else {
-            selected_source = capture ? &executor.query_stream_observed(
-                                            r,
-                                            std::move(request),
-                                            size,
-                                            std::move(*EntityDataServiceAccess::observer(service_)))
-                                      : &executor.query_stream(r, std::move(request), size);
+            selected_source = &executor.query_stream_in_context(
+                wake,
+                r,
+                std::move(request),
+                size,
+                capture ? EntityDataServiceAccess::observer_for_captured_request(service_)
+                        : std::optional<ExecutionObserver>{});
         }
         auto& source = *selected_source;
         source_ = &source;
@@ -189,6 +203,15 @@ public:
             mapped_->cancel();
         } else if (source_) {
             source_->cancel();
+        }
+        finish_and_wait();
+    }
+
+    void cancel_and_wait(WakeSignal& wake) noexcept {
+        if (mapped_) {
+            mapped_->cancel_in_context(wake);
+        } else if (source_) {
+            source_->cancel_in_context(wake);
         }
         finish_and_wait();
     }

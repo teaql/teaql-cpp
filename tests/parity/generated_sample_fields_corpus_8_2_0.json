@@ -1,0 +1,968 @@
+{
+  "schema": "teaql.cpp.generated_sample_fields_cases.v1",
+  "historical_expected_results_used": false,
+  "historical_input_artifact": "tests/parity/generated_sample_fields_5_0_6_cases.json.gz",
+  "historical_input_sha256": "fdbb4062f63db1180ee6a2204dde21bc03a7e449a38862e7e5ae7e3bb09c76a2",
+  "clock_source": "tests/support/fixed_sample_clock.cpp",
+  "clock_source_sha256": "a107a5664077004c4bc403c56c4df3f43b090d3ebe7c216106f720ff23089a91",
+  "models": [
+    {
+      "kind": "temporal",
+      "source_model": "tests/generator/sample_fields_temporal.xml",
+      "source_model_sha256": "73294fe634e5f2bd286ad1514a5e175e11c84eeed2dcf9aadbd7a099618c45de",
+      "model": "tests/migration_8_2_0/models/generated_sample_fields_temporal.xml",
+      "model_sha256": "d09d6f394b2eb39dbc780faf4dc6d399dffff0d124b62f38ff95856cfc5e8bd0"
+    },
+    {
+      "kind": "json_runtime",
+      "source_model": "tests/generator/sample_fields_runtime.xml",
+      "source_model_sha256": "60d8995784cdf62a88c98473904029a018c8851d81b6a56ca02cd958f7e6680d",
+      "model": "tests/migration_8_2_0/models/generated_sample_fields_json_runtime.xml",
+      "model_sha256": "485546d5307f5ba064120b194b201618ca945b0f9a58d0d5c4d3c7a2e0bc2463"
+    },
+    {
+      "kind": "json_literal",
+      "source_model": "tests/generator/sample_fields.xml",
+      "source_model_sha256": "1a2638fb33b272cbfaad379b8d087af4b4fc2ee5d5bd4f208b3103780930ac0a",
+      "model": "tests/migration_8_2_0/models/generated_sample_fields_json_literal.xml",
+      "model_sha256": "219c499ee4c9fef05026a386bd24dd8c8ae6dce11620d4275c0d26ee4a41643a"
+    }
+  ],
+  "cases": [
+    {
+      "id": "temporal/000",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1735689600123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/001",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1735689600123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/002",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1735689600123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 1094,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/003",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1735689600123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 1095,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/004",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1735689600123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/005",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1735689600123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/006",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1735689600123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/007",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1735689600123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 1094,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/008",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1735689600123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 1095,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/009",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1735689600123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/010",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1709208000456,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/011",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1709208000456,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/012",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1709208000456,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 1094,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/013",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1709208000456,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 1095,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/014",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1709208000456,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/015",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1709208000456,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/016",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1709208000456,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/017",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1709208000456,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 1094,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/018",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1709208000456,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 1095,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/019",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1709208000456,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/020",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 946684800789,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/021",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 946684800789,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/022",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 946684800789,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 1094,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/023",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 946684800789,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 1095,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/024",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 946684800789,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/025",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 946684800789,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/026",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 946684800789,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/027",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 946684800789,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 1094,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/028",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 946684800789,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 1095,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/029",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 946684800789,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/030",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/031",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/032",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 1094,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/033",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 1095,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/034",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/035",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/036",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/037",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 1094,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/038",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 1095,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/039",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/040",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1735689600123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/041",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1735689600123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/042",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1735689600123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 1094,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/043",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1735689600123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 1095,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/044",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1735689600123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/045",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1735689600123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/046",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1735689600123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/047",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1735689600123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 1094,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/048",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1735689600123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 1095,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/049",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1735689600123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/050",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1709208000456,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/051",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1709208000456,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/052",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1709208000456,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 1094,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/053",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1709208000456,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 1095,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/054",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1709208000456,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/055",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1709208000456,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/056",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1709208000456,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/057",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1709208000456,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 1094,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/058",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1709208000456,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 1095,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/059",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 1709208000456,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/060",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 946684800789,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/061",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 946684800789,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/062",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 946684800789,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 1094,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/063",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 946684800789,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 1095,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/064",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 946684800789,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/065",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 946684800789,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/066",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 946684800789,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/067",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 946684800789,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 1094,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/068",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 946684800789,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 1095,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/069",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 946684800789,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/070",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/071",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/072",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 1094,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/073",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 1095,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/074",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 123,
+        "root": false,
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/075",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/076",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/077",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 1094,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/078",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 1095,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "json_runtime/079",
+      "input": {
+        "kind": "json_runtime",
+        "wall_millis": 123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "temporal/080",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1735689600123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "temporal/081",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1709208000456,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "temporal/082",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 946684800789,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "temporal/083",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 123,
+        "root": true,
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "temporal/084",
+      "input": {
+        "kind": "temporal",
+        "wall_millis": 1735689600123,
+        "root": true,
+        "scale": "Small",
+        "seed": 1094,
+        "rounds": 1
+      }
+    }
+  ]
+}

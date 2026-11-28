@@ -1,0 +1,66 @@
+{
+  "schema": "teaql.cpp.query_request_contracts.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "document": "docs/parity/v8_2_0/query_request_and_sql_provenance.md",
+  "scope": "Data-service request envelopes, SQL request capture and selected runtime privacy delivery; complete migration remains open",
+  "owners": {
+    "envelope": [
+      "teaql_data_service/include/teaql/data_service/types.hpp",
+      "teaql_data_service/src/query_request.cpp"
+    ],
+    "sql_provenance": [
+      "teaql_data_service/include/teaql/data_service/sql_log.hpp",
+      "teaql_data_service/src/sql_log.cpp",
+      "teaql_sql/include/teaql/sql/bindings.hpp",
+      "teaql_sql/src/bindings.cpp",
+      "teaql_sql/src/dialect.cpp",
+      "teaql_sql/src/statistical.cpp",
+      "teaql_sql/src/query_plan.cpp",
+      "teaql_sql/include/teaql/sql/detail/query_plan.hpp",
+      "teaql_sql/include/teaql/sql/detail/query_execution.hpp"
+    ],
+    "safe_delivery": [
+      "teaql_runtime/include/teaql/runtime/logging.hpp",
+      "teaql_runtime/src/context/logging.cpp",
+      "teaql_runtime/src/audit_privacy.cpp",
+      "teaql_runtime/src/logging.cpp",
+      "teaql_runtime/src/log_formatter.cpp"
+    ]
+  },
+  "contracts": {
+    "binding": "Trusted intent binds a compatible header or creates a fresh root; the reusable template remains unchanged",
+    "replacements": "Reject another invocation's root identity even with equal comments; preserve identity, flags and trace on allowed body replacement",
+    "derivation": "Explicit child/operation derivation preserves immutable root intent, local comments, native operations and diagnostic relations",
+    "admission": "Root intent is required; omitted child comments have a local default and explicitly blank child comments fail",
+    "copies": "Destination-owned deep copies preserve logical ancestry after complete source Context reclamation; expired source scopes reject access",
+    "bindings": "Capture and merge exact participating scopes, replace stale trees on rebind, and omit transient data from retained plan templates",
+    "cache": "Real nested SQLite executions reuse SQL with current request trees and business ancestry",
+    "populations": "Real statistical SQL captures independent population headers through shared bindings",
+    "cursor": "Native cancellation and transaction execution deliver exact request trees after native resource cleanup",
+    "safe": "Project every tree/ancestry text field using protected operands without modifying raw source data or structural identities",
+    "tampering": "Changed debug tree data invalidates the retained safe-projection fingerprint and forces intent redaction",
+    "credentials": "Credential protection remains active under explicit plaintext debug",
+    "render_failure": "Unrenderable SQL revokes plain-value intent exposure across tree and trace fields",
+    "delivery": "An explicitly registered Global sink retains destination-owned projected ancestry after UserContext close"
+  },
+  "public_observer": {
+    "corpus": "tests/migration_8_2_0/query_request_corpus.json",
+    "candidate": "tests/migration_8_2_0/query_request_probe.cpp",
+    "original": "tests/migration_8_2_0/original_query_request.rs",
+    "boundary": "Uses public QueryRequest and SQL dialect compilation; original private binding and privacy tests are separate evidence"
+  },
+  "compatibility": {
+    "request_binding": "The 8.2.0 constructor binds body intent to the immutable request root. Active C++ regressions now check that behavior and source-template immutability; older receipts retain their original source hashes.",
+    "debug_shape": "New provenance participates in Debug and safe-projection fingerprints. Complete 8.2.0 Debug field ordering/default-field rendering remains a separate qualification obligation."
+  },
+  "remaining": [
+    "Actual execution versus diagnostic-source ownership in counts, facets, relation helpers and pagination",
+    "Operation metadata in separate request/domain-selection adapters and generated delivery",
+    "Statistical membership admission in every supported non-filter expression location",
+    "Complete logging/telemetry provenance, RuntimeLogger file lifecycle and other M5 exits",
+    "Complete query Debug/cache-key and navigation provenance qualification",
+    "Provider exact/statistical kernels, joined inheritance, metadata/ledger allocation, remaining foundations, generation and complete M0-M7 acceptance"
+  ],
+  "whole_stage_complete": false,
+  "whole_goal_complete": false
+}

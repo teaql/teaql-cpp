@@ -1,5 +1,6 @@
 #pragma once
 #include <teaql/runtime/detail/data_service/entity_service.hpp>
+#include <teaql/runtime/operation_observation.hpp>
 
 namespace teaql::detail {
 template <class Value, class E>
@@ -26,13 +27,23 @@ public:
     std::optional<Output> poll(WakeSignal& wake) {
         auto r = service_.memory_resource();
         if (!child_) {
-            auto scoped = EntityDataServiceAccess::query_scoped(service_, source_);
+            const auto& context_service = EntityDataServiceAccess::context_service(service_);
+            if (!aggregates_.empty() && context_service.metadata.capture_execution_metadata()) {
+                // Diagnostic aggregate children belong to this execution poll.
+                for (const auto& aggregate : aggregates_) {
+                    source_.child_enhancements.emplace_back(aggregate.query);
+                }
+            }
+            auto scoped = EntityDataServiceAccess::query_scoped(service_, query_, source_);
             if (!scoped) {
                 return Output::err(
                     r, DataServiceError<typename E::Error>::runtime(r, std::move(scoped).error()));
             }
             service_ = std::move(scoped).value();
-            child_ = &execute_(service_, query_, aggregates_);
+            auto& work = execute_(service_, query_, aggregates_);
+            child_ = &EntityDataServiceAccess::context_service(service_)
+                          .metadata.context()
+                          .observe_data_service_request_in_context(wake, service_.entity(), work);
         }
         forwarding_.attach(child_->wake_signal(), wake);
         if (!child_->poll()) {
@@ -53,6 +64,13 @@ public:
         }
     }
 
+    void cancel_and_wait(WakeSignal& wake) noexcept {
+        if (child_) {
+            child_->cancel_in_context(wake);
+        }
+        forwarding_.reset();
+    }
+
 private:
     EntityDataService<E> service_;
     SelectQuery query_, source_;
@@ -71,14 +89,6 @@ auto& execute_scoped_purposed_query(const EntityDataService<E>& service,
     auto r = service.memory_resource();
     auto* diagnostic = EntityDataServiceAccess::diagnostic_source(query);
     auto source = clone_in(r, diagnostic ? *diagnostic : query.as_query());
-    const auto& context_service = EntityDataServiceAccess::context_service(service);
-    if (context_service.metadata.capture_execution_metadata()) {
-        // Separate aggregate arguments also contribute ancestry before root SQL.
-        // They are diagnostic children, not extra executable relations.
-        for (const auto& aggregate : aggregates) {
-            source.child_enhancements.emplace_back(aggregate.query);
-        }
-    }
     return make_operation<typename State::Output, State>(
         r, service, query.as_query(), source, aggregates, execute);
 }
@@ -89,10 +99,12 @@ auto& execute_purposed_query(const EntityDataService<E>& service,
                              std::span<const RelationAggregate> aggregates,
                              typename DiagnosticQueryOperation<Value, E>::Execute execute) {
     using State = DiagnosticQueryOperation<Value, E>;
+    const auto& user_context = EntityDataServiceAccess::context_service(service).metadata.context();
     if (auto* source = EntityDataServiceAccess::diagnostic_source(query)) {
         return make_operation<typename State::Output, State>(
             service.memory_resource(), service, query.as_query(), *source, aggregates, execute);
     }
-    return execute(service, query.as_query(), aggregates);
+    auto& work = execute(service, query.as_query(), aggregates);
+    return defer_query_request_observation(user_context, service.entity(), work);
 }
 }

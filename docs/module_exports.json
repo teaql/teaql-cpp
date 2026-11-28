@@ -482,7 +482,7 @@
         },
         "MutationValues": {
           "kind": "CXXRecordDecl",
-          "header": "teaql_core/include/teaql/core/mutation.hpp"
+          "header": "teaql_core/include/teaql/core/mutation_values.hpp"
         },
         "EntitySnapshot": {
           "kind": "CXXRecordDecl",
@@ -875,6 +875,230 @@
         "TeaqlEntityDefaults": {
           "kind": "ClassTemplateDecl",
           "header": "teaql_core/include/teaql/core/entity.hpp"
+        },
+        "EntityJsonTraversalError": {
+          "kind": "EnumDecl",
+          "header": "teaql_core/include/teaql/core/entity.hpp"
+        },
+        "MutationVersionError": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/mutation_version.hpp"
+        },
+        "StatisticalPlan": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "StatisticalLayer": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "RollupEdge": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "DimensionBinding": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "MeasureBinding": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "StatisticalPlanError": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "GroupingExpressionSource": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "statistical_query_graph": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "has_nested_statistics": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "grouping_expression_source": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "QueryOperationKind": {
+          "kind": "EnumDecl",
+          "header": "teaql_core/include/teaql/core/request_tree.hpp"
+        },
+        "QueryOperation": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/request_tree.hpp"
+        },
+        "QueryRequestScope": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/request_tree.hpp"
+        },
+        "QueryRequestTraceNode": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/request_tree.hpp"
+        },
+        "MAX_PUT_SIZE": {
+          "kind": "VarDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "StorageErrorCode": {
+          "kind": "EnumDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "StorageError": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "WriteMode": {
+          "kind": "EnumDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "Disposition": {
+          "kind": "EnumDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "StorageBytes": {
+          "kind": "TypeAliasDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "StorageMetadata": {
+          "kind": "TypeAliasDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "StorageChunk": {
+          "kind": "TypeAliasDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "ObjectKey": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "PutOptions": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "ObjectMetadata": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "ContentStream": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "ObjectContent": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "ReadUrlOptions": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "ObjectReadUrl": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "as_str": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "display_string": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "EntityTypeId": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/symbol.hpp"
+        },
+        "FieldSlot": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/symbol.hpp"
+        },
+        "RelationSlot": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/symbol.hpp"
+        },
+        "ModelSymbols": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/symbol.hpp"
+        },
+        "EntitySymbols": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/symbol.hpp"
+        },
+        "SymbolNames": {
+          "kind": "ClassTemplateDecl",
+          "header": "teaql_core/include/teaql/core/symbol.hpp"
+        },
+        "MutationField": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/mutation_values.hpp"
+        },
+        "NamedEntries": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/mutation_values.hpp"
+        },
+        "FieldEntries": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/mutation_values.hpp"
+        },
+        "EntityDescriptorData": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/meta.hpp"
+        },
+        "InheritanceChild": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/meta.hpp"
+        },
+        "RuntimeSubtypeIdentity": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/entity.hpp"
+        },
+        "decode_runtime_subtype": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/entity.hpp"
+        },
+        "JsonFieldNamingProfile": {
+          "kind": "EnumDecl",
+          "header": "teaql_core/include/teaql/core/object_location.hpp"
+        },
+        "LocationSegment": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/object_location.hpp"
+        },
+        "WireLocationSegment": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/object_location.hpp"
+        },
+        "ObjectLocation": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/object_location.hpp"
+        },
+        "json_field_name": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/object_location.hpp"
+        },
+        "json_field_naming_from_model_value": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/object_location.hpp"
+        },
+        "ExpressionPath": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/eval_location.hpp"
+        },
+        "PreloadGuidance": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/eval_location.hpp"
+        },
+        "WireNotLoadedDiagnostic": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/eval_location.hpp"
+        },
+        "NotLoadedDiagnostic": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/eval_location.hpp"
         }
       },
       "teaql::detail": {
@@ -1521,6 +1745,194 @@
         "EntityJsonTraversal": {
           "kind": "UsingDecl",
           "header": "teaql_core/include/teaql/core.hpp"
+        },
+        "EntityJsonTraversalError": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core.hpp"
+        },
+        "StatisticalPlan": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "StatisticalLayer": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "RollupEdge": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "DimensionBinding": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "MeasureBinding": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "StatisticalPlanError": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "GroupingExpressionSource": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "statistical_query_graph": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "has_nested_statistics": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "grouping_expression_source": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "QueryOperationKind": {
+          "kind": "EnumDecl",
+          "header": "teaql_core/include/teaql/core/request_tree.hpp"
+        },
+        "QueryOperation": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/request_tree.hpp"
+        },
+        "QueryRequestScope": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/request_tree.hpp"
+        },
+        "QueryRequestTraceNode": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/request_tree.hpp"
+        },
+        "ContentStream": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core.hpp"
+        },
+        "ObjectKey": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core.hpp"
+        },
+        "PutOptions": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core.hpp"
+        },
+        "ObjectMetadata": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core.hpp"
+        },
+        "ObjectContent": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core.hpp"
+        },
+        "ReadUrlOptions": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core.hpp"
+        },
+        "ObjectReadUrl": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core.hpp"
+        },
+        "StorageError": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core.hpp"
+        },
+        "StorageErrorCode": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core.hpp"
+        },
+        "WriteMode": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core.hpp"
+        },
+        "Disposition": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core.hpp"
+        },
+        "EntityTypeId": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/symbol.hpp"
+        },
+        "FieldSlot": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/symbol.hpp"
+        },
+        "RelationSlot": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/symbol.hpp"
+        },
+        "ModelSymbols": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/symbol.hpp"
+        },
+        "EntitySymbols": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/symbol.hpp"
+        },
+        "SymbolNames": {
+          "kind": "ClassTemplateDecl",
+          "header": "teaql_core/include/teaql/core/symbol.hpp"
+        },
+        "MutationField": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core.hpp"
+        },
+        "NamedEntries": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core.hpp"
+        },
+        "FieldEntries": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core.hpp"
+        },
+        "EntityDescriptorData": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/meta.hpp"
+        },
+        "InheritanceChild": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/meta.hpp"
+        },
+        "JsonFieldNamingProfile": {
+          "kind": "EnumDecl",
+          "header": "teaql_core/include/teaql/core/object_location.hpp"
+        },
+        "LocationSegment": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/object_location.hpp"
+        },
+        "WireLocationSegment": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/object_location.hpp"
+        },
+        "ObjectLocation": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/object_location.hpp"
+        },
+        "json_field_name": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/object_location.hpp"
+        },
+        "json_field_naming_from_model_value": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/object_location.hpp"
+        },
+        "ExpressionPath": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/eval_location.hpp"
+        },
+        "PreloadGuidance": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/eval_location.hpp"
+        },
+        "WireNotLoadedDiagnostic": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/eval_location.hpp"
+        },
+        "NotLoadedDiagnostic": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/eval_location.hpp"
         }
       },
       "teaql::eval": {
@@ -1677,6 +2089,14 @@
         "write_debug": {
           "kind": "FunctionDecl",
           "header": "teaql_core/include/teaql/core/request_debug.hpp"
+        },
+        "clear_rollup_navigation": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/request.hpp"
+        },
+        "rollup_navigation_membership": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/request.hpp"
         }
       },
       "teaql::request::debug_detail": {
@@ -1858,6 +2278,138 @@
           "kind": "CXXRecordDecl",
           "header": "teaql_core/include/teaql/core/dynamic_fields.hpp"
         }
+      },
+      "teaql::mutation_version": {
+        "Transition": {
+          "kind": "TypeAliasDecl",
+          "header": "teaql_core/include/teaql/core/mutation_version.hpp"
+        },
+        "updated": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/mutation_version.hpp"
+        },
+        "deleted": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/mutation_version.hpp"
+        },
+        "recovered": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/mutation_version.hpp"
+        }
+      },
+      "teaql::aggregation_plan": {
+        "StatisticalPlan": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "StatisticalLayer": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "RollupEdge": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "DimensionBinding": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "MeasureBinding": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "StatisticalPlanError": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "GroupingExpressionSource": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "statistical_query_graph": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "has_nested_statistics": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        },
+        "grouping_expression_source": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/aggregation_plan.hpp"
+        }
+      },
+      "teaql::request_tree": {
+        "QueryOperationKind": {
+          "kind": "EnumDecl",
+          "header": "teaql_core/include/teaql/core/request_tree.hpp"
+        },
+        "QueryOperation": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/request_tree.hpp"
+        },
+        "QueryRequestScope": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/request_tree.hpp"
+        },
+        "QueryRequestTraceNode": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_core/include/teaql/core/request_tree.hpp"
+        }
+      },
+      "teaql::object_storage": {
+        "Bytes": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "ContentStream": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "Disposition": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "MAX_PUT_SIZE": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "ObjectContent": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "ObjectKey": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "ObjectMetadata": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "ObjectReadUrl": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "PutOptions": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "ReadUrlOptions": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "StorageError": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "StorageErrorCode": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        },
+        "WriteMode": {
+          "kind": "UsingDecl",
+          "header": "teaql_core/include/teaql/core/object_storage.hpp"
+        }
       }
     },
     "teaql_data_service": {
@@ -1903,6 +2455,10 @@
           "header": "teaql_data_service/include/teaql/data_service/types.hpp"
         },
         "QueryRequest": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_data_service/include/teaql/data_service/types.hpp"
+        },
+        "QueryScopeOwnerMismatch": {
           "kind": "CXXRecordDecl",
           "header": "teaql_data_service/include/teaql/data_service/types.hpp"
         },
@@ -2093,6 +2649,10 @@
         "QueryRequest": {
           "kind": "UsingDecl",
           "header": "teaql_data_service/include/teaql/data_service.hpp"
+        },
+        "QueryScopeOwnerMismatch": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_data_service/include/teaql/data_service/types.hpp"
         },
         "QueryResult": {
           "kind": "UsingDecl",
@@ -2349,6 +2909,22 @@
         "SqlDataServiceExecutor": {
           "kind": "ClassTemplateDecl",
           "header": "teaql_sql/include/teaql/sql/executor.hpp"
+        },
+        "compile_statistical_plan": {
+          "kind": "FunctionDecl",
+          "header": "teaql_sql/include/teaql/sql/statistical.hpp"
+        },
+        "decode_statistical_rows": {
+          "kind": "FunctionDecl",
+          "header": "teaql_sql/include/teaql/sql/statistical.hpp"
+        },
+        "physical_entity_descriptors": {
+          "kind": "FunctionDecl",
+          "header": "teaql_sql/include/teaql/sql/inheritance.hpp"
+        },
+        "validate_inherited_storage_columns": {
+          "kind": "FunctionDecl",
+          "header": "teaql_sql/include/teaql/sql/inheritance.hpp"
         }
       },
       "teaql::detail": {
@@ -2601,6 +3177,24 @@
         "render_sql_with": {
           "kind": "UsingDecl",
           "header": "teaql_sql/include/teaql/sql.hpp"
+        },
+        "compile_statistical_plan": {
+          "kind": "FunctionDecl",
+          "header": "teaql_sql/include/teaql/sql/statistical.hpp"
+        },
+        "decode_statistical_rows": {
+          "kind": "FunctionDecl",
+          "header": "teaql_sql/include/teaql/sql/statistical.hpp"
+        }
+      },
+      "teaql::sql::statistical": {
+        "compile_statistical_plan": {
+          "kind": "FunctionDecl",
+          "header": "teaql_sql/include/teaql/sql/statistical.hpp"
+        },
+        "decode_statistical_rows": {
+          "kind": "FunctionDecl",
+          "header": "teaql_sql/include/teaql/sql/statistical.hpp"
         }
       }
     },
@@ -2700,23 +3294,23 @@
         },
         "JsonFieldNamingProfile": {
           "kind": "EnumDecl",
-          "header": "teaql_runtime/include/teaql/runtime/check_result.hpp"
+          "header": "teaql_core/include/teaql/core/object_location.hpp"
         },
         "json_field_naming_from_model_value": {
           "kind": "FunctionDecl",
-          "header": "teaql_runtime/include/teaql/runtime/check_result.hpp"
+          "header": "teaql_core/include/teaql/core/object_location.hpp"
         },
         "LocationSegment": {
           "kind": "CXXRecordDecl",
-          "header": "teaql_runtime/include/teaql/runtime/check_result.hpp"
+          "header": "teaql_core/include/teaql/core/object_location.hpp"
         },
         "WireLocationSegment": {
           "kind": "CXXRecordDecl",
-          "header": "teaql_runtime/include/teaql/runtime/check_result.hpp"
+          "header": "teaql_core/include/teaql/core/object_location.hpp"
         },
         "ObjectLocation": {
           "kind": "CXXRecordDecl",
-          "header": "teaql_runtime/include/teaql/runtime/check_result.hpp"
+          "header": "teaql_core/include/teaql/core/object_location.hpp"
         },
         "WireCheckResult": {
           "kind": "CXXRecordDecl",
@@ -2840,7 +3434,7 @@
         },
         "GraphNode": {
           "kind": "CXXRecordDecl",
-          "header": "teaql_runtime/include/teaql/runtime/context.hpp"
+          "header": "teaql_runtime/include/teaql/runtime/detail/context/declarations.hpp"
         },
         "TraceScopeToken": {
           "kind": "CXXRecordDecl",
@@ -2956,7 +3550,7 @@
         },
         "MutationGovernanceSnapshot": {
           "kind": "CXXRecordDecl",
-          "header": "teaql_runtime/include/teaql/runtime/context.hpp"
+          "header": "teaql_runtime/include/teaql/runtime/detail/context/declarations.hpp"
         },
         "EntityRuntimeState": {
           "kind": "CXXRecordDecl",
@@ -3308,7 +3902,7 @@
         },
         "ArenaObject": {
           "kind": "ConceptDecl",
-          "header": "teaql_runtime/include/teaql/runtime/context.hpp"
+          "header": "teaql_runtime/include/teaql/runtime/detail/context/declarations.hpp"
         },
         "write_debug": {
           "kind": "FunctionDecl",
@@ -3921,6 +4515,138 @@
         "install_generated_business_id_environment_key": {
           "kind": "FunctionDecl",
           "header": "teaql_runtime/include/teaql/runtime/generated_business_id_environment.hpp"
+        },
+        "ContextFixInput": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/context_fix.hpp"
+        },
+        "ContextFixError": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/context_fix.hpp"
+        },
+        "ContextFixResolver": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/context_fix.hpp"
+        },
+        "ContextFixDecoder": {
+          "kind": "ClassTemplateDecl",
+          "header": "teaql_runtime/include/teaql/runtime/context_fix.hpp"
+        },
+        "json_field_name": {
+          "kind": "FunctionDecl",
+          "header": "teaql_core/include/teaql/core/object_location.hpp"
+        },
+        "InMemoryQueryError": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/inmemory_query_error.hpp"
+        },
+        "InMemoryQueryErrorKind": {
+          "kind": "EnumDecl",
+          "header": "teaql_runtime/include/teaql/runtime/inmemory_query_error.hpp"
+        },
+        "inmemory_query_error_code": {
+          "kind": "FunctionDecl",
+          "header": "teaql_runtime/include/teaql/runtime/inmemory_query_error.hpp"
+        },
+        "HttpCall": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "HttpCancellation": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "HttpFailure": {
+          "kind": "EnumDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "HttpHeaders": {
+          "kind": "TypeAliasDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "HttpIntentKind": {
+          "kind": "EnumDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "HttpMethod": {
+          "kind": "EnumDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "HttpRequestOperation": {
+          "kind": "TypeAliasDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "HttpRequestService": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "HttpResponse": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "HttpRetryMode": {
+          "kind": "EnumDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "ObjectStorage": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/object_storage.hpp"
+        },
+        "ObjectStorageProvider": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/object_storage.hpp"
+        },
+        "ObjectStorageObserver": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/object_storage.hpp"
+        },
+        "StorageInvocation": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/object_storage.hpp"
+        },
+        "StorageEvent": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/object_storage.hpp"
+        },
+        "StorageOperation": {
+          "kind": "TypeAliasTemplateDecl",
+          "header": "teaql_runtime/include/teaql/runtime/object_storage.hpp"
+        },
+        "RuntimeLoggingEnvironment": {
+          "kind": "TypeAliasDecl",
+          "header": "teaql_runtime/include/teaql/runtime/runtime_logging.hpp"
+        },
+        "RuntimeLoggingOptions": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/runtime_logging.hpp"
+        },
+        "RuntimeLoggingError": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/runtime_logging.hpp"
+        },
+        "RuntimeLogger": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/runtime_logging.hpp"
+        },
+        "as_str": {
+          "kind": "FunctionDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "ExpressionEvaluation": {
+          "kind": "ClassTemplateDecl",
+          "header": "teaql_runtime/include/teaql/runtime/expression_evaluation.hpp"
+        },
+        "ExpressionLogicError": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/expression_evaluation.hpp"
+        },
+        "SampleDataLogMetadata": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/sample_data_logging.hpp"
+        },
+        "SampleDataLogRecord": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/sample_data_logging.hpp"
         }
       },
       "teaql::detail": {
@@ -4500,10 +5226,6 @@
           "kind": "ClassTemplateDecl",
           "header": "teaql_runtime/include/teaql/runtime/detail/data_service/entity_graph_plan.hpp"
         },
-        "mutation_next_version": {
-          "kind": "FunctionDecl",
-          "header": "teaql_runtime/include/teaql/runtime/detail/data_service/entity_mutation.hpp"
-        },
         "EntityMutationOperation": {
           "kind": "ClassTemplateDecl",
           "header": "teaql_runtime/include/teaql/runtime/detail/data_service/entity_mutation.hpp"
@@ -4824,6 +5546,10 @@
           "kind": "FunctionTemplateDecl",
           "header": "teaql_runtime/include/teaql/runtime/entity_save.hpp"
         },
+        "decode_unchanged_ledger_entity": {
+          "kind": "FunctionTemplateDecl",
+          "header": "teaql_runtime/include/teaql/runtime/entity_save.hpp"
+        },
         "extract_graph_node_from_entity": {
           "kind": "FunctionTemplateDecl",
           "header": "teaql_runtime/include/teaql/runtime/entity_save.hpp"
@@ -4895,6 +5621,14 @@
         "write_debug": {
           "kind": "FunctionDecl",
           "header": "teaql_runtime/include/teaql/runtime/detail/ledger_execution_outcome_debug.hpp"
+        },
+        "ledger_policy_plan_from": {
+          "kind": "FunctionDecl",
+          "header": "teaql_runtime/include/teaql/runtime/mutation_policy.hpp"
+        },
+        "canonical_field_from_storage": {
+          "kind": "FunctionDecl",
+          "header": "teaql_runtime/include/teaql/runtime/detail/ledger_keys.hpp"
         }
       },
       "teaql::runtime": {
@@ -5821,6 +6555,110 @@
         "SampleDataLogSink": {
           "kind": "UsingDecl",
           "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "ContextFixInput": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "ContextFixError": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "ContextFixResolver": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "ContextFixDecoder": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "json_field_name": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "InMemoryQueryError": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "InMemoryQueryErrorKind": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "inmemory_query_error_code": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "HttpCall": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "HttpCancellation": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "HttpFailure": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "HttpHeaders": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "HttpIntentKind": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "HttpMethod": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "HttpRequestOperation": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "HttpRequestService": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "HttpResponse": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "HttpRetryMode": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "ObjectStorage": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "ObjectStorageProvider": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "ObjectStorageObserver": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "StorageInvocation": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "StorageEvent": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "StorageOperation": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "SampleDataLogMetadata": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "SampleDataLogRecord": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
         }
       },
       "teaql::core": {
@@ -5893,6 +6731,18 @@
         "InMemoryQueryEngine": {
           "kind": "UsingDecl",
           "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "InMemoryQueryError": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "InMemoryQueryErrorKind": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "inmemory_query_error_code": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
         }
       },
       "teaql::runtime::log_formatter": {
@@ -5949,6 +6799,228 @@
         "InMemoryDynamicFieldsProvider": {
           "header": "teaql_runtime/include/teaql/runtime/dynamic_fields.hpp",
           "kind": "class"
+        }
+      },
+      "teaql::entity_json": {
+        "Definition": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/entity_json.hpp"
+        },
+        "Error": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/entity_json.hpp"
+        },
+        "Field": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/entity_json.hpp"
+        },
+        "Kind": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/entity_json.hpp"
+        },
+        "Limits": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/entity_json.hpp"
+        },
+        "Model": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/entity_json.hpp"
+        }
+      },
+      "teaql::runtime::entity_json": {
+        "Definition": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "Error": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "Field": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "Kind": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "Limits": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        },
+        "Model": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime.hpp"
+        }
+      },
+      "teaql::http": {
+        "HttpCall": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "HttpCancellation": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "HttpFailure": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "HttpHeaders": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "HttpIntentKind": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "HttpMethod": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "HttpRequestOperation": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "HttpRequestService": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "HttpResponse": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "HttpRetryMode": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        },
+        "contains_control": {
+          "kind": "UsingDecl",
+          "header": "teaql_runtime/include/teaql/runtime/http.hpp"
+        }
+      },
+      "teaql::checker_messages": {
+        "MessageShape": {
+          "kind": "EnumDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "CheckerMessageWarning": {
+          "kind": "EnumDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "warning_code": {
+          "kind": "FunctionDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "ordinal": {
+          "kind": "FunctionDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "MessageArguments": {
+          "kind": "TypeAliasDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "MessageWarnings": {
+          "kind": "TypeAliasDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "MessageSelection": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "CheckerMessageCatalog": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "CheckerPresentationModel": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "CheckerMessageOutput": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "CheckerPresentation": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "CheckerMessageRequest": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_message_renderer.hpp"
+        },
+        "CheckerMessageRenderError": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_message_renderer.hpp"
+        },
+        "CheckerMessageRenderer": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_message_renderer.hpp"
+        },
+        "StandardCheckerMessageRenderer": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_message_renderer.hpp"
+        }
+      },
+      "teaql::runtime::checker_messages": {
+        "MessageShape": {
+          "kind": "EnumDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "CheckerMessageWarning": {
+          "kind": "EnumDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "warning_code": {
+          "kind": "FunctionDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "ordinal": {
+          "kind": "FunctionDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "MessageArguments": {
+          "kind": "TypeAliasDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "MessageWarnings": {
+          "kind": "TypeAliasDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "MessageSelection": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "CheckerMessageCatalog": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "CheckerPresentationModel": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "CheckerMessageOutput": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "CheckerPresentation": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_messages.hpp"
+        },
+        "CheckerMessageRequest": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_message_renderer.hpp"
+        },
+        "CheckerMessageRenderError": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_message_renderer.hpp"
+        },
+        "CheckerMessageRenderer": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_message_renderer.hpp"
+        },
+        "StandardCheckerMessageRenderer": {
+          "kind": "CXXRecordDecl",
+          "header": "teaql_runtime/include/teaql/runtime/checker_message_renderer.hpp"
         }
       }
     },
@@ -6203,6 +7275,9 @@
     },
     "teaql::core::serde_utils": {
       "target": "teaql::serde_utils"
+    },
+    "teaql::core::object_storage": {
+      "target": "teaql::object_storage"
     }
   },
   "imports": {
@@ -6211,7 +7286,8 @@
       "teaql_memory"
     ],
     "teaql_core": [
-      "teaql_memory"
+      "teaql_memory",
+      "teaql_async"
     ],
     "teaql_data_service": [
       "teaql_core",

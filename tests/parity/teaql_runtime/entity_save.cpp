@@ -666,12 +666,15 @@ static void install_trace_relations(TraceFixture& f, bool payment_graph) {
         std::allocator_arg, Allocator(f.owner), payment_graph ? "Payment" : "OrderItem");
     child.property("id", DataType::U64).id();
     if (payment_graph) {
+        child.property("order", DataType::U64);
+        child.property("reference_code", DataType::Text);
         auto& attempts = child.relation("attempts", "PaymentAttempt");
         attempts.local_key = "id";
         attempts.foreign_key = "payment";
         attempts.many = true;
         EntityDescriptor attempt(std::allocator_arg, Allocator(f.owner), "PaymentAttempt");
         attempt.property("id", DataType::U64).id();
+        attempt.property("payment", DataType::U64);
         metadata.register_entity(std::move(attempt));
     }
     metadata.register_entity(std::move(child));

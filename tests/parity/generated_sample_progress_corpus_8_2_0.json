@@ -1,0 +1,1534 @@
+{
+  "schema": "teaql.cpp.generated_sample_progress_cases.v1",
+  "historical_expected_results_used": false,
+  "source_model": "tests/generator/inheritance.xml",
+  "source_model_sha256": "dafa4a3ebd5ab8aa8e00debff4f8d6586561676b42f4f40cc3976824893460b9",
+  "model": "tests/migration_8_2_0/models/generated_sample_progress.xml",
+  "model_sha256": "8cced7186613e77c0b145696b6c4512857ad967c98a8d25e56db6073d2d2479a",
+  "groups": [
+    {
+      "family": "inherited",
+      "historical_input_artifact": "tests/parity/inherited_sample_execution_5_0_6_cases.json.gz",
+      "historical_input_sha256": "67bf06304800c186096a2bd9b2c43fe77969ae9a24b784ba8fc014f9d1ec5692",
+      "count": 92
+    },
+    {
+      "family": "progress",
+      "historical_input_artifact": "tests/parity/sample_progress_5_0_6_cases.json.gz",
+      "historical_input_sha256": "a7e325456593c45599be1b1eb0257f91f1f42adb9becefaa49ee967175f4b0bc",
+      "count": 40
+    }
+  ],
+  "cases": [
+    {
+      "id": "inherited/000",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/001",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/002",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/003",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/004",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/005",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/006",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/007",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/008",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/009",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/010",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/011",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/012",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/013",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/014",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/015",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/016",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/017",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/018",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/019",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/020",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/021",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/022",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/023",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/024",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/025",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/026",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/027",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/028",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/029",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/030",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/031",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/032",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/033",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/034",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/035",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/036",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/037",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/038",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/039",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/040",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/041",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/042",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/043",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/044",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/045",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/046",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/047",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/048",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/049",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/050",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/051",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/052",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/053",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/054",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/055",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/056",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/057",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/058",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/059",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/060",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/061",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/062",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/063",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/064",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/065",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/066",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/067",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/068",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/069",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/070",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/071",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "modified",
+        "scale": "Tiny",
+        "seed": 18446744073709551596,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/072",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "scale": "Small",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/073",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "scale": "Small",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/074",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "scale": "Small",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/075",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "scale": "Small",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/076",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "scale": "Small",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/077",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "scale": "Small",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/078",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Small",
+        "seed": 7,
+        "rounds": 1
+      }
+    },
+    {
+      "id": "inherited/079",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Small",
+        "seed": 7,
+        "rounds": 2
+      }
+    },
+    {
+      "id": "inherited/080",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "fault": "school"
+      }
+    },
+    {
+      "id": "inherited/081",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "fault": "academy"
+      }
+    },
+    {
+      "id": "inherited/082",
+      "family": "inherited",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "fault": "research_academy"
+      }
+    },
+    {
+      "id": "inherited/083",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "fault": "school"
+      }
+    },
+    {
+      "id": "inherited/084",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "fault": "academy"
+      }
+    },
+    {
+      "id": "inherited/085",
+      "family": "inherited",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "fault": "research_academy"
+      }
+    },
+    {
+      "id": "inherited/086",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "fault": "school"
+      }
+    },
+    {
+      "id": "inherited/087",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "fault": "academy"
+      }
+    },
+    {
+      "id": "inherited/088",
+      "family": "inherited",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "fault": "research_academy"
+      }
+    },
+    {
+      "id": "inherited/089",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "fault": "school"
+      }
+    },
+    {
+      "id": "inherited/090",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "fault": "academy"
+      }
+    },
+    {
+      "id": "inherited/091",
+      "family": "inherited",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "fault": "research_academy"
+      }
+    },
+    {
+      "id": "progress/000",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1,
+        "enabled": false
+      }
+    },
+    {
+      "id": "progress/001",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1,
+        "enabled": true
+      }
+    },
+    {
+      "id": "progress/002",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 2,
+        "enabled": false
+      }
+    },
+    {
+      "id": "progress/003",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 2,
+        "enabled": true
+      }
+    },
+    {
+      "id": "progress/004",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1,
+        "enabled": false
+      }
+    },
+    {
+      "id": "progress/005",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1,
+        "enabled": true
+      }
+    },
+    {
+      "id": "progress/006",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "enabled": false
+      }
+    },
+    {
+      "id": "progress/007",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "enabled": true
+      }
+    },
+    {
+      "id": "progress/008",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Small",
+        "seed": 0,
+        "rounds": 1,
+        "enabled": false
+      }
+    },
+    {
+      "id": "progress/009",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Small",
+        "seed": 0,
+        "rounds": 1,
+        "enabled": true
+      }
+    },
+    {
+      "id": "progress/010",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Small",
+        "seed": 0,
+        "rounds": 2,
+        "enabled": false
+      }
+    },
+    {
+      "id": "progress/011",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Small",
+        "seed": 0,
+        "rounds": 2,
+        "enabled": true
+      }
+    },
+    {
+      "id": "progress/012",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Small",
+        "seed": 7,
+        "rounds": 1,
+        "enabled": false
+      }
+    },
+    {
+      "id": "progress/013",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Small",
+        "seed": 7,
+        "rounds": 1,
+        "enabled": true
+      }
+    },
+    {
+      "id": "progress/014",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Small",
+        "seed": 7,
+        "rounds": 2,
+        "enabled": false
+      }
+    },
+    {
+      "id": "progress/015",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Small",
+        "seed": 7,
+        "rounds": 2,
+        "enabled": true
+      }
+    },
+    {
+      "id": "progress/016",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1,
+        "enabled": false
+      }
+    },
+    {
+      "id": "progress/017",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 1,
+        "enabled": true
+      }
+    },
+    {
+      "id": "progress/018",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 2,
+        "enabled": false
+      }
+    },
+    {
+      "id": "progress/019",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 0,
+        "rounds": 2,
+        "enabled": true
+      }
+    },
+    {
+      "id": "progress/020",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1,
+        "enabled": false
+      }
+    },
+    {
+      "id": "progress/021",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 1,
+        "enabled": true
+      }
+    },
+    {
+      "id": "progress/022",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "enabled": false
+      }
+    },
+    {
+      "id": "progress/023",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "enabled": true
+      }
+    },
+    {
+      "id": "progress/024",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Small",
+        "seed": 0,
+        "rounds": 1,
+        "enabled": false
+      }
+    },
+    {
+      "id": "progress/025",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Small",
+        "seed": 0,
+        "rounds": 1,
+        "enabled": true
+      }
+    },
+    {
+      "id": "progress/026",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Small",
+        "seed": 0,
+        "rounds": 2,
+        "enabled": false
+      }
+    },
+    {
+      "id": "progress/027",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Small",
+        "seed": 0,
+        "rounds": 2,
+        "enabled": true
+      }
+    },
+    {
+      "id": "progress/028",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Small",
+        "seed": 7,
+        "rounds": 1,
+        "enabled": false
+      }
+    },
+    {
+      "id": "progress/029",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Small",
+        "seed": 7,
+        "rounds": 1,
+        "enabled": true
+      }
+    },
+    {
+      "id": "progress/030",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Small",
+        "seed": 7,
+        "rounds": 2,
+        "enabled": false
+      }
+    },
+    {
+      "id": "progress/031",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Small",
+        "seed": 7,
+        "rounds": 2,
+        "enabled": true
+      }
+    },
+    {
+      "id": "progress/032",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Medium",
+        "seed": 0,
+        "rounds": 1,
+        "enabled": true
+      }
+    },
+    {
+      "id": "progress/033",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "scale": "Medium",
+        "seed": 0,
+        "rounds": 1,
+        "enabled": true
+      }
+    },
+    {
+      "id": "progress/034",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "enabled": false,
+        "fault": "school"
+      }
+    },
+    {
+      "id": "progress/035",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "enabled": true,
+        "fault": "school"
+      }
+    },
+    {
+      "id": "progress/036",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "enabled": false,
+        "fault": "academy"
+      }
+    },
+    {
+      "id": "progress/037",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "enabled": true,
+        "fault": "academy"
+      }
+    },
+    {
+      "id": "progress/038",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "enabled": false,
+        "fault": "research_academy"
+      }
+    },
+    {
+      "id": "progress/039",
+      "family": "progress",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "scale": "Tiny",
+        "seed": 7,
+        "rounds": 2,
+        "enabled": true,
+        "fault": "research_academy"
+      }
+    }
+  ]
+}

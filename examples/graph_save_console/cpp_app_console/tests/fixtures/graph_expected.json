@@ -1,0 +1,3689 @@
+{
+  "cases": [
+    {
+      "audits": [
+        {
+          "bootstrapAbsent": true,
+          "entity": "Entry",
+          "fields": [],
+          "governance": {
+            "approval": "Missing",
+            "executionMatchesPolicy": true,
+            "operations": [
+              {
+                "entity": "Document",
+                "fields": [
+                  "name",
+                  "stamp"
+                ],
+                "id": 11,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 21,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [],
+                "id": 22,
+                "kind": "Delete"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "created_by",
+                  "document",
+                  "id",
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 101,
+                "kind": "Create"
+              }
+            ],
+            "policy": {
+              "fingerprint": "graph-save-fixture-v1",
+              "id": "graph-save",
+              "version": "1"
+            },
+            "request": "Document.saveGraph",
+            "source": "Customer",
+            "warnings": [
+              "MUTATION-POLICY-002"
+            ]
+          },
+          "id": 22,
+          "kind": "Deleted",
+          "stored": {
+            "autocommit": true,
+            "documents": [
+              [
+                11,
+                1,
+                "changed",
+                "seed",
+                "UPDATED",
+                2
+              ]
+            ],
+            "entries": [
+              [
+                21,
+                11,
+                "updated",
+                4,
+                "seed",
+                "UPDATED",
+                2
+              ],
+              [
+                22,
+                11,
+                "removable",
+                2,
+                "seed",
+                "old",
+                -2
+              ],
+              [
+                101,
+                11,
+                "added",
+                3,
+                "CREATED",
+                "initial",
+                1
+              ]
+            ]
+          },
+          "trace": [
+            {
+              "comment": "Save the generated graph operation",
+              "entity": "Document",
+              "id": 11,
+              "kind": "AuditReason"
+            }
+          ]
+        },
+        {
+          "bootstrapAbsent": true,
+          "entity": "Entry",
+          "fields": [
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "created_by",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "CREATED"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "document",
+              "outputLength": 2,
+              "rawLength": 2,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "11"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "id",
+              "outputLength": 3,
+              "rawLength": 3,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "101"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "note",
+              "outputLength": 5,
+              "rawLength": 5,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "added"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "quantity",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "3"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "stamp",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "initial"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "version",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "1"
+            }
+          ],
+          "governance": {
+            "approval": "Missing",
+            "executionMatchesPolicy": true,
+            "operations": [
+              {
+                "entity": "Document",
+                "fields": [
+                  "name",
+                  "stamp"
+                ],
+                "id": 11,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 21,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [],
+                "id": 22,
+                "kind": "Delete"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "created_by",
+                  "document",
+                  "id",
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 101,
+                "kind": "Create"
+              }
+            ],
+            "policy": {
+              "fingerprint": "graph-save-fixture-v1",
+              "id": "graph-save",
+              "version": "1"
+            },
+            "request": "Document.saveGraph",
+            "source": "Customer",
+            "warnings": [
+              "MUTATION-POLICY-002"
+            ]
+          },
+          "id": 101,
+          "kind": "Created",
+          "stored": {
+            "autocommit": true,
+            "documents": [
+              [
+                11,
+                1,
+                "changed",
+                "seed",
+                "UPDATED",
+                2
+              ]
+            ],
+            "entries": [
+              [
+                21,
+                11,
+                "updated",
+                4,
+                "seed",
+                "UPDATED",
+                2
+              ],
+              [
+                22,
+                11,
+                "removable",
+                2,
+                "seed",
+                "old",
+                -2
+              ],
+              [
+                101,
+                11,
+                "added",
+                3,
+                "CREATED",
+                "initial",
+                1
+              ]
+            ]
+          },
+          "trace": [
+            {
+              "comment": "Save the generated graph operation",
+              "entity": "Document",
+              "id": 11,
+              "kind": "AuditReason"
+            }
+          ]
+        },
+        {
+          "bootstrapAbsent": true,
+          "entity": "Document",
+          "fields": [
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "id",
+              "outputLength": 2,
+              "rawLength": 2,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "11"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "name",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "changed"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "stamp",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "UPDATED"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "version",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "2"
+            }
+          ],
+          "governance": {
+            "approval": "Missing",
+            "executionMatchesPolicy": true,
+            "operations": [
+              {
+                "entity": "Document",
+                "fields": [
+                  "name",
+                  "stamp"
+                ],
+                "id": 11,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 21,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [],
+                "id": 22,
+                "kind": "Delete"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "created_by",
+                  "document",
+                  "id",
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 101,
+                "kind": "Create"
+              }
+            ],
+            "policy": {
+              "fingerprint": "graph-save-fixture-v1",
+              "id": "graph-save",
+              "version": "1"
+            },
+            "request": "Document.saveGraph",
+            "source": "Customer",
+            "warnings": [
+              "MUTATION-POLICY-002"
+            ]
+          },
+          "id": 11,
+          "kind": "Updated",
+          "stored": {
+            "autocommit": true,
+            "documents": [
+              [
+                11,
+                1,
+                "changed",
+                "seed",
+                "UPDATED",
+                2
+              ]
+            ],
+            "entries": [
+              [
+                21,
+                11,
+                "updated",
+                4,
+                "seed",
+                "UPDATED",
+                2
+              ],
+              [
+                22,
+                11,
+                "removable",
+                2,
+                "seed",
+                "old",
+                -2
+              ],
+              [
+                101,
+                11,
+                "added",
+                3,
+                "CREATED",
+                "initial",
+                1
+              ]
+            ]
+          },
+          "trace": [
+            {
+              "comment": "Save the generated graph operation",
+              "entity": "Document",
+              "id": 11,
+              "kind": "AuditReason"
+            }
+          ]
+        },
+        {
+          "bootstrapAbsent": true,
+          "entity": "Entry",
+          "fields": [
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "id",
+              "outputLength": 2,
+              "rawLength": 2,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "21"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "note",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "updated"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "quantity",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "4"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "stamp",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "UPDATED"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "version",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "2"
+            }
+          ],
+          "governance": {
+            "approval": "Missing",
+            "executionMatchesPolicy": true,
+            "operations": [
+              {
+                "entity": "Document",
+                "fields": [
+                  "name",
+                  "stamp"
+                ],
+                "id": 11,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 21,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [],
+                "id": 22,
+                "kind": "Delete"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "created_by",
+                  "document",
+                  "id",
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 101,
+                "kind": "Create"
+              }
+            ],
+            "policy": {
+              "fingerprint": "graph-save-fixture-v1",
+              "id": "graph-save",
+              "version": "1"
+            },
+            "request": "Document.saveGraph",
+            "source": "Customer",
+            "warnings": [
+              "MUTATION-POLICY-002"
+            ]
+          },
+          "id": 21,
+          "kind": "Updated",
+          "stored": {
+            "autocommit": true,
+            "documents": [
+              [
+                11,
+                1,
+                "changed",
+                "seed",
+                "UPDATED",
+                2
+              ]
+            ],
+            "entries": [
+              [
+                21,
+                11,
+                "updated",
+                4,
+                "seed",
+                "UPDATED",
+                2
+              ],
+              [
+                22,
+                11,
+                "removable",
+                2,
+                "seed",
+                "old",
+                -2
+              ],
+              [
+                101,
+                11,
+                "added",
+                3,
+                "CREATED",
+                "initial",
+                1
+              ]
+            ]
+          },
+          "trace": [
+            {
+              "comment": "Save the generated graph operation",
+              "entity": "Document",
+              "id": 11,
+              "kind": "AuditReason"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        "fix:Document:11:update:changed",
+        "check:Document:11:update:changed",
+        "fix:Entry:21:update:updated:4",
+        "check:Entry:21:update:updated:4",
+        "fix:Entry:101:create:added:3",
+        "check:Entry:101:create:added:3"
+      ],
+      "fixEvidence": [
+        {
+          "entity": "Document",
+          "label": "contextFix:actorName",
+          "path": "stamp",
+          "source": "Context"
+        },
+        {
+          "entity": "Entry",
+          "label": "contextFix:actorName",
+          "path": "stamp",
+          "source": "Context"
+        },
+        {
+          "entity": "Entry",
+          "label": "contextFix:actorName",
+          "path": "created_by",
+          "source": "Context"
+        }
+      ],
+      "id": "mixed/plain",
+      "outcome": {
+        "error": null,
+        "id": 11,
+        "ok": true,
+        "version": 2
+      },
+      "plans": [
+        {
+          "executionPresent": true,
+          "operations": [
+            {
+              "entity": "Document",
+              "id": 11,
+              "kind": "Update",
+              "values": {
+                "name": "changed",
+                "stamp": "UPDATED"
+              },
+              "version": 1
+            },
+            {
+              "entity": "Entry",
+              "id": 21,
+              "kind": "Update",
+              "values": {
+                "note": "updated",
+                "quantity": 4,
+                "stamp": "UPDATED"
+              },
+              "version": 1
+            },
+            {
+              "entity": "Entry",
+              "id": 22,
+              "kind": "Delete",
+              "values": {},
+              "version": 1
+            },
+            {
+              "entity": "Entry",
+              "id": 101,
+              "kind": "Create",
+              "values": {
+                "created_by": "CREATED",
+                "document": 11,
+                "id": 101,
+                "note": "added",
+                "quantity": 3,
+                "stamp": "initial"
+              },
+              "version": null
+            }
+          ],
+          "reason": "Save the generated graph operation",
+          "request": "Document.saveGraph",
+          "root": "Document"
+        }
+      ],
+      "resolutions": [
+        "Document:stamp:actorName:update:UPDATED",
+        "Entry:stamp:actorName:update:UPDATED",
+        "Entry:created_by:actorName:create:CREATED"
+      ],
+      "stored": {
+        "autocommit": true,
+        "documents": [
+          [
+            11,
+            1,
+            "changed",
+            "seed",
+            "UPDATED",
+            2
+          ]
+        ],
+        "entries": [
+          [
+            21,
+            11,
+            "updated",
+            4,
+            "seed",
+            "UPDATED",
+            2
+          ],
+          [
+            22,
+            11,
+            "removable",
+            2,
+            "seed",
+            "old",
+            -2
+          ],
+          [
+            101,
+            11,
+            "added",
+            3,
+            "CREATED",
+            "initial",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "audits": [
+        {
+          "bootstrapAbsent": true,
+          "entity": "Entry",
+          "fields": [],
+          "governance": {
+            "approval": "Missing",
+            "executionMatchesPolicy": true,
+            "operations": [
+              {
+                "entity": "Document",
+                "fields": [
+                  "name",
+                  "stamp"
+                ],
+                "id": 11,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 21,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [],
+                "id": 22,
+                "kind": "Delete"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "created_by",
+                  "document",
+                  "id",
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 101,
+                "kind": "Create"
+              }
+            ],
+            "policy": {
+              "fingerprint": "graph-save-fixture-v1",
+              "id": "graph-save",
+              "version": "1"
+            },
+            "request": "Document.saveGraph",
+            "source": "Customer",
+            "warnings": [
+              "MUTATION-POLICY-002"
+            ]
+          },
+          "id": 22,
+          "kind": "Deleted",
+          "stored": {
+            "autocommit": true,
+            "documents": [
+              [
+                11,
+                1,
+                "changed",
+                "seed",
+                "UPDATED",
+                2
+              ]
+            ],
+            "entries": [
+              [
+                21,
+                11,
+                "fixed",
+                4,
+                "seed",
+                "UPDATED",
+                2
+              ],
+              [
+                22,
+                11,
+                "removable",
+                2,
+                "seed",
+                "old",
+                -2
+              ],
+              [
+                101,
+                11,
+                "added",
+                3,
+                "CREATED",
+                "initial",
+                1
+              ]
+            ]
+          },
+          "trace": [
+            {
+              "comment": "Save the generated graph operation",
+              "entity": "Document",
+              "id": 11,
+              "kind": "AuditReason"
+            }
+          ]
+        },
+        {
+          "bootstrapAbsent": true,
+          "entity": "Entry",
+          "fields": [
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "created_by",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "CREATED"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "document",
+              "outputLength": 2,
+              "rawLength": 2,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "11"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "id",
+              "outputLength": 3,
+              "rawLength": 3,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "101"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "note",
+              "outputLength": 5,
+              "rawLength": 5,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "added"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "quantity",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "3"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "stamp",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "initial"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "version",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "1"
+            }
+          ],
+          "governance": {
+            "approval": "Missing",
+            "executionMatchesPolicy": true,
+            "operations": [
+              {
+                "entity": "Document",
+                "fields": [
+                  "name",
+                  "stamp"
+                ],
+                "id": 11,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 21,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [],
+                "id": 22,
+                "kind": "Delete"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "created_by",
+                  "document",
+                  "id",
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 101,
+                "kind": "Create"
+              }
+            ],
+            "policy": {
+              "fingerprint": "graph-save-fixture-v1",
+              "id": "graph-save",
+              "version": "1"
+            },
+            "request": "Document.saveGraph",
+            "source": "Customer",
+            "warnings": [
+              "MUTATION-POLICY-002"
+            ]
+          },
+          "id": 101,
+          "kind": "Created",
+          "stored": {
+            "autocommit": true,
+            "documents": [
+              [
+                11,
+                1,
+                "changed",
+                "seed",
+                "UPDATED",
+                2
+              ]
+            ],
+            "entries": [
+              [
+                21,
+                11,
+                "fixed",
+                4,
+                "seed",
+                "UPDATED",
+                2
+              ],
+              [
+                22,
+                11,
+                "removable",
+                2,
+                "seed",
+                "old",
+                -2
+              ],
+              [
+                101,
+                11,
+                "added",
+                3,
+                "CREATED",
+                "initial",
+                1
+              ]
+            ]
+          },
+          "trace": [
+            {
+              "comment": "Save the generated graph operation",
+              "entity": "Document",
+              "id": 11,
+              "kind": "AuditReason"
+            }
+          ]
+        },
+        {
+          "bootstrapAbsent": true,
+          "entity": "Document",
+          "fields": [
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "id",
+              "outputLength": 2,
+              "rawLength": 2,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "11"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "name",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "changed"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "stamp",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "UPDATED"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "version",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "2"
+            }
+          ],
+          "governance": {
+            "approval": "Missing",
+            "executionMatchesPolicy": true,
+            "operations": [
+              {
+                "entity": "Document",
+                "fields": [
+                  "name",
+                  "stamp"
+                ],
+                "id": 11,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 21,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [],
+                "id": 22,
+                "kind": "Delete"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "created_by",
+                  "document",
+                  "id",
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 101,
+                "kind": "Create"
+              }
+            ],
+            "policy": {
+              "fingerprint": "graph-save-fixture-v1",
+              "id": "graph-save",
+              "version": "1"
+            },
+            "request": "Document.saveGraph",
+            "source": "Customer",
+            "warnings": [
+              "MUTATION-POLICY-002"
+            ]
+          },
+          "id": 11,
+          "kind": "Updated",
+          "stored": {
+            "autocommit": true,
+            "documents": [
+              [
+                11,
+                1,
+                "changed",
+                "seed",
+                "UPDATED",
+                2
+              ]
+            ],
+            "entries": [
+              [
+                21,
+                11,
+                "fixed",
+                4,
+                "seed",
+                "UPDATED",
+                2
+              ],
+              [
+                22,
+                11,
+                "removable",
+                2,
+                "seed",
+                "old",
+                -2
+              ],
+              [
+                101,
+                11,
+                "added",
+                3,
+                "CREATED",
+                "initial",
+                1
+              ]
+            ]
+          },
+          "trace": [
+            {
+              "comment": "Save the generated graph operation",
+              "entity": "Document",
+              "id": 11,
+              "kind": "AuditReason"
+            }
+          ]
+        },
+        {
+          "bootstrapAbsent": true,
+          "entity": "Entry",
+          "fields": [
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "id",
+              "outputLength": 2,
+              "rawLength": 2,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "21"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "note",
+              "outputLength": 5,
+              "rawLength": 5,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "fixed"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "quantity",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "4"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "stamp",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "UPDATED"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "version",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "2"
+            }
+          ],
+          "governance": {
+            "approval": "Missing",
+            "executionMatchesPolicy": true,
+            "operations": [
+              {
+                "entity": "Document",
+                "fields": [
+                  "name",
+                  "stamp"
+                ],
+                "id": 11,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 21,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [],
+                "id": 22,
+                "kind": "Delete"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "created_by",
+                  "document",
+                  "id",
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 101,
+                "kind": "Create"
+              }
+            ],
+            "policy": {
+              "fingerprint": "graph-save-fixture-v1",
+              "id": "graph-save",
+              "version": "1"
+            },
+            "request": "Document.saveGraph",
+            "source": "Customer",
+            "warnings": [
+              "MUTATION-POLICY-002"
+            ]
+          },
+          "id": 21,
+          "kind": "Updated",
+          "stored": {
+            "autocommit": true,
+            "documents": [
+              [
+                11,
+                1,
+                "changed",
+                "seed",
+                "UPDATED",
+                2
+              ]
+            ],
+            "entries": [
+              [
+                21,
+                11,
+                "fixed",
+                4,
+                "seed",
+                "UPDATED",
+                2
+              ],
+              [
+                22,
+                11,
+                "removable",
+                2,
+                "seed",
+                "old",
+                -2
+              ],
+              [
+                101,
+                11,
+                "added",
+                3,
+                "CREATED",
+                "initial",
+                1
+              ]
+            ]
+          },
+          "trace": [
+            {
+              "comment": "Save the generated graph operation",
+              "entity": "Document",
+              "id": 11,
+              "kind": "AuditReason"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        "fix:Document:11:update:changed",
+        "check:Document:11:update:changed",
+        "fix:Entry:21:update:repair:4",
+        "check:Entry:21:update:fixed:4",
+        "fix:Entry:101:create:added:3",
+        "check:Entry:101:create:added:3"
+      ],
+      "fixEvidence": [
+        {
+          "entity": "Document",
+          "label": "contextFix:actorName",
+          "path": "stamp",
+          "source": "Context"
+        },
+        {
+          "entity": "Entry",
+          "label": "contextFix:actorName",
+          "path": "stamp",
+          "source": "Context"
+        },
+        {
+          "entity": "Entry",
+          "label": "contextFix:actorName",
+          "path": "created_by",
+          "source": "Context"
+        }
+      ],
+      "id": "mixed/custom_fix",
+      "outcome": {
+        "error": null,
+        "id": 11,
+        "ok": true,
+        "version": 2
+      },
+      "plans": [
+        {
+          "executionPresent": true,
+          "operations": [
+            {
+              "entity": "Document",
+              "id": 11,
+              "kind": "Update",
+              "values": {
+                "name": "changed",
+                "stamp": "UPDATED"
+              },
+              "version": 1
+            },
+            {
+              "entity": "Entry",
+              "id": 21,
+              "kind": "Update",
+              "values": {
+                "note": "fixed",
+                "quantity": 4,
+                "stamp": "UPDATED"
+              },
+              "version": 1
+            },
+            {
+              "entity": "Entry",
+              "id": 22,
+              "kind": "Delete",
+              "values": {},
+              "version": 1
+            },
+            {
+              "entity": "Entry",
+              "id": 101,
+              "kind": "Create",
+              "values": {
+                "created_by": "CREATED",
+                "document": 11,
+                "id": 101,
+                "note": "added",
+                "quantity": 3,
+                "stamp": "initial"
+              },
+              "version": null
+            }
+          ],
+          "reason": "Save the generated graph operation",
+          "request": "Document.saveGraph",
+          "root": "Document"
+        }
+      ],
+      "resolutions": [
+        "Document:stamp:actorName:update:UPDATED",
+        "Entry:stamp:actorName:update:UPDATED",
+        "Entry:created_by:actorName:create:CREATED"
+      ],
+      "stored": {
+        "autocommit": true,
+        "documents": [
+          [
+            11,
+            1,
+            "changed",
+            "seed",
+            "UPDATED",
+            2
+          ]
+        ],
+        "entries": [
+          [
+            21,
+            11,
+            "fixed",
+            4,
+            "seed",
+            "UPDATED",
+            2
+          ],
+          [
+            22,
+            11,
+            "removable",
+            2,
+            "seed",
+            "old",
+            -2
+          ],
+          [
+            101,
+            11,
+            "added",
+            3,
+            "CREATED",
+            "initial",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "audits": [],
+      "checks": [
+        "fix:Document:11:update:changed",
+        "check:Document:11:update:changed",
+        "fix:Entry:21:update:updated:0",
+        "check:Entry:21:update:updated:0"
+      ],
+      "fixEvidence": [
+        {
+          "entity": "Document",
+          "label": "contextFix:actorName",
+          "path": "stamp",
+          "source": "Context"
+        },
+        {
+          "entity": "Entry",
+          "label": "contextFix:actorName",
+          "path": "stamp",
+          "source": "Context"
+        }
+      ],
+      "id": "reject/child_bound",
+      "outcome": {
+        "error": {
+          "cause": null,
+          "findings": [
+            {
+              "entityType": "Entry",
+              "inputValue": 0,
+              "instancePath": "/entryList/0/quantity",
+              "location": [
+                {
+                  "kind": "property",
+                  "name": "entry_list"
+                },
+                {
+                  "index": 0,
+                  "kind": "index"
+                },
+                {
+                  "kind": "property",
+                  "name": "quantity"
+                }
+              ],
+              "message": "The quantity of the 1st entry must be at least 1.",
+              "ruleId": "min",
+              "sourceInstancePath": null,
+              "systemValue": 1
+            }
+          ],
+          "human": "check failed: The quantity of the 1st entry must be at least 1.",
+          "kind": "Check"
+        },
+        "id": null,
+        "ok": false,
+        "version": null
+      },
+      "plans": [],
+      "resolutions": [
+        "Document:stamp:actorName:update:UPDATED",
+        "Entry:stamp:actorName:update:UPDATED"
+      ],
+      "stored": {
+        "autocommit": true,
+        "documents": [
+          [
+            11,
+            1,
+            "original",
+            "seed",
+            "old",
+            1
+          ]
+        ],
+        "entries": [
+          [
+            21,
+            11,
+            "existing",
+            1,
+            "seed",
+            "old",
+            1
+          ],
+          [
+            22,
+            11,
+            "removable",
+            2,
+            "seed",
+            "old",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "audits": [],
+      "checks": [
+        "fix:Document:11:update:changed",
+        "check:Document:11:update:changed",
+        "fix:Entry:21:update:updated:4",
+        "check:Entry:21:update:updated:4"
+      ],
+      "fixEvidence": [
+        {
+          "entity": "Document",
+          "label": "contextFix:actorName",
+          "path": "stamp",
+          "source": "Context"
+        },
+        {
+          "entity": "Entry",
+          "label": "contextFix:actorName",
+          "path": "stamp",
+          "source": "Context"
+        }
+      ],
+      "id": "reject/custom_checker",
+      "outcome": {
+        "error": {
+          "cause": null,
+          "findings": [
+            {
+              "entityType": "Entry",
+              "inputValue": null,
+              "instancePath": "/entryList/0/note",
+              "location": [
+                {
+                  "kind": "property",
+                  "name": "entry_list"
+                },
+                {
+                  "index": 0,
+                  "kind": "index"
+                },
+                {
+                  "kind": "property",
+                  "name": "note"
+                }
+              ],
+              "message": "The entry requires application approval",
+              "ruleId": "required",
+              "sourceInstancePath": null,
+              "systemValue": null
+            }
+          ],
+          "human": "check failed: The entry requires application approval",
+          "kind": "Check"
+        },
+        "id": null,
+        "ok": false,
+        "version": null
+      },
+      "plans": [],
+      "resolutions": [
+        "Document:stamp:actorName:update:UPDATED",
+        "Entry:stamp:actorName:update:UPDATED"
+      ],
+      "stored": {
+        "autocommit": true,
+        "documents": [
+          [
+            11,
+            1,
+            "original",
+            "seed",
+            "old",
+            1
+          ]
+        ],
+        "entries": [
+          [
+            21,
+            11,
+            "existing",
+            1,
+            "seed",
+            "old",
+            1
+          ],
+          [
+            22,
+            11,
+            "removable",
+            2,
+            "seed",
+            "old",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "audits": [],
+      "checks": [
+        "fix:Document:11:update:changed",
+        "check:Document:11:update:changed",
+        "fix:Entry:21:update:updated:4",
+        "check:Entry:21:update:updated:4",
+        "fix:Entry:101:create:added:3",
+        "check:Entry:101:create:added:3"
+      ],
+      "fixEvidence": [
+        {
+          "entity": "Document",
+          "label": "contextFix:actorName",
+          "path": "stamp",
+          "source": "Context"
+        },
+        {
+          "entity": "Entry",
+          "label": "contextFix:actorName",
+          "path": "stamp",
+          "source": "Context"
+        },
+        {
+          "entity": "Entry",
+          "label": "contextFix:actorName",
+          "path": "created_by",
+          "source": "Context"
+        }
+      ],
+      "id": "reject/policy",
+      "outcome": {
+        "error": {
+          "cause": null,
+          "findings": [],
+          "human": "request policy error: [MUTATION POLICY DENIED] GRAPH_DENIED: Application denied this graph",
+          "kind": "Policy"
+        },
+        "id": null,
+        "ok": false,
+        "version": null
+      },
+      "plans": [
+        {
+          "executionPresent": true,
+          "operations": [
+            {
+              "entity": "Document",
+              "id": 11,
+              "kind": "Update",
+              "values": {
+                "name": "changed",
+                "stamp": "UPDATED"
+              },
+              "version": 1
+            },
+            {
+              "entity": "Entry",
+              "id": 21,
+              "kind": "Update",
+              "values": {
+                "note": "updated",
+                "quantity": 4,
+                "stamp": "UPDATED"
+              },
+              "version": 1
+            },
+            {
+              "entity": "Entry",
+              "id": 22,
+              "kind": "Delete",
+              "values": {},
+              "version": 1
+            },
+            {
+              "entity": "Entry",
+              "id": 101,
+              "kind": "Create",
+              "values": {
+                "created_by": "CREATED",
+                "document": 11,
+                "id": 101,
+                "note": "added",
+                "quantity": 3,
+                "stamp": "initial"
+              },
+              "version": null
+            }
+          ],
+          "reason": "Save the generated graph operation",
+          "request": "Document.saveGraph",
+          "root": "Document"
+        }
+      ],
+      "resolutions": [
+        "Document:stamp:actorName:update:UPDATED",
+        "Entry:stamp:actorName:update:UPDATED",
+        "Entry:created_by:actorName:create:CREATED"
+      ],
+      "stored": {
+        "autocommit": true,
+        "documents": [
+          [
+            11,
+            1,
+            "original",
+            "seed",
+            "old",
+            1
+          ]
+        ],
+        "entries": [
+          [
+            21,
+            11,
+            "existing",
+            1,
+            "seed",
+            "old",
+            1
+          ],
+          [
+            22,
+            11,
+            "removable",
+            2,
+            "seed",
+            "old",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "audits": [],
+      "checks": [
+        "fix:Document:11:update:changed",
+        "check:Document:11:update:changed",
+        "fix:Entry:21:update:updated:4",
+        "check:Entry:21:update:updated:4",
+        "fix:Entry:101:create:added:3",
+        "check:Entry:101:create:added:3"
+      ],
+      "fixEvidence": [
+        {
+          "entity": "Document",
+          "label": "contextFix:actorName",
+          "path": "stamp",
+          "source": "Context"
+        },
+        {
+          "entity": "Entry",
+          "label": "contextFix:actorName",
+          "path": "stamp",
+          "source": "Context"
+        },
+        {
+          "entity": "Entry",
+          "label": "contextFix:actorName",
+          "path": "created_by",
+          "source": "Context"
+        }
+      ],
+      "id": "reject/stale_child",
+      "outcome": {
+        "error": {
+          "cause": null,
+          "findings": [],
+          "human": "optimistic lock conflict on Entry(21)",
+          "kind": "OptimisticLockConflict"
+        },
+        "id": null,
+        "ok": false,
+        "version": null
+      },
+      "plans": [
+        {
+          "executionPresent": true,
+          "operations": [
+            {
+              "entity": "Document",
+              "id": 11,
+              "kind": "Update",
+              "values": {
+                "name": "changed",
+                "stamp": "UPDATED"
+              },
+              "version": 1
+            },
+            {
+              "entity": "Entry",
+              "id": 21,
+              "kind": "Update",
+              "values": {
+                "note": "updated",
+                "quantity": 4,
+                "stamp": "UPDATED"
+              },
+              "version": 1
+            },
+            {
+              "entity": "Entry",
+              "id": 22,
+              "kind": "Delete",
+              "values": {},
+              "version": 1
+            },
+            {
+              "entity": "Entry",
+              "id": 101,
+              "kind": "Create",
+              "values": {
+                "created_by": "CREATED",
+                "document": 11,
+                "id": 101,
+                "note": "added",
+                "quantity": 3,
+                "stamp": "initial"
+              },
+              "version": null
+            }
+          ],
+          "reason": "Save the generated graph operation",
+          "request": "Document.saveGraph",
+          "root": "Document"
+        }
+      ],
+      "resolutions": [
+        "Document:stamp:actorName:update:UPDATED",
+        "Entry:stamp:actorName:update:UPDATED",
+        "Entry:created_by:actorName:create:CREATED"
+      ],
+      "stored": {
+        "autocommit": true,
+        "documents": [
+          [
+            11,
+            1,
+            "original",
+            "seed",
+            "old",
+            1
+          ]
+        ],
+        "entries": [
+          [
+            21,
+            11,
+            "existing",
+            1,
+            "seed",
+            "old",
+            2
+          ],
+          [
+            22,
+            11,
+            "removable",
+            2,
+            "seed",
+            "old",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "audits": [],
+      "checks": [
+        "fix:Document:11:update:changed",
+        "check:Document:11:update:changed",
+        "fix:Entry:21:update:updated:4",
+        "check:Entry:21:update:updated:4",
+        "fix:Entry:101:create:added:3",
+        "check:Entry:101:create:added:3"
+      ],
+      "fixEvidence": [
+        {
+          "entity": "Document",
+          "label": "contextFix:actorName",
+          "path": "stamp",
+          "source": "Context"
+        },
+        {
+          "entity": "Entry",
+          "label": "contextFix:actorName",
+          "path": "stamp",
+          "source": "Context"
+        },
+        {
+          "entity": "Entry",
+          "label": "contextFix:actorName",
+          "path": "created_by",
+          "source": "Context"
+        }
+      ],
+      "id": "rollback/provider_insert",
+      "outcome": {
+        "error": {
+          "cause": null,
+          "findings": [],
+          "human": "graph write error: Transport error: probe insert refused",
+          "kind": "Graph"
+        },
+        "id": null,
+        "ok": false,
+        "version": null
+      },
+      "plans": [
+        {
+          "executionPresent": true,
+          "operations": [
+            {
+              "entity": "Document",
+              "id": 11,
+              "kind": "Update",
+              "values": {
+                "name": "changed",
+                "stamp": "UPDATED"
+              },
+              "version": 1
+            },
+            {
+              "entity": "Entry",
+              "id": 21,
+              "kind": "Update",
+              "values": {
+                "note": "updated",
+                "quantity": 4,
+                "stamp": "UPDATED"
+              },
+              "version": 1
+            },
+            {
+              "entity": "Entry",
+              "id": 22,
+              "kind": "Delete",
+              "values": {},
+              "version": 1
+            },
+            {
+              "entity": "Entry",
+              "id": 101,
+              "kind": "Create",
+              "values": {
+                "created_by": "CREATED",
+                "document": 11,
+                "id": 101,
+                "note": "added",
+                "quantity": 3,
+                "stamp": "initial"
+              },
+              "version": null
+            }
+          ],
+          "reason": "Save the generated graph operation",
+          "request": "Document.saveGraph",
+          "root": "Document"
+        }
+      ],
+      "resolutions": [
+        "Document:stamp:actorName:update:UPDATED",
+        "Entry:stamp:actorName:update:UPDATED",
+        "Entry:created_by:actorName:create:CREATED"
+      ],
+      "stored": {
+        "autocommit": true,
+        "documents": [
+          [
+            11,
+            1,
+            "original",
+            "seed",
+            "old",
+            1
+          ]
+        ],
+        "entries": [
+          [
+            21,
+            11,
+            "existing",
+            1,
+            "seed",
+            "old",
+            1
+          ],
+          [
+            22,
+            11,
+            "removable",
+            2,
+            "seed",
+            "old",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "audits": [
+        {
+          "bootstrapAbsent": true,
+          "entity": "Entry",
+          "fields": [],
+          "governance": {
+            "approval": "Missing",
+            "executionMatchesPolicy": true,
+            "operations": [
+              {
+                "entity": "Document",
+                "fields": [
+                  "name",
+                  "stamp"
+                ],
+                "id": 11,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 21,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [],
+                "id": 22,
+                "kind": "Delete"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "created_by",
+                  "document",
+                  "id",
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 101,
+                "kind": "Create"
+              }
+            ],
+            "policy": {
+              "fingerprint": "graph-save-fixture-v1",
+              "id": "graph-save",
+              "version": "1"
+            },
+            "request": "Document.saveGraph",
+            "source": "Customer",
+            "warnings": [
+              "MUTATION-POLICY-002"
+            ]
+          },
+          "id": 22,
+          "kind": "Deleted",
+          "stored": {
+            "autocommit": true,
+            "documents": [
+              [
+                11,
+                1,
+                "changed",
+                "seed",
+                "UPDATED",
+                2
+              ]
+            ],
+            "entries": [
+              [
+                21,
+                11,
+                "updated",
+                4,
+                "seed",
+                "UPDATED",
+                2
+              ],
+              [
+                22,
+                11,
+                "removable",
+                2,
+                "seed",
+                "old",
+                -2
+              ],
+              [
+                101,
+                11,
+                "added",
+                3,
+                "CREATED",
+                "initial",
+                1
+              ]
+            ]
+          },
+          "trace": [
+            {
+              "comment": "Save the generated graph operation",
+              "entity": "Document",
+              "id": 11,
+              "kind": "AuditReason"
+            }
+          ]
+        },
+        {
+          "bootstrapAbsent": true,
+          "entity": "Entry",
+          "fields": [
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "created_by",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "CREATED"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "document",
+              "outputLength": 2,
+              "rawLength": 2,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "11"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "id",
+              "outputLength": 3,
+              "rawLength": 3,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "101"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "note",
+              "outputLength": 5,
+              "rawLength": 5,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "added"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "quantity",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "3"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "stamp",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "initial"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "version",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "1"
+            }
+          ],
+          "governance": {
+            "approval": "Missing",
+            "executionMatchesPolicy": true,
+            "operations": [
+              {
+                "entity": "Document",
+                "fields": [
+                  "name",
+                  "stamp"
+                ],
+                "id": 11,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 21,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [],
+                "id": 22,
+                "kind": "Delete"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "created_by",
+                  "document",
+                  "id",
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 101,
+                "kind": "Create"
+              }
+            ],
+            "policy": {
+              "fingerprint": "graph-save-fixture-v1",
+              "id": "graph-save",
+              "version": "1"
+            },
+            "request": "Document.saveGraph",
+            "source": "Customer",
+            "warnings": [
+              "MUTATION-POLICY-002"
+            ]
+          },
+          "id": 101,
+          "kind": "Created",
+          "stored": {
+            "autocommit": true,
+            "documents": [
+              [
+                11,
+                1,
+                "changed",
+                "seed",
+                "UPDATED",
+                2
+              ]
+            ],
+            "entries": [
+              [
+                21,
+                11,
+                "updated",
+                4,
+                "seed",
+                "UPDATED",
+                2
+              ],
+              [
+                22,
+                11,
+                "removable",
+                2,
+                "seed",
+                "old",
+                -2
+              ],
+              [
+                101,
+                11,
+                "added",
+                3,
+                "CREATED",
+                "initial",
+                1
+              ]
+            ]
+          },
+          "trace": [
+            {
+              "comment": "Save the generated graph operation",
+              "entity": "Document",
+              "id": 11,
+              "kind": "AuditReason"
+            }
+          ]
+        },
+        {
+          "bootstrapAbsent": true,
+          "entity": "Document",
+          "fields": [
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "id",
+              "outputLength": 2,
+              "rawLength": 2,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "11"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "name",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "changed"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "stamp",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "UPDATED"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "version",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "2"
+            }
+          ],
+          "governance": {
+            "approval": "Missing",
+            "executionMatchesPolicy": true,
+            "operations": [
+              {
+                "entity": "Document",
+                "fields": [
+                  "name",
+                  "stamp"
+                ],
+                "id": 11,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 21,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [],
+                "id": 22,
+                "kind": "Delete"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "created_by",
+                  "document",
+                  "id",
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 101,
+                "kind": "Create"
+              }
+            ],
+            "policy": {
+              "fingerprint": "graph-save-fixture-v1",
+              "id": "graph-save",
+              "version": "1"
+            },
+            "request": "Document.saveGraph",
+            "source": "Customer",
+            "warnings": [
+              "MUTATION-POLICY-002"
+            ]
+          },
+          "id": 11,
+          "kind": "Updated",
+          "stored": {
+            "autocommit": true,
+            "documents": [
+              [
+                11,
+                1,
+                "changed",
+                "seed",
+                "UPDATED",
+                2
+              ]
+            ],
+            "entries": [
+              [
+                21,
+                11,
+                "updated",
+                4,
+                "seed",
+                "UPDATED",
+                2
+              ],
+              [
+                22,
+                11,
+                "removable",
+                2,
+                "seed",
+                "old",
+                -2
+              ],
+              [
+                101,
+                11,
+                "added",
+                3,
+                "CREATED",
+                "initial",
+                1
+              ]
+            ]
+          },
+          "trace": [
+            {
+              "comment": "Save the generated graph operation",
+              "entity": "Document",
+              "id": 11,
+              "kind": "AuditReason"
+            }
+          ]
+        },
+        {
+          "bootstrapAbsent": true,
+          "entity": "Entry",
+          "fields": [
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "id",
+              "outputLength": 2,
+              "rawLength": 2,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "21"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "note",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "updated"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "quantity",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "4"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "stamp",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "UPDATED"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "version",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "2"
+            }
+          ],
+          "governance": {
+            "approval": "Missing",
+            "executionMatchesPolicy": true,
+            "operations": [
+              {
+                "entity": "Document",
+                "fields": [
+                  "name",
+                  "stamp"
+                ],
+                "id": 11,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 21,
+                "kind": "Update"
+              },
+              {
+                "entity": "Entry",
+                "fields": [],
+                "id": 22,
+                "kind": "Delete"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "created_by",
+                  "document",
+                  "id",
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 101,
+                "kind": "Create"
+              }
+            ],
+            "policy": {
+              "fingerprint": "graph-save-fixture-v1",
+              "id": "graph-save",
+              "version": "1"
+            },
+            "request": "Document.saveGraph",
+            "source": "Customer",
+            "warnings": [
+              "MUTATION-POLICY-002"
+            ]
+          },
+          "id": 21,
+          "kind": "Updated",
+          "stored": {
+            "autocommit": true,
+            "documents": [
+              [
+                11,
+                1,
+                "changed",
+                "seed",
+                "UPDATED",
+                2
+              ]
+            ],
+            "entries": [
+              [
+                21,
+                11,
+                "updated",
+                4,
+                "seed",
+                "UPDATED",
+                2
+              ],
+              [
+                22,
+                11,
+                "removable",
+                2,
+                "seed",
+                "old",
+                -2
+              ],
+              [
+                101,
+                11,
+                "added",
+                3,
+                "CREATED",
+                "initial",
+                1
+              ]
+            ]
+          },
+          "trace": [
+            {
+              "comment": "Save the generated graph operation",
+              "entity": "Document",
+              "id": 11,
+              "kind": "AuditReason"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        "fix:Document:11:update:changed",
+        "check:Document:11:update:changed",
+        "fix:Entry:21:update:updated:4",
+        "check:Entry:21:update:updated:4",
+        "fix:Entry:101:create:added:3",
+        "check:Entry:101:create:added:3"
+      ],
+      "fixEvidence": [
+        {
+          "entity": "Document",
+          "label": "contextFix:actorName",
+          "path": "stamp",
+          "source": "Context"
+        },
+        {
+          "entity": "Entry",
+          "label": "contextFix:actorName",
+          "path": "stamp",
+          "source": "Context"
+        },
+        {
+          "entity": "Entry",
+          "label": "contextFix:actorName",
+          "path": "created_by",
+          "source": "Context"
+        }
+      ],
+      "id": "committed/audit_delivery_failure",
+      "outcome": {
+        "error": {
+          "cause": {
+            "cause": null,
+            "findings": [],
+            "human": "entity event error: Application audit delivery failed",
+            "kind": "Event"
+          },
+          "findings": [],
+          "human": "AUDIT_DELIVERY_AFTER_COMMIT: transaction committed but audit delivery failed; do not retry the mutation blindly",
+          "kind": "AuditAfterCommit"
+        },
+        "id": null,
+        "ok": false,
+        "version": null
+      },
+      "plans": [
+        {
+          "executionPresent": true,
+          "operations": [
+            {
+              "entity": "Document",
+              "id": 11,
+              "kind": "Update",
+              "values": {
+                "name": "changed",
+                "stamp": "UPDATED"
+              },
+              "version": 1
+            },
+            {
+              "entity": "Entry",
+              "id": 21,
+              "kind": "Update",
+              "values": {
+                "note": "updated",
+                "quantity": 4,
+                "stamp": "UPDATED"
+              },
+              "version": 1
+            },
+            {
+              "entity": "Entry",
+              "id": 22,
+              "kind": "Delete",
+              "values": {},
+              "version": 1
+            },
+            {
+              "entity": "Entry",
+              "id": 101,
+              "kind": "Create",
+              "values": {
+                "created_by": "CREATED",
+                "document": 11,
+                "id": 101,
+                "note": "added",
+                "quantity": 3,
+                "stamp": "initial"
+              },
+              "version": null
+            }
+          ],
+          "reason": "Save the generated graph operation",
+          "request": "Document.saveGraph",
+          "root": "Document"
+        }
+      ],
+      "resolutions": [
+        "Document:stamp:actorName:update:UPDATED",
+        "Entry:stamp:actorName:update:UPDATED",
+        "Entry:created_by:actorName:create:CREATED"
+      ],
+      "stored": {
+        "autocommit": true,
+        "documents": [
+          [
+            11,
+            1,
+            "changed",
+            "seed",
+            "UPDATED",
+            2
+          ]
+        ],
+        "entries": [
+          [
+            21,
+            11,
+            "updated",
+            4,
+            "seed",
+            "UPDATED",
+            2
+          ],
+          [
+            22,
+            11,
+            "removable",
+            2,
+            "seed",
+            "old",
+            -2
+          ],
+          [
+            101,
+            11,
+            "added",
+            3,
+            "CREATED",
+            "initial",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "audits": [],
+      "checks": [],
+      "fixEvidence": [],
+      "id": "unchanged/graph",
+      "outcome": {
+        "error": null,
+        "id": 11,
+        "ok": true,
+        "version": 1
+      },
+      "plans": [],
+      "resolutions": [],
+      "stored": {
+        "autocommit": true,
+        "documents": [
+          [
+            11,
+            1,
+            "original",
+            "seed",
+            "old",
+            1
+          ]
+        ],
+        "entries": [
+          [
+            21,
+            11,
+            "existing",
+            1,
+            "seed",
+            "old",
+            1
+          ],
+          [
+            22,
+            11,
+            "removable",
+            2,
+            "seed",
+            "old",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "audits": [
+        {
+          "bootstrapAbsent": true,
+          "entity": "Document",
+          "fields": [
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "id",
+              "outputLength": 2,
+              "rawLength": 2,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "11"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "name",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "changed"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "stamp",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "UPDATED"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "version",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "2"
+            }
+          ],
+          "governance": {
+            "approval": "Missing",
+            "executionMatchesPolicy": true,
+            "operations": [
+              {
+                "entity": "Document",
+                "fields": [
+                  "name",
+                  "stamp"
+                ],
+                "id": 11,
+                "kind": "Update"
+              }
+            ],
+            "policy": {
+              "fingerprint": "graph-save-fixture-v1",
+              "id": "graph-save",
+              "version": "1"
+            },
+            "request": "Document.saveGraph",
+            "source": "Customer",
+            "warnings": [
+              "MUTATION-POLICY-002"
+            ]
+          },
+          "id": 11,
+          "kind": "Updated",
+          "stored": {
+            "autocommit": true,
+            "documents": [
+              [
+                11,
+                1,
+                "changed",
+                "seed",
+                "UPDATED",
+                2
+              ]
+            ],
+            "entries": [
+              [
+                21,
+                11,
+                "existing",
+                1,
+                "seed",
+                "old",
+                1
+              ],
+              [
+                22,
+                11,
+                "removable",
+                2,
+                "seed",
+                "old",
+                1
+              ]
+            ]
+          },
+          "trace": [
+            {
+              "comment": "Save the generated graph operation",
+              "entity": "Document",
+              "id": 11,
+              "kind": "AuditReason"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        "fix:Document:11:update:changed",
+        "check:Document:11:update:changed"
+      ],
+      "fixEvidence": [
+        {
+          "entity": "Document",
+          "label": "contextFix:actorName",
+          "path": "stamp",
+          "source": "Context"
+        }
+      ],
+      "id": "changed/root_only",
+      "outcome": {
+        "error": null,
+        "id": 11,
+        "ok": true,
+        "version": 2
+      },
+      "plans": [
+        {
+          "executionPresent": true,
+          "operations": [
+            {
+              "entity": "Document",
+              "id": 11,
+              "kind": "Update",
+              "values": {
+                "name": "changed",
+                "stamp": "UPDATED"
+              },
+              "version": 1
+            }
+          ],
+          "reason": "Save the generated graph operation",
+          "request": "Document.saveGraph",
+          "root": "Document"
+        }
+      ],
+      "resolutions": [
+        "Document:stamp:actorName:update:UPDATED"
+      ],
+      "stored": {
+        "autocommit": true,
+        "documents": [
+          [
+            11,
+            1,
+            "changed",
+            "seed",
+            "UPDATED",
+            2
+          ]
+        ],
+        "entries": [
+          [
+            21,
+            11,
+            "existing",
+            1,
+            "seed",
+            "old",
+            1
+          ],
+          [
+            22,
+            11,
+            "removable",
+            2,
+            "seed",
+            "old",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "audits": [
+        {
+          "bootstrapAbsent": true,
+          "entity": "Entry",
+          "fields": [],
+          "governance": {
+            "approval": "Missing",
+            "executionMatchesPolicy": true,
+            "operations": [
+              {
+                "entity": "Entry",
+                "fields": [],
+                "id": 22,
+                "kind": "Delete"
+              }
+            ],
+            "policy": {
+              "fingerprint": "graph-save-fixture-v1",
+              "id": "graph-save",
+              "version": "1"
+            },
+            "request": "Document.saveGraph",
+            "source": "Customer",
+            "warnings": [
+              "MUTATION-POLICY-002"
+            ]
+          },
+          "id": 22,
+          "kind": "Deleted",
+          "stored": {
+            "autocommit": true,
+            "documents": [
+              [
+                11,
+                1,
+                "original",
+                "seed",
+                "old",
+                1
+              ]
+            ],
+            "entries": [
+              [
+                21,
+                11,
+                "existing",
+                1,
+                "seed",
+                "old",
+                1
+              ],
+              [
+                22,
+                11,
+                "removable",
+                2,
+                "seed",
+                "old",
+                -2
+              ]
+            ]
+          },
+          "trace": [
+            {
+              "comment": "Save the generated graph operation",
+              "entity": "Document",
+              "id": 11,
+              "kind": "AuditReason"
+            }
+          ]
+        }
+      ],
+      "checks": [],
+      "fixEvidence": [],
+      "id": "changed/delete_only",
+      "outcome": {
+        "error": null,
+        "id": 11,
+        "ok": true,
+        "version": 1
+      },
+      "plans": [
+        {
+          "executionPresent": true,
+          "operations": [
+            {
+              "entity": "Entry",
+              "id": 22,
+              "kind": "Delete",
+              "values": {},
+              "version": 1
+            }
+          ],
+          "reason": "Save the generated graph operation",
+          "request": "Document.saveGraph",
+          "root": "Document"
+        }
+      ],
+      "resolutions": [],
+      "stored": {
+        "autocommit": true,
+        "documents": [
+          [
+            11,
+            1,
+            "original",
+            "seed",
+            "old",
+            1
+          ]
+        ],
+        "entries": [
+          [
+            21,
+            11,
+            "existing",
+            1,
+            "seed",
+            "old",
+            1
+          ],
+          [
+            22,
+            11,
+            "removable",
+            2,
+            "seed",
+            "old",
+            -2
+          ]
+        ]
+      }
+    },
+    {
+      "audits": [
+        {
+          "bootstrapAbsent": true,
+          "entity": "Document",
+          "fields": [
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "created_by",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "CREATED"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "id",
+              "outputLength": 3,
+              "rawLength": 3,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "101"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "name",
+              "outputLength": 8,
+              "rawLength": 8,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "new root"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "stamp",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "initial"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "tenant",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "1"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "version",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "1"
+            }
+          ],
+          "governance": {
+            "approval": "Missing",
+            "executionMatchesPolicy": true,
+            "operations": [
+              {
+                "entity": "Document",
+                "fields": [
+                  "created_by",
+                  "id",
+                  "name",
+                  "stamp",
+                  "tenant"
+                ],
+                "id": 101,
+                "kind": "Create"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "created_by",
+                  "document",
+                  "id",
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 102,
+                "kind": "Create"
+              }
+            ],
+            "policy": {
+              "fingerprint": "graph-save-fixture-v1",
+              "id": "graph-save",
+              "version": "1"
+            },
+            "request": "Document.saveGraph",
+            "source": "Customer",
+            "warnings": [
+              "MUTATION-POLICY-002"
+            ]
+          },
+          "id": 101,
+          "kind": "Created",
+          "stored": {
+            "autocommit": true,
+            "documents": [
+              [
+                11,
+                1,
+                "original",
+                "seed",
+                "old",
+                1
+              ],
+              [
+                101,
+                1,
+                "new root",
+                "CREATED",
+                "initial",
+                1
+              ]
+            ],
+            "entries": [
+              [
+                21,
+                11,
+                "existing",
+                1,
+                "seed",
+                "old",
+                1
+              ],
+              [
+                22,
+                11,
+                "removable",
+                2,
+                "seed",
+                "old",
+                1
+              ],
+              [
+                102,
+                101,
+                "added",
+                3,
+                "CREATED",
+                "initial",
+                1
+              ]
+            ]
+          },
+          "trace": [
+            {
+              "comment": "Save the generated graph operation",
+              "entity": "Document",
+              "id": 101,
+              "kind": "AuditReason"
+            }
+          ]
+        },
+        {
+          "bootstrapAbsent": true,
+          "entity": "Entry",
+          "fields": [
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "created_by",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "CREATED"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "document",
+              "outputLength": 3,
+              "rawLength": 3,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "101"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "id",
+              "outputLength": 3,
+              "rawLength": 3,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "102"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "note",
+              "outputLength": 5,
+              "rawLength": 5,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "added"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "quantity",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "3"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "stamp",
+              "outputLength": 7,
+              "rawLength": 7,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "initial"
+            },
+            {
+              "maskReason": null,
+              "masked": false,
+              "name": "version",
+              "outputLength": 1,
+              "rawLength": 1,
+              "truncateReason": null,
+              "truncated": false,
+              "value": "1"
+            }
+          ],
+          "governance": {
+            "approval": "Missing",
+            "executionMatchesPolicy": true,
+            "operations": [
+              {
+                "entity": "Document",
+                "fields": [
+                  "created_by",
+                  "id",
+                  "name",
+                  "stamp",
+                  "tenant"
+                ],
+                "id": 101,
+                "kind": "Create"
+              },
+              {
+                "entity": "Entry",
+                "fields": [
+                  "created_by",
+                  "document",
+                  "id",
+                  "note",
+                  "quantity",
+                  "stamp"
+                ],
+                "id": 102,
+                "kind": "Create"
+              }
+            ],
+            "policy": {
+              "fingerprint": "graph-save-fixture-v1",
+              "id": "graph-save",
+              "version": "1"
+            },
+            "request": "Document.saveGraph",
+            "source": "Customer",
+            "warnings": [
+              "MUTATION-POLICY-002"
+            ]
+          },
+          "id": 102,
+          "kind": "Created",
+          "stored": {
+            "autocommit": true,
+            "documents": [
+              [
+                11,
+                1,
+                "original",
+                "seed",
+                "old",
+                1
+              ],
+              [
+                101,
+                1,
+                "new root",
+                "CREATED",
+                "initial",
+                1
+              ]
+            ],
+            "entries": [
+              [
+                21,
+                11,
+                "existing",
+                1,
+                "seed",
+                "old",
+                1
+              ],
+              [
+                22,
+                11,
+                "removable",
+                2,
+                "seed",
+                "old",
+                1
+              ],
+              [
+                102,
+                101,
+                "added",
+                3,
+                "CREATED",
+                "initial",
+                1
+              ]
+            ]
+          },
+          "trace": [
+            {
+              "comment": "Save the generated graph operation",
+              "entity": "Document",
+              "id": 101,
+              "kind": "AuditReason"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        "fix:Document:101:create:new root",
+        "check:Document:101:create:new root",
+        "fix:Entry:102:create:added:3",
+        "check:Entry:102:create:added:3"
+      ],
+      "fixEvidence": [
+        {
+          "entity": "Document",
+          "label": "activeRoot:Tenant",
+          "path": "tenant",
+          "source": "Context"
+        },
+        {
+          "entity": "Document",
+          "label": "contextFix:actorName",
+          "path": "created_by",
+          "source": "Context"
+        },
+        {
+          "entity": "Entry",
+          "label": "contextFix:actorName",
+          "path": "created_by",
+          "source": "Context"
+        }
+      ],
+      "id": "create/root_and_child",
+      "outcome": {
+        "error": null,
+        "id": 101,
+        "ok": true,
+        "version": 1
+      },
+      "plans": [
+        {
+          "executionPresent": true,
+          "operations": [
+            {
+              "entity": "Document",
+              "id": 101,
+              "kind": "Create",
+              "values": {
+                "created_by": "CREATED",
+                "id": 101,
+                "name": "new root",
+                "stamp": "initial",
+                "tenant": 1
+              },
+              "version": null
+            },
+            {
+              "entity": "Entry",
+              "id": 102,
+              "kind": "Create",
+              "values": {
+                "created_by": "CREATED",
+                "document": 101,
+                "id": 102,
+                "note": "added",
+                "quantity": 3,
+                "stamp": "initial"
+              },
+              "version": null
+            }
+          ],
+          "reason": "Save the generated graph operation",
+          "request": "Document.saveGraph",
+          "root": "Document"
+        }
+      ],
+      "resolutions": [
+        "Document:created_by:actorName:create:CREATED",
+        "Entry:created_by:actorName:create:CREATED"
+      ],
+      "stored": {
+        "autocommit": true,
+        "documents": [
+          [
+            11,
+            1,
+            "original",
+            "seed",
+            "old",
+            1
+          ],
+          [
+            101,
+            1,
+            "new root",
+            "CREATED",
+            "initial",
+            1
+          ]
+        ],
+        "entries": [
+          [
+            21,
+            11,
+            "existing",
+            1,
+            "seed",
+            "old",
+            1
+          ],
+          [
+            22,
+            11,
+            "removable",
+            2,
+            "seed",
+            "old",
+            1
+          ],
+          [
+            102,
+            101,
+            "added",
+            3,
+            "CREATED",
+            "initial",
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "input": "{\n  \"schema\": \"teaql.cpp.generated_graph_save_cases.v1\",\n  \"cases\": [\n    {\"id\": \"mixed/plain\", \"mode\": \"mixed\"},\n    {\"id\": \"mixed/custom_fix\", \"mode\": \"repair\"},\n    {\"id\": \"reject/child_bound\", \"mode\": \"bound\"},\n    {\"id\": \"reject/custom_checker\", \"mode\": \"checker\"},\n    {\"id\": \"reject/policy\", \"mode\": \"deny\"},\n    {\"id\": \"reject/stale_child\", \"mode\": \"stale\"},\n    {\"id\": \"rollback/provider_insert\", \"mode\": \"provider\"},\n    {\"id\": \"committed/audit_delivery_failure\", \"mode\": \"audit\"},\n    {\"id\": \"unchanged/graph\", \"mode\": \"noop\"},\n    {\"id\": \"changed/root_only\", \"mode\": \"root\"},\n    {\"id\": \"changed/delete_only\", \"mode\": \"delete\"},\n    {\"id\": \"create/root_and_child\", \"mode\": \"create\"}\n  ]\n}\n"
+}

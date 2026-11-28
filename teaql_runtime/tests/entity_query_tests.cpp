@@ -37,42 +37,94 @@ static void check(bool value, const char* message) {
     }
 }
 
+static void parent_metadata(UserContext& user_context) {
+    auto r = user_context.memory_resource();
+    auto& metadata = user_context.make<InMemoryMetadataStore>();
+    EntityDescriptor descriptor(std::allocator_arg, Allocator(r), "Parent");
+    descriptor.property("id", DataType::U64).id();
+    descriptor.property("version", DataType::I64).version();
+    descriptor.property("name", DataType::Text);
+    metadata.register_entity(std::move(descriptor));
+    user_context.set_metadata(user_context, metadata);
+}
+
 static void compact_list_trace_and_intent() {
     GlobalContext global;
     for (bool capture : {false, true}) {
+        for (bool hinted : {false, true}) {
+            auto user_context = global.make_user_context();
+            parent_metadata(*user_context);
+            auto r = user_context->memory_resource();
+            user_context->set_sql_log_options(SqlLogOptions{.select = capture, .mutation = false});
+            auto& executor = user_context->make<graph_plan_fixture::Executor>();
+            executor.rows.emplace_back();
+            executor.rows.back().emplace(String("id", r), Value(r, std::uint64_t{7}));
+            auto& service = EntityDataService<graph_plan_fixture::Executor>::for_executor(
+                *user_context, "Parent", *user_context, executor);
+            SelectQuery query(std::allocator_arg, Allocator(r), "Parent");
+            query.comment("Observe compact list").order_asc("id").limit(1);
+            if (hinted) {
+                query.optimize_for_continuous_page_fetch();
+            }
+            PurposedSelectQuery request(
+                std::allocator_arg, Allocator(r), query, "Verify compact trace ownership");
+            auto before = detail::clone_in(r, request.as_query().trace_chain);
+            auto& result = service.fetch_smart_list(request).wait();
+            if (!result) {
+                throw std::runtime_error(result.error().to_string(r).c_str());
+            }
+            check(result && result.value().len() == 1 && executor.requests.size() == 1,
+                  "plain and hinted SmartLists each use one provider call");
+            const auto& physical = executor.requests.back();
+            check((hinted ? physical.query.trace_chain == before
+                          : physical.query.trace_chain.empty()) &&
+                      physical.trace_chain.size() == (capture ? before.size() : 0) &&
+                      physical.comment() == "Observe compact list" &&
+                      physical.purpose() == "Verify compact trace ownership" &&
+                      physical.capture_execution_metadata == capture,
+                  "owned and borrowed request traces preserve independent validated intent");
+            check(!before.empty() && request.as_query().trace_chain == before,
+                  "execution does not clear the reusable query's original trace");
+            executor.pending = true;
+            auto& pending = service.fetch_smart_list(request);
+            check(!pending.poll(), "compact list forwarding preserves suspension");
+            pending.cancel();
+            check(executor.cancelled == 1, "compact list cancellation reaches its provider once");
+        }
+    }
+}
+
+static void derived_outer_list_limit() {
+    GlobalContext global;
+    for (bool capture : {false, true}) {
         auto user_context = global.make_user_context();
+        parent_metadata(*user_context);
         auto r = user_context->memory_resource();
         user_context->set_sql_log_options(SqlLogOptions{.select = capture, .mutation = false});
         auto& executor = user_context->make<graph_plan_fixture::Executor>();
         executor.rows.emplace_back();
-        executor.rows.back().emplace(String("id", r), Value(r, std::uint64_t{7}));
+        executor.rows.back().emplace(String("count", r), Value(r, std::uint64_t{3}));
         auto& service = EntityDataService<graph_plan_fixture::Executor>::for_executor(
             *user_context, "Parent", *user_context, executor);
+        auto intent = QueryIntent::create(r, "Count parents", "Check derived outer limits");
+        auto scope = QueryRequestScope::root(r, "Parent", intent.value());
         SelectQuery query(std::allocator_arg, Allocator(r), "Parent");
-        query.comment("Observe compact list")
-            .order_asc("id")
-            .limit(1)
-            .optimize_for_continuous_page_fetch();
+        query.comment("Count parents").hard_limit(7).limit(2).offset(1).with_request_scope(scope);
         PurposedSelectQuery request(
-            std::allocator_arg, Allocator(r), query, "Verify compact trace ownership");
-        auto before = detail::clone_in(r, request.as_query().trace_chain);
-        auto& result = service.fetch_smart_list(request).wait();
-        check(result && result.value().len() == 1 && executor.requests.size() == 1,
-              "compact SmartList uses one direct provider call even with a pagination hint");
-        const auto& physical = executor.requests.back();
-        check(physical.query.trace_chain.empty() &&
-                  physical.trace_chain.size() == (capture ? before.size() : 0) &&
-                  physical.comment() == "Observe compact list" &&
-                  physical.purpose() == "Verify compact trace ownership" &&
-                  physical.capture_execution_metadata == capture,
-              "physical trace extraction preserves independent validated intent");
-        check(!before.empty() && request.as_query().trace_chain == before,
-              "execution does not clear the reusable query's original trace");
-        executor.pending = true;
-        auto& pending = service.fetch_smart_list(request);
-        check(!pending.poll(), "compact list forwarding preserves suspension");
-        pending.cancel();
-        check(executor.cancelled == 1, "compact list cancellation reaches its provider once");
+            std::allocator_arg, Allocator(r), query, "Check derived outer limits");
+        request.for_exact_count("count");
+        check(request.as_query().request_scope()->parent_request() && !request.as_query().slice,
+              "a derived count retains its parent provenance and clears the caller page");
+        auto& outer = service.fetch_all(request).wait();
+        check(outer && outer.value().size() == 1 && executor.requests.size() == 1 &&
+                  executor.requests.back().query.slice == Slice{.limit = 7, .offset = 0},
+              "ordinary derived fetch_all materializes under the configured outer ceiling");
+        check(!request.as_query().slice,
+              "outer preparation does not change the reusable count description");
+        auto& compact =
+            detail::EntityDataServiceAccess::fetch_compact_all(service, request.as_query()).wait();
+        check(compact && executor.requests.size() == 2 && !executor.requests.back().query.slice,
+              "internal compact populations retain their unsliced contributing rows");
     }
 }
 
@@ -154,32 +206,50 @@ static void creation_id_and_graph_binding() {
                 auto request = EntityQuery<CreationProduct, ExampleExecutor>(*user_context)
                                    .comment("Prepare new products")
                                    .purpose("Qualify creation allocation and graph binding");
-                auto& first = request.newEntity(*user_context);
-                if (graph == 2) {
-                    freeze();
+                // Active 8.2.0 creation is fail-closed. The 0.1.0 checkpoint
+                // retains the historical 5.0.6 permissive-creation test.
+                if (mode == 0) {
+                    auto& first = request.newEntity(*user_context);
+                    if (graph == 2) {
+                        freeze();
+                    }
+                    auto& second = request.newEntity(*user_context);
+                    first.updateName("first");
+                    check(first.id() == 1001 && second.id() == 1002 && first.is_new() &&
+                              second.is_new(),
+                          "successful ID reservations create distinct new entities");
+                    check(first.is_field_loaded("id") && second.is_field_loaded("id") &&
+                              first.is_field_loaded("name") && !second.is_field_loaded("name") &&
+                              second.name().empty() && first.dirty_fields()->size() == 2 &&
+                              second.dirty_fields()->size() == 1,
+                          "each new entity retains independent load and mutation state");
+                    for (const auto* entity : {&first, &second}) {
+                        const auto* value =
+                            entity->entity_runtime_state()->resolve_entity<std::uint64_t>(700);
+                        check(graph == 0 ? value == nullptr : value && *value == 909,
+                              "new entities observe the Context graph before and after creation");
+                    }
+                } else {
+                    for (unsigned attempt = 0; attempt != 2; ++attempt) {
+                        const auto issued = user_context->allocation_stats().issued_objects;
+                        bool rejected = false;
+                        try {
+                            request.newEntity(*user_context);
+                        } catch (const std::runtime_error& error) {
+                            rejected = std::string_view(error.what()) ==
+                                       "ENTITY_ID_RESERVATION_FAILED: cannot reserve identity for "
+                                       "Product";
+                        }
+                        check(rejected && user_context->allocation_stats().issued_objects == issued,
+                              "invalid reservations never allocate or stage an entity");
+                        if (graph == 2 && attempt == 0) {
+                            freeze();
+                        }
+                    }
                 }
-                auto& second = request.newEntity(*user_context);
-                first.updateName("first");
-                check(first.id() == (mode == 0 ? 1001 : 0) &&
-                          second.id() == (mode == 0 ? 1002 : 0) && first.is_new() &&
-                          second.is_new(),
-                      "ID failure still returns new entities; a successful zero remains loaded");
-                check(first.is_field_loaded("id") == (mode != 2) &&
-                          second.is_field_loaded("id") == (mode != 2) &&
-                          first.is_field_loaded("name") && !second.is_field_loaded("name") &&
-                          second.name().empty() &&
-                          first.dirty_fields()->size() == (mode == 2 ? 1 : 2) &&
-                          (mode == 2 ? !second.dirty_fields() : second.dirty_fields()->size() == 1),
-                      "each new entity retains independent load and mutation state");
-                for (const auto* entity : {&first, &second}) {
-                    const auto* value =
-                        entity->entity_runtime_state()->resolve_entity<std::uint64_t>(700);
-                    check(graph == 0 ? value == nullptr : value && *value == 909,
-                          "new entities observe the Context graph before and after creation");
-                }
-                check(ids.calls.size() == 2 && ids.calls[0] == "raw_product" &&
-                          ids.calls[1] == "raw_product",
-                      "ID allocation uses the explicitly generated raw model identity");
+                check(ids.calls.size() == 2 && ids.calls[0] == "Product" &&
+                          ids.calls[1] == "Product",
+                      "ID allocation uses the canonical model identity before Context routing");
                 auto foreign_user_context = global.make_user_context();
                 rejects(
                     [&] {
@@ -256,10 +326,57 @@ static void construction_and_execution() {
         cpp_examples::require_value(query.executeForPage(*user_context, 1, 1).wait());
     check(page.len() == 1 && page[0].name() == "second" && page.total_count == 2,
           "page combines unsliced count and typed destination-owned list execution");
+    check(page.aggregations.at(String("count", r)).try_u64() == 2,
+          "page convenience publishes the current default list-count aggregation");
     const auto& zero_page =
         cpp_examples::require_value(query.executeForPage(*user_context, 0, 0).wait());
     check(zero_page.is_empty() && zero_page.total_count == 2,
           "zero-sized pages retain the actual unsliced count");
+    auto named_page_query = query;
+    named_page_query.countAs("business_total");
+    const auto& named_page =
+        cpp_examples::require_value(named_page_query.executeForPage(*user_context, 0, 1).wait());
+    check(named_page.len() == 1 && named_page.total_count == 2 &&
+              named_page.aggregations.at(String("business_total", r)).try_u64() == 2 &&
+              !named_page.aggregations.contains("count"),
+          "page convenience preserves the existing named count without adding a default alias");
+    const auto& named_again =
+        cpp_examples::require_value(named_page_query.executeForList(*user_context).wait());
+    const auto& plain_again =
+        cpp_examples::require_value(query.executeForList(*user_context).wait());
+    check(named_again.len() == 2 && named_again.total_count == 2 &&
+              named_again.aggregations.contains("business_total") && plain_again.len() == 2 &&
+              !plain_again.total_count && plain_again.aggregations.empty(),
+          "page execution leaves both named and ordinary reusable request options unchanged");
+    auto* temporary_page = &product_request(*user_context).executeForPage(*user_context, 0, 1);
+    check(cpp_examples::require_value(temporary_page->wait()).len() == 1,
+          "page work owns its snapshot after the temporary builder and local composition expire");
+    for (std::string_view alias : {"", "count", "business_total"}) {
+        auto retained = query;
+        retained.optimizePaginationWithIdSetConfig("empty_page_contract", 60, 100);
+        if (!alias.empty()) {
+            retained.countAs(alias);
+        }
+        for (auto slice : {Slice{.limit = 0, .offset = 0},
+                           Slice{.limit = 2, .offset = 2},
+                           Slice{.limit = 2, .offset = UINT64_MAX}}) {
+            auto empty_query = retained;
+            empty_query.pageOffset(slice.offset, *slice.limit);
+            for (int repeat = 0; repeat < 2; ++repeat) {
+                const auto& empty_page =
+                    cpp_examples::require_value(empty_query.executeForList(*user_context).wait());
+                check(empty_page.is_empty() && empty_page.total_count == 2,
+                      "retained IDs prove empty pages without compiling an empty IN");
+                if (!alias.empty()) {
+                    check(empty_page.aggregations.at(String(alias, r)) ==
+                              Value(r, std::uint64_t{2}),
+                          "empty retained pages publish the requested exact count alias");
+                }
+                check(user_context->id_set_count() == 2 && empty_query.query().slice == slice,
+                      "repeat and overflow pages retain count and reusable query geometry");
+            }
+        }
+    }
     const auto& first = cpp_examples::require_value(query.executeForFirst(*user_context).wait());
     check(first && first->name() == "first", "first preserves the accepted one semantics");
     check(list.memory_resource() == r && list[0].name().get_allocator().resource() == r,
@@ -623,16 +740,99 @@ static void stream_mapping_errors() {
     }
 }
 
+static void trusted_query_metadata_observation() {
+    GlobalContext global;
+    auto user_context = global.make_user_context();
+    auto original = cpp_examples::setup(*user_context);
+    seed(*user_context, "observed");
+    auto r = user_context->memory_resource();
+    using Inner = SqlDataServiceExecutor<MutationExecutorError, SqliteMutationExecutor>;
+    using Current = GeneratedServiceRuntimeExecutor<Inner, true>;
+    using Callback = Current::QueryMetadataObserver;
+    auto& legacy = user_context->get(original);
+    auto& base = user_context->make<Current>(
+        legacy.dialect, legacy.transport, legacy.schema_provider, legacy.state);
+    auto request = [&](bool capture = false) {
+        SelectQuery query(std::allocator_arg, Allocator(r), "Product");
+        query.project("id").comment("Inspect trusted metadata");
+        query.purpose_text.emplace("Verify observer ownership and diagnostic independence", r);
+        return std::move(QueryRequest::from_query(r, query, false, capture)).value();
+    };
+    int first_calls = 0, second_calls = 0, global_calls = 0;
+    bool saw_sql = false, cancelled = false;
+    Callback first(std::allocator_arg, Allocator(r), [&](const ExecutionMetadata& metadata) {
+        ++first_calls;
+        saw_sql = saw_sql || metadata.parameterized_query.has_value();
+        cancelled =
+            cancelled || metadata.sql_log.execution_outcome == SqlExecutionOutcome::Cancelled;
+    });
+    auto& observed = user_context->make<Current>(base.with_query_metadata_observer(first));
+    check(base.query(r, request()).wait() && first_calls == 0,
+          "configuring a copy leaves the original executor unobserved");
+    check(observed.query(r, request()).wait() && first_calls == 1 && !saw_sql,
+          "non-diagnostic queries notify with the original minimal metadata");
+    check(observed.query(r, request(true)).wait() && first_calls == 2 && saw_sql,
+          "explicit metadata capture provides the actual statement to the observer");
+    Callback second(std::allocator_arg, Allocator(r), [&](const ExecutionMetadata&) {
+        ++second_calls;
+        throw std::runtime_error("expected trusted callback failure");
+    });
+    auto& replacement = user_context->make<Current>(observed.with_query_metadata_observer(second));
+    check(replacement.query(r, request()).wait() && second_calls == 1 && first_calls == 2,
+          "a throwing replacement callback is isolated in the configured clone");
+    check(observed.query(r, request()).wait() && first_calls == 3 && second_calls == 1,
+          "the preceding configured executor keeps its own callback choice");
+    Callback global_callback(
+        std::allocator_arg, Allocator(global.memory_resource()), [&](const ExecutionMetadata&) {
+            ++global_calls;
+        });
+    auto& global_observed =
+        user_context->make<Current>(base.with_query_metadata_observer(global_callback));
+    check(global_observed.query(r, request()).wait() && global_calls == 1,
+          "a User executor may borrow callback state from its Global parent");
+    auto sibling = global.make_user_context();
+    Callback foreign(
+        std::allocator_arg, Allocator(sibling->memory_resource()), [](const ExecutionMetadata&) {});
+    bool rejected = false;
+    try {
+        (void)base.with_query_metadata_observer(foreign);
+    } catch (const std::invalid_argument&) {
+        rejected = true;
+    }
+    check(rejected, "callback retention from a sibling Context requires an explicit copy");
+    rejected = false;
+    try {
+        (void)sibling->make<Current>(observed);
+    } catch (const std::invalid_argument&) {
+        rejected = true;
+    }
+    check(rejected, "an executor copy cannot retain another User Context's callback");
+    Callback copied(std::allocator_arg, Allocator(r), foreign);
+    auto& copied_observed = user_context->make<Current>(base.with_query_metadata_observer(copied));
+    check(static_cast<bool>(copied_observed.query(r, request()).wait()),
+          "an explicitly copied relocatable callback belongs to its destination Context");
+    sibling.reset();
+    auto& stream = observed.query_stream(r, request(true), 1);
+    auto* chunk = stream.wait_next();
+    check(chunk && *chunk, "the actual SQLite stream opens before Context cancellation");
+    auto before_cancel = first_calls;
+    user_context->close();
+    check(first_calls == before_cancel + 1 && cancelled && global.live_user_bytes() == 0,
+          "Context close delivers cancellation metadata before reclaiming all callback state");
+}
+
 int main() {
     auto* previous = std::pmr::set_default_resource(std::pmr::null_memory_resource());
     try {
         compact_list_trace_and_intent();
+        derived_outer_list_limit();
         creation_id_and_graph_binding();
         construction_and_execution();
         sqlite_stream_lifecycle();
         deferred_stream_lookup();
         deferred_sqlite_stream_cleanup();
         stream_mapping_errors();
+        trusted_query_metadata_observation();
     } catch (...) {
         std::pmr::set_default_resource(previous);
         throw;

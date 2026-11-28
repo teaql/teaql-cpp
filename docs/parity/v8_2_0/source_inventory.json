@@ -1,0 +1,4421 @@
+{
+  "schema": "teaql.cpp.source_inventory.v8_2_0",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "generator_commit": "2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7",
+  "note": "Lexical inventory and review queue only. All responsibilities remain pending until section-level review and actual qualification. Contains source tests and catalogs.",
+  "crates": [
+    "teaql-core",
+    "teaql-data-service",
+    "teaql-macros",
+    "teaql-provider-sqlite",
+    "teaql-runtime",
+    "teaql-sql"
+  ],
+  "counts": {
+    "new": 109,
+    "unchanged": 61,
+    "changed": 72
+  },
+  "files": [
+    {
+      "path": "teaql-core/src/aggregation_plan.rs",
+      "sha256": "668f79c70632d8ee50b6c4ea164dad34a96d4cfa9c7dddfccd7bed14531b9b48",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "StatisticalPlan"
+        },
+        {
+          "kind": "struct",
+          "name": "StatisticalLayer"
+        },
+        {
+          "kind": "struct",
+          "name": "RollupEdge"
+        },
+        {
+          "kind": "struct",
+          "name": "DimensionBinding"
+        },
+        {
+          "kind": "struct",
+          "name": "MeasureBinding"
+        },
+        {
+          "kind": "struct",
+          "name": "StatisticalPlanError"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/aggregation_plan/measure_expression.rs",
+      "sha256": "dbc0a6175330ed5609ba62250d08aa324dbc066cfc7f89b53e8554c5a010cad9",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/business_id.rs",
+      "sha256": "b48bfe188e056da047e23c1d9f8096752afe3b711f51c376d3ddb5454345330c",
+      "previous_sha256": "b48bfe188e056da047e23c1d9f8096752afe3b711f51c376d3ddb5454345330c",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "BusinessIdErrorCode"
+        },
+        {
+          "kind": "struct",
+          "name": "BusinessIdError"
+        },
+        {
+          "kind": "struct",
+          "name": "BusinessIdDefinition"
+        },
+        {
+          "kind": "struct",
+          "name": "BusinessIdScope"
+        },
+        {
+          "kind": "struct",
+          "name": "BusinessIdGenerationRequest"
+        },
+        {
+          "kind": "struct",
+          "name": "BusinessIdPlan"
+        },
+        {
+          "kind": "struct",
+          "name": "BusinessIdAllocation"
+        },
+        {
+          "kind": "struct",
+          "name": "BusinessIdValue"
+        },
+        {
+          "kind": "trait",
+          "name": "BusinessIdAllocator"
+        },
+        {
+          "kind": "trait",
+          "name": "BusinessIdProfile"
+        },
+        {
+          "kind": "trait",
+          "name": "BusinessIdSlot"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/dynamic_fields.rs",
+      "sha256": "629bb04b3f83029f566a0c85574e3464866552009c404dbcd4d5c4ba5865e128",
+      "previous_sha256": "76c010da3d5d59601c15c11a9fa0267ee300c4d18744eab103edcaac8d3afc75",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "DynamicFieldError"
+        },
+        {
+          "kind": "enum",
+          "name": "DynamicFieldSelection"
+        },
+        {
+          "kind": "struct",
+          "name": "DynamicFieldDefinitions"
+        },
+        {
+          "kind": "enum",
+          "name": "DynamicFieldState"
+        },
+        {
+          "kind": "enum",
+          "name": "DynamicFieldMutation"
+        },
+        {
+          "kind": "struct",
+          "name": "DynamicFieldValue"
+        },
+        {
+          "kind": "struct",
+          "name": "DynamicFieldValues"
+        },
+        {
+          "kind": "struct",
+          "name": "DynamicFieldMergeShapes"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/dynamic_properties.rs",
+      "sha256": "0dbf7df640d045242d2f1d490a1ad7ebe05d12d737571bc7475c1bb40ace3ed1",
+      "previous_sha256": "9640444b772bf8c26cbc300e2ee8f796db232316c9165c7d4f7efb46d375227e",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "DynamicPropertyDefinitions"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/dynamic_search.rs",
+      "sha256": "ec11edc1d1c3fa03399cee06fa58f9065f989aebfd4d42c0157fd645549d5df3",
+      "previous_sha256": "ec11edc1d1c3fa03399cee06fa58f9065f989aebfd4d42c0157fd645549d5df3",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "SearchModel"
+        },
+        {
+          "kind": "type",
+          "name": "SearchModels"
+        },
+        {
+          "kind": "struct",
+          "name": "DynamicSearchWarning"
+        },
+        {
+          "kind": "struct",
+          "name": "DynamicSearchFilter"
+        },
+        {
+          "kind": "struct",
+          "name": "DynamicSearchOrder"
+        },
+        {
+          "kind": "struct",
+          "name": "NormalizedDynamicSearch"
+        },
+        {
+          "kind": "struct",
+          "name": "DynamicSearchResult"
+        },
+        {
+          "kind": "struct",
+          "name": "DynamicSearchError"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/entity.rs",
+      "sha256": "ef00f45dae58917de2553ca89f1abd38c5dd7cdde04a270f9a7ba77637cdc8db",
+      "previous_sha256": "d719e01d2e0f0aa054372a17727fc63a7119cae9562fbf120fe0eea04d542801",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "EntityJsonTraversal"
+        },
+        {
+          "kind": "enum",
+          "name": "EntityJsonTraversalError"
+        },
+        {
+          "kind": "trait",
+          "name": "TeaqlEntity"
+        },
+        {
+          "kind": "struct",
+          "name": "RuntimeSubtypeIdentity"
+        },
+        {
+          "kind": "struct",
+          "name": "EntityError"
+        },
+        {
+          "kind": "trait",
+          "name": "Entity"
+        },
+        {
+          "kind": "struct",
+          "name": "Audited"
+        },
+        {
+          "kind": "struct",
+          "name": "BaseEntityData"
+        },
+        {
+          "kind": "trait",
+          "name": "BaseEntity"
+        },
+        {
+          "kind": "trait",
+          "name": "IdentifiableEntity"
+        },
+        {
+          "kind": "trait",
+          "name": "VersionedEntity"
+        },
+        {
+          "kind": "trait",
+          "name": "TeaqlBoxedRelations"
+        },
+        {
+          "kind": "trait",
+          "name": "EntityDescriptorStore"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/entity_graph.rs",
+      "sha256": "117e02a89e7309ada76a0440bd0d01ba3f3207bc7d2ca1c6e76a3654b47d1b4c",
+      "previous_sha256": "117e02a89e7309ada76a0440bd0d01ba3f3207bc7d2ca1c6e76a3654b47d1b4c",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "EntityGraphOperation"
+        },
+        {
+          "kind": "struct",
+          "name": "EntityGraphNode"
+        },
+        {
+          "kind": "struct",
+          "name": "EntityGraphBuilder"
+        },
+        {
+          "kind": "struct",
+          "name": "EntityGraph"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/eval.rs",
+      "sha256": "1b88d5c2f55c87c3d00035a4e39fc6e09823bf6094351b4813c7495d40ee77f7",
+      "previous_sha256": "1b88d5c2f55c87c3d00035a4e39fc6e09823bf6094351b4813c7495d40ee77f7",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "LoadState"
+        },
+        {
+          "kind": "enum",
+          "name": "EvalResult"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/eval_location.rs",
+      "sha256": "eabe48566c2e6f8e23fc94f91f19ebdf21dddadf3a0b48a9281ffe9170c01e8b",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "ExpressionPath"
+        },
+        {
+          "kind": "struct",
+          "name": "NotLoadedDiagnostic"
+        },
+        {
+          "kind": "struct",
+          "name": "WireNotLoadedDiagnostic"
+        },
+        {
+          "kind": "struct",
+          "name": "PreloadGuidance"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/expr.rs",
+      "sha256": "354bbe6643b963b7a125b42d4382b3d58f181b85bc54f3d4693428093a156f78",
+      "previous_sha256": "2d564a6b5c81ca0e0b9c3652190ac78e33e0119d655e874a6663cd27a4fcebb6",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "BinaryOp"
+        },
+        {
+          "kind": "enum",
+          "name": "ExprFunction"
+        },
+        {
+          "kind": "enum",
+          "name": "Expr"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/lib.rs",
+      "sha256": "453df4b6a4097d1318da02bff22e7634f47d6716a0829338752db45d7cca8e6b",
+      "previous_sha256": "c1f1f8b32f3a70f241e7f689ce3387e41d42979b14dd02477eae30a0979d781a",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/list.rs",
+      "sha256": "11d36341317270c2441d96d609913609aa2dc53c2805b14cf0f09c25251808fe",
+      "previous_sha256": "41e9033d182ba4984a0e7799df2bad28ce186a0a3c62fd433a9d76f94ff9db6e",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "SmartList"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/load_state.rs",
+      "sha256": "8fd4ffed7debf7e5d63f5c7e194d1e9b68d29a76cbe21317a46a1ec13ca0cf31",
+      "previous_sha256": "8fd4ffed7debf7e5d63f5c7e194d1e9b68d29a76cbe21317a46a1ec13ca0cf31",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "FieldLayout"
+        },
+        {
+          "kind": "struct",
+          "name": "LoadedSnapshot"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/meta.rs",
+      "sha256": "0e018d117a3caeda8782513abbaf0b07b402d2efa3f975ad3274de6493cd937a",
+      "previous_sha256": "34a00f8e44511ecec51a818bc4f8b63fefa460202889b6ca19a773fb0e3d0786",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "PropertyDescriptor"
+        },
+        {
+          "kind": "struct",
+          "name": "RelationDescriptor"
+        },
+        {
+          "kind": "struct",
+          "name": "EntityDescriptor"
+        },
+        {
+          "kind": "struct",
+          "name": "EntityDescriptorData"
+        },
+        {
+          "kind": "struct",
+          "name": "InheritanceChild"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/mutation.rs",
+      "sha256": "c86689059cdccb14a0ea9dac8a8e51cc601b3e4ac3f42070907a95e5e902b2fb",
+      "previous_sha256": "bbaacdfba8bec30be60bcf98c25c3b21bf1bc094c26e0d94cca6863443b5f689",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "MutationValues"
+        },
+        {
+          "kind": "enum",
+          "name": "MutationField"
+        },
+        {
+          "kind": "struct",
+          "name": "FieldEntries"
+        },
+        {
+          "kind": "struct",
+          "name": "NamedEntries"
+        },
+        {
+          "kind": "struct",
+          "name": "GeneratedValues"
+        },
+        {
+          "kind": "struct",
+          "name": "EntitySnapshot"
+        },
+        {
+          "kind": "enum",
+          "name": "MutationKind"
+        },
+        {
+          "kind": "struct",
+          "name": "InsertCommand"
+        },
+        {
+          "kind": "struct",
+          "name": "UpdateCommand"
+        },
+        {
+          "kind": "struct",
+          "name": "BatchInsertCommand"
+        },
+        {
+          "kind": "struct",
+          "name": "BatchUpdateCommand"
+        },
+        {
+          "kind": "struct",
+          "name": "DeleteCommand"
+        },
+        {
+          "kind": "struct",
+          "name": "RecoverCommand"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/mutation_version.rs",
+      "sha256": "6ebcccc19c4c562a3aabe7efa59b22cf190acf5aee0e14445adea73f2237b523",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "MutationVersionError"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/naming.rs",
+      "sha256": "bd77c0630c8b18f82d05b01bc0839ff9c497db3477fbaa89917c6bb771bce5ae",
+      "previous_sha256": "bd77c0630c8b18f82d05b01bc0839ff9c497db3477fbaa89917c6bb771bce5ae",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/object_location.rs",
+      "sha256": "943e1cb6744bad0fc14abf07030a3e28bf4c6340f5cd9a6ccaae2df1d072fa74",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "LocationSegment"
+        },
+        {
+          "kind": "enum",
+          "name": "JsonFieldNamingProfile"
+        },
+        {
+          "kind": "struct",
+          "name": "ObjectLocation"
+        },
+        {
+          "kind": "enum",
+          "name": "WireLocationSegment"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/object_storage.rs",
+      "sha256": "613727a6e446c2b4a9f6a5a2386143c919e39ef6394259db91870ac23a8a9ff4",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "type",
+          "name": "ContentStream"
+        },
+        {
+          "kind": "enum",
+          "name": "StorageErrorCode"
+        },
+        {
+          "kind": "struct",
+          "name": "StorageError"
+        },
+        {
+          "kind": "struct",
+          "name": "ObjectKey"
+        },
+        {
+          "kind": "enum",
+          "name": "WriteMode"
+        },
+        {
+          "kind": "struct",
+          "name": "PutOptions"
+        },
+        {
+          "kind": "struct",
+          "name": "ObjectMetadata"
+        },
+        {
+          "kind": "struct",
+          "name": "ObjectContent"
+        },
+        {
+          "kind": "enum",
+          "name": "Disposition"
+        },
+        {
+          "kind": "struct",
+          "name": "ReadUrlOptions"
+        },
+        {
+          "kind": "struct",
+          "name": "ObjectReadUrl"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/query.rs",
+      "sha256": "e928d3d6656f0e25ff435d9017ead32fee909a64eb2c701515d2c4d16e9629d1",
+      "previous_sha256": "02fd38d61f2505cb7cafe74c383ca03cccbc5aab633982900bd167b55f65194f",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "SortDirection"
+        },
+        {
+          "kind": "struct",
+          "name": "NamedExpr"
+        },
+        {
+          "kind": "struct",
+          "name": "OrderBy"
+        },
+        {
+          "kind": "enum",
+          "name": "AggregateFunction"
+        },
+        {
+          "kind": "struct",
+          "name": "Aggregate"
+        },
+        {
+          "kind": "struct",
+          "name": "Slice"
+        },
+        {
+          "kind": "struct",
+          "name": "RelationLoad"
+        },
+        {
+          "kind": "struct",
+          "name": "RelationAggregate"
+        },
+        {
+          "kind": "struct",
+          "name": "RawSqlProjection"
+        },
+        {
+          "kind": "struct",
+          "name": "ObjectGroupBy"
+        },
+        {
+          "kind": "struct",
+          "name": "AggregationCacheOptions"
+        },
+        {
+          "kind": "struct",
+          "name": "StreamConfig"
+        },
+        {
+          "kind": "struct",
+          "name": "ContinuousPageFetchOptions"
+        },
+        {
+          "kind": "struct",
+          "name": "IdSetPaginationOptions"
+        },
+        {
+          "kind": "struct",
+          "name": "SelectQuery"
+        },
+        {
+          "kind": "type",
+          "name": "Record"
+        },
+        {
+          "kind": "struct",
+          "name": "CompactRowLayout"
+        },
+        {
+          "kind": "struct",
+          "name": "CompactRow"
+        },
+        {
+          "kind": "struct",
+          "name": "RelationShapeCache"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/request.rs",
+      "sha256": "a27ab45000d1e956bbd65577bca06e9561ff274b8e32a22facc744923e3182f5",
+      "previous_sha256": "87df211a8920a2d2ddd7bb7a1554f3e2e0ca246482795ab817c4d2d713ac2095",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "FieldOperator"
+        },
+        {
+          "kind": "struct",
+          "name": "DateRange"
+        },
+        {
+          "kind": "trait",
+          "name": "EntityReference"
+        },
+        {
+          "kind": "struct",
+          "name": "QuerySelection"
+        },
+        {
+          "kind": "struct",
+          "name": "RelationSelection"
+        },
+        {
+          "kind": "struct",
+          "name": "RelationFilter"
+        },
+        {
+          "kind": "struct",
+          "name": "QueryOptions"
+        },
+        {
+          "kind": "struct",
+          "name": "UnsafeRawSqlSegment"
+        },
+        {
+          "kind": "struct",
+          "name": "RawDynamicProperty"
+        },
+        {
+          "kind": "struct",
+          "name": "RawProjection"
+        },
+        {
+          "kind": "struct",
+          "name": "RelationAggregate"
+        },
+        {
+          "kind": "struct",
+          "name": "FacetRequest"
+        },
+        {
+          "kind": "struct",
+          "name": "ObjectGroupBy"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/request_intent.rs",
+      "sha256": "d72b4864ac9a44ee1adfccbc2fadadbf0100ea93acfc19cd1061db7c48d2748b",
+      "previous_sha256": "d72b4864ac9a44ee1adfccbc2fadadbf0100ea93acfc19cd1061db7c48d2748b",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "RequestKind"
+        },
+        {
+          "kind": "struct",
+          "name": "RequestIntentError"
+        },
+        {
+          "kind": "struct",
+          "name": "QueryIntent"
+        },
+        {
+          "kind": "struct",
+          "name": "MutationIntent"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/request_tree.rs",
+      "sha256": "4e3c74a01afccd6710e83b768e2301eb5fd4b61f7c3149eb5713935509cba038",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "QueryOperationKind"
+        },
+        {
+          "kind": "struct",
+          "name": "QueryOperation"
+        },
+        {
+          "kind": "struct",
+          "name": "QueryRequestScope"
+        },
+        {
+          "kind": "struct",
+          "name": "QueryRequestTraceNode"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/safe_expression.rs",
+      "sha256": "b7529c9615ac1661ee808bc04112e83434739f8775fc178c372ccb4b8d7b6c3c",
+      "previous_sha256": "b7529c9615ac1661ee808bc04112e83434739f8775fc178c372ccb4b8d7b6c3c",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "trait",
+          "name": "TeaqlEmpty"
+        },
+        {
+          "kind": "struct",
+          "name": "SafeExpression"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/serde_utils.rs",
+      "sha256": "ce59922afaef9f9cc25b283eb1a68793cd58c1b0b655afb66a5282f872732b3f",
+      "previous_sha256": "ce59922afaef9f9cc25b283eb1a68793cd58c1b0b655afb66a5282f872732b3f",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/symbol.rs",
+      "sha256": "503e8585d22575da797949e8b17403957230de581e9df89629d79bac2a7d3562",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "EntityTypeId"
+        },
+        {
+          "kind": "struct",
+          "name": "FieldSlot"
+        },
+        {
+          "kind": "struct",
+          "name": "RelationSlot"
+        },
+        {
+          "kind": "struct",
+          "name": "ModelSymbols"
+        },
+        {
+          "kind": "struct",
+          "name": "EntitySymbols"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/time.rs",
+      "sha256": "d1874e2434af86dfb8edc166e8ccdeb3c6ff29f80a0b7b3bccb0048218e89c0e",
+      "previous_sha256": "d1874e2434af86dfb8edc166e8ccdeb3c6ff29f80a0b7b3bccb0048218e89c0e",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "Timestamp"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/trace.rs",
+      "sha256": "f0e2df57db00fe20033801c9f78327351344490f5f7da5e7531d9cc2708c2791",
+      "previous_sha256": "f0e2df57db00fe20033801c9f78327351344490f5f7da5e7531d9cc2708c2791",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "TraceKind"
+        },
+        {
+          "kind": "struct",
+          "name": "TraceNode"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/value.rs",
+      "sha256": "bcd56628b937036feb1be9918eaf150263498fc2e14545602800359206f48995",
+      "previous_sha256": "fe0f61e499a4dcd8ac68368fb75916a47bde804aef313aa6b04d0ae0fed6c645",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "DataType"
+        },
+        {
+          "kind": "enum",
+          "name": "Value"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/web.rs",
+      "sha256": "2d0b3777ead5df35e7420a24ec798f5c399affe8bfd33c13fcdddd4cf694c62a",
+      "previous_sha256": "906ed2f20cee3d9874faa509a7ec0f7c198a3b42dd5c0b1ae90e8294564af99f",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "WebStyle"
+        },
+        {
+          "kind": "struct",
+          "name": "WebAction"
+        },
+        {
+          "kind": "struct",
+          "name": "WebResponse"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/src/xls.rs",
+      "sha256": "34a27c1670bd8ce35cb54a6fe74a57f6e0390c694066648ca25ae386df198ce8",
+      "previous_sha256": "34a27c1670bd8ce35cb54a6fe74a57f6e0390c694066648ca25ae386df198ce8",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "XlsBlock"
+        },
+        {
+          "kind": "struct",
+          "name": "XlsBlockBuildContext"
+        },
+        {
+          "kind": "struct",
+          "name": "XlsPage"
+        },
+        {
+          "kind": "struct",
+          "name": "XlsWorkbook"
+        }
+      ],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/tests/binary_results.rs",
+      "sha256": "af1953af7b482adda4e46bb23086313be9f7abd130e60fda7c3ebabdb2e8990e",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/tests/criteria_alternatives.rs",
+      "sha256": "28aa9a2b4ffd94619e5f46ebe7f52fdce2a6d2fef3c051bc3a3c11a55cfb5456",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/tests/dynamic_field_state.rs",
+      "sha256": "bb758440c6177c3fa970349bc6057470f4cc5b2f0dc9f91c335dcf9920459997",
+      "previous_sha256": "bb758440c6177c3fa970349bc6057470f4cc5b2f0dc9f91c335dcf9920459997",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/tests/dynamic_property_metadata.rs",
+      "sha256": "db53c25d864d92d9e63dc03c99c8777611f6e9f9b91b2876c031bfdd3c8958ee",
+      "previous_sha256": "db53c25d864d92d9e63dc03c99c8777611f6e9f9b91b2876c031bfdd3c8958ee",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/tests/dynamic_search.rs",
+      "sha256": "cb040356bda021e1b02fc6ee9441a44d21edb81f17fbcaa50e01b2b5fde9695c",
+      "previous_sha256": "cb040356bda021e1b02fc6ee9441a44d21edb81f17fbcaa50e01b2b5fde9695c",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/tests/fixtures/smart-list-semantics.json",
+      "sha256": "5a7f5a71eaf69294c3b1ae72a0677b06d8d89044b46804accbd28cebbe867883",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/tests/inheritance_metadata.rs",
+      "sha256": "3c6b54743ccf75ba8d8c67da749ddd5bb7d3d307e01bace787eec8735ccaa8eb",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/tests/inherited_runtime_type.rs",
+      "sha256": "22e3dc58f4342a2b742796e4b13bedab0df8833d3a52bae030468b5a798da904",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/tests/load_state_allocations.rs",
+      "sha256": "43f70d00a50a5504b1aa480838dbde29e6382a04a39b1c64bf2faf611f125cf9",
+      "previous_sha256": "43f70d00a50a5504b1aa480838dbde29e6382a04a39b1c64bf2faf611f125cf9",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/tests/local_time_type.rs",
+      "sha256": "ae26d44dfaaabf9a93bf525a9209de1011c9b38cd7633d819425e01dc597d981",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/tests/nullable_setter_values.rs",
+      "sha256": "f490df191a887e7fed647d08c7fe8783d1d9bb3227b1c2d901e9bab8d2f0f66f",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/tests/rollup_navigation.rs",
+      "sha256": "06736ba2bf2f4bacb8727cd29af6f2155dfd087a7a55f96591b9a5957966e767",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/tests/shared_load_state.rs",
+      "sha256": "059009e2d7e099269fb76f2fdf71fca4fb8434f57c7a5f35b248430215a47183",
+      "previous_sha256": "059009e2d7e099269fb76f2fdf71fca4fb8434f57c7a5f35b248430215a47183",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/tests/shared_metadata_allocations.rs",
+      "sha256": "804c80a95edd592a3d57de2fb030fff0954714218cde84ed7f38e7a1750b80b7",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-core/tests/smart_list_semantics.rs",
+      "sha256": "cc95eb18b463b63ddca01d2333f22b71f5e93c77a4c9c69eace3613fa64e0a6b",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_core",
+      "evidence": []
+    },
+    {
+      "path": "teaql-data-service/src/dynamic_fields.rs",
+      "sha256": "19cee0f360b71be990451d88c64ec6f0ef34fd49b77edbd870703f1c58afde8f",
+      "previous_sha256": "19cee0f360b71be990451d88c64ec6f0ef34fd49b77edbd870703f1c58afde8f",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "DynamicFieldStreamPlan"
+        },
+        {
+          "kind": "type",
+          "name": "DynamicStorageFuture"
+        },
+        {
+          "kind": "type",
+          "name": "DynamicStorageRows"
+        },
+        {
+          "kind": "struct",
+          "name": "DynamicFieldWrite"
+        },
+        {
+          "kind": "trait",
+          "name": "DynamicFieldStore"
+        }
+      ],
+      "cpp_owner": "teaql_data_service",
+      "evidence": []
+    },
+    {
+      "path": "teaql-data-service/src/lib.rs",
+      "sha256": "c57e7f63ec7c47b6ca3692fac5ac667ad5ab24fa3e3a1614893889f7497363dc",
+      "previous_sha256": "34d2ab35017432eeeeea1459f141695d19472ccde4cfc5343ed76844944ae6c6",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "DataServiceCapabilities"
+        },
+        {
+          "kind": "struct",
+          "name": "QueryRequest"
+        },
+        {
+          "kind": "struct",
+          "name": "QueryScopeOwnerMismatch"
+        },
+        {
+          "kind": "struct",
+          "name": "QueryResult"
+        },
+        {
+          "kind": "enum",
+          "name": "MutationCommand"
+        },
+        {
+          "kind": "struct",
+          "name": "MutationRequest"
+        },
+        {
+          "kind": "struct",
+          "name": "MutationResult"
+        },
+        {
+          "kind": "enum",
+          "name": "DataServiceOperation"
+        },
+        {
+          "kind": "struct",
+          "name": "ExecutionMetadata"
+        },
+        {
+          "kind": "trait",
+          "name": "DataServiceExecutor"
+        },
+        {
+          "kind": "trait",
+          "name": "QueryExecutor"
+        },
+        {
+          "kind": "struct",
+          "name": "StreamChunk"
+        },
+        {
+          "kind": "type",
+          "name": "QueryStream"
+        },
+        {
+          "kind": "type",
+          "name": "ExecutionObserver"
+        },
+        {
+          "kind": "trait",
+          "name": "StreamQueryExecutor"
+        },
+        {
+          "kind": "trait",
+          "name": "MutationExecutor"
+        },
+        {
+          "kind": "struct",
+          "name": "GuardedMutationRequest"
+        },
+        {
+          "kind": "trait",
+          "name": "GuardedMutationExecutor"
+        },
+        {
+          "kind": "trait",
+          "name": "TransactionExecutor"
+        },
+        {
+          "kind": "trait",
+          "name": "Transaction"
+        },
+        {
+          "kind": "struct",
+          "name": "SchemaRequest"
+        },
+        {
+          "kind": "struct",
+          "name": "SchemaResult"
+        },
+        {
+          "kind": "trait",
+          "name": "SchemaExecutor"
+        },
+        {
+          "kind": "trait",
+          "name": "IdGeneratorExecutor"
+        },
+        {
+          "kind": "trait",
+          "name": "SchemaProvider"
+        }
+      ],
+      "cpp_owner": "teaql_data_service",
+      "evidence": []
+    },
+    {
+      "path": "teaql-data-service/src/scalar_redaction_tests.rs",
+      "sha256": "2a38d1230e4c9b45af8541abcbf2674982fea89722e56638bd400b96eaf02107",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_data_service",
+      "evidence": []
+    },
+    {
+      "path": "teaql-data-service/src/sql_log.rs",
+      "sha256": "ce6b5fc5d452fa1fe96619e893c83768c9b92191715f47b259966217357caa08",
+      "previous_sha256": "f39ddcdfddea2ac64637ea5bc04373566fb6446250786930b6f3353a2ff517f9",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "SqlParameterLogPolicy"
+        },
+        {
+          "kind": "enum",
+          "name": "SqlExecutionOutcome"
+        },
+        {
+          "kind": "struct",
+          "name": "SqlLogContext"
+        },
+        {
+          "kind": "struct",
+          "name": "SqlTelemetryState"
+        },
+        {
+          "kind": "struct",
+          "name": "SqlProjectionState"
+        },
+        {
+          "kind": "struct",
+          "name": "SqlIntentRedactions"
+        }
+      ],
+      "cpp_owner": "teaql_data_service",
+      "evidence": []
+    },
+    {
+      "path": "teaql-data-service/src/statement_telemetry.rs",
+      "sha256": "19ef25dbeea3bd63917fceae933e6ad98660a27867cc2df2766a02ce6f10c446",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "SqlExecutionCorrelation"
+        },
+        {
+          "kind": "trait",
+          "name": "SqlStatementTelemetryScope"
+        },
+        {
+          "kind": "trait",
+          "name": "SqlStatementTelemetry"
+        }
+      ],
+      "cpp_owner": "teaql_data_service",
+      "evidence": []
+    },
+    {
+      "path": "teaql-data-service/tests/credential_classifier.rs",
+      "sha256": "7978a491013b1eee9231898b808e72c238742129cf7e1f7ce1578555e35f4d25",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_data_service",
+      "evidence": []
+    },
+    {
+      "path": "teaql-data-service/tests/fixtures/request-intent-v1.json",
+      "sha256": "3b911b0edb1b6634204a41c199f67f709d6408405b87d4f2f72a02110cb0b38b",
+      "previous_sha256": "3b911b0edb1b6634204a41c199f67f709d6408405b87d4f2f72a02110cb0b38b",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_data_service",
+      "evidence": []
+    },
+    {
+      "path": "teaql-data-service/tests/inheritance_log_policy.rs",
+      "sha256": "93d987668f64d21559c3caf6aa335cba45e9e8ba356eeb2d96088af9ca733021",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_data_service",
+      "evidence": []
+    },
+    {
+      "path": "teaql-data-service/tests/query_request_tree.rs",
+      "sha256": "108e882af987bc7f8639dee79c763d47f99801d0e7c123ab7e7e0a16ec224cd1",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_data_service",
+      "evidence": []
+    },
+    {
+      "path": "teaql-data-service/tests/request_intent_vectors.rs",
+      "sha256": "d2c26f2f7d729e831d8939e3b6d70d4173fd14cf6c899ef5ef66c885ede2bd1f",
+      "previous_sha256": "d2c26f2f7d729e831d8939e3b6d70d4173fd14cf6c899ef5ef66c885ede2bd1f",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_data_service",
+      "evidence": []
+    },
+    {
+      "path": "teaql-data-service/tests/request_privacy.rs",
+      "sha256": "bdfb7bbeac1cf00a80f698124f437a43aa849c727a7dd2e7ebb955383ec6503e",
+      "previous_sha256": "bdfb7bbeac1cf00a80f698124f437a43aa849c727a7dd2e7ebb955383ec6503e",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_data_service",
+      "evidence": []
+    },
+    {
+      "path": "teaql-data-service/tests/scalar_redaction_allocations.rs",
+      "sha256": "2b237bdaf589a6d9829523c8442982ed5dc4e3b80feaac87d9122fd398acb08d",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_data_service",
+      "evidence": []
+    },
+    {
+      "path": "teaql-data-service/tests/support/allocation_counter.rs",
+      "sha256": "fe49553d56aeefa73a9e7376a87214bd302256fa5bab0b7114562e5353ce0fde",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_data_service",
+      "evidence": []
+    },
+    {
+      "path": "teaql-macros/src/attr.rs",
+      "sha256": "759892b9743ffa7e9f8a08c3b714864cce8b23b1bed227fbf24e713bab02ff94",
+      "previous_sha256": "c62fc267e60f416beca36b2f6ccbd0feb16c46e5b40814db35b5187854c54241",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "ContainerAttrs"
+        },
+        {
+          "kind": "struct",
+          "name": "ParsedContainerRelation"
+        },
+        {
+          "kind": "struct",
+          "name": "ParsedFieldAttrs"
+        },
+        {
+          "kind": "struct",
+          "name": "ParsedRelation"
+        }
+      ],
+      "cpp_owner": "runtime contracts and independent C++ generator",
+      "evidence": []
+    },
+    {
+      "path": "teaql-macros/src/derive_impl.rs",
+      "sha256": "c033e44d8e9db66f9f884b9f57a9d9b5cedfff3b319f6df20062c5c67be80dec",
+      "previous_sha256": "070322b967c628f7498557599b80fa7d3b18099bd97d89d7b3fbb261b76f34fd",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "runtime contracts and independent C++ generator",
+      "evidence": []
+    },
+    {
+      "path": "teaql-macros/src/lib.rs",
+      "sha256": "7e4f53190dec1eff5511298bfaf66a76c91b1d4def300dfbbcec6bce0f63b1be",
+      "previous_sha256": "7e4f53190dec1eff5511298bfaf66a76c91b1d4def300dfbbcec6bce0f63b1be",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "runtime contracts and independent C++ generator",
+      "evidence": []
+    },
+    {
+      "path": "teaql-macros/src/mapping.rs",
+      "sha256": "dea1f92bf5767af1bdbb0ef805ac43a3ba0efefe31e61f46ff4725ab6363fb44",
+      "previous_sha256": "265ec3b533b13916fef2d027ad8d93298ef83df14d56a461d4d3c534273305a9",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "runtime contracts and independent C++ generator",
+      "evidence": []
+    },
+    {
+      "path": "teaql-macros/src/types.rs",
+      "sha256": "61e371cbca0a22b676b65cb434dddd8fa9d91775dc043f8de7065075bf790092",
+      "previous_sha256": "1993eb483a2667f7cbf305ae641768b266c4c423dbb590e17ce9c26c3be119e9",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "runtime contracts and independent C++ generator",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/src/decimal_functions.rs",
+      "sha256": "87f286ed5f0d35b3be4595886dfdd5b87c70e03192e3aa91580f77a2654d6acf",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/src/dynamic_fields.rs",
+      "sha256": "8e053c23923bc6afef7eecdb2e7a8b941a58409ad8d50272b4a82c8ca3c26ce4",
+      "previous_sha256": "016be6656f22fb68eb9c8a37a6aa174bbc6758c6417183272b0cc256036b75df",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/src/gbk_encoding.rs",
+      "sha256": "bc26e87773a6f0a41e4a8c4c618ae964a736694cd148eba519b63cf202637491",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/src/gbk_functions.rs",
+      "sha256": "3acd9281149f7812d9ab9e823a3e0f554f0b0ebb4dfc7591dfa2023db303891c",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/src/inheritance_tests.rs",
+      "sha256": "2e9b947234c2dd78b757b3d60b52604d34a0db035c99a64815852a7a4bd21cd8",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/src/lib.rs",
+      "sha256": "57633a0dcae38604756ee9d387327a1706ed5b58e11a30c69b6e39c83428414d",
+      "previous_sha256": "39a7d3951d19e7521851d73c76fc03374c9e913998c3193298d4a485f41b35f0",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "SqliteDialect"
+        },
+        {
+          "kind": "enum",
+          "name": "MutationExecutorError"
+        },
+        {
+          "kind": "struct",
+          "name": "SqliteMutationExecutor"
+        },
+        {
+          "kind": "struct",
+          "name": "SqliteSchemaProvider"
+        },
+        {
+          "kind": "trait",
+          "name": "SqliteProviderExt"
+        },
+        {
+          "kind": "struct",
+          "name": "SqliteIdSpaceGenerator"
+        },
+        {
+          "kind": "struct",
+          "name": "SqliteBusinessIdAllocator"
+        }
+      ],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/src/statistical_functions.rs",
+      "sha256": "04deea914ded545ae2c65eb3fd840bd6c0b69f29e2199902748a319982338ebf",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/src/statistical_tests.rs",
+      "sha256": "8b936847aa20bc0da92f0819d6ff8c910c860e37bc24ff66e49d89d4f49968df",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/src/transaction.rs",
+      "sha256": "363370ceac2dbd4566567bc62cb7b3e382d9442e054961dd75bec9bf3ac5f432",
+      "previous_sha256": "363370ceac2dbd4566567bc62cb7b3e382d9442e054961dd75bec9bf3ac5f432",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "SqliteTransaction"
+        }
+      ],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/tests/boolean_boundaries.rs",
+      "sha256": "42a75468437de3104c0e57393c35872df7a897f0dddc94a3d0ff310a6208deec",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/tests/driver_query_benchmark.rs",
+      "sha256": "80dd2a71e00da7781ff90e3b52798b401eb9cda6bc9b269a2f3f31456066e9a1",
+      "previous_sha256": "80dd2a71e00da7781ff90e3b52798b401eb9cda6bc9b269a2f3f31456066e9a1",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/tests/dynamic_field_query.rs",
+      "sha256": "6d5f30dde981e5fa9cd87e8e46cc0d7b333d5f867dde084db4d3557a3b6d9eab",
+      "previous_sha256": "c9c4f49da606d40c42062617f7eea6f91e8a6dae8ead0786092e9ede4e613d69",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/tests/dynamic_field_query/restoration.rs",
+      "sha256": "a78adddcfeab1b349c7116f6aaacda28bafe9c1ad67dfbaefa18fe7257cb0e01",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/tests/dynamic_field_storage.rs",
+      "sha256": "988e10b88fd6d8b99949b614e3e4cb9308959c3a7d22ba76ec88772b5b80beec",
+      "previous_sha256": "988e10b88fd6d8b99949b614e3e4cb9308959c3a7d22ba76ec88772b5b80beec",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/tests/dynamic_search.rs",
+      "sha256": "e501706f75819d6d556619d0ae6a9d679255f8037fdafdbb184e4d31830a7c56",
+      "previous_sha256": "e501706f75819d6d556619d0ae6a9d679255f8037fdafdbb184e4d31830a7c56",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/tests/facet_trace.rs",
+      "sha256": "3f04112b831a674e7077aa9b86feb186eb988fd7d2b0d125c09cab562dec4ac5",
+      "previous_sha256": "78efae6409e460bf8e85afe1c9d24b1ba82f72d8f08f247904135fe39d536e82",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/tests/guarded_mutation.rs",
+      "sha256": "e782dd19798abe5e90fe139458d1d4a42395e13530ef89bbf2a13bb1692d2336",
+      "previous_sha256": "e782dd19798abe5e90fe139458d1d4a42395e13530ef89bbf2a13bb1692d2336",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/tests/ledger_allocated_trace.rs",
+      "sha256": "96ef50884b8ec0334c6c7ee5e01cc300d87926fac2bb8633817a366447d21ace",
+      "previous_sha256": "ca8f6dcade2d52c343f609cbc6d70b929a149ddbe379f121b25357e1a294d773",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/tests/like_intent_privacy.rs",
+      "sha256": "5d9dc4a01f188946c6c8958d0acf51ccbf74300611f3630a3fd34a91e87bf15f",
+      "previous_sha256": "5d9dc4a01f188946c6c8958d0acf51ccbf74300611f3630a3fd34a91e87bf15f",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/tests/live_query_trace.rs",
+      "sha256": "a8a284d86b12a5ebd041590dca591416909d5daffead46a20ab91e7827df05cb",
+      "previous_sha256": "465d67b396555f9122d673295f14bed68e5284d3ed855f74adf9d5d5cbb254cc",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/tests/numeric_partition_trace.rs",
+      "sha256": "6d40235ce0c15b72168bfe310e80c66b0287846b19b440824ac8cc9bbdca5965",
+      "previous_sha256": "6d40235ce0c15b72168bfe310e80c66b0287846b19b440824ac8cc9bbdca5965",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/tests/relation_membership.rs",
+      "sha256": "1c7152246d6ef1a70b9706ef50d5562a31142906c4e6f456f47db03011e3229b",
+      "previous_sha256": "e03cfb802d981f5c2a86e9eec888d1a06ac860d986b3b315255de78fa2f6f43b",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/tests/request_trace_log.rs",
+      "sha256": "15ccd1bba5461b029b67f81e682aeda2579bde0dbca10e1da7b418bd7ebb18f4",
+      "previous_sha256": "7c7bd3cd32fe5b2d9de9cc20b4192fbe728ca761ab5910da25dd8c03148e6b71",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/tests/stream_chunk_allocations.rs",
+      "sha256": "2422ef8f66501f33ec9d20dde6d814ef87484261d9d976c2a78e94674b8bc710",
+      "previous_sha256": "2422ef8f66501f33ec9d20dde6d814ef87484261d9d976c2a78e94674b8bc710",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-provider-sqlite/tests/transaction_lease.rs",
+      "sha256": "1302efa422ae9634502f35f2e6a8d9082a6d96e0754520578c694dc144b3d11e",
+      "previous_sha256": "1302efa422ae9634502f35f2e6a8d9082a6d96e0754520578c694dc144b3d11e",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_provider_sqlite",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/builtin-i18n-v1.json",
+      "sha256": "25f867e0a2ee8021a7d952fa783bd61d9241e0b76293fb831830dccae7117efe",
+      "previous_sha256": "5e21391fcb793fedfea446fe47346e0ec7faa9175e6cdf18d956771e6db54f1c",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/business_id.rs",
+      "sha256": "4343988b5b5a1b808a47da1c05e5f1c5520390ba41951058ca173dc2c0904f7b",
+      "previous_sha256": "4343988b5b5a1b808a47da1c05e5f1c5520390ba41951058ca173dc2c0904f7b",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "trait",
+          "name": "BusinessClock"
+        },
+        {
+          "kind": "struct",
+          "name": "SystemBusinessClock"
+        },
+        {
+          "kind": "struct",
+          "name": "FixedBusinessClock"
+        },
+        {
+          "kind": "trait",
+          "name": "BusinessIdSchemaContributor"
+        },
+        {
+          "kind": "struct",
+          "name": "BusinessIdSchemaService"
+        },
+        {
+          "kind": "struct",
+          "name": "BusinessDate"
+        },
+        {
+          "kind": "struct",
+          "name": "DailySequenceBusinessIdProfile"
+        },
+        {
+          "kind": "struct",
+          "name": "BusinessIdEncodingKey"
+        },
+        {
+          "kind": "trait",
+          "name": "BusinessIdKeyProvider"
+        },
+        {
+          "kind": "struct",
+          "name": "StaticBusinessIdKeyProvider"
+        },
+        {
+          "kind": "struct",
+          "name": "BusinessIdPermutationV1"
+        },
+        {
+          "kind": "struct",
+          "name": "PermutedDailyBusinessIdProfile"
+        },
+        {
+          "kind": "struct",
+          "name": "InMemoryBusinessIdAllocator"
+        },
+        {
+          "kind": "struct",
+          "name": "BusinessIdService"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/checker.rs",
+      "sha256": "ed74450b787c8e17d31e3df64bfcb4f2775be9972512334aaac579ccdb75401d",
+      "previous_sha256": "648e4f475d2f3350d89241a9b61399e483f621d8f0a2ceeed219f0a6f7e3e96c",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "CheckObjectStatus"
+        },
+        {
+          "kind": "enum",
+          "name": "CheckRule"
+        },
+        {
+          "kind": "struct",
+          "name": "CheckResult"
+        },
+        {
+          "kind": "struct",
+          "name": "WireCheckResult"
+        },
+        {
+          "kind": "type",
+          "name": "CheckResults"
+        },
+        {
+          "kind": "struct",
+          "name": "CheckMutationState"
+        },
+        {
+          "kind": "trait",
+          "name": "Checker"
+        },
+        {
+          "kind": "trait",
+          "name": "CheckerRegistry"
+        },
+        {
+          "kind": "struct",
+          "name": "InMemoryCheckerRegistry"
+        },
+        {
+          "kind": "trait",
+          "name": "TypedChecker"
+        },
+        {
+          "kind": "struct",
+          "name": "TypedEntityChecker"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/checker_messages/builtin-v1.json",
+      "sha256": "ebf1b0acf70f75adeda358400f2eff24f0a06e5868ef1f98d7bcdb8522baa350",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/checker_messages/catalog.rs",
+      "sha256": "b3aa9f8aef7cbb3d518393bf367add0523f36728019cd5c952ef40d8d3b7788f",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "MessageShape"
+        },
+        {
+          "kind": "struct",
+          "name": "CheckerMessageCatalog"
+        },
+        {
+          "kind": "struct",
+          "name": "MessageSelection"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/checker_messages/mod.rs",
+      "sha256": "6428f75bb45c66446a77694077c8a79a832d4283909e7f8b2aad6376b6da4088",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "CheckerMessageRequest"
+        },
+        {
+          "kind": "struct",
+          "name": "CheckerMessageOutput"
+        },
+        {
+          "kind": "struct",
+          "name": "CheckerMessageRenderError"
+        },
+        {
+          "kind": "trait",
+          "name": "CheckerMessageRenderer"
+        },
+        {
+          "kind": "struct",
+          "name": "StandardCheckerMessageRenderer"
+        },
+        {
+          "kind": "struct",
+          "name": "RenderedState"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/checker_messages/presentation-defaults-v1.json",
+      "sha256": "310bacc637b01eb28795fba39095fc57aaaf23b109c3214deff16414cdd7f9f2",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/checker_messages/presentation.rs",
+      "sha256": "5faa24da70637315138c43cc6d4d14b8f42cf7ed67dbf33f1f12cd8d9ca314bc",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "PresentationField"
+        },
+        {
+          "kind": "struct",
+          "name": "CheckerPresentationModel"
+        },
+        {
+          "kind": "struct",
+          "name": "CheckerPresentation"
+        },
+        {
+          "kind": "enum",
+          "name": "CheckerMessageWarning"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/checker_privacy.rs",
+      "sha256": "2274e99770c580e880b1869202c9baadc391963b300e1390c21c007cd834ac15",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/commit_audit.rs",
+      "sha256": "df631a2b99502dae916383ff5aa80d7023e113628a23631044f22136f6cb1771",
+      "previous_sha256": "df631a2b99502dae916383ff5aa80d7023e113628a23631044f22136f6cb1771",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/context.rs",
+      "sha256": "566063698611271db1c7123bc42061bf7a35edd0b32ba4139a208996378dc2ec",
+      "previous_sha256": "2285152dc8050ba9b23057491e5b0c94ffa3590bae1516f78758717458d990ae",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "ContextEntityRef"
+        },
+        {
+          "kind": "struct",
+          "name": "ContextRootError"
+        },
+        {
+          "kind": "struct",
+          "name": "SchemaInvocation"
+        },
+        {
+          "kind": "trait",
+          "name": "SchemaProvider"
+        },
+        {
+          "kind": "type",
+          "name": "GeneratedSchemaBootstrapFuture"
+        },
+        {
+          "kind": "type",
+          "name": "GeneratedSchemaBootstrap"
+        },
+        {
+          "kind": "enum",
+          "name": "FixEvidenceSource"
+        },
+        {
+          "kind": "struct",
+          "name": "FixEvidence"
+        },
+        {
+          "kind": "struct",
+          "name": "UserContext"
+        },
+        {
+          "kind": "trait",
+          "name": "DataStore"
+        },
+        {
+          "kind": "struct",
+          "name": "InMemoryDataStore"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/context/boolean_validation.rs",
+      "sha256": "e66f23987cde439899f6d734dec34c3169a97b08024f5d42d3f86a8ef10baf5f",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/context/integer32_tests.rs",
+      "sha256": "d83519528a9440b5333a51fd76cfc94bea7ac3fe5aa06450387c81fb07d31dd9",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/context/integral_validation_tests.rs",
+      "sha256": "d45b624a7c9514a357af17c250df695526574afe88b3e573cdc633360640e11d",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/context/json.rs",
+      "sha256": "9a8f0cb8e0317f77eb891eb3a2b9cc5d6c569d765d007135a13fa89fdd181efd",
+      "previous_sha256": "46854ba65946d60c0937a3d29ac4593a4318902c5bd11aee206d18eeac4190b5",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/context/json/graph.rs",
+      "sha256": "7bdb1c0d3b9b513c5b796ba97df5bb18e79b63a01743acdb87509312a2c5629f",
+      "previous_sha256": "7bdb1c0d3b9b513c5b796ba97df5bb18e79b63a01743acdb87509312a2c5629f",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/context/json/tests.rs",
+      "sha256": "fa8ba896e92370081837e330c63ee2f4b1d5d56b6d6155d250f94929ddab4413",
+      "previous_sha256": "d7321358e2cda1fa817d4a77548dae9407079d872b2eac298e5ecffacd32d3b4",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/context/locking.rs",
+      "sha256": "1cac734795290edee928c96dae3ede966ec84ecee8dd26daa29818002c03eca8",
+      "previous_sha256": "1cac734795290edee928c96dae3ede966ec84ecee8dd26daa29818002c03eca8",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "trait",
+          "name": "RemoteLockProvider"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/context/logging.rs",
+      "sha256": "b2cd46154922a0487772f667504ce90b87b3f694f40c999885273f91a48bab20",
+      "previous_sha256": "7be8e0a212c8c384c79d6551ebc33cc9785ae4b33d7f365bcd5deb812d614b8f",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "SqlLogOperation"
+        },
+        {
+          "kind": "struct",
+          "name": "SqlLogOptions"
+        },
+        {
+          "kind": "struct",
+          "name": "SqlLogEntry"
+        },
+        {
+          "kind": "struct",
+          "name": "UnifiedLogEntry"
+        },
+        {
+          "kind": "enum",
+          "name": "LogPayload"
+        },
+        {
+          "kind": "struct",
+          "name": "InfoLogEntry"
+        },
+        {
+          "kind": "struct",
+          "name": "UnifiedLogBuffer"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/context/logging_vectors_tests.rs",
+      "sha256": "fa8e8bdc993240f169e8a55b48dd5873070105b77eef2929685d56a361328a76",
+      "previous_sha256": "fa8e8bdc993240f169e8a55b48dd5873070105b77eef2929685d56a361328a76",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/context/numeric_validation.rs",
+      "sha256": "979fe456a8c3d0d74d34b0069059bc5c2ebda60adc03496137d3f2a6b51f484d",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/context/pagination.rs",
+      "sha256": "b4aa60224bb200336c69304d1bd7ec3091e64d96338341523089ddfcc3643512",
+      "previous_sha256": "b4aa60224bb200336c69304d1bd7ec3091e64d96338341523089ddfcc3643512",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "ContinuousPageCursor"
+        },
+        {
+          "kind": "trait",
+          "name": "ContinuousPageCursorStore"
+        },
+        {
+          "kind": "struct",
+          "name": "InMemoryContinuousPageCursorStore"
+        },
+        {
+          "kind": "struct",
+          "name": "RetainedIdSet"
+        },
+        {
+          "kind": "trait",
+          "name": "IdSetStore"
+        },
+        {
+          "kind": "struct",
+          "name": "InMemoryIdSetStore"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/context/transaction.rs",
+      "sha256": "f18db80c01f51df3f566b07e77a7c5cdc869c0be81404741dc9ff91a4890bb43",
+      "previous_sha256": "b37904cf984691e5be9de814e07fe25ca7d8aa81b0a1afef967bc38414829fba",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "TransactionScope"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/context_fix.rs",
+      "sha256": "315adb4f720c95b78aee6b152b25f27494071b049402aaa4d4de4bc2b8ed948f",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "ContextFixInput"
+        },
+        {
+          "kind": "struct",
+          "name": "ContextFixError"
+        },
+        {
+          "kind": "trait",
+          "name": "ContextFixResolver"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/data_service/audit_move_tests.rs",
+      "sha256": "a407aa2d21ad6c16707f80425341192726ca784873b31e56a1c5131a3a699393",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/data_service/base.rs",
+      "sha256": "6d638f91d4f7a1560708cc1fedfc7496c46f087b85c64d439e2cdcec7ac58e63",
+      "previous_sha256": "67ab3d9e2bc6ba8b816a197d72d8194e005ba9454d58fe2bbd565c17387faff7",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/data_service/batch_field_key_tests.rs",
+      "sha256": "88809ed4592d043ac10c702128f07024655f7cb9f565effe36804132a752fc3f",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/data_service/cache.rs",
+      "sha256": "0eb366d219098ecf26b3bdb3cd95d50e40c365533bffa6342278ce87cd93e026",
+      "previous_sha256": "0eb366d219098ecf26b3bdb3cd95d50e40c365533bffa6342278ce87cd93e026",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "InMemoryAggregationCache"
+        },
+        {
+          "kind": "trait",
+          "name": "AggregationCacheBackend"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/data_service/context.rs",
+      "sha256": "6df98fdda644ac0151d67f6825167c810542d3d151df970762bbf6edbabf3ea7",
+      "previous_sha256": "c0207f22d4935d6ab67ca5558cccaf5fc6697b1b6f8806939164f701f6fcef48",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/data_service/context_observation_tests.rs",
+      "sha256": "b1a34d0ef05b4bbb559c1774535ad32c41a8466ec3d4809b0cb81d5694c288f3",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/data_service/executor.rs",
+      "sha256": "4a5bbdd8826913bad3c79733e11c7550c74953d764b731e2a47d46479af888ab",
+      "previous_sha256": "4a5bbdd8826913bad3c79733e11c7550c74953d764b731e2a47d46479af888ab",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "GraphTransactionBoundary"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/data_service/graph.rs",
+      "sha256": "7b1f13fb3d994dad2839ce94c6f778a963602b9fa689a235110f571ef9eec2c1",
+      "previous_sha256": "552c99766ae688454029c212dfa01f4e6ee27e836e955fa00fe34a8b3b8ca952",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "LedgerExecutionOutcome"
+        },
+        {
+          "kind": "struct",
+          "name": "DynamicReadbacks"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/data_service/graph_readback_tests.rs",
+      "sha256": "ac0ec1fdb9f7a37c0d3ddb36a02a5e88c35845c7ae2818153d563e9b77183176",
+      "previous_sha256": "ac0ec1fdb9f7a37c0d3ddb36a02a5e88c35845c7ae2818153d563e9b77183176",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/data_service/helpers.rs",
+      "sha256": "f2183bc5669155ecc8c1e5c9b6b64134b0b35953d1bdb1a0492d62ed1bfcb4dd",
+      "previous_sha256": "0244a34e8467f716d09ebcbbb5f3c2b2ade41ef3b41070e3c919fa5dc5613421",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/data_service/mod.rs",
+      "sha256": "ef54b28a966900faa166b57da0466da68918b9c2f90ed5d8c7d874ff64853130",
+      "previous_sha256": "bd2a22c42db1640d9ae0d6a81e8ba0ebba666293894ec63123980fc75140485c",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/data_service/query_future_tests.rs",
+      "sha256": "95d77e4afb67776339cffe0ddd06f15050f42a9c1d733527384335d180d4157f",
+      "previous_sha256": "95d77e4afb67776339cffe0ddd06f15050f42a9c1d733527384335d180d4157f",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/data_service/relation.rs",
+      "sha256": "1081443db524bd2965286d7188c39228bc7b6844a0ebcafabea9e2e59489426a",
+      "previous_sha256": "fb28e3d7a93a7eba937154db25c899cd768d3a0b2d1a1353e821573543e874ad",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/data_service/resolved.rs",
+      "sha256": "cac2027315da919758b27be93775fd60fab8364ea1a2963775925935735dbb72",
+      "previous_sha256": "f15e11d112c32c3a076d35d7b548a2afe33f4a49236e61b454ea0fe57433f6d8",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/data_service/statistics.rs",
+      "sha256": "a393baf6579af4163f0684d267731b099fc9a176be123dbb3ef980bc3d1ffc6f",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/data_service/types.rs",
+      "sha256": "c7829af9f1a8fc2b6a1663361637c87ca592a714460081f88bda25074efffea6",
+      "previous_sha256": "2a5a666d476fd77772d6b7ea71cb53754db18063ef1f823f216806b033127bf9",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "RuntimeDataService"
+        },
+        {
+          "kind": "struct",
+          "name": "ContextDataService"
+        },
+        {
+          "kind": "struct",
+          "name": "EntityDataService"
+        },
+        {
+          "kind": "struct",
+          "name": "RelationLoadPlan"
+        },
+        {
+          "kind": "struct",
+          "name": "UserContextMetadata"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/document_round_trip.rs",
+      "sha256": "3fc36a65afe1689f735d7e4140d869081c1cd178542a294b1de0e36217f6ca0a",
+      "previous_sha256": "3fc36a65afe1689f735d7e4140d869081c1cd178542a294b1de0e36217f6ca0a",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "DocumentMutationKind"
+        },
+        {
+          "kind": "enum",
+          "name": "DocumentRelationCompleteness"
+        },
+        {
+          "kind": "struct",
+          "name": "DocumentEntitySnapshot"
+        },
+        {
+          "kind": "struct",
+          "name": "DocumentRelationSnapshot"
+        },
+        {
+          "kind": "struct",
+          "name": "DocumentSnapshot"
+        },
+        {
+          "kind": "struct",
+          "name": "ContextualDocument"
+        },
+        {
+          "kind": "struct",
+          "name": "SubmittedContextualDocument"
+        },
+        {
+          "kind": "struct",
+          "name": "DocumentOpenRequest"
+        },
+        {
+          "kind": "struct",
+          "name": "DocumentAcceptRequest"
+        },
+        {
+          "kind": "struct",
+          "name": "AcceptedContextualDocument"
+        },
+        {
+          "kind": "struct",
+          "name": "VerifiedDocumentSnapshot"
+        },
+        {
+          "kind": "struct",
+          "name": "DocumentRoundTripError"
+        },
+        {
+          "kind": "trait",
+          "name": "ContextBoundDocumentService"
+        },
+        {
+          "kind": "struct",
+          "name": "ContextBoundDocumentServiceResource"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/dynamic_fields.rs",
+      "sha256": "fa62cfa06a0d1c2dfa0fbc88c9d73931692fcc72abf0b99731b0518e974432cd",
+      "previous_sha256": "fa62cfa06a0d1c2dfa0fbc88c9d73931692fcc72abf0b99731b0518e974432cd",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "DynamicFieldBatch"
+        },
+        {
+          "kind": "trait",
+          "name": "DynamicFieldsProvider"
+        },
+        {
+          "kind": "struct",
+          "name": "DatabaseDynamicFieldsProvider"
+        },
+        {
+          "kind": "struct",
+          "name": "InMemoryDynamicFieldsProvider"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/entity_json/input.rs",
+      "sha256": "d10f073f33e646d8a24fec92a1492f4c65564c2df45bb2567df0fe2ba94a0d43",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/entity_json/mod.rs",
+      "sha256": "cc43320ab4ff35f1896ae579fcadd1fd35995cbc84d40b8dd4fc92ab96a54c89",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "Kind"
+        },
+        {
+          "kind": "struct",
+          "name": "Field"
+        },
+        {
+          "kind": "struct",
+          "name": "Definition"
+        },
+        {
+          "kind": "struct",
+          "name": "Limits"
+        },
+        {
+          "kind": "struct",
+          "name": "Error"
+        },
+        {
+          "kind": "struct",
+          "name": "Model"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/entity_json/output.rs",
+      "sha256": "b70893913426759622167a144632f2d4f06f2d227770287dd62666476d15aa7b",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/entity_json/scalar.rs",
+      "sha256": "d61bf8544aff8142cd0c8534a9e956dfb1129a81d428afe40afc75226d330e6c",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/entity_json/tests.rs",
+      "sha256": "3d54154be5b1a195859d30a5a922230ab333a9aa546e86ccac549b4ee822077c",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/entity_reference.rs",
+      "sha256": "e7f2c6ea6b684a88156896c0d7ed00f60f91f9f7abdafab47b0be2cc88cf808e",
+      "previous_sha256": "e7f2c6ea6b684a88156896c0d7ed00f60f91f9f7abdafab47b0be2cc88cf808e",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "EntityReferenceClaims"
+        },
+        {
+          "kind": "struct",
+          "name": "EntityReferenceTokenError"
+        },
+        {
+          "kind": "trait",
+          "name": "EntityReferenceCodec"
+        },
+        {
+          "kind": "struct",
+          "name": "EntityReferenceCodecResource"
+        },
+        {
+          "kind": "struct",
+          "name": "AeadEntityReferenceCodec"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/entity_runtime.rs",
+      "sha256": "31bca189d03066922f5c143316c585f2735ea532a97af8f0969f7fa8270e9e4f",
+      "previous_sha256": "1f2fb5566d622389afa8bfe5e760c294838175c4267711029514ce9e73401a1f",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "LoadedRelation"
+        },
+        {
+          "kind": "struct",
+          "name": "RelationHandle"
+        },
+        {
+          "kind": "struct",
+          "name": "EntityKey"
+        },
+        {
+          "kind": "struct",
+          "name": "EntityGraphBuilder"
+        },
+        {
+          "kind": "struct",
+          "name": "EntityChangeSet"
+        },
+        {
+          "kind": "type",
+          "name": "DynamicFieldChanges"
+        },
+        {
+          "kind": "struct",
+          "name": "ChangeSetStack"
+        },
+        {
+          "kind": "struct",
+          "name": "LedgerPreflightView"
+        },
+        {
+          "kind": "struct",
+          "name": "EntityRuntimeState"
+        },
+        {
+          "kind": "enum",
+          "name": "LedgerCompositionError"
+        },
+        {
+          "kind": "trait",
+          "name": "LedgerEntity"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/entity_runtime/dynamic_normalization_tests.rs",
+      "sha256": "a465fa4b454abc3a75333e7e57b2a41c5f39f29b1b2dea8405ed67b9406f5a97",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/entity_runtime/loaded_path_tests.rs",
+      "sha256": "7aa412c8c541d3147247568bb5a7bcdfa988c23aa69b9fa34216a8367b0c0717",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/entity_runtime/mutation_input_tests.rs",
+      "sha256": "1d89aed22a93833ecd29a4574464b293c181b7df629f4c43e77ea36821c9053e",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/entity_save.rs",
+      "sha256": "189595a8daae1fbf3be202d216f523e3fbdaed1d08cd6e2d5d873855bc79b606",
+      "previous_sha256": "ff04761be7223d57174a3ce3ed315f87a86ec728e48117e2a3ffb229a6427e5b",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "trait",
+          "name": "DynGraphSaver"
+        },
+        {
+          "kind": "struct",
+          "name": "GraphSaverFor"
+        },
+        {
+          "kind": "trait",
+          "name": "AuditedSaveExt"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/entity_save/context_roots.rs",
+      "sha256": "cb0313496c3f5c29c2a8b5b6de58c61812e1dec86693717b15457f59bebb8a61",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/entity_save/context_undo.rs",
+      "sha256": "5d5e1407e9f7d4fea60ae94d91b436680176a5b00e66e16b30528add2b5f41be",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/entity_save/natural_message_tests.rs",
+      "sha256": "46043a89f6bc34ae0ce3a50bf2ca8ad8e0d95773a46bb117e348732750a07d4b",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/entity_save/restoration.rs",
+      "sha256": "a9dad721c613e4b116e68861b54e103e6ace25fb5fac7496281d7dbb5a153f5f",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/entity_save/restoration/tests.rs",
+      "sha256": "e1045fbce3af5fad933e8121e40b21bf0f2b24fa7c6ad67b4cf646a77a2582fe",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/entity_save/restoration_view_tests.rs",
+      "sha256": "049c321869b23536d20bd1d746cf2636aaf4043c61becc86c4801efd87ff78f7",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/entity_status.rs",
+      "sha256": "f94f83cd8ba0713a6728a5e3c46e8dbbb460e389a09a6deecd148dcb53cc9c72",
+      "previous_sha256": "f94f83cd8ba0713a6728a5e3c46e8dbbb460e389a09a6deecd148dcb53cc9c72",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "EntityAction"
+        },
+        {
+          "kind": "enum",
+          "name": "EntityStatus"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/error.rs",
+      "sha256": "9f5210820329c00094aa69d144040d0f59aa3ba87ea785f8adf813f7160bc23c",
+      "previous_sha256": "9f5210820329c00094aa69d144040d0f59aa3ba87ea785f8adf813f7160bc23c",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "RuntimeError"
+        },
+        {
+          "kind": "enum",
+          "name": "ContextError"
+        },
+        {
+          "kind": "enum",
+          "name": "DataServiceError"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/event.rs",
+      "sha256": "cc1fc5b8c1f50ae26a4eb38155aea81967441a9b5536a8ab0655b783686a2fdd",
+      "previous_sha256": "8ce0ccadf2a2e5da385b65db4a38e05ce193242222554afc6a92a9d674225801",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "RawAuditEventKind"
+        },
+        {
+          "kind": "struct",
+          "name": "EntityPropertyChange"
+        },
+        {
+          "kind": "struct",
+          "name": "RawAuditEvent"
+        },
+        {
+          "kind": "struct",
+          "name": "BootstrapAuditIdentity"
+        },
+        {
+          "kind": "trait",
+          "name": "RawAuditEventSink"
+        },
+        {
+          "kind": "struct",
+          "name": "InMemoryRawAuditEventSink"
+        },
+        {
+          "kind": "struct",
+          "name": "SafeAuditField"
+        },
+        {
+          "kind": "struct",
+          "name": "SafeAuditEvent"
+        },
+        {
+          "kind": "trait",
+          "name": "SafeAuditEventSink"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/generated_support.rs",
+      "sha256": "52dbd47d1abf9823f64b73d31c5f5b3ab7fc0890780e535590136a75a007c705",
+      "previous_sha256": "f21089ff92ae378fa74174f1eb42c028728034e3cb92841fd0795afd14119a2c",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "trait",
+          "name": "TeaqlQueryDataService"
+        },
+        {
+          "kind": "trait",
+          "name": "TeaqlEntityDataService"
+        },
+        {
+          "kind": "type",
+          "name": "TeaqlDataServiceError"
+        },
+        {
+          "kind": "trait",
+          "name": "TeaqlRuntime"
+        },
+        {
+          "kind": "trait",
+          "name": "AuditedSave"
+        },
+        {
+          "kind": "struct",
+          "name": "PurposedQuery"
+        },
+        {
+          "kind": "struct",
+          "name": "PurposedSelectQuery"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/graph.rs",
+      "sha256": "bb7dc76d37b14a77341deb2646e4348f3174615c5cd6dc33a1769592ae11b1ee",
+      "previous_sha256": "2c0a3e061871b5dee9fef0d3f15987477c3e8051d66e5dbfbd2df1030fbaa93f",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "EntityValues"
+        },
+        {
+          "kind": "enum",
+          "name": "GraphOperation"
+        },
+        {
+          "kind": "enum",
+          "name": "GraphMutationKind"
+        },
+        {
+          "kind": "struct",
+          "name": "TraceScopeToken"
+        },
+        {
+          "kind": "struct",
+          "name": "GraphMutationPlanItem"
+        },
+        {
+          "kind": "struct",
+          "name": "GraphMutationBatch"
+        },
+        {
+          "kind": "struct",
+          "name": "GraphMutationPlan"
+        },
+        {
+          "kind": "struct",
+          "name": "GraphNode"
+        },
+        {
+          "kind": "struct",
+          "name": "ScopedCommentNode"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/http.rs",
+      "sha256": "8db484d7392b9bde426e20fc841fd383db2962302e937427adcc8b2f96bfb839",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "HttpCancellation"
+        },
+        {
+          "kind": "enum",
+          "name": "HttpMethod"
+        },
+        {
+          "kind": "enum",
+          "name": "HttpIntentKind"
+        },
+        {
+          "kind": "enum",
+          "name": "HttpRetryMode"
+        },
+        {
+          "kind": "enum",
+          "name": "HttpFailure"
+        },
+        {
+          "kind": "struct",
+          "name": "HttpCall"
+        },
+        {
+          "kind": "struct",
+          "name": "HttpResponse"
+        },
+        {
+          "kind": "trait",
+          "name": "HttpRequestService"
+        },
+        {
+          "kind": "struct",
+          "name": "HttpRequestServiceResource"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/i18n.rs",
+      "sha256": "5b200f7fb8c8c3b373c7bcc5d3e05c94a43f381568be3600e3f855b97613f325",
+      "previous_sha256": "840be4c8a87e357e82a15f469f5c6b99dcdc4b5dbc49658574f4fb85895b1338",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "I18nCatalog"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/id.rs",
+      "sha256": "10dea22616d1b118168e73d5e9d4529417e8783d2218f3c21925e2fd8adfbaab",
+      "previous_sha256": "cbb1bf62ab854403976db958550dfc5003e3f97628eeba8875bb39576d078009",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "trait",
+          "name": "InternalIdGenerator"
+        },
+        {
+          "kind": "struct",
+          "name": "AtomicCounterIdGenerator"
+        },
+        {
+          "kind": "struct",
+          "name": "SnowflakeIdGenerator"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/inmemory_engine.rs",
+      "sha256": "8560c8eb485a839f4aba532beca002a8a5a47b44ef3eea277f40e02e6c3b6e06",
+      "previous_sha256": "23f6083be6bfc04c6e9ac45b271040b1ade0b07013b5f364472503f8abd3db81",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "InMemoryQueryEngine"
+        },
+        {
+          "kind": "struct",
+          "name": "ExprEvaluator"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/inmemory_engine/error.rs",
+      "sha256": "7e317b9f6f16051a9da6cc656ee11d5b01d942df840bd97fd1c8499d8193aad7",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "InMemoryQueryErrorKind"
+        },
+        {
+          "kind": "struct",
+          "name": "InMemoryQueryError"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/inmemory_engine/sum.rs",
+      "sha256": "4b2045a30c9808946d96286378bfb31b511745b4119e2c83e6767bf7984e5a92",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/language.rs",
+      "sha256": "5bc8bf7368c1dd19082ec261a3bbdf3d91c58b668ee18ba8dabf78e51c8340ec",
+      "previous_sha256": "5bc8bf7368c1dd19082ec261a3bbdf3d91c58b668ee18ba8dabf78e51c8340ec",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "Language"
+        },
+        {
+          "kind": "type",
+          "name": "Locale"
+        },
+        {
+          "kind": "trait",
+          "name": "MessageTranslator"
+        },
+        {
+          "kind": "struct",
+          "name": "BuiltinTranslator"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/ledger_keys.rs",
+      "sha256": "c3bbd72ed171d7f0e47a635c69333d2c36036715fdf88844a843ebb8043472f9",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/lib.rs",
+      "sha256": "8fa19828f0190fafd249fd3d3f519c9acd2909653a24c645fc945b27a57683e6",
+      "previous_sha256": "8afefa70e4dfc9b2564038f00b4f2f66aad91f59c32ef27a6fcb9f25fc6242e8",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/locale-cases-v1.json",
+      "sha256": "20d26678c151fbc7fe2d38c64e9d058e524259fe27a3e998df174a1dcbaf361a",
+      "previous_sha256": "20d26678c151fbc7fe2d38c64e9d058e524259fe27a3e998df174a1dcbaf361a",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/log_formatter.rs",
+      "sha256": "b681619bad9baf29f4ae1d57acdfcef1455a8dd8db355cff4530f499e7c79f60",
+      "previous_sha256": "7b0dbd9ab71f4d676d847d9151d192b0f2a39b12dd88e39ba74687863a847ce5",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "trait",
+          "name": "LogFormatter"
+        },
+        {
+          "kind": "struct",
+          "name": "HumanReaderFormatter"
+        },
+        {
+          "kind": "struct",
+          "name": "DebugReaderFormatter"
+        },
+        {
+          "kind": "struct",
+          "name": "LogFormatterFactory"
+        },
+        {
+          "kind": "enum",
+          "name": "LogLevel"
+        },
+        {
+          "kind": "struct",
+          "name": "LogConfig"
+        },
+        {
+          "kind": "struct",
+          "name": "LogManager"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/log_privacy.rs",
+      "sha256": "e184e2f7ab24d77a2d4ff1a9c9184f2aa2cde71f66d23a6524382bbd1b09ac7c",
+      "previous_sha256": "a56d52323fbcdc6be8bc4a94efb2b73aa72942ddadb98cc486a274236122a288",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/masking_contract_tests.rs",
+      "sha256": "a58f2b0274a08aeaee4b8780fa100250d2b77b5d63f45b17af789617756d6721",
+      "previous_sha256": "392f2a23b81ff4b8fc731c5ba28a54324dfcd50f3729b5a6f55825d0844aacd7",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/memory.rs",
+      "sha256": "45a0e19a233606675bc92f0e24ea49f9bb0053d34a76ea166572d0719db825c9",
+      "previous_sha256": "a060730ead5abb201579e226f4c4a8ac9a3dc9b3ed6d9849c21a9cadfeb88886",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "MemoryDataServiceError"
+        },
+        {
+          "kind": "struct",
+          "name": "MemoryDataService"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/mutation_policy.rs",
+      "sha256": "69e720842b6e7921ec8eb837e48e81c95ea86f2bbc6298d5856e2ac0f9db1e0c",
+      "previous_sha256": "f571ff2deb5ecadf3217383f944b08b250874fca98fd9b0b6de86096f8cd0931",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "MutationPolicyIdentity"
+        },
+        {
+          "kind": "enum",
+          "name": "MutationOperationKind"
+        },
+        {
+          "kind": "struct",
+          "name": "MutationOperation"
+        },
+        {
+          "kind": "struct",
+          "name": "MutationPlan"
+        },
+        {
+          "kind": "enum",
+          "name": "MutationVerdict"
+        },
+        {
+          "kind": "struct",
+          "name": "MutationDecision"
+        },
+        {
+          "kind": "trait",
+          "name": "MutationPolicy"
+        },
+        {
+          "kind": "trait",
+          "name": "MutationPolicyRegistry"
+        },
+        {
+          "kind": "struct",
+          "name": "EmptyMutationPolicyRegistry"
+        },
+        {
+          "kind": "struct",
+          "name": "MutationPolicyApproval"
+        },
+        {
+          "kind": "trait",
+          "name": "MutationPolicyApprovalProvider"
+        },
+        {
+          "kind": "struct",
+          "name": "NoMutationPolicyApprovalProvider"
+        },
+        {
+          "kind": "enum",
+          "name": "MutationPolicySource"
+        },
+        {
+          "kind": "enum",
+          "name": "MutationPolicyApprovalStatus"
+        },
+        {
+          "kind": "struct",
+          "name": "MutationOperationSummary"
+        },
+        {
+          "kind": "struct",
+          "name": "MutationGovernanceSnapshot"
+        },
+        {
+          "kind": "struct",
+          "name": "MutationGovernanceEvent"
+        },
+        {
+          "kind": "trait",
+          "name": "MutationGovernanceSink"
+        },
+        {
+          "kind": "struct",
+          "name": "DefaultMutationGovernanceSink"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/mutation_version.rs",
+      "sha256": "afc7c8de3e4c777acf55e3239d12f9ac5439767ef7cc8786615996d97bf6c95d",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/object_storage.rs",
+      "sha256": "85507609dc831860f60962e08d1d64c38df1a51879107778389900c9a7ac9151",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "StorageInvocation"
+        },
+        {
+          "kind": "trait",
+          "name": "ObjectStorageProvider"
+        },
+        {
+          "kind": "struct",
+          "name": "StorageEvent"
+        },
+        {
+          "kind": "trait",
+          "name": "ObjectStorageObserver"
+        },
+        {
+          "kind": "struct",
+          "name": "ObjectStorage"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/object_storage/tests.rs",
+      "sha256": "daf90359b4e50d95f5fd085565f3d2836c323975882c897e936bc319f1cf928d",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/registry.rs",
+      "sha256": "d478c2afb078d256d01422defb49bb300cd7f6d09d9356784bc164978e2610fb",
+      "previous_sha256": "9a64562cf1f61c16f561c006df7be0eec9f1548b1dc1022dd7f748539da0b4bc",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "ReadHydrationShapes"
+        },
+        {
+          "kind": "struct",
+          "name": "JsonEdgeRequest"
+        },
+        {
+          "kind": "struct",
+          "name": "InMemoryEntityGraphDecoderRegistry"
+        },
+        {
+          "kind": "trait",
+          "name": "MetadataStore"
+        },
+        {
+          "kind": "trait",
+          "name": "EntityRegistry"
+        },
+        {
+          "kind": "trait",
+          "name": "RequestPolicy"
+        },
+        {
+          "kind": "trait",
+          "name": "EntityDataServiceBehavior"
+        },
+        {
+          "kind": "trait",
+          "name": "EntityDataServiceBehaviorRegistry"
+        },
+        {
+          "kind": "struct",
+          "name": "InMemoryMetadataStore"
+        },
+        {
+          "kind": "struct",
+          "name": "InMemoryEntityRegistry"
+        },
+        {
+          "kind": "struct",
+          "name": "InMemoryEntityDataServiceBehaviorRegistry"
+        },
+        {
+          "kind": "struct",
+          "name": "RuntimeModule"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/requested_list_count_tests.rs",
+      "sha256": "f7ed0ce4d2c60cadb6146adec31f164819644129c91339872302202eea181d27",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/round_trip_reference.rs",
+      "sha256": "6742f82c825ffa7766f35c86ea4a0f9cffa5728e46d427c6348377b5b7945940",
+      "previous_sha256": "6742f82c825ffa7766f35c86ea4a0f9cffa5728e46d427c6348377b5b7945940",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "DeploymentProfile"
+        },
+        {
+          "kind": "enum",
+          "name": "ReferenceMode"
+        },
+        {
+          "kind": "struct",
+          "name": "TrustedReferencePrincipal"
+        },
+        {
+          "kind": "struct",
+          "name": "ReferenceDocumentScope"
+        },
+        {
+          "kind": "struct",
+          "name": "ReferenceIdentity"
+        },
+        {
+          "kind": "enum",
+          "name": "ExternalEntityReference"
+        },
+        {
+          "kind": "struct",
+          "name": "ResolvedEntityReference"
+        },
+        {
+          "kind": "struct",
+          "name": "ReferenceStartupNotice"
+        },
+        {
+          "kind": "struct",
+          "name": "RoundTripReferenceError"
+        },
+        {
+          "kind": "struct",
+          "name": "ReferenceKey"
+        },
+        {
+          "kind": "trait",
+          "name": "ReferenceKeyProvider"
+        },
+        {
+          "kind": "struct",
+          "name": "StaticReferenceKeyProvider"
+        },
+        {
+          "kind": "trait",
+          "name": "ReferenceAuthorizationPolicy"
+        },
+        {
+          "kind": "struct",
+          "name": "ReferenceWireCodec"
+        },
+        {
+          "kind": "struct",
+          "name": "ContextBoundReferenceRuntime"
+        },
+        {
+          "kind": "struct",
+          "name": "ContextBoundReferenceRuntimeResource"
+        },
+        {
+          "kind": "struct",
+          "name": "TrustedReferencePrincipalResource"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/runtime_logging.rs",
+      "sha256": "4e2029c7e06848863f887550902db0955bd3ce4ffae2a15bcbce46294b486ba3",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "RuntimeLoggingOptions"
+        },
+        {
+          "kind": "struct",
+          "name": "RuntimeLoggingError"
+        },
+        {
+          "kind": "struct",
+          "name": "RuntimeLogger"
+        },
+        {
+          "kind": "struct",
+          "name": "ClassifiedRuntimeScope"
+        },
+        {
+          "kind": "struct",
+          "name": "LocalLogTelemetry"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/runtime_logging/tests.rs",
+      "sha256": "4a4ec928580b9cebbd26b8719fd980493b1ecd84a3fbd1b16358c0af75244679",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/runtime_logging/tests/presentations.rs",
+      "sha256": "c217c4774d674f0d534e3fdea7b8f114eb2787cfe1cc95da4e61b3af0b3185e2",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/telemetry.rs",
+      "sha256": "d27f80bb9b3e37ffd3615d6b731640fd610b8ab3e19d6f543fa1f6c85ed799f0",
+      "previous_sha256": "bcfd1d48affc702395220584d11a144e129cada5d9b965605be7e21642f249e2",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "RuntimeAttributeValue"
+        },
+        {
+          "kind": "struct",
+          "name": "RuntimeOperation"
+        },
+        {
+          "kind": "trait",
+          "name": "RuntimeTelemetryScope"
+        },
+        {
+          "kind": "trait",
+          "name": "RuntimeTelemetry"
+        },
+        {
+          "kind": "trait",
+          "name": "RuntimeTelemetryPropagationContext"
+        },
+        {
+          "kind": "struct",
+          "name": "FailOpenRuntimeTelemetryPropagationContext"
+        },
+        {
+          "kind": "struct",
+          "name": "NoopRuntimeTelemetry"
+        },
+        {
+          "kind": "struct",
+          "name": "FailOpenRuntimeTelemetryScope"
+        },
+        {
+          "kind": "struct",
+          "name": "RuntimeDiagnosticEvent"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/telemetry_mutation.rs",
+      "sha256": "255888c517c17757b5af9701137cb5de648f9cdb52ed1baf324024a678f526fd",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/telemetry_mutation/tests.rs",
+      "sha256": "85f6c3cabaf77587554215442aed2d8e1a286d1747e6e10a7bbefb4e035e064f",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/telemetry_opentelemetry.rs",
+      "sha256": "1b023a6156d9507e2f5577496312fcb36d1891cce39cb84ca928aa2215e045c4",
+      "previous_sha256": "48def9e5bdca90a7e1f161508152bda76225126cbb935725f379488a5385d40b",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "OpenTelemetryRuntimeTelemetry"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/telemetry_sql.rs",
+      "sha256": "8f005b2ca61058d66a7a0996c8354c50b12fcf3dd9e6f6314060922b7ab7746d",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/telemetry_standard.rs",
+      "sha256": "8daa20c59232583f5e22e069f7bfe8fc384c8dd29a3800dd35ffcc3380274407",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "StandardTelemetry"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/telemetry_standard/export.rs",
+      "sha256": "e87062503ad82d0839840a1d08f98fb13166b433fc5e9a781a43067d8ce0472b",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/telemetry_standard/export/tests.rs",
+      "sha256": "c2243c2de7df6e1b9b3f4071b1d17d0c8d2996bb720a0f8bdc1dcc35bbd0d14f",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/telemetry_standard/handoff.rs",
+      "sha256": "707b8e37f8736a708e44fca3681b43661d4d8e14a5c1c9d6012cf09727691543",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/telemetry_standard/health.rs",
+      "sha256": "5cf3e6a88771f727c30eb693e5ba0c40655b017b6ac7699f2cb7f2e119790bad",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/telemetry_standard/queue.rs",
+      "sha256": "f2a3da11d63b92d360dafecaa7b70f62621bba19c2fe791b493208dbdd06f667",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/telemetry_standard/queue/tests.rs",
+      "sha256": "dce31cb146c3983a624b30182bde11b5efa071b1748d4232f421816ec57f0b0c",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/telemetry_startup.rs",
+      "sha256": "c4b7eaa9ad36a262f3e39b884b45641a781f5799fb4a68ae73182578733f7021",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "TelemetryStartupConfiguration"
+        }
+      ],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/telemetry_stream.rs",
+      "sha256": "8cbab590acc9a1f98f91efd57a5cb7dda47f14bbbb2da8ff9238a7fb38b71fd9",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/src/telemetry_stream/tests.rs",
+      "sha256": "2227cf2a1617d46765d5720c16cc70fecc9f4a2fd5915babcdaa21de714c6668",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/bootstrap_safe_audit.rs",
+      "sha256": "b6b1fa4b205d84f2d08868950fe649666e3ad5bdb31a350566276fba0cb93ab0",
+      "previous_sha256": "b6b1fa4b205d84f2d08868950fe649666e3ad5bdb31a350566276fba0cb93ab0",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/business_clock.rs",
+      "sha256": "436c706531b33535d59bb625f804bd3f2ba346bf2cb421ac96c8452f1374b074",
+      "previous_sha256": "a76e6a2ea6876761a07486c75b9a999fe8400a5a7f00ffc07e4efe817c95168e",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/business_id_permutation.rs",
+      "sha256": "ab55e649e7b0b0a45453823d688b80f7415167dcc65463d8f1284c9d3d99e1c7",
+      "previous_sha256": "ab55e649e7b0b0a45453823d688b80f7415167dcc65463d8f1284c9d3d99e1c7",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/checker_entity_type.rs",
+      "sha256": "0677f76bf777830d29a6320cffa17c8a86a54011ac6c964336fc78559683066a",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/checker_fixed_values.rs",
+      "sha256": "3a7b236710f75d835e4a64ab8c5aded12ee97903d3c9a61c94253cff55a35e14",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/checker_privacy.rs",
+      "sha256": "3979bf386f0c785974bd78bf5fd406e9906156c1f2463a3f81f845dba7b2fc80",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/context_fix_create_no_dirty.rs",
+      "sha256": "437643ea98dcda3ab204bd32335d0c65427c8d450746bf12348e54e4947d2065",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/creation_identity.rs",
+      "sha256": "737efb208ddad13e9324607165ff97fc6ce92fc4a45405d0f71aab31cdfd10aa",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/dynamic_field_query.rs",
+      "sha256": "6e17c662bbc0a09f36d332c7a4a00b148d51872e8cd106b026fc47b1bac74744",
+      "previous_sha256": "f69e18140d672bab10bbd14949f6843308ce5d5f766cf6990646b6ba24b90357",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/final_plan_scalars.rs",
+      "sha256": "95f7186ea993302e978066055b43b86d11fd1708c8036d7fa17c3440cb02dec0",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/fixtures/natural-messages/cases-v1.json",
+      "sha256": "70df4ad5d1f3a8059e92208ce742d11db9ff405085da3ff75588cfd89f58e395",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/fixtures/natural-messages/root-cases-v1.json",
+      "sha256": "d11ef47a4c165f27ae9b5e20132eff8b7db8582569826da563041cfa26214804",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/fixtures/sql-trace-path-v1.json",
+      "sha256": "7cb67eb1fd08a723611e9f8fad121e060a17546c3b01640052346498d5a6b0b7",
+      "previous_sha256": "7cb67eb1fd08a723611e9f8fad121e060a17546c3b01640052346498d5a6b0b7",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/flat_identity_graph.rs",
+      "sha256": "56a771469d24460ff3b5bd9a8d69e7b03479bed400efe325a0014546b39f214f",
+      "previous_sha256": "56a771469d24460ff3b5bd9a8d69e7b03479bed400efe325a0014546b39f214f",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/generated_symbols.rs",
+      "sha256": "25902b7f6aabde5b7bcd834850365721357d97378ad1e56a5fda38fcb2ccbbff",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/hydration_allocations.rs",
+      "sha256": "3289c7d63c5f1a30f9d3f71222b1c19b481192ad6956a24f307612f18a8afdc5",
+      "previous_sha256": "3289c7d63c5f1a30f9d3f71222b1c19b481192ad6956a24f307612f18a8afdc5",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/inheritance_id_space.rs",
+      "sha256": "add65e33ea944b4d6c5d583d1ca1ecb2e4ac65784d819ddc0bee8e20fabbac8c",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/inherited_type_identity.rs",
+      "sha256": "eb7327e20d6fcb4185a0200660b3352546cecc89b98f73ec8de25fd2b1f9aef0",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/json_runtime_state.rs",
+      "sha256": "dd2d4f5b82c1fa8aec785c791f2d3b04d33ae0382cf76d53e89bfce4abf7f81e",
+      "previous_sha256": "dd2d4f5b82c1fa8aec785c791f2d3b04d33ae0382cf76d53e89bfce4abf7f81e",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/memory_aggregate_pipeline.rs",
+      "sha256": "f9ee77bf717612997d01a737f48ee450bb68701696244c89eceb8cd844b1fe63",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/memory_sum_errors.rs",
+      "sha256": "9388fc52659c29cafdd92c79cdf4ed6a08f5ecccb7bea357c5cb8a2f6081c1d6",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/memory_sum_precision.rs",
+      "sha256": "4623720a959a1a761659201d6ae9ec6638232942a44e1e5befe9acb9078a769b",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/natural_messages.rs",
+      "sha256": "ebbe2baad40935e03bd3e656235de20177520e2bb8599db76e909755a91faf51",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/otlp_smoke.rs",
+      "sha256": "83055f650f05a2a25592c32c3490a7f2e54818c81060127a81e39cdc5f4b90fa",
+      "previous_sha256": "83055f650f05a2a25592c32c3490a7f2e54818c81060127a81e39cdc5f4b90fa",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/request_purpose_diagnostics.rs",
+      "sha256": "8a8572d112bbc924db9243dc8bac63bcc0398378610ff3e58b980dbd232e5732",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/safe_audit_target.rs",
+      "sha256": "cacc49809f3ded5e8edb8b943588d83d149d14db060a95759626f005ab38ee8b",
+      "previous_sha256": "cb58fad7abfc557d1b6613a4c1e7f8a0c7f80477b12e5139c089f90ee71f83a3",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/shared_snapshot_allocations.rs",
+      "sha256": "f24339a8e102b389901b6072c79db2b74897cfba0b30dc6113163aa0bdd7cd9b",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/state_cache_cost.rs",
+      "sha256": "f6b03439799159abead94c6c5a5eb74ad7813c8bd3158755cfa11854e983b999",
+      "previous_sha256": "f6b03439799159abead94c6c5a5eb74ad7813c8bd3158755cfa11854e983b999",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/static_entity_keys.rs",
+      "sha256": "5f0ae806400c596b97251f68621207587bed763c689469b31260771b20b14a05",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/support/allocation_counter.rs",
+      "sha256": "fe49553d56aeefa73a9e7376a87214bd302256fa5bab0b7114562e5353ce0fde",
+      "previous_sha256": "fe49553d56aeefa73a9e7376a87214bd302256fa5bab0b7114562e5353ce0fde",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/test_incremental_ledger.rs",
+      "sha256": "d9257e9cd5cc3de5284eeb1abb5d51b4bf29abd191fd9bc8525d0c8711f1b3a1",
+      "previous_sha256": "d9257e9cd5cc3de5284eeb1abb5d51b4bf29abd191fd9bc8525d0c8711f1b3a1",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/trace_chain_requests.rs",
+      "sha256": "913e1a1eaef6588bcd0924d7409a074219d02ae0691a7a6b30f8427f0c35d60e",
+      "previous_sha256": "bd96e93a88724cdcace1145a878cf28433d697c9a522afec33d7bdbd13371e46",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-runtime/tests/web_response_projection.rs",
+      "sha256": "6066976133253ec3bb2f69ff0d432a94b7088ef0b272da55476b8ac4e17c1509",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_runtime",
+      "evidence": []
+    },
+    {
+      "path": "teaql-sql/src/binding_tests.rs",
+      "sha256": "9b8927dfb4c52e06266c8ce18da3b6a0df47b276432006f2e1a616ae78f1bffe",
+      "previous_sha256": "9b8927dfb4c52e06266c8ce18da3b6a0df47b276432006f2e1a616ae78f1bffe",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_sql",
+      "evidence": []
+    },
+    {
+      "path": "teaql-sql/src/bindings.rs",
+      "sha256": "0537e4df736f776e53960916f496f445cf382ef0322b18ef6f930140aa2efab8",
+      "previous_sha256": "10d7705804dee3f1750b1b6a63936662fa5698b244a7839086e5642c9299013b",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "type",
+          "name": "CompilationMetadata"
+        },
+        {
+          "kind": "struct",
+          "name": "SqlBindings"
+        }
+      ],
+      "cpp_owner": "teaql_sql",
+      "evidence": []
+    },
+    {
+      "path": "teaql-sql/src/diagnostic_execution.rs",
+      "sha256": "4916214871f0065b2702294c03fbc875a292370f77a6744598709e52402bc241",
+      "previous_sha256": "c58d7669c156be855328fa5e60f6b3558b8374abdf3c51e115d3628f2391d2e5",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "StatementDiagnostic"
+        },
+        {
+          "kind": "struct",
+          "name": "FailureJournal"
+        }
+      ],
+      "cpp_owner": "teaql_sql",
+      "evidence": []
+    },
+    {
+      "path": "teaql-sql/src/diagnostic_stream.rs",
+      "sha256": "b65126eaf71a439a73711a7d94dda1b0985d2f04fdd28bacb6aad8ea5da1a578",
+      "previous_sha256": "0c8405a8a484316f1a11e17d63e406d5a7d0663acc1a07f749a474daae0405d7",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "DiagnosticStream"
+        }
+      ],
+      "cpp_owner": "teaql_sql",
+      "evidence": []
+    },
+    {
+      "path": "teaql-sql/src/dialect.rs",
+      "sha256": "bdb1c767568c50e8f1305f250ed9ed2da931a04480b58152967b22e0e7a8f5f4",
+      "previous_sha256": "912ec61d08639a5cd65784405cd1513af80a5221796d600386c46587ff534a71",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "struct",
+          "name": "SchemaIndexSpec"
+        },
+        {
+          "kind": "trait",
+          "name": "SqlDialect"
+        }
+      ],
+      "cpp_owner": "teaql_sql",
+      "evidence": []
+    },
+    {
+      "path": "teaql-sql/src/execution_tests.rs",
+      "sha256": "21aa652b3c92dd1c9f1bbc67017f9bd36e8d14c716bf98cb4ed6d400ab34025b",
+      "previous_sha256": "f2890aea330b90f81c5b5a3d7b8d58a980088296bdd7690e2d0518908b64e2e8",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_sql",
+      "evidence": []
+    },
+    {
+      "path": "teaql-sql/src/executor.rs",
+      "sha256": "ff70f262fb5e105f29997ddd50799bbc0de90715d196f046ab72d07bb4cdf142",
+      "previous_sha256": "1bb74fd208bc5cc9fd1c46c4907643cc1de6858a7de4b6a02028e99e34237de0",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "trait",
+          "name": "SqlTransport"
+        },
+        {
+          "kind": "trait",
+          "name": "StreamingSqlTransport"
+        },
+        {
+          "kind": "trait",
+          "name": "SqlTransactionTransport"
+        },
+        {
+          "kind": "trait",
+          "name": "SqlTransaction"
+        },
+        {
+          "kind": "enum",
+          "name": "SqlExecutorError"
+        },
+        {
+          "kind": "struct",
+          "name": "SqlDataServiceExecutor"
+        },
+        {
+          "kind": "struct",
+          "name": "SqlDataServiceTransaction"
+        }
+      ],
+      "cpp_owner": "teaql_sql",
+      "evidence": []
+    },
+    {
+      "path": "teaql-sql/src/having.rs",
+      "sha256": "625cff92a0267fccb7ae91b1f6df6fc338c3bed167a356ffb4a252c0ac3a2a6a",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_sql",
+      "evidence": []
+    },
+    {
+      "path": "teaql-sql/src/inheritance.rs",
+      "sha256": "ff8d6255b6e7e8401d64c56da17ecf9c3d0bb8b3df1504d03d8fa11d1ef6e7b9",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_sql",
+      "evidence": []
+    },
+    {
+      "path": "teaql-sql/src/integer_operand.rs",
+      "sha256": "8a42fa487ce7de47d55434cfd536296264c5f419a453c0e2743009c298865ec8",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_sql",
+      "evidence": []
+    },
+    {
+      "path": "teaql-sql/src/lib.rs",
+      "sha256": "b92d724bbcee01e864b54621604bb6d616db242c2465ad4fbdbb0eb07de47172",
+      "previous_sha256": "aee0b7efec029ded0d1ad1bbee02ad5ca33c3a03dec6d2f13aa26c6b82acc60a",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_sql",
+      "evidence": []
+    },
+    {
+      "path": "teaql-sql/src/log_rendering_tests.rs",
+      "sha256": "aef8c78bb70641a772a34fad6b35a04d28c08e13dcb0caeaf536628e758b022d",
+      "previous_sha256": "197e4aa5efc891c5be4b827f14e0ee93dcdf098969b1fee48328ee3065833248",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_sql",
+      "evidence": []
+    },
+    {
+      "path": "teaql-sql/src/mutation_execution.rs",
+      "sha256": "6e2147411d8745c4e87c5f2fe97cdb425ad59d8563362e87989a07da14792c8e",
+      "previous_sha256": "252e05f6ef636a2b6bd911a794a88a9a6887a3a2282f78cde5cb21d4a1263d08",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_sql",
+      "evidence": []
+    },
+    {
+      "path": "teaql-sql/src/mutation_execution_tests.rs",
+      "sha256": "a4c7629f552c04bf0613dcc4954c910dc3d344757b5c817e642bc6bf008b9000",
+      "previous_sha256": "a4c7629f552c04bf0613dcc4954c910dc3d344757b5c817e642bc6bf008b9000",
+      "change": "unchanged",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_sql",
+      "evidence": []
+    },
+    {
+      "path": "teaql-sql/src/statistical.rs",
+      "sha256": "3e913d35122b90f110c16422c05044147c0f030fe2c4059ea903cd6280c8fca0",
+      "previous_sha256": null,
+      "change": "new",
+      "scope_status": "pending_review",
+      "declarations": [],
+      "cpp_owner": "teaql_sql",
+      "evidence": []
+    },
+    {
+      "path": "teaql-sql/src/types.rs",
+      "sha256": "161a4aac0b02f1973266f5a101a94672b4e482cbb0fb4fe5ced33e57c332691a",
+      "previous_sha256": "30bcb17424426f3775c1e819e6a33fa44ac8ffc62eda5267ed8d34a83bb1ddb6",
+      "change": "changed",
+      "scope_status": "pending_review",
+      "declarations": [
+        {
+          "kind": "enum",
+          "name": "DatabaseKind"
+        },
+        {
+          "kind": "struct",
+          "name": "CompiledQuery"
+        },
+        {
+          "kind": "enum",
+          "name": "SqlCompileError"
+        }
+      ],
+      "cpp_owner": "teaql_sql",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "schema": "teaql.cpp.json_expression_consumer_workflows.v1",
+  "profiles": [
+    "native",
+    "modules",
+    "installed",
+    "installed_modules"
+  ],
+  "models": {
+    "native": {
+      "model": "generated_native.xml",
+      "generation": "m6_remaining_consumers_matching_generation.json",
+      "generated": "m6_remaining_consumers_matching_cpp",
+      "namespace": "cpp_native_metadata"
+    },
+    "json_camel": {
+      "model": "generated_model_json.xml",
+      "generation": "m6_current_delivery_json_generation.json",
+      "generated": "m6_current_delivery_json_library",
+      "namespace": "cpp_native_metadata"
+    },
+    "json_snake": {
+      "model": "generated_model_json_snake.xml",
+      "generation": "m6_json_e_consumers_json_snake_generation.json",
+      "generated": "m6_json_e_consumers_json_snake_cpp",
+      "fresh_generation_required": true,
+      "namespace": "cpp_native_metadata"
+    },
+    "json_pascal": {
+      "model": "generated_model_json_pascal.xml",
+      "generation": "m6_json_e_consumers_json_pascal_generation.json",
+      "generated": "m6_json_e_consumers_json_pascal_cpp",
+      "fresh_generation_required": true,
+      "namespace": "cpp_native_metadata"
+    },
+    "e_camel": {
+      "model": "generated_expression_camel.xml",
+      "generation": "m6_json_e_consumers_e_camel_generation.json",
+      "generated": "m6_json_e_consumers_e_camel_cpp",
+      "fresh_generation_required": true,
+      "namespace": "cpp_native_metadata"
+    },
+    "e_snake": {
+      "model": "generated_expression_snake.xml",
+      "generation": "m6_json_e_consumers_e_snake_generation.json",
+      "generated": "m6_json_e_consumers_e_snake_cpp",
+      "fresh_generation_required": true,
+      "namespace": "cpp_native_metadata"
+    },
+    "e_pascal": {
+      "model": "generated_expression_pascal.xml",
+      "generation": "m6_json_e_consumers_e_pascal_generation.json",
+      "generated": "m6_json_e_consumers_e_pascal_cpp",
+      "fresh_generation_required": true,
+      "namespace": "cpp_native_metadata"
+    }
+  },
+  "workflows": [
+    {
+      "name": "json_snake",
+      "model_family": "json_snake",
+      "source": "tests/parity/generated_model_json_8_2_0_probe.cpp",
+      "oracle": "m6_json_configuration_snake_original_worker.json",
+      "oracle_source": "generated_model_json_8_2_0_original.rs",
+      "oracle_family": "generated_json_configuration",
+      "cases": 143,
+      "input_name": "TEAQL_GENERATED_JSON_CASES",
+      "corpus": "tests/parity/generated_model_json_corpus_8_2_0.json"
+    },
+    {
+      "name": "json_pascal",
+      "model_family": "json_pascal",
+      "source": "tests/parity/generated_model_json_8_2_0_probe.cpp",
+      "oracle": "m6_json_configuration_pascal_original_worker.json",
+      "oracle_source": "generated_model_json_8_2_0_original.rs",
+      "oracle_family": "generated_json_configuration",
+      "cases": 143,
+      "input_name": "TEAQL_GENERATED_JSON_CASES",
+      "corpus": "tests/parity/generated_model_json_corpus_8_2_0.json"
+    },
+    {
+      "name": "json_batch",
+      "model_family": "json_camel",
+      "source": "tests/parity/generated_json_batch_8_2_0_probe.cpp",
+      "oracle": "m6_json_batch_original_worker.json",
+      "oracle_source": "generated_json_batch_8_2_0_original.rs",
+      "oracle_family": "generated_json_batch",
+      "cases": 102,
+      "input_name": "TEAQL_GENERATED_JSON_BATCH_CASES",
+      "corpus": "tests/parity/generated_json_batch_corpus_8_2_0.json"
+    },
+    {
+      "name": "json_sqlite",
+      "model_family": "native",
+      "source": "tests/parity/generated_model_json_sqlite_8_2_0_probe.cpp",
+      "oracle": "m6_generated_json_sqlite_original_worker.json",
+      "oracle_source": "generated_model_json_sqlite_8_2_0_original.rs",
+      "oracle_family": "generated_model_json_sqlite",
+      "cases": 3
+    },
+    {
+      "name": "e_terminals",
+      "model_family": "native",
+      "source": "tests/parity/generated_expression_8_2_0_probe.cpp",
+      "oracle": "m6_expression_runtime_original_typed_worker.json",
+      "oracle_source": "expression_runtime_8_2_0_original.rs",
+      "oracle_family": "expression_runtime",
+      "cases": 24
+    },
+    {
+      "name": "e_camel",
+      "model_family": "e_camel",
+      "source": "tests/parity/generated_expression_profiles_8_2_0_probe.cpp",
+      "oracle": "m6_generated_expression_camel_original_worker.json",
+      "oracle_source": "generated_expression_profiles_8_2_0_original.rs",
+      "oracle_family": "expression_profiles",
+      "cases": 6
+    },
+    {
+      "name": "e_snake",
+      "model_family": "e_snake",
+      "source": "tests/parity/generated_expression_profiles_8_2_0_probe.cpp",
+      "oracle": "m6_generated_expression_snake_original_worker.json",
+      "oracle_source": "generated_expression_profiles_8_2_0_original.rs",
+      "oracle_family": "expression_profiles",
+      "cases": 6
+    },
+    {
+      "name": "e_pascal",
+      "model_family": "e_pascal",
+      "source": "tests/parity/generated_expression_profiles_8_2_0_probe.cpp",
+      "oracle": "m6_generated_expression_pascal_original_worker.json",
+      "oracle_source": "generated_expression_profiles_8_2_0_original.rs",
+      "oracle_family": "expression_profiles",
+      "cases": 6
+    },
+    {
+      "name": "e_sqlite",
+      "model_family": "native",
+      "source": "tests/parity/generated_expression_sqlite_8_2_0_probe.cpp",
+      "oracle": "m6_generated_expression_sqlite_original_worker.json",
+      "oracle_source": "generated_expression_sqlite_8_2_0_original.rs",
+      "oracle_family": "expression_sqlite",
+      "cases": 3
+    }
+  ],
+  "whole_goal_complete": false
+}

@@ -6,6 +6,10 @@ export module teaql_sql;
 export import teaql_data_service;
 
 export namespace teaql {
+using ::teaql::physical_entity_descriptors;
+using ::teaql::validate_inherited_storage_columns;
+using ::teaql::compile_statistical_plan;
+using ::teaql::decode_statistical_rows;
 using ::teaql::CompiledQuery;
 using ::teaql::DatabaseKind;
 using ::teaql::DebugWriter;
@@ -80,6 +84,8 @@ using ::teaql::detail::sql_field_policy;
 }
 
 export namespace teaql::sql {
+using ::teaql::sql::compile_statistical_plan;
+using ::teaql::sql::decode_statistical_rows;
 using ::teaql::sql::CompiledQuery;
 using ::teaql::sql::DatabaseKind;
 using ::teaql::sql::SchemaIndexSpec;
@@ -102,4 +108,9 @@ using ::teaql::sql::schema_index_specs;
 using ::teaql::sql::storage_length_covers;
 using ::teaql::sql::storage_numeric_covers;
 using ::teaql::sql::validate_schema_identifier_lengths;
+}
+
+export namespace teaql::sql::statistical {
+using ::teaql::sql::statistical::compile_statistical_plan;
+using ::teaql::sql::statistical::decode_statistical_rows;
 }

@@ -1,0 +1,183 @@
+{
+  "schema": "teaql.cpp.context_fix_contracts.v8_2_0",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "scope": "Selected Context Fix/clock, Resolver and mutation-aware Checker/local restoration responsibilities. Complete Save/graph restoration remains open.",
+  "source_hashes": {
+    "Cargo.lock": "73198d0db977792421d7ec253ef0400589ededd66f9ee38fad86df9c4b7c86fa",
+    "teaql-runtime/src/context_fix.rs": "315adb4f720c95b78aee6b152b25f27494071b049402aaa4d4de4bc2b8ed948f",
+    "teaql-runtime/src/context.rs": "566063698611271db1c7123bc42061bf7a35edd0b32ba4139a208996378dc2ec",
+    "teaql-runtime/src/checker.rs": "ed74450b787c8e17d31e3df64bfcb4f2775be9972512334aaac579ccdb75401d",
+    "teaql-runtime/src/entity_save.rs": "189595a8daae1fbf3be202d216f523e3fbdaed1d08cd6e2d5d873855bc79b606",
+    "teaql-runtime/src/ledger_keys.rs": "c3bbd72ed171d7f0e47a635c69333d2c36036715fdf88844a843ebb8043472f9",
+    "teaql-runtime/src/entity_runtime.rs": "31bca189d03066922f5c143316c585f2735ea532a97af8f0969f7fa8270e9e4f",
+    "teaql-runtime/src/data_service/graph.rs": "7b1f13fb3d994dad2839ce94c6f778a963602b9fa689a235110f571ef9eec2c1"
+  },
+  "contracts": [
+    {
+      "source": "teaql-runtime/src/context_fix.rs",
+      "section": "ContextFixInput, ContextFixError, ContextFixResolver",
+      "disposition": "adapted_to_checked_user_or_global_resources",
+      "cpp": [
+        "teaql_runtime/include/teaql/runtime/context_fix.hpp",
+        "teaql_runtime/include/teaql/runtime/context.hpp",
+        "teaql_runtime/include/teaql/runtime/resources.hpp"
+      ],
+      "evidence": [
+        "measurements/migration/2026_11_23_rust_8_2_0/context_fix_native.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/context_fix_sanitize.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/context_fix_modules_native.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/original_context_fix.json"
+      ]
+    },
+    {
+      "source": "teaql-runtime/src/context_fix.rs",
+      "section": "UserContext::context_fix_value; finite; builtin now and uniStr",
+      "disposition": "selected_native_and_sanitizer_contracts_qualified",
+      "cpp": [
+        "teaql_runtime/src/context/context_fix.cpp",
+        "teaql_runtime/include/teaql/runtime/context_fix.hpp",
+        "teaql_runtime/src/reference_crypto.cpp",
+        "teaql_runtime/include/teaql/runtime/detail/secure_random.hpp"
+      ],
+      "evidence": [
+        "measurements/migration/2026_11_23_rust_8_2_0/context_fix_native.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/context_fix_sanitize.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/context_fix_modules_native.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/original_context_fix.json"
+      ],
+      "boundary": "Default conversions cover Context-owned scalar/JSON/nullable/vector/string-key-map targets. Applications own explicit custom decoder implementations. Original Rust unit coverage is three selected service cases, not every possible serde type."
+    },
+    {
+      "source": "teaql-runtime/src/entity_save.rs",
+      "section": "FixClockSnapshot, current_graph_fix_time, with_fix_time, with_graph_fix_scope, record_graph_fix_evidence",
+      "disposition": "adapted_context_checked_activation_and_registered_async_state",
+      "cpp": [
+        "teaql_runtime/include/teaql/runtime/detail/graph_fix_scope.hpp",
+        "teaql_runtime/src/context/fix.cpp",
+        "teaql_runtime/src/context/checker.cpp"
+      ],
+      "evidence": [
+        "measurements/migration/2026_11_23_rust_8_2_0/context_fix_native.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/context_fix_sanitize.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/context_fix_modules_native.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/original_context_fix.json"
+      ],
+      "boundary": "Owner-thread poll/standalone execution and lifecycle contracts; no full Save/restoration or cross-thread execution claim."
+    },
+    {
+      "source": "teaql-runtime/src/context.rs",
+      "section": "fix_time, record_fix_evidence, last_fix_evidence and scoped Checker clock invocation",
+      "disposition": "selected_native_and_sanitizer_contracts_qualified",
+      "cpp": [
+        "teaql_runtime/src/context/fix.cpp",
+        "teaql_runtime/src/context/checker.cpp"
+      ],
+      "evidence": [
+        "measurements/migration/2026_11_23_rust_8_2_0/context_fix_native.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/context_fix_sanitize.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/context_fix_modules_native.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/original_context_fix.json"
+      ]
+    },
+    {
+      "source": "teaql-runtime/src/checker.rs",
+      "section": "CheckMutationState; managed/custom Context fields; mutation-aware split typed hooks and ledger intent",
+      "disposition": "selected_native_sanitizer_and_module_contracts_qualified",
+      "cpp": [
+        "teaql_runtime/include/teaql/runtime/checker.hpp",
+        "teaql_runtime/include/teaql/runtime/detail/checker_intent.hpp",
+        "teaql_runtime/src/checker.cpp"
+      ],
+      "evidence": [
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_native.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_sanitize.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_modules_native.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_original.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_before_corrections.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_format.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_artifact_lifecycle.json"
+      ],
+      "boundary": "Split/legacy dispatch, sparse/final raw intent, local ledger isolation and callback expiry; generated hooks/model constraints remain M6."
+    },
+    {
+      "source": "teaql-runtime/src/context.rs",
+      "section": "automatic-field restoration, storage/canonical bridging and effective mutation Checker entry",
+      "disposition": "selected_native_sanitizer_and_module_contracts_qualified",
+      "evidence": [
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_native.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_sanitize.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_modules_native.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_original.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_before_corrections.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_format.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_artifact_lifecycle.json"
+      ],
+      "cpp": [
+        "teaql_runtime/src/context/checker.cpp",
+        "teaql_runtime/src/context/scalar_validation.cpp"
+      ],
+      "boundary": "One Checker invocation/local automatic values and native bridge only. Later Policy/provider failure, graph-wide undo and outer transactions remain unqualified."
+    },
+    {
+      "source": "teaql-runtime/src/entity_save.rs",
+      "section": "effective change, recovery, version transitions, finalized Policy plan and transactional restoration",
+      "disposition": "pending_implementation_and_qualification",
+      "evidence": []
+    },
+    {
+      "source": "teaql-runtime/src/ledger_keys.rs",
+      "section": "Canonical/storage values, field-set mapping and atomic Checker alias/hint renaming",
+      "cpp": [
+        "teaql_runtime/src/ledger_keys.cpp"
+      ],
+      "boundary": "Retained native setter entries keep their spelling when replaced by Fix; new canonical entries use model names. Indexed layouts and new generator delivery remain open.",
+      "disposition": "selected_native_sanitizer_and_module_contracts_qualified",
+      "evidence": [
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_native.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_sanitize.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_modules_native.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_original.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_before_corrections.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_format.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_artifact_lifecycle.json"
+      ]
+    },
+    {
+      "source": "teaql-runtime/src/entity_runtime.rs",
+      "section": "Per-entity native setter intent across change-set layers for Checker-local views",
+      "cpp": [
+        "teaql_runtime/src/entity_runtime.cpp"
+      ],
+      "boundary": "No complete finalized/borrowed ledger or shared metadata qualification.",
+      "disposition": "selected_native_sanitizer_and_module_contracts_qualified",
+      "evidence": [
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_native.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_sanitize.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_modules_native.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_original.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_before_corrections.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_format.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_artifact_lifecycle.json"
+      ]
+    },
+    {
+      "source": "teaql-runtime/src/data_service/graph.rs",
+      "section": "Captured ledger values convert to native storage properties before SQL commands without repeating Checker",
+      "cpp": [
+        "teaql_runtime/include/teaql/runtime/detail/data_service/ledger_execution.hpp"
+      ],
+      "boundary": "Selected retained generated SQLite create/readback and native cases; complete graph/recovery/version execution remains open.",
+      "disposition": "selected_native_sanitizer_and_module_contracts_qualified",
+      "evidence": [
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_native.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_sanitize.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_modules_native.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_original.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_before_corrections.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_format.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/checker_mutation_artifact_lifecycle.json"
+      ]
+    }
+  ],
+  "whole_goal_complete": false
+}

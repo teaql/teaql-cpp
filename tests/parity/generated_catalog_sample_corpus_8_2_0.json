@@ -1,0 +1,82 @@
+{
+  "schema": "teaql.cpp.generated_catalog_sample_cases.v1",
+  "cases": [
+    {
+      "id": "plain",
+      "mode": "plain",
+      "scale": "Tiny",
+      "seed": 0,
+      "rounds": 1
+    },
+    {
+      "id": "repeat",
+      "mode": "repeat",
+      "scale": "Tiny",
+      "seed": 1,
+      "rounds": 2
+    },
+    {
+      "id": "reconcile",
+      "mode": "reconcile",
+      "scale": "Tiny",
+      "seed": 0,
+      "rounds": 0
+    },
+    {
+      "id": "missing_root",
+      "mode": "missing_root",
+      "scale": "Tiny",
+      "seed": 0,
+      "rounds": 1
+    },
+    {
+      "id": "missing_constants",
+      "mode": "missing_constants",
+      "scale": "Tiny",
+      "seed": 0,
+      "rounds": 1
+    },
+    {
+      "id": "deleted_constants",
+      "mode": "deleted_constants",
+      "scale": "Tiny",
+      "seed": 0,
+      "rounds": 1
+    },
+    {
+      "id": "deny_document",
+      "mode": "deny_document",
+      "scale": "Tiny",
+      "seed": 0,
+      "rounds": 1
+    },
+    {
+      "id": "deny_person",
+      "mode": "deny_person",
+      "scale": "Tiny",
+      "seed": 1,
+      "rounds": 1
+    },
+    {
+      "id": "fail_document",
+      "mode": "fail_document",
+      "scale": "Tiny",
+      "seed": 0,
+      "rounds": 1
+    },
+    {
+      "id": "fail_entry",
+      "mode": "fail_entry",
+      "scale": "Tiny",
+      "seed": 1,
+      "rounds": 1
+    },
+    {
+      "id": "small",
+      "mode": "small",
+      "scale": "Small",
+      "seed": 2,
+      "rounds": 1
+    }
+  ]
+}

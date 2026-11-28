@@ -100,3 +100,23 @@ using ::teaql::sql::storage_length_covers;
 using ::teaql::sql::storage_numeric_covers;
 using ::teaql::sql::validate_schema_identifier_lengths;
 }
+
+namespace statistical_sql_teaql_lookup {
+using ::teaql::compile_statistical_plan;
+using ::teaql::decode_statistical_rows;
+}
+
+namespace statistical_sql_teaql_sql_lookup {
+using ::teaql::sql::compile_statistical_plan;
+using ::teaql::sql::decode_statistical_rows;
+}
+
+namespace statistical_sql_teaql_sql_statistical_lookup {
+using ::teaql::sql::statistical::compile_statistical_plan;
+using ::teaql::sql::statistical::decode_statistical_rows;
+}
+
+namespace m3_inheritance_delivery_lookup {
+using ::teaql::physical_entity_descriptors;
+using ::teaql::validate_inherited_storage_columns;
+}

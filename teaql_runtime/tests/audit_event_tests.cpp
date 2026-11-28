@@ -306,22 +306,11 @@ static void identities_and_boundaries() {
     }
     for (auto version :
          {std::numeric_limits<std::int64_t>::min(), std::numeric_limits<std::int64_t>::min() + 1}) {
-#ifndef NDEBUG
-        bool overflow = false;
-        try {
-            RawAuditEvent::recovered_with_old_values(
-                r, "Order", Value(r, std::uint64_t(1)), version, {});
-        } catch (const std::overflow_error&) {
-            overflow = true;
-        }
-        check(overflow, "debug recovery detects source arithmetic overflow");
-#else
-        auto e = RawAuditEvent::recovered_with_old_values(
+        auto event = RawAuditEvent::recovered_with_old_values(
             r, "Order", Value(r, std::uint64_t(1)), version, {});
-        check(std::get<std::int64_t>(e.new_values->at(String("version", r)).data) ==
-                  std::bit_cast<std::int64_t>(std::uint64_t(1) - std::uint64_t(version)),
-              "release recovery preserves source wrapping arithmetic");
-#endif
+        check(!event && event.error().code == MutationVersionError::Code::Exhausted &&
+                  event.error().version() == version,
+              "Recovery audit rejects exhaustion in every build mode");
     }
 }
 

@@ -49,7 +49,7 @@ public:
                             source.child_enhancements.emplace_back(aggregate.query);
                         }
                     }
-                    auto scoped = EntityDataServiceAccess::query_scoped(service_, source);
+                    auto scoped = EntityDataServiceAccess::query_scoped(service_, query_, source);
                     if (!scoped) {
                         return runtime(std::move(scoped).error());
                     }
@@ -76,6 +76,11 @@ public:
                 }
                 query_ = clone_in(r, result->value().query);
                 total_ = result->value().total_count;
+                if (total_ && query_.slice && query_.slice->limit == 0) {
+                    SmartList<T> rows(std::allocator_arg, Allocator(r));
+                    rows.total_count = total_;
+                    return R::ok(r, std::move(rows));
+                }
                 direct_ = aggregates_.empty() && query_.relation_aggregates.empty() &&
                           !query_.continuous_page_fetch && query_.object_group_bys.empty() &&
                           query_.child_enhancements.empty() && query_.relations.empty();
@@ -98,6 +103,13 @@ public:
                     } catch (const std::invalid_argument& error) {
                         return runtime(RuntimeError::graph(r, error.what()));
                     }
+                    const bool layered = query_.requires_statistical_plan();
+                    auto statistical = EntityDataServiceAccess::prepare_statistics(
+                        service_, std::move(query_), layered);
+                    if (!statistical) {
+                        return runtime(std::move(statistical).error());
+                    }
+                    query_ = std::move(statistical).value();
                     row_work_ =
                         &make_operation<RelationRowsResult<E>, PreparedEntityQueryOperation<E>>(
                             r, service_, query_, true, compact_);

@@ -321,6 +321,13 @@ String HumanReaderFormatter::format_sql_log(Memory r,
     out += optional_text(r, entry.purpose);
     out += " auditReason=";
     out += optional_text(r, entry.audit_reason);
+    out += " traceChain=[";
+    out += trace_text(r, entry.trace_chain);
+    out += ']';
+    if (entry.log_context.request_tree) {
+        out += " requestTree=";
+        out += QueryRequestTraceNode::to_json_value(r, *entry.log_context.request_tree).dump(r);
+    }
     out += "\n          SQL: ";
     out += entry.debug_sql.empty()
                ? std::string_view("[SQL omitted: missing safe projection; NOT REPLAYABLE]")

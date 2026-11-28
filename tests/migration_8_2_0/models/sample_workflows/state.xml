@@ -1,0 +1,5 @@
+<root teaql_rs_version="8.2.0" teaql_rs_generated_symbols="true" name="cpp_sample_workflows_state_8_2_0" org="teaql" data_service="sqlite">
+    <tenant name="string()" />
+    <note name="string()" tenant="tenant(contextRoot=true)"
+          created_at="createTime()" updated_at="updateTime()" />
+</root>

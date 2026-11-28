@@ -1,7 +1,20 @@
 #include <teaql/sql/dialect.hpp>
 #include <teaql/runtime/context.hpp>
 #include <iostream>
+#include <optional>
+#include <utility>
 using namespace teaql;
+
+template <class F>
+static decltype(auto) checked_compile(F&& compile) {
+    try {
+        return std::forward<F>(compile)();
+    } catch (const SqlCompileError& error) {
+        // Consume the borrowed error while the caller's Context is still alive.
+        throw std::runtime_error("unexpected SQL compile error: " +
+                                 std::to_string(unsigned(error.code)));
+    }
+}
 
 static void check(bool ok, const char* message) {
     if (!ok) {
@@ -45,7 +58,10 @@ public:
                                 std::span<const Expr> args,
                                 SqlBindings& bindings) const override {
         ++gbk_calls;
-        auto out = SqlDialect::compile_gbk_function(r, e, args, bindings);
+        if (args.size() != 1) {
+            throw std::invalid_argument("fixture GBK expects one argument");
+        }
+        auto out = compile_expr(r, e, args.front(), bindings);
         out += " COLLATE fixture";
         return out;
     }
@@ -96,21 +112,26 @@ static void extension_points() {
     auto& e = global.make<EntityDescriptor>("Record");
     e.property("name", DataType::Text);
     e.property("payload", DataType::Json).not_null();
+    e.property("amount", DataType::I64);
     auto& q = global.make<SelectQuery>("Record");
-    q.project_expr("sound", Expr::soundex(Expr::column(r, "name")))
-        .project_expr("total", Expr::count_all(r))
-        .order_gbk_asc("name");
-    auto plain = api.compile_select(r, e, q);
+    q.project_expr("sound", Expr::soundex(Expr::column(r, "name"))).order_gbk_asc("name");
+    auto plain = checked_compile([&] {
+        return api.compile_select(r, e, q);
+    });
     check(d.single_calls == 0 && d.gbk_calls == 1 && d.projection_calls == 1 && d.order_calls == 1,
-          "SOUNDEX, zero-argument COUNT, GBK and order retain distinct dispatch");
+          "SOUNDEX, GBK and order retain distinct dispatch");
     check(plain.sql.find("ORDER BY name COLLATE fixture ASC") != String::npos,
           "provider GBK override is used");
-    q.project_expr("n", Expr::sum_expr(Expr::column(r, "name")))
-        .aggregate(Aggregate::bit_xor(r, "name", "xor"));
-    auto aggregate = api.compile_select(r, e, q);
+    auto& aggregate_query = global.make<SelectQuery>("Record");
+    aggregate_query.project_expr("n", Expr::sum_expr(Expr::column(r, "amount")))
+        .project_expr("total", Expr::count_all(r))
+        .aggregate(Aggregate::bit_xor(r, "amount", "xor"));
+    auto aggregate = checked_compile([&] {
+        return api.compile_select(r, e, aggregate_query);
+    });
     check(d.single_calls == 1 && d.aggregate_calls == 1 && d.projection_calls == 1,
-          "aggregate projection is independent of ordinary projection");
-    check(aggregate.sql.find("fixture_bit_xor(name) AS xor") != String::npos,
+          "SUM, zero-argument COUNT and aggregate projection retain distinct dispatch");
+    check(aggregate.sql.find("fixture_bit_xor(amount) AS xor") != String::npos,
           "aggregate naming override is used");
     auto& payload = e.properties[1];
     check(api.compile_add_column(r, e, payload) ==
@@ -303,12 +324,14 @@ static void grouped_partition_validation() {
     auto& query = user_context->make<SelectQuery>("Metric");
     query.group_by("owner")
         .group_by("category")
-        .count_field("id", "rows")
+        .count("rows")
         .partition_by("owner")
         .page(1, 1)
         .order_expr_desc(Expr::count_all(r))
         .having(Expr::binary(Expr::count_all(r), BinaryOp::Gte, Expr::value(r, std::uint64_t(2))));
-    auto compiled = dialect.compile_select(r, entity, query);
+    auto compiled = checked_compile([&] {
+        return dialect.compile_select(r, entity, query);
+    });
     check(compiled.sql.find("GROUP BY owner, category HAVING (COUNT(*) >= ?)) AS") != String::npos,
           "grouping and HAVING are retained inside the ranked relation query");
     check(compiled.params.size() == 1 && compiled.params[0] == Value(r, std::uint64_t(2)),
@@ -323,6 +346,28 @@ static void grouped_partition_validation() {
     check(rejected, "partitioning does not bypass grouped-field validation");
 }
 
+static void scoped_compile_error_lifetime() {
+    std::optional<std::runtime_error> retained;
+    {
+        GlobalContext global;
+        auto r = global.memory_resource();
+        auto& dialect = global.make_resource<TestDialect>();
+        auto& entity = global.make<EntityDescriptor>("Record");
+        auto& query = global.make<SelectQuery>("Record");
+        query.project_expr("unsupported", Expr::gbk(Expr::value(r, String(128, 'x', r))));
+        try {
+            (void)checked_compile([&] {
+                return dialect.compile_select(r, entity, query);
+            });
+        } catch (const std::runtime_error& error) {
+            retained.emplace(error);
+        }
+    }
+    check(retained &&
+              std::string_view(retained->what()).starts_with("unexpected SQL compile error"),
+          "scoped compiler errors are consumed before their owning Context is destroyed");
+}
+
 int main() {
     try {
         auto* previous = std::pmr::set_default_resource(std::pmr::null_memory_resource());
@@ -332,6 +377,7 @@ int main() {
         schema_domains();
         unicode_quote_lifetime();
         grouped_partition_validation();
+        scoped_compile_error_lifetime();
         std::pmr::set_default_resource(previous);
         std::cout << "SQL dialect contracts passed\n";
     } catch (const SqlCompileError& e) {

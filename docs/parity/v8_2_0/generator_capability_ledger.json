@@ -1,0 +1,765 @@
+{
+  "schema": "teaql.cpp.generator_capabilities.8_2_0.v1",
+  "generator_version": "4.3.0",
+  "generator_commit": "2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7",
+  "runtime_version": "8.2.0",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "whole_stage_complete": true,
+  "whole_goal_complete": true,
+  "source_entry_point_inventory": {
+    "index": "docs/parity/v8_2_0/generator_source_inventory.json",
+    "review": "docs/parity/v8_2_0/m6_source_configuration_inventory.md",
+    "semantic_acceptance_claimed": false
+  },
+  "current_formal_delivery": {
+    "evidence": "docs/parity/v8_2_0/m6_current_consumer_delivery_checkpoint.md",
+    "formal_service_jobs": 5,
+    "declared_model_workflow_families": 4,
+    "workflow_profile_executions": 16,
+    "profiles": [
+      "native_headers",
+      "workspace_modules",
+      "installed_headers",
+      "installed_modules"
+    ],
+    "scope": "Mixed graph Save and strict JSON retain complete original results; inherited native and repaired public query workflows pass all four profiles. Fresh console source/package execution, edit preservation, marker restoration and current source admission pass. Other source/configuration/action variants retain their own obligations.",
+    "whole_stage_complete": false,
+    "whole_goal_complete": false
+  },
+  "locked_template_sha256": {
+    "request/index.stg": "f14ba30e8e207ee63a42b8a2f1a5b1701cade9d7e91f694216e686d1fa9ed4d9",
+    "request/rollup-support.stg": "2bf6b34e027372e382747a15949d0f21fe007ddce84954a939b62e3e0defe635",
+    "entity/struct.rs.stg": "ef00c8626d67556cdce85421e351c01cd8fe750a13ac53d6c598427bee7d5381",
+    "expression/index.stg": "118730045a4b9e2ffd68ee820e15d9268a4f4ea5c0e768de9ca3b2daf1b16430",
+    "checker/index.stg": "9e956079c2037b508e15daaaae6b4db4939a853c611d0c5257fbd77b9bcb89e6",
+    "runtime/index.stg": "c8d5d53b355e70cbd6f3ee2381eef7a480309c8b6654a0044250b8277d6fb5b2"
+  },
+  "request_template_inventory_only": {
+    "added_tokens": [
+      "add_aggregate",
+      "add_order_by_ascending",
+      "add_order_by_ascending_using_gbk",
+      "add_order_by_descending",
+      "add_order_by_descending_using_gbk",
+      "count_distinct_<fieldDescriptor.rustMemberName>",
+      "count_distinct_<fieldDescriptor.rustMemberName>_as",
+      "count_distinct_<fieldDescriptor.rustStorageMemberName>",
+      "count_distinct_<fieldDescriptor.rustStorageMemberName>_as",
+      "having",
+      "matching_ids_of",
+      "order_by_<fieldDescriptor.rustMemberName>_asc",
+      "order_by_<fieldDescriptor.rustMemberName>_desc"
+    ],
+    "removed_tokens": [
+      "execute_for_page"
+    ],
+    "semantic_acceptance_claimed": false
+  },
+  "capabilities": [
+    {
+      "id": "compiler_and_reference_binding",
+      "status": "qualified_component",
+      "owner": "M6a",
+      "evidence_scope": "Current v5/v4 worker, real source-package service, exact references and rejection of historical partial current configurations.",
+      "remaining": "No required migration exit remains. Preserve the declared component scope, accepted exceptions and original source refusals; publication/deployment is separate.",
+      "builtin_scalar_component_evidence": "m6_scalar_configuration_checkpoint.md",
+      "builtin_sqlite_component_evidence": "m6_scalar_sqlite_checkpoint.md",
+      "source_review_responsibility_ids": [
+        "compiler",
+        "versions"
+      ],
+      "m7_review_evidence": [
+        "docs/parity/v8_2_0/m7_examples_compatibility_review.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_source_review.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_compatibility_checkpoint.json"
+      ]
+    },
+    {
+      "id": "fixed_fields_symbols_and_metadata",
+      "status": "qualified_component",
+      "owner": "M6b",
+      "evidence_scope": "Two models: ten entities, 54 fixed fields, default/shared dictionaries, typed identities, indexed rows and parent/child metadata.",
+      "remaining": "No required migration exit remains. Preserve the declared component scope, accepted exceptions and original source refusals; publication/deployment is separate.",
+      "builtin_scalar_component_evidence": "m6_scalar_configuration_checkpoint.md",
+      "builtin_sqlite_component_evidence": "m6_scalar_sqlite_checkpoint.md",
+      "source_review_responsibility_ids": [
+        "scalars",
+        "bounds",
+        "metadata",
+        "symbols"
+      ],
+      "m7_review_evidence": [
+        "docs/parity/v8_2_0/m7_examples_compatibility_review.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_source_review.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_compatibility_checkpoint.json"
+      ]
+    },
+    {
+      "id": "creation_and_joined_persistence",
+      "status": "qualified_component",
+      "owner": "M6b",
+      "evidence_scope": "Reserved inherited creation, Context-root Fix, joined insertion/update, stale and Integer-range rejection.",
+      "remaining": "No required migration exit remains. Preserve the declared component scope, accepted exceptions and original source refusals; publication/deployment is separate.",
+      "generated_recovery_action_evidence": [
+        "docs/parity/v8_2_0/m6_recovery_action_plan.md",
+        "docs/parity/v8_2_0/m6_recovery_action_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_recovery_actions_checkpoint.json"
+      ],
+      "source_review_responsibility_ids": [
+        "inheritance",
+        "lifecycle"
+      ],
+      "m7_review_evidence": [
+        "docs/parity/v8_2_0/m7_examples_compatibility_review.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_source_review.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_compatibility_checkpoint.json"
+      ]
+    },
+    {
+      "id": "statistical_query_adapters",
+      "status": "qualified_component",
+      "owner": "M6b",
+      "evidence_scope": "HAVING, aggregate AST, selected ordering and distinct counts: seven exact original public Core Debug records plus real SQLite execution.",
+      "remaining": "No required migration exit remains. Preserve the declared component scope, accepted exceptions and original source refusals; publication/deployment is separate.",
+      "source_review_responsibility_ids": [
+        "statistics"
+      ],
+      "m7_review_evidence": [
+        "docs/parity/v8_2_0/m7_examples_compatibility_review.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_source_review.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_compatibility_checkpoint.json"
+      ]
+    },
+    {
+      "id": "ordinary_requests_and_matching",
+      "status": "qualified_component",
+      "owner": "M6b",
+      "evidence_scope": "Matching has eighteen exact Core/runtime and five exact generated request observations. Twenty complete request-state records pass with three declared native-method spelling correspondences. Actual generated SQLite and lifetime workflows pass native and selected sanitizers. Inherited identity projection order and outer-only Core list preparation are now qualified by the generated view component. The current request-execution component qualifies all 8,448 retained pagination inputs and 960 count/hint inputs, with 10,368 actual calls and 11,968 complete SQL records. Retained-ID empty pages preserve exact totals through the shared runtime. The current quoted-column witness applies the existing bounded identifier exception to 913 inputs. The independent generated executeForPage facade now matches the explicit current list/count counterpart across 3,328 inputs, 5,248 calls and 8,064 complete SQL records. Default/named counts share list execution; complete list metadata and request reuse are checked, with the quoted-column exception kept explicit. The independent trusted query-metadata observer now matches all 144 inputs, 64 complete callbacks and 72 safe SQL records. Minimal non-diagnostic metadata and silent non-diagnostic streams retain their original boundaries. One shared runtime owner and one thin current-only generated factory preserve independent callback choices and Context borrowing. Native/ASan SQLite contention workflows verify frozen callbacks, upstream order, cancellation, provider reuse and Context-close reclamation. Complete raw clocks remain retained and separately validated. Generated per-parent Top-N now matches all 3,840 current native inputs, retaining 3,072 explicit-threshold inputs and adding every omitted-threshold combination. All 6,880 metadata callbacks, 3,488 complete safe SQL records and 6,976 physical statements match, including 96 default provider-owned batches with distinct observation boundaries. Both the retained 3,072-input and complete 3,840-input processes pass ASan/UBSan with leak scanning disabled, including the real Context-owned SQLite tracing resource. Complete list metadata, relation/scalar load state and exact source reuse checks are retained. No production or emitter owner changes.",
+      "remaining": "No required migration exit remains. Preserve the declared component scope, accepted exceptions and original source refusals; publication/deployment is separate.",
+      "builtin_scalar_component_evidence": "m6_scalar_configuration_checkpoint.md",
+      "builtin_sqlite_component_evidence": "m6_scalar_sqlite_checkpoint.md",
+      "matching_rollup_business_id_consumer_evidence": "m6_remaining_consumer_checkpoint.md",
+      "source_review_responsibility_ids": [
+        "relations",
+        "requests"
+      ],
+      "m7_review_evidence": [
+        "docs/parity/v8_2_0/m7_examples_compatibility_review.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_source_review.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_compatibility_checkpoint.json"
+      ]
+    },
+    {
+      "id": "live_rollup_publication",
+      "status": "qualified_component",
+      "owner": "M6b",
+      "evidence_scope": "Context-owned kernel/facade selection corpora remain qualified. Twelve original public execution-phase records match exactly; two real SQLite cases match all three physical statements and first-poll live-target populations. Native/selected sanitizer lifetime workflows, twenty request-state records, ten prior publication snapshots and 25 affected native CTests pass. Generated typed parent returns and complete modifier scopes now pass ten publication and twelve execution-phase records with exact declared native spellings, two actual SQLite cases with all three statements, and native/selected sanitizer binding, domain and allocation-refusal workflows.",
+      "remaining": "No required migration exit remains. Preserve the declared component scope, accepted exceptions and original source refusals; publication/deployment is separate.",
+      "matching_rollup_business_id_consumer_evidence": "m6_remaining_consumer_checkpoint.md",
+      "source_review_responsibility_ids": [
+        "rollup"
+      ],
+      "m7_review_evidence": [
+        "docs/parity/v8_2_0/m7_examples_compatibility_review.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_source_review.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_compatibility_checkpoint.json"
+      ]
+    },
+    {
+      "id": "typed_inherited_views",
+      "status": "qualified_with_explicit_exceptions",
+      "owner": "M6b",
+      "evidence_scope": "Joined metadata, scalar hydration and governed runtime inheritance have their declared checkpoints. Typed family matching executes real root/deep-child SQLite populations. Current generated readonly identities match all 64 original admission/carrier observations. Twenty-four complete Core preparation records and eight actual SQLite cases with all ten statements pass. Governed parent/concrete-child field updates and explicit lifetimes pass native and selected sanitizers. The current formal consumer continuation now qualifies all 64 readonly records, all eight exact SQLite outcomes and the complete existing lifetime/persistence workflow across native, modules and both installed frontends. Raw inherited graph, explicit Checker and projection guards also execute through all four frontends; the separate prepared-graph decision remains pending.",
+      "remaining": "No required migration exit remains. Preserve the declared component scope, accepted exceptions and original source refusals; publication/deployment is separate.",
+      "inherited_current_consumer_evidence": [
+        "docs/parity/v8_2_0/m6_inherited_consumer_plan.md",
+        "docs/parity/v8_2_0/m6_inherited_consumer_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_inherited_consumers_checkpoint.json"
+      ],
+      "source_review_responsibility_ids": [
+        "relations",
+        "inheritance"
+      ],
+      "m7_review_evidence": [
+        "docs/parity/v8_2_0/m7_examples_compatibility_review.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_source_review.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_compatibility_checkpoint.json"
+      ]
+    },
+    {
+      "id": "model_json",
+      "status": "qualified_component",
+      "owner": "M6b",
+      "evidence_scope": "Current generated Context codecs/raw projections match the preceding 143-record and real SQLite checkpoints. Actual SnakeCase/PascalCase models each match 143 complete records, including inherited mappings and their generated default profile. Generated typed batch decoding matches 102 complete operations in native and a targeted sanitizer run; emitted C++/CMake bodies remain unchanged. The configured JSON/E current-consumer continuation now qualifies both configured 143-record JSON profiles, all 102 typed batch operations and the complete SQLite workflow across native, modules and both installed frontends. Existing CamelCase JSON delivery remains separately qualified; every record and source boundary is retained.",
+      "remaining": "No required migration exit remains. Preserve the declared component scope, accepted exceptions and original source refusals; publication/deployment is separate.",
+      "generated_component_evidence": [
+        "docs/parity/v8_2_0/m6_generated_json_plan.md",
+        "docs/parity/v8_2_0/m6_generated_json_checkpoint.md",
+        "docs/parity/v8_2_0/m6_json_configuration_batch_plan.md",
+        "docs/parity/v8_2_0/m6_json_configuration_batch_checkpoint.md"
+      ],
+      "builtin_scalar_component_evidence": "m6_scalar_configuration_checkpoint.md",
+      "builtin_sqlite_component_evidence": "m6_scalar_sqlite_checkpoint.md",
+      "inherited_current_consumer_evidence": [
+        "docs/parity/v8_2_0/m6_inherited_consumer_plan.md",
+        "docs/parity/v8_2_0/m6_inherited_consumer_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_inherited_consumers_checkpoint.json"
+      ],
+      "json_expression_current_consumer_evidence": [
+        "docs/parity/v8_2_0/m6_json_expression_consumer_plan.md",
+        "docs/parity/v8_2_0/m6_json_expression_consumer_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_json_e_consumers_checkpoint.json"
+      ],
+      "source_review_responsibility_ids": [
+        "scalars",
+        "relations",
+        "json"
+      ],
+      "m7_review_evidence": [
+        "docs/parity/v8_2_0/m7_examples_compatibility_review.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_source_review.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_compatibility_checkpoint.json"
+      ]
+    },
+    {
+      "id": "expression_diagnostics",
+      "status": "qualified_component",
+      "owner": "M6b",
+      "evidence_scope": "Qualified Core and runtime diagnostics are now exercised through current generated E adapters: 24 complete terminal records, 18 cases across three naming configurations, and three actual SQLite projection/relation queries with five physical statements and no SQL added by E. Native and selected sanitizer workflows pass. The current JSON/E delivery continuation now qualifies all 24 terminal records, all three six-record naming profiles and all three SQLite observations across native, modules and both installed frontends. Complete diagnostics, source-call spellings and zero additional E SQL remain exact.",
+      "remaining": "No required migration exit remains. Preserve the declared component scope, accepted exceptions and original source refusals; publication/deployment is separate.",
+      "core_component_evidence": [
+        "docs/parity/v8_2_0/m6_json_expression_plan.md",
+        "docs/parity/v8_2_0/m6_location_move_checkpoint.md",
+        "docs/parity/v8_2_0/m6_expression_core_checkpoint.md"
+      ],
+      "runtime_component_evidence": [
+        "docs/parity/v8_2_0/m6_expression_runtime_plan.md",
+        "docs/parity/v8_2_0/m6_expression_runtime_checkpoint.md"
+      ],
+      "generated_component_evidence": [
+        "docs/parity/v8_2_0/m6_generated_expression_plan.md",
+        "docs/parity/v8_2_0/m6_generated_expression_checkpoint.md"
+      ],
+      "builtin_scalar_component_evidence": "m6_scalar_configuration_checkpoint.md",
+      "builtin_sqlite_component_evidence": "m6_scalar_sqlite_checkpoint.md",
+      "inherited_current_consumer_evidence": [
+        "docs/parity/v8_2_0/m6_inherited_consumer_plan.md",
+        "docs/parity/v8_2_0/m6_inherited_consumer_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_inherited_consumers_checkpoint.json"
+      ],
+      "json_expression_current_consumer_evidence": [
+        "docs/parity/v8_2_0/m6_json_expression_consumer_plan.md",
+        "docs/parity/v8_2_0/m6_json_expression_consumer_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_json_e_consumers_checkpoint.json"
+      ],
+      "source_review_responsibility_ids": [
+        "scalars",
+        "expressions"
+      ],
+      "m7_review_evidence": [
+        "docs/parity/v8_2_0/m7_examples_compatibility_review.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_source_review.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_compatibility_checkpoint.json"
+      ]
+    },
+    {
+      "id": "checker_fix_governance_and_graph",
+      "status": "qualified_with_explicit_exceptions",
+      "owner": "M6b",
+      "evidence_scope": "Separate generated Fix/read-only Check, managed/custom declarations, Context arguments and finalized bounds retain the prior 96-record acceptance. Current passive metadata matches the locked artifact exactly. All 32 configured factory/assembly/language scenes, 408 complete findings and 153 ordered warnings match in native and selected sanitizers; actual runtime factory templates execute through imports. All twelve complete mixed graph records pass through destination-owned defaults in both profiles. The reopened M5 exit and its exact 168-test native union are complete. Eleven complete outer-transaction observations and sixteen complete two-profile Business-ID observations now match in native execution, including generated definitions, typed constructors, rollback/retry, allocation rows and deferred audits. Inherited/configured integration retains 28 exact raw boundary scenes, 16 exact explicit Context Checker scenes and eight exact integrated projection/root-bound rejections, including the complete-scalar guard after Context-root admission. Prepared joined graph execution has 26 exact scenes and two committed pending-state differences awaiting disposition; joined child lifecycle limits are documented.",
+      "remaining": "No required migration exit remains. Preserve the declared component scope, accepted exceptions and original source refusals; publication/deployment is separate.",
+      "generated_component_evidence": [
+        "docs/parity/v8_2_0/m6_generated_checker_plan.md",
+        "docs/parity/v8_2_0/m6_generated_checker_checkpoint.md",
+        "docs/parity/v8_2_0/checker_messages_foundation_checkpoint.md",
+        "docs/parity/v8_2_0/m6_checker_model_delivery_report.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_checker_model_delivery_report.json",
+        "docs/parity/v8_2_0/module_default_factories_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/module_factory_checkpoint.json",
+        "docs/parity/v8_2_0/m5_checker_message_exit_audit.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m5_checker_message_exit_audit.json"
+      ],
+      "graph_comparison_evidence": "measurements/migration/2026_11_23_rust_8_2_0/module_factory_checkpoint.json",
+      "historical_graph_comparison_evidence": "measurements/migration/2026_11_23_rust_8_2_0/m6_generated_graph_save_comparison.json",
+      "continuation_plan": "docs/parity/v8_2_0/m6_governed_graph_completion_plan.md",
+      "outer_transaction_component_evidence": [
+        "docs/parity/v8_2_0/m6_outer_transaction_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_outer_transaction_native_header.json"
+      ],
+      "business_id_component_evidence": [
+        "docs/parity/v8_2_0/m6_generated_business_id_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_generated_business_id_checkpoint.json"
+      ],
+      "inherited_graph_component_evidence": [
+        "docs/parity/v8_2_0/m6_generated_inherited_graph_report.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_generated_inherited_component.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_generated_inherited_scoped_projection_checkpoint.json"
+      ],
+      "builtin_scalar_component_evidence": "m6_scalar_configuration_checkpoint.md",
+      "matching_rollup_business_id_consumer_evidence": "m6_remaining_consumer_checkpoint.md",
+      "inherited_current_consumer_evidence": [
+        "docs/parity/v8_2_0/m6_inherited_consumer_plan.md",
+        "docs/parity/v8_2_0/m6_inherited_consumer_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_inherited_consumers_checkpoint.json"
+      ],
+      "generated_recovery_action_evidence": [
+        "docs/parity/v8_2_0/m6_recovery_action_plan.md",
+        "docs/parity/v8_2_0/m6_recovery_action_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_recovery_actions_checkpoint.json"
+      ],
+      "source_review_responsibility_ids": [
+        "bounds",
+        "lifecycle",
+        "checker",
+        "root_clock",
+        "business_ids",
+        "presentation"
+      ],
+      "m7_review_evidence": [
+        "docs/parity/v8_2_0/m7_examples_compatibility_review.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_source_review.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_compatibility_checkpoint.json"
+      ]
+    },
+    {
+      "id": "runtime_assembly",
+      "status": "qualified_component",
+      "owner": "M6b",
+      "evidence_scope": "Actual generated setup, registries, schema/bootstrap and source/installed application assembly execute. The trusted query-metadata observer is qualified by the independent 144-input checkpoint, with 64 complete callbacks, 72 safe SQL records, independent configured clones, actual pending SQLite cancellation/order, Context-close cleanup and native/ASan execution. Current generated executors expose a thin type-preserving configured-copy factory; normal diagnostics retain independent capture and privacy boundaries.",
+      "remaining": "No required migration exit remains. Preserve the declared component scope, accepted exceptions and original source refusals; publication/deployment is separate.",
+      "matching_rollup_business_id_consumer_evidence": "m6_remaining_consumer_checkpoint.md",
+      "debug_trace_action_evidence": [
+        "docs/parity/v8_2_0/m6_debug_trace_plan.md",
+        "docs/parity/v8_2_0/m6_debug_trace_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_debug_trace_checkpoint.json"
+      ],
+      "source_review_responsibility_ids": [
+        "checker",
+        "runtime",
+        "observation"
+      ],
+      "m7_review_evidence": [
+        "docs/parity/v8_2_0/m7_examples_compatibility_review.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_source_review.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_compatibility_checkpoint.json"
+      ]
+    },
+    {
+      "id": "constants_candidates_and_sample_data",
+      "status": "qualified_with_explicit_exceptions",
+      "owner": "M6b",
+      "evidence_scope": "Retain exact source-bound earlier checkpoints for eleven complete catalog/sample workflows, 388 required and 448 nullable candidate inputs, 376 scalar/temporal candidate inputs and 85 sample-field inputs. Their explicit source failures, collector budgets and clock boundaries remain recorded. The complete configured-type continuation now matches 360 inputs, 552 calls, 11,044 committed SampleItem rows and 34,258 non-clock SQL entries. A demonstrated SQL Context projection/debug gap is corrected in exactly three of 497 runtime owners. Native and ASan/UBSan focused checks each pass 7/7; worker regressions pass 25/25 per Python mode and active gates reject 139 corruptions per mode. Actual unchanged-source module retry, import execution and export verification pass; its initial compiler crash is retained without asserting a cause. Full source-promotion/generated installed-module delivery and remaining constants/sample scope are not established by these component checks. The topology continuation qualifies all ten declarations: seven unchanged original/native runtime pairs match 3,552 inputs, 5,328 Context rounds and 43,124 SQL entries after only explicit native API spellings; both actual model entries reject the three invalid dependency graphs. Complete errors, ID-space state, Q/E and post-close snapshots remain retained. No production implementation or compatibility exception is changed. The metadata continuation qualifies all thirteen declarations, eight original/native runtime pairs and all 768 inputs, with exact full errors, rows/Q/E, ID-space state and physical post-close snapshots. Current configured generation rejects the five invalid frontend inputs before publishing C++ files. No production owner, emitter or compatibility decision changes. The identity continuation qualifies all ten declarations: seven original/native runtime pairs match all 504 inputs and 1,008 Context rounds, including zero allocation, signed saturation, fallback/missing identities, complete errors and post-close state. Three original source compiler refusals publish no C++ SDK. All 144 schema-error outcomes remain exact. No runtime owner, emitter or compatibility decision changes. The constant variants/governance continuation qualifies all 996 retained inputs and 1,512 calls, including 4,200 safe audit events and 1,380 Policy plans. Complete Debug uses the existing M4 explicit readonly-view operation; all 512 raw cache-state discoveries remain retained, and borrowed runtime validation remains unchanged. The configured inherited-sample experiment now matches all 132 inputs and 206 calls, with 68,408 SQL entries and 485 Info messages. The default-original inherited family-ID decision remains pending. The current temporal continuation qualifies both model dispositions: the required model matches all 1,728 retained inputs and 2,592 fresh-Context rounds, including 11,628 SQL records and 900 current public Fix records. All fifteen cold clock API outcomes agree. The optional model retains four actual E0308 source errors and publishes no current C++ SDK; its conditional runtime inputs are not counted as executed. All post-close snapshots match, and no runtime owner, emitter or compatibility decision changes. The current sample workflow continuation qualifies all 190 retained inputs plus the separate actual automatic-schema outcome. All 68 execution calls, including 24 expected trigger failures, all 2,304 reference choices and 1,152 conversions match. Complete physical/post-close state agrees; the exact automatic-schema foreign-key failure remains an observed boundary. All 144 state inputs also pass focused ASan/UBSan ownership checks, and ordinary/optimized Python each reject 190 corruptions. No production owner, emitter or compatibility decision changes. The current operand continuation completes all eight source dispositions: six complete unchanged originals and both authentic cross-type Checker syntax refusals. All 656 native inputs and 872 operations match, including 120 safe audit events and 1,548 non-clock SQL entries; 224 focused sanitizer inputs also match. A one-owner current query-observation policy correction and two thin selections per emitted SDK restore 48 failed-query SQL records while preserving historical defaults. An actual generated optional-Boolean SDK executes through seven production named modules. Raw attempts, observer/driver corrections, exact source preimages and all original refusals remain retained. Ordinary/optimized controls reject 532 corruptions per mode. That checkpoint retains the independent 5.0.6 bare SQL comparator failure at 525/767 matches. The historical SQL-query continuation now qualifies its separate original receipts and explicit routes without relabeling that failed run. The application-owned custom sample continuation qualifies the complete authentic candidates model through both fresh ordered processes: 140 full inputs/176 calls and 23 focused inputs/32 calls. All 30,631 SQL records, 17,621 callbacks, 2,010 whole Policy plans, 10,074 safe audit events and 1,443 Info messages match through the declared native facade and existing M4 readonly Debug observation. Focused ownership execution also passes all 23 inputs; both Python modes reject 242 corruptions. Native sample Info provenance/source-API inventory remains an explicit open responsibility. Runtime and emitter owners remain unchanged; no new compatibility exception is accepted. The source-aware sample Info continuation closes the earlier message-only facade boundary. Allocator-owned records expose Info severity, the actual generated C++ target and real native coordinates, with filtering before formatting and explicit destination retention. All 163 native inputs, 208 calls and 1,443 complete Info records agree after only the declared native target spelling; all six C++ emission sites are validated. Runtime source/export, direct/imported ordinary/optimized and actual module checks pass. Focused generated ASan/UBSan matches all 23 inputs. The initial test-local PMR lifetime failure and exact correction remain retained. Four production owners and the two matching catalog/lookup owners change; current generation adds one thin target selection while historical output remains unchanged. No new compatibility exception is accepted.",
+      "remaining": "No required migration exit remains. Preserve the declared component scope, accepted exceptions and original source refusals; publication/deployment is separate.",
+      "continuation_plan": "docs/parity/v8_2_0/m6_constants_candidates_sample_plan.md",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_constants_candidates_sample_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_generated_catalog_sample_checkpoint.json",
+        "docs/parity/v8_2_0/m6_generated_candidates_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_generated_candidates_checkpoint.json",
+        "docs/parity/v8_2_0/m6_generated_nullable_candidates_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_generated_nullable_candidates_checkpoint.json",
+        "docs/parity/v8_2_0/m6_generated_scalar_candidates_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_generated_scalar_candidates_checkpoint.json",
+        "docs/parity/v8_2_0/m6_generated_sample_fields_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_generated_sample_fields_checkpoint.json",
+        "docs/parity/v8_2_0/m6_generated_sample_types_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_generated_sample_types_checkpoint.json",
+        "docs/parity/v8_2_0/m6_constant_topology_plan.md",
+        "docs/parity/v8_2_0/m6_constant_topology_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_constant_topology_checkpoint.json",
+        "docs/parity/v8_2_0/m6_constant_metadata_plan.md",
+        "docs/parity/v8_2_0/m6_constant_metadata_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_constant_metadata_checkpoint.json",
+        "docs/parity/v8_2_0/m6_sample_progress_plan.md",
+        "docs/parity/v8_2_0/m6_sample_progress_disposition.md",
+        "docs/parity/v8_2_0/m6_constant_id_plan.md",
+        "docs/parity/v8_2_0/m6_constant_id_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_constant_id_checkpoint.json",
+        "docs/parity/v8_2_0/m6_constant_variants_governance_plan.md",
+        "docs/parity/v8_2_0/m6_constant_variants_governance_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_constant_variants_governance_checkpoint.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_sample_progress_stream_experiment.json",
+        "docs/parity/v8_2_0/m6_constant_temporal_plan.md",
+        "docs/parity/v8_2_0/m6_constant_temporal_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_constant_temporal_checkpoint.json",
+        "docs/parity/v8_2_0/m6_sample_workflows_plan.md",
+        "docs/parity/v8_2_0/m6_sample_workflows_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_sample_workflows_checkpoint.json",
+        "docs/parity/v8_2_0/m6_sample_operands_plan.md",
+        "docs/parity/v8_2_0/m6_sample_operands_source_disposition.md",
+        "docs/parity/v8_2_0/m6_generated_query_observation_plan.md",
+        "docs/parity/v8_2_0/m6_sample_operands_runtime_disposition.md",
+        "docs/parity/v8_2_0/m6_sample_operands_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_sample_operands_checkpoint.json",
+        "docs/parity/v8_2_0/m6_custom_sample_plan.md",
+        "docs/parity/v8_2_0/m6_custom_sample_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_custom_sample_checkpoint.json",
+        "docs/parity/v8_2_0/m6_sample_info_plan.md",
+        "docs/parity/v8_2_0/m6_sample_info_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_sample_info_checkpoint.json"
+      ],
+      "matching_rollup_business_id_consumer_evidence": "m6_remaining_consumer_checkpoint.md",
+      "source_review_responsibility_ids": [
+        "business_ids",
+        "constants",
+        "samples",
+        "sample_info"
+      ],
+      "inherited_business_id_source_boundary": {
+        "original_compile_errors": 20,
+        "e0425": 16,
+        "e0433": 4,
+        "lookup_inputs_unexecuted": 48,
+        "other_inputs_unexecuted": 530,
+        "cpp_sdk_published": false,
+        "behavioral_acceptance_claimed": false,
+        "evidence": [
+          "docs/parity/v8_2_0/m6_business_id_lookups_checkpoint.md",
+          "docs/parity/v8_2_0/m6_business_id_sample_checkpoint.md"
+        ]
+      },
+      "m7_review_evidence": [
+        "docs/parity/v8_2_0/m7_examples_compatibility_review.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_source_review.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_compatibility_checkpoint.json"
+      ]
+    },
+    {
+      "id": "library_packaging",
+      "status": "qualified_component",
+      "owner": "M6c",
+      "evidence_scope": "Eight C++ files move unchanged under lib; exact 0.2.0 requirement, exported version identity and installed consumer/refusals pass.",
+      "remaining": "No required migration exit remains. Preserve the declared component scope, accepted exceptions and original source refusals; publication/deployment is separate.",
+      "matching_rollup_business_id_consumer_evidence": "m6_remaining_consumer_checkpoint.md",
+      "source_review_responsibility_ids": [
+        "packaging",
+        "language"
+      ],
+      "m7_review_evidence": [
+        "docs/parity/v8_2_0/m7_examples_compatibility_review.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_source_review.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_compatibility_checkpoint.json"
+      ]
+    },
+    {
+      "id": "editable_console",
+      "status": "qualified_component",
+      "owner": "M6d",
+      "evidence_scope": "Actual local cpp-app-console with current independent library regeneration: source/installed-candidate CMake builds, exactly two application tests per mode, complete twelve-case graph results matching the original, console execution, application edit/marker preservation and explicit runtime origins.",
+      "remaining": "No required migration exit remains. Preserve the declared component scope, accepted exceptions and original source refusals; publication/deployment is separate.",
+      "source_review_responsibility_ids": [
+        "packaging",
+        "workspace",
+        "language"
+      ],
+      "evidence": [
+        "docs/parity/v8_2_0/m6_domain_workspace_plan.md",
+        "docs/parity/v8_2_0/m6_domain_workspace_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_domain_workspace_checkpoint.json"
+      ],
+      "m7_review_evidence": [
+        "docs/parity/v8_2_0/m7_examples_compatibility_review.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_source_review.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_compatibility_checkpoint.json"
+      ]
+    },
+    {
+      "id": "markers_and_progressive_assist",
+      "status": "qualified_component",
+      "owner": "M6e",
+      "evidence_scope": "Durable marker restoration and corruption controls pass. Current matching, complete consuming conversion, reserve-before-construction and supported SQLite/GBK guidance now match their bounded qualified components. Current Assist also describes typed live roll-up returns, move/copy identity, first-poll resolution and qualified rich compact-row enhancement. Readonly runtimeType guidance now preserves separate static/write ownership and direct-subtype admission. Current Assist documents the strict model JSON codec and existing typed batch entry while retaining runtime protocol spelling. Current Query actions reuse model-scoped API rendering and request contracts with local field links. Current Expression actions emit scalar/reference tryEval, list size/first/indexed ID and model-bound JSON examples, with explicit NotLoaded, wire-record, scalar-shape and input-authority contracts. Selected ordinary/inherited SDKs compile all 97 complete C++ blocks and 26 callback-template instantiations; actual ordinary Q/E/JSON workflows execute. Five Java regressions preserve representative historical guidance bytes and native naming. Final prose-only changes preserve every compiled C++ block. Ordinary/optimized direct/imported extraction checks pass six valid cases and reject eight malformed-source shapes. All production and generated implementation bytes remain unchanged.",
+      "runtime_customization_continuation": {
+        "evidence": "docs/parity/v8_2_0/m6_runtime_custom_assist_checkpoint.md",
+        "scope": "Complete current Checker-decorator and trusted metadata-observer examples; all six runtime support blocks compile across two SDKs, actual ordinary SQLite/delegation/Context cleanup passes native and selected sanitizers, six Java regressions pass. All production and generated implementation bytes remain unchanged.",
+        "whole_stage_complete": false
+      },
+      "remaining": "No required migration exit remains. Preserve the declared component scope, accepted exceptions and original source refusals; publication/deployment is separate.",
+      "builtin_sqlite_component_evidence": "m6_scalar_sqlite_checkpoint.md",
+      "json_expression_current_consumer_evidence": [
+        "docs/parity/v8_2_0/m6_json_expression_consumer_plan.md",
+        "docs/parity/v8_2_0/m6_json_expression_consumer_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_json_e_consumers_checkpoint.json"
+      ],
+      "generated_recovery_action_evidence": [
+        "docs/parity/v8_2_0/m6_recovery_action_plan.md",
+        "docs/parity/v8_2_0/m6_recovery_action_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_recovery_actions_checkpoint.json"
+      ],
+      "debug_trace_action_evidence": [
+        "docs/parity/v8_2_0/m6_debug_trace_plan.md",
+        "docs/parity/v8_2_0/m6_debug_trace_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_debug_trace_checkpoint.json"
+      ],
+      "source_review_responsibility_ids": [
+        "observation",
+        "guidance",
+        "tool_facade"
+      ],
+      "m7_review_evidence": [
+        "docs/parity/v8_2_0/m7_examples_compatibility_review.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_source_review.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_compatibility_checkpoint.json"
+      ]
+    },
+    {
+      "id": "complete_generated_acceptance",
+      "status": "qualified_with_explicit_exceptions",
+      "owner": "M6f/M7",
+      "evidence_scope": "Individual component receipts are indexed without relabeling old evidence.",
+      "remaining": "No required migration exit remains. Preserve the declared component scope, accepted exceptions and original source refusals; publication/deployment is separate.",
+      "matching_rollup_business_id_consumer_evidence": "m6_remaining_consumer_checkpoint.md",
+      "inherited_current_consumer_evidence": [
+        "docs/parity/v8_2_0/m6_inherited_consumer_plan.md",
+        "docs/parity/v8_2_0/m6_inherited_consumer_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_inherited_consumers_checkpoint.json"
+      ],
+      "json_expression_current_consumer_evidence": [
+        "docs/parity/v8_2_0/m6_json_expression_consumer_plan.md",
+        "docs/parity/v8_2_0/m6_json_expression_consumer_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_json_e_consumers_checkpoint.json"
+      ],
+      "generated_recovery_action_evidence": [
+        "docs/parity/v8_2_0/m6_recovery_action_plan.md",
+        "docs/parity/v8_2_0/m6_recovery_action_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_recovery_actions_checkpoint.json"
+      ],
+      "debug_trace_action_evidence": [
+        "docs/parity/v8_2_0/m6_debug_trace_plan.md",
+        "docs/parity/v8_2_0/m6_debug_trace_checkpoint.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m6_debug_trace_checkpoint.json"
+      ],
+      "source_review_responsibility_ids": [
+        "external",
+        "inference",
+        "inert_patch"
+      ],
+      "m7_review_evidence": [
+        "docs/parity/v8_2_0/m7_examples_compatibility_review.md",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_source_review.json",
+        "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_compatibility_checkpoint.json"
+      ]
+    }
+  ],
+  "scope": {
+    "database": "SQLite only",
+    "external_integrations": "Excluded according to the controlling migration plan",
+    "gbk": "Explicit unsupported SQLite capability; no collation dependency added",
+    "gpu_and_physical_router": "No execution claim",
+    "public_cpp_agent_kit_and_service_deployment": "Not established by local source registration"
+  },
+  "builtin_scalar_configuration": {
+    "evidence": "m6_scalar_configuration_checkpoint.md",
+    "manifest": "../../../measurements/migration/2026_11_23_rust_8_2_0/m6_scalar_configuration_checkpoint.json",
+    "formal_builtin_models": 2,
+    "original_override_refusals": 2,
+    "workflow_profile_executions": 12,
+    "native_metadata_consumers": 2,
+    "codec_inputs_per_symbol_mode": 140,
+    "projection_states_per_symbol_mode": 10,
+    "generated_read_checker_inputs": 140,
+    "scope": "Builtin carriers, complete metadata, JSON, projection helpers and E/finalized bounds; field-specific SQLite execution and complete configuration/source/Assist acceptance remain pending.",
+    "whole_stage_complete": false,
+    "whole_goal_complete": false
+  },
+  "builtin_scalar_sqlite": {
+    "evidence": "m6_scalar_sqlite_checkpoint.md",
+    "manifest": "../../../measurements/migration/2026_11_23_rust_8_2_0/m6_scalar_sqlite_checkpoint.json",
+    "proposed_requests": 67,
+    "executed_requests": 61,
+    "source_api_boundaries": 6,
+    "rows_per_profile": 118,
+    "source_conversion_errors_per_profile": 6,
+    "current_profiles": [
+      "native",
+      "modules",
+      "installed",
+      "installed_modules"
+    ],
+    "removed_unavailable_method_names": 12,
+    "producer_source_condition_changes": 2,
+    "producer_tests": 316,
+    "runtime_owner_changes": [],
+    "scope": "Complete declared SQLite scalar projections/filters, E/JSON and actual API-availability correction; complete source/configuration/action Assist and M6/M7 remain open.",
+    "whole_stage_complete": false,
+    "whole_goal_complete": false
+  },
+  "remaining_current_consumers": {
+    "evidence": "m6_remaining_consumer_checkpoint.md",
+    "manifest": "../../../measurements/migration/2026_11_23_rust_8_2_0/m6_remaining_consumers_checkpoint.json",
+    "workflows": 8,
+    "consumer_executions": 32,
+    "profiles": [
+      "native",
+      "modules",
+      "installed",
+      "installed_modules"
+    ],
+    "installed_negative_configuration_checks": 32,
+    "public_business_id_model": "generated_business_ids_delivery.xml",
+    "original_business_id_inputs": 16,
+    "model_repair": "record -> serial_record; fresh complete original, no old-result rewriting",
+    "runtime_owner_changes": [],
+    "whole_stage_complete": false,
+    "whole_goal_complete": false
+  },
+  "historical_sql_query_routing": {
+    "status": "qualified_component",
+    "document": "docs/parity/v8_2_0/historical_sql_query_checkpoint.md",
+    "checkpoint": "measurements/migration/2026_11_23_rust_8_2_0/historical_sql_query_checkpoint.json",
+    "original_observations_per_frontend": 767,
+    "original_checks": {
+      "native": 3,
+      "modules_native": 4
+    },
+    "current_selected_checks": {
+      "native": 26,
+      "modules_native": 29
+    },
+    "production_function_changes": 0,
+    "whole_stage_complete": false,
+    "whole_goal_complete": false
+  },
+  "inherited_current_consumers": {
+    "status": "qualified_component",
+    "workflows": 7,
+    "executions": 28,
+    "original_records_per_frontend": 124,
+    "complete_lifetime_workflows": 4,
+    "installed_negative_configurations": 28,
+    "prepared_graph_decision": "pending; not included in passing parity claims",
+    "runtime_owners_changed": 0,
+    "producer_implementation_changed": false,
+    "evidence": [
+      "docs/parity/v8_2_0/m6_inherited_consumer_plan.md",
+      "docs/parity/v8_2_0/m6_inherited_consumer_checkpoint.md",
+      "measurements/migration/2026_11_23_rust_8_2_0/m6_inherited_consumers_checkpoint.json"
+    ],
+    "whole_stage_complete": false,
+    "whole_goal_complete": false
+  },
+  "json_expression_current_consumers": {
+    "status": "qualified_component",
+    "workflows": 9,
+    "executions": 36,
+    "complete_original_records_per_frontend": 436,
+    "installed_negative_configurations": 36,
+    "fresh_formal_generations": 5,
+    "reused_formal_artifacts": 2,
+    "source_package_proofs": 9,
+    "runtime_owners_changed": 0,
+    "producer_implementation_changed": false,
+    "evidence": [
+      "docs/parity/v8_2_0/m6_json_expression_consumer_plan.md",
+      "docs/parity/v8_2_0/m6_json_expression_consumer_checkpoint.md",
+      "measurements/migration/2026_11_23_rust_8_2_0/m6_json_e_consumers_checkpoint.json"
+    ],
+    "whole_stage_complete": false,
+    "whole_goal_complete": false
+  },
+  "generated_recovery_actions": {
+    "status": "qualified_component",
+    "evidence": [
+      "docs/parity/v8_2_0/m6_recovery_action_plan.md",
+      "docs/parity/v8_2_0/m6_recovery_action_checkpoint.md",
+      "measurements/migration/2026_11_23_rust_8_2_0/m6_recovery_actions_checkpoint.json"
+    ],
+    "current_formal_jobs": 2,
+    "accepted_final_artifacts": 1,
+    "complete_cpp_blocks": 45,
+    "consumer_executions": 4,
+    "installed_negative_configurations": 4,
+    "producer_tests": 88,
+    "runtime_owners_unchanged": 497,
+    "source_scope": "Current-only model recovery marker, typed/value intent protocols and complete recovery/composition action examples; existing M2/M3 runtime delegation.",
+    "remaining": "Complete source/configuration/action reconciliation, pending inherited decisions and final M6/M7 handoff; the separately qualified Debug trace continuation closes its earlier trace-copy gap."
+  },
+  "debug_trace_actions": {
+    "status": "qualified_component",
+    "evidence": [
+      "docs/parity/v8_2_0/m6_debug_trace_plan.md",
+      "docs/parity/v8_2_0/m6_debug_trace_checkpoint.md",
+      "measurements/migration/2026_11_23_rust_8_2_0/m6_debug_trace_checkpoint.json"
+    ],
+    "current_formal_jobs": 2,
+    "consumer_executions": 4,
+    "focused_sanitizer_executions": 1,
+    "complete_cpp_blocks": 3,
+    "installed_negative_configurations": 4,
+    "producer_tests": 87,
+    "relative_file_links": 293,
+    "runtime_owners_unchanged": 497,
+    "generated_implementation_unchanged": true,
+    "historical_debug_page_sha256": "6bf2d8c9968123e2a059a37c055c6b348311d7540ad549575998d97f236c4945",
+    "scope": "Complete current Debug evidence copies business/physical chains and every nested string into explicit destinations. Real SQLite, cross-Context copies, source destruction, checked expiry and empty chains pass. The initial test snapshot-lifetime failure and exact correction remain retained.",
+    "remaining": "Complete source/configuration/action reconciliation, pending inherited decisions and final M6/M7 handoff."
+  },
+  "source_responsibility_reconciliation": {
+    "status": "source_review",
+    "evidence": [
+      "docs/parity/v8_2_0/m6_exit_reconciliation.md",
+      "docs/parity/v8_2_0/m6_source_responsibility_review.json"
+    ],
+    "files": 121,
+    "responsibilities": 31,
+    "indexed_condition_locations": 233,
+    "literal_attribute_read_locations": 66,
+    "additional_direct_helpers": 1,
+    "semantic_acceptance_claimed": false,
+    "executed_branch_coverage_claimed": false,
+    "transitive_java_closure_claimed": false,
+    "remaining_work_ids": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7"
+    ]
+  },
+  "domain_console_workspace": {
+    "status": "qualified_component",
+    "evidence": [
+      "docs/parity/v8_2_0/m6_domain_workspace_plan.md",
+      "docs/parity/v8_2_0/m6_domain_workspace_checkpoint.md",
+      "measurements/migration/2026_11_23_rust_8_2_0/m6_domain_workspace_checkpoint.json"
+    ],
+    "scope": "Two fresh formal console/library jobs, exact original source-package proof and twelve complete native graph observations. Application CMake runs exactly the smoke and full graph tests in explicit source and isolated installed-candidate modes (2/2 each); complete observations match the original in both modes. Independent library regeneration preserves all application edits, source/package origin and marker/configuration refusals. All 497 runtime owners remain unchanged.",
+    "whole_stage_complete": false,
+    "whole_goal_complete": false
+  },
+  "m7_examples_compatibility_review": {
+    "status": "qualified_review",
+    "evidence": [
+      "docs/parity/v8_2_0/m7_examples_compatibility_review.md",
+      "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_source_review.json",
+      "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_compatibility_checkpoint.json"
+    ],
+    "scope": "D4: all five named historical decisions reviewed against current source/execution, five native examples pass, a retained current generated console passes its two application tests with twelve complete original-qualified graph observations. Current original SQLite examples compile but retain exact missing-original-version and missing-comment failures. All 31 source responsibilities and sixteen ledger rows keep their actual component boundaries.",
+    "whole_stage_complete": false,
+    "whole_goal_complete": false
+  },
+  "final_integration_and_evidence": {
+    "status": "qualified_components",
+    "production_candidate_sha256": "ee0f93be5bd03699f6eded1a66259f7f1f9d39310c82a461dc2b5d7406cdc9dd",
+    "evidence": [
+      "measurements/migration/2026_11_23_rust_8_2_0/m7_d5_integration_exit.json",
+      "docs/parity/v8_2_0/evidence_catalog.json",
+      "docs/parity/v8_2_0/evidence_finalization_receipt.json",
+      "docs/parity/v8_2_0/evidence_handoff_receipt.json",
+      "docs/parity/v8_2_0/continuation_readiness_receipt.json"
+    ],
+    "scope": "Completed D5 execution and D6 byte-exact evidence delivery retain their original source checkpoints and failures. Current-worktree hash checks match the completed importing execution; these ledger edits perform no runtime execution.",
+    "remaining": "D1/D2 accepted and D7 completed; see the final handoff report."
+  },
+  "upstream_dispositions": {
+    "status": "accepted_preserve_correct_cpp",
+    "D1": "https://github.com/teaql/teaql-rs/issues/348",
+    "D2": "https://github.com/teaql/teaql-rs/issues/349",
+    "tracking": "docs/parity/v8_2_0/upstream_bug_tracking.md",
+    "exception_approval_inferred_from_issue_submission": false,
+    "decision_receipt": "docs/parity/v8_2_0/accepted_inherited_exceptions.json"
+  },
+  "current_acceptance_report": "docs/parity/v8_2_0/final_baseline_handoff.md",
+  "evidence_scope_describes_recorded_checkpoint": true
+}

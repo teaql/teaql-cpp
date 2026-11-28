@@ -11,6 +11,13 @@ def names(text):
     return set(re.findall(r"^using ::([^;]+);", text, re.M))
 
 
+def validate_combined_lookup(text, expected):
+    if names(text) != expected:
+        raise ValueError("Combined lookup must contain exactly the Memory/Async/Core exports")
+    if re.findall(r"^import (\w+);", text, re.M) != ["teaql_memory", "teaql_async", "teaql_core"]:
+        raise ValueError("Combined lookup must retain its three lower-layer imports")
+
+
 def main():
     ledger = json.loads((ROOT / "docs/module_exports.json").read_text())
     lookup = (ROOT / "modules/tests/lookup.cpp").read_text()
@@ -53,10 +60,17 @@ def main():
                 if not (ROOT / declaration["header"]).is_file():
                     raise SystemExit(f"Stale declaration locator: {declaration}")
         total += len(expected)
+    combined = {namespace + "::" + name
+                for package in ["teaql_memory", "teaql_async", "teaql_core"]
+                for namespace, declarations in ledger["packages"][package].items()
+                for name in declarations}
+    validate_combined_lookup(lookup, combined)
     if re.search(r"^#include [<\"]teaql/", lookup, re.M):
         raise SystemExit("Lookup consumers must not include project declaration headers")
     print(f"Verified {total} catalog exports and isolated lookup across {len(ledger['packages'])} modules")
 
 
 if __name__ == "__main__":
+    import argparse
+    argparse.ArgumentParser(description=__doc__).parse_args()
     main()

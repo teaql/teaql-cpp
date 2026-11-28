@@ -1,0 +1,82 @@
+{
+  "schema": "teaql.cpp.generated_outer_transaction_cases.v1",
+  "cases": [
+    {
+      "id": "commit/mixed",
+      "mode": "mixed",
+      "completion": "commit",
+      "retry": false,
+      "send": false
+    },
+    {
+      "id": "commit/custom_fix",
+      "mode": "repair",
+      "completion": "commit",
+      "retry": false,
+      "send": false
+    },
+    {
+      "id": "rollback/explicit_retry",
+      "mode": "mixed",
+      "completion": "rollback",
+      "retry": true,
+      "send": false
+    },
+    {
+      "id": "rollback/child_bound",
+      "mode": "bound",
+      "completion": "commit",
+      "retry": false,
+      "send": false
+    },
+    {
+      "id": "rollback/policy",
+      "mode": "deny",
+      "completion": "commit",
+      "retry": false,
+      "send": false
+    },
+    {
+      "id": "rollback/stale_child",
+      "mode": "stale",
+      "completion": "commit",
+      "retry": false,
+      "send": false
+    },
+    {
+      "id": "rollback/provider",
+      "mode": "provider",
+      "completion": "commit",
+      "retry": false,
+      "send": false
+    },
+    {
+      "id": "committed/audit_failure",
+      "mode": "audit",
+      "completion": "commit",
+      "retry": false,
+      "send": false
+    },
+    {
+      "id": "commit/noop",
+      "mode": "noop",
+      "completion": "commit",
+      "retry": false,
+      "send": false
+    },
+    {
+      "id": "send/commit",
+      "mode": "mixed",
+      "completion": "commit",
+      "retry": false,
+      "send": true
+    },
+    {
+      "id": "send/rollback_retry",
+      "mode": "mixed",
+      "completion": "rollback",
+      "retry": true,
+      "send": true
+    }
+  ]
+}

@@ -27,6 +27,14 @@ void SqlBindings::append(Value&& value, SqlParameterLogPolicy policy) {
     append_binding(values_, policies_, std::move(value), policy);
 }
 
+void SqlBindings::capture_query_scope(const SelectQuery& query) {
+    const auto* scope = query.request_scope();
+    if (scope && std::find(request_scopes_.begin(), request_scopes_.end(), *scope) ==
+                     request_scopes_.end()) {
+        request_scopes_.emplace_back(*scope);
+    }
+}
+
 SqlLogContext SqlBindings::log_context(Memory r, DatabaseKind kind) const {
     SqlLogContext result(r);
     result.parameter_policies = policies_;
@@ -47,6 +55,11 @@ SqlLogContext SqlBindings::log_context(Memory r, DatabaseKind kind) const {
 
 SqlLogContext SqlBindings::rebind_log_context(Memory r, const SqlLogContext& source) const {
     auto result = detail::clone_in(r, source);
+    auto nodes = QueryRequestTraceNode::from_scopes(r, request_scopes_);
+    result.request_tree.reset();
+    if (!nodes.empty()) {
+        result.request_tree.emplace(std::move(nodes));
+    }
     SqlLogContext original_source(r);
     original_source.generated_sql = source.generated_sql;
     Vector<Value> values(r);

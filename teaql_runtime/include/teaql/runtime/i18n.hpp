@@ -22,6 +22,7 @@ public:
     String message(Memory, Language, std::string_view key) const;
     String vocabulary(Memory, Language, std::string_view key) const;
     String translate_check_result(Memory, Language, const CheckResult&) const;
+    std::optional<std::string_view> application_message(Language, std::string_view key) const;
 
     Memory memory_resource() const noexcept {
         return default_locale_.get_allocator().resource();

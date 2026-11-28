@@ -67,5 +67,6 @@ void ensure_sqlite_physical_schema(Memory,
                                    sqlite3&,
                                    const SqliteDialect&,
                                    std::span<const EntityDescriptor* const>,
+                                   std::span<const EntityDescriptor* const>,
                                    const UserContext&);
 }

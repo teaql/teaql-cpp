@@ -35,6 +35,8 @@ Result<SqliteBoundValue, MutationExecutorError> bind_sqlite_value(Memory r, cons
                 bound.data = value;
             } else if constexpr (std::is_same_v<T, String>) {
                 bound.data.emplace<String>(value, r);
+            } else if constexpr (std::is_same_v<T, Value::Binary>) {
+                bound.data.emplace<Value::Binary>(value, r);
             } else if constexpr (std::is_same_v<T, Decimal> || std::is_same_v<T, Date>) {
                 bound.data = value.to_string(r);
             } else if constexpr (std::is_same_v<T, Json>) {
@@ -80,6 +82,14 @@ bind_statement(Memory r, sqlite3_stmt& statement, std::span<const SqliteBoundVal
                     return sqlite3_bind_int64(&statement, index, value);
                 } else if constexpr (std::is_same_v<T, double>) {
                     return sqlite3_bind_double(&statement, index, value);
+                } else if constexpr (std::is_same_v<T, Value::Binary>) {
+                    // A null pointer means SQL NULL even with zero bytes.
+                    constexpr std::uint8_t empty_blob = 0;
+                    return sqlite3_bind_blob64(&statement,
+                                               index,
+                                               value.empty() ? &empty_blob : value.data(),
+                                               value.size(),
+                                               SQLITE_TRANSIENT);
                 } else {
                     return sqlite3_bind_text64(&statement,
                                                index,

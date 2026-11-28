@@ -1,5 +1,7 @@
 add_library(teaql_data_service
+    src/query_request.cpp
     src/sql_log.cpp
+    src/statement_telemetry.cpp
     src/dynamic_fields.cpp
 )
 add_library(teaql::data_service ALIAS teaql_data_service)

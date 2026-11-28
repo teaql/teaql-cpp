@@ -187,7 +187,11 @@ static RawAuditEvent raw(Memory r, const Json& j) {
             return RawAuditEvent::recovered(r, entity, id, *version);
         }
         if (k == "recovered_old") {
-            return RawAuditEvent::recovered_with_old_values(r, entity, id, *version, old);
+            auto recovered = RawAuditEvent::recovered_with_old_values(r, entity, id, *version, old);
+            if (!recovered) {
+                throw std::runtime_error(std::string(recovered.error().to_string(r)));
+            }
+            return std::move(recovered).value();
         }
         if (k == "schema_created") {
             return RawAuditEvent::schema_created(

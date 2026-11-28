@@ -35,14 +35,19 @@ def module_executable_targets(build):
             or Path(model["paths"]["build"]).resolve() != build.resolve()
             or len(model["configurations"]) != 1):
         raise SystemExit("Module codemodel source, build or configuration changed")
+    references = model["configurations"][0]["targets"]
+    packages = json.loads((ROOT / "docs/module_exports.json").read_text())["packages"]
+    module_names = {package + "_module" for package in packages}
+    module_ids = {reference["id"] for reference in references if reference["name"] in module_names}
     required = set()
-    for reference in model["configurations"][0]["targets"]:
+    for reference in references:
         target = json.loads((reply / reference["jsonFile"]).read_text())
         if target["type"] != "EXECUTABLE":
             continue
         imported = target["name"].startswith("teaql_module_") or any(
             item["define"] == "TEAQL_USE_MODULES=1"
-            for group in target.get("compileGroups", []) for item in group.get("defines", []))
+            for group in target.get("compileGroups", []) for item in group.get("defines", [])) or any(
+                dependency["id"] in module_ids for dependency in target.get("dependencies", []))
         if imported:
             required.add(target["name"])
     if not required:

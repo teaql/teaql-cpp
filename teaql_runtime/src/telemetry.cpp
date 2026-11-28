@@ -114,7 +114,8 @@ std::string_view runtime_error_category(std::string_view error) noexcept {
     };
 
     for (const auto& g :
-         {Group{"timeout", {"timeout", "deadline"}},
+         {Group{"cancelled", {"cancelled", "canceled", "cancellation"}},
+          Group{"timeout", {"timeout", "deadline"}},
           Group{"authorization",
                 {"authentication", "authorization", "unauthorized", "forbidden", "permission"}},
           Group{"validation", {"validation", "invalidargument", "valueerror", "parse", "format"}},
@@ -158,7 +159,7 @@ void FailOpenRuntimeTelemetryScope::success(const RuntimeAttributes& attributes)
     if (polling_) {
         throw std::logic_error("Cannot finish telemetry scope while activating it");
     }
-    if (poisoned_ || !delegate_) {
+    if (!delegate_) {
         return;
     }
     auto* owner = std::exchange(delegate_, nullptr);
@@ -175,7 +176,7 @@ void FailOpenRuntimeTelemetryScope::failure(std::string_view error) {
     if (polling_) {
         throw std::logic_error("Cannot finish telemetry scope while activating it");
     }
-    if (poisoned_ || !delegate_) {
+    if (!delegate_) {
         return;
     }
     auto* owner = std::exchange(delegate_, nullptr);
@@ -194,6 +195,38 @@ start_runtime_operation(Memory r, const RuntimeTelemetry& t, const RuntimeOperat
         r, t, [&]() -> auto& {
             return t.start(r, operation);
         });
+}
+
+std::optional<SqlExecutionCorrelation>
+FailOpenRuntimeTelemetryScope::correlation(Memory memory) const {
+    if (polling_ || !delegate_) {
+        return {};
+    }
+    try {
+        if (auto* scope = delegate_->get()) {
+            return detail::clone_in(memory, scope->correlation(memory));
+        }
+    } catch (...) {
+    }
+    return {};
+}
+
+void FailOpenRuntimeTelemetryScope::failure_with_attributes(std::string_view error,
+                                                            const RuntimeAttributes& attributes) {
+    if (polling_) {
+        throw std::logic_error("Cannot finish telemetry scope while activating it");
+    }
+    if (!delegate_) {
+        return;
+    }
+    auto* owner = std::exchange(delegate_, nullptr);
+    try {
+        if (auto* scope = owner->get()) {
+            scope->failure_with_attributes(error, attributes);
+        }
+    } catch (...) {
+    }
+    owner->reset();
 }
 
 FailOpenRuntimeTelemetryPropagationContext&
@@ -230,12 +263,4 @@ bool UserContext::runtime_telemetry_is_noop() const {
     return runtime_telemetry().is_noop();
 }
 
-FailOpenRuntimeTelemetryScope&
-UserContext::start_runtime_operation(const RuntimeOperation& operation) const {
-    Arena::Quiescence active;
-    active.attach(detail::resource_arena(memory_resource()), nullptr, [](void*) noexcept {
-        std::terminate();
-    });
-    return teaql::start_runtime_operation(memory_resource(), runtime_telemetry(), operation);
-}
 }

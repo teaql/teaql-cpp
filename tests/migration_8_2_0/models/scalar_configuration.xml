@@ -1,0 +1,23 @@
+<root name="cpp_scalar_configuration_8_2_0" org="teaql" data_service="sqlite" teaql_rs_version="8.2.0" teaql_rs_generated_symbols="true">
+    <_type_definition name="unsigned_counter" parent="number" rustType="u64" />
+    <tenant name="string()" />
+    <scalar_probe tenant="tenant(contextRoot=true)"
+                  plain_text="string(min=1 max=8)" optional_plain_text="string(min=1 max=8)?"
+                  large_text="text(min=1 max=8)" optional_large_text="text(min=1 max=8)?"
+                  secret_text="password(min=1 max=8)" optional_secret_text="password(min=1 max=8)?"
+                  unique_text="uniStr(min=1 max=8)" optional_unique_text="uniStr(min=1 max=8)?"
+                  integer_value="integer(min=-7 max=7)" optional_integer_value="integer(min=-7 max=7)?"
+                  long_value="long(min=-9 max=9)" optional_long_value="long(min=-9 max=9)?"
+                  float_value="float(min=-1.5 max=2.5)" optional_float_value="float(min=-1.5 max=2.5)?"
+                  double_value="double(min=-1.5 max=2.5)" optional_double_value="double(min=-1.5 max=2.5)?"
+                  decimal_value="number(min=-9.25 max=9.25)" optional_decimal_value="number(min=-9.25 max=9.25)?"
+                  unsigned_value="unsigned_counter(min=0 max=18446744073709551615)"
+                  optional_unsigned_value="unsigned_counter(min=0 max=18446744073709551615)?"
+                  bool_value="bool()" optional_bool_value="bool()?"
+                  json_value="jsonMe()" optional_json_value="jsonMe()?"
+                  date_value="date()" optional_date_value="date()?"
+                  time_value="time()" optional_time_value="time()?"
+                  timestamp_value="dateTime()" optional_timestamp_value="dateTime()?"
+                  created_at="createTime()" updated_at="updateTime()"
+                  _audit_mask_fields="secret_text,optional_secret_text" _audit_value_max_len="17" />
+</root>

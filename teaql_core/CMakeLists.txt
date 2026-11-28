@@ -1,4 +1,7 @@
 add_library(teaql_core
+    src/object_storage.cpp
+    src/object_location.cpp
+    src/eval_location.cpp
     src/query_debug.cpp
     src/debug.cpp
     src/core.cpp
@@ -12,8 +15,12 @@ add_library(teaql_core
     src/dynamic_fields.cpp
     src/number_text.cpp
     src/request.cpp
+    src/request_tree.cpp
     src/dynamic_search.cpp
     src/value.cpp
+    src/mutation_values.cpp
+    src/mutation_version.cpp
+    src/binary.cpp
     src/decimal.cpp
     src/decimal_arithmetic.cpp
     src/decimal_format.cpp
@@ -23,8 +30,10 @@ add_library(teaql_core
     src/row.cpp
     src/expr.cpp
     src/query.cpp
+    src/aggregation_plan.cpp
+    src/measure_expression.cpp
     src/aes_gcm.cpp
 )
 add_library(teaql::core ALIAS teaql_core)
 teaql_configure_package(teaql_core)
-target_link_libraries(teaql_core PUBLIC teaql::memory)
+target_link_libraries(teaql_core PUBLIC teaql::memory teaql::async)

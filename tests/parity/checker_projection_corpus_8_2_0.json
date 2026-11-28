@@ -1,0 +1,1953 @@
+{
+  "schema": "teaql.cpp.checker_rendering_cases.v1",
+  "profiles": [
+    {
+      "name": "default",
+      "ack": null
+    },
+    {
+      "name": "wrong",
+      "ack": "not-authorized"
+    },
+    {
+      "name": "explicit",
+      "ack": "I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK"
+    }
+  ],
+  "models": {
+    "base": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}",
+    "sanitized": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"sanitized-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"‮ note\\nlabel⁦ \",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}",
+    "empty": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"empty-v1\",\"entities\":{}}",
+    "replacement": "{\"schema\": \"teaql.checker-model/v1\", \"revision\": \"replacement-v2\", \"entities\": {\"Catalog\": {\"labels\": {\"en\": \"catalog\", \"zh-CN\": \"目录\"}, \"fields\": [{\"name\": \"title\", \"labels\": {\"en\": \"catalog title\", \"zh-CN\": \"标题\"}}, {\"name\": \"entry_list\", \"targetType\": \"Entry\", \"labels\": {\"en\": \"entry\", \"zh-CN\": \"条目\"}, \"classifiers\": {\"zh-CN\": \"条\"}, \"aliases\": [\"rows\"]}, {\"name\": \"selected_entry\", \"targetType\": \"Entry\", \"labels\": {\"en\": \"selected entry\", \"zh-CN\": \"选定条目\"}}]}, \"Entry\": {\"labels\": {\"en\": \"entry\", \"zh-CN\": \"条目\"}, \"fields\": [{\"name\": \"note\", \"labels\": {\"en\": \"note\", \"zh-CN\": \"备注\"}, \"aliases\": [\"note_alias\"]}, {\"name\": \"quantity\", \"labels\": {\"en\": \"replacement quantity\", \"zh-CN\": \"数量\"}}, {\"name\": \"detail\", \"targetType\": \"Detail\", \"labels\": {\"en\": \"detail\", \"zh-CN\": \"详情\"}}]}, \"Detail\": {\"labels\": {\"en\": \"detail\"}, \"fields\": [{\"name\": \"value\", \"labels\": {\"en\": \"value\"}}]}}}"
+  },
+  "catalogs": {
+    "custom": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{{Review}} {field}: {system}; {input}\",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{ordinal}:{relation}\",\"separator\":\" / \"}}}}",
+    "empty": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{}}",
+    "first": "{\"schema\": \"teaql.checker-messages/v1\", \"defaultLocale\": \"en\", \"locales\": {\"en\": {\"rules\": {\"checker.min\": {\"one\": \"First {field} {system} {input}\", \"two\": \"First {field} {object} {system} {input}\", \"deep\": \"First {field} {objectPath} {system} {input}\"}, \"checker.hidden\": {\"one\": \"Hidden private-contact-314159 {field}\"}}}}}",
+    "second": "{\"schema\": \"teaql.checker-messages/v1\", \"defaultLocale\": \"en\", \"locales\": {\"en\": {\"rules\": {\"checker.min\": {\"one\": \"Second {field} {system} {input}\", \"two\": \"Second {field} {object} {system} {input}\", \"deep\": \"Second {field} {objectPath} {system} {input}\"}, \"checker.hidden\": {\"one\": \"Hidden private-contact-314159 {field}\"}}}}}",
+    "secret": "{\"schema\": \"teaql.checker-messages/v1\", \"defaultLocale\": \"en\", \"locales\": {\"en\": {\"rules\": {\"checker.min\": {\"one\": \"Literal private-contact-314159 {field} {system} {input}\", \"two\": \"Literal private-contact-314159 {field} {object} {system} {input}\", \"deep\": \"Literal private-contact-314159 {field} {objectPath} {system} {input}\"}, \"checker.hidden\": {\"one\": \"Hidden private-contact-314159 {field}\"}}}}}",
+    "length": "{\"schema\": \"teaql.checker-messages/v1\", \"defaultLocale\": \"en\", \"locales\": {\"en\": {\"rules\": {\"checker.minLength\": {\"two\": \"Length {field} of {object}: {system} {unit}; was {input_len}\"}}}}}"
+  },
+  "legacy": {
+    "first": "{\"schema\": \"teaql.i18n/v1\", \"defaultLocale\": \"en\", \"locales\": {\"en\": {\"messages\": {\"checker.min\": \"Legacy {location}: {input}/{system}\"}, \"vocabulary\": {}}}}",
+    "secret": "{\"schema\": \"teaql.i18n/v1\", \"defaultLocale\": \"en\", \"locales\": {\"en\": {\"messages\": {\"checker.min\": \"Legacy private-contact-314159 {location}: {input}/{system}\"}, \"vocabulary\": {}}}}",
+    "length": "{\"schema\": \"teaql.i18n/v1\", \"defaultLocale\": \"en\", \"locales\": {\"en\": {\"messages\": {\"checker.minLength\": \"Legacy {location}: {input_len}/{system} {input}\"}, \"vocabulary\": {}}}}"
+  },
+  "cases": [
+    {
+      "id": "property/masked_text",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "min_string_length",
+          "path": [
+            "entry_list",
+            0,
+            "contact_phone"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "private-contact-314159"
+          },
+          "system": {
+            "kind": "u64",
+            "value": 30
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "clone"
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "property/masked_short",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "min_string_length",
+          "path": [
+            "entry_list",
+            0,
+            "contact_phone"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "短🔑文"
+          },
+          "system": {
+            "kind": "u64",
+            "value": 30
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "clone"
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "property/masked_numeric",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "invalid_type",
+          "path": [
+            "entry_list",
+            0,
+            "contact_phone"
+          ],
+          "input": {
+            "kind": "i64",
+            "value": 12345
+          },
+          "system": {
+            "kind": "u64",
+            "value": 30
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "clone"
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "property/masked_null",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "invalid_type",
+          "path": [
+            "entry_list",
+            0,
+            "contact_phone"
+          ],
+          "input": {
+            "kind": "null",
+            "value": null
+          },
+          "system": {
+            "kind": "u64",
+            "value": 30
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "clone"
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "property/masked_typed_null",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "invalid_type",
+          "path": [
+            "entry_list",
+            0,
+            "contact_phone"
+          ],
+          "input": {
+            "kind": "typed_null",
+            "value": null
+          },
+          "system": {
+            "kind": "u64",
+            "value": 30
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "clone"
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "property/masked_list",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "invalid_type",
+          "path": [
+            "entry_list",
+            0,
+            "contact_phone"
+          ],
+          "input": {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "text",
+                "value": "short"
+              },
+              {
+                "kind": "null",
+                "value": null
+              }
+            ]
+          },
+          "system": {
+            "kind": "u64",
+            "value": 30
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "clone"
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "property/masked_object",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "invalid_type",
+          "path": [
+            "entry_list",
+            0,
+            "contact_phone"
+          ],
+          "input": {
+            "kind": "object",
+            "value": {
+              "name": {
+                "kind": "text",
+                "value": "private-contact-314159"
+              }
+            }
+          },
+          "system": {
+            "kind": "u64",
+            "value": 30
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "clone"
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "property/masked_json",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "invalid_type",
+          "path": [
+            "entry_list",
+            0,
+            "contact_phone"
+          ],
+          "input": {
+            "kind": "json",
+            "value": {
+              "name": "private-contact-314159"
+            }
+          },
+          "system": {
+            "kind": "u64",
+            "value": 30
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "clone"
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "property/masked_binary",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "invalid_type",
+          "path": [
+            "entry_list",
+            0,
+            "contact_phone"
+          ],
+          "input": {
+            "kind": "binary",
+            "value": [
+              0,
+              65,
+              66,
+              255
+            ]
+          },
+          "system": {
+            "kind": "u64",
+            "value": 30
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "clone"
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "property/credential_password",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "min_string_length",
+          "path": [
+            "password"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "密钥🔑abc"
+          },
+          "system": {
+            "kind": "text",
+            "value": "expected-secret"
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "property/credential_ancestor",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "min_string_length",
+          "path": [
+            "credentials",
+            "password",
+            "value"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "private-contact-314159"
+          },
+          "system": {
+            "kind": "i64",
+            "value": 12
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "property/credential_nested_json",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "min_string_length",
+          "path": [
+            "profile"
+          ],
+          "input": {
+            "kind": "json",
+            "value": {
+              "access_token": "private-contact-314159"
+            }
+          },
+          "system": {
+            "kind": "i64",
+            "value": 12
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "property/credential_constraint",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "min_string_length",
+          "path": [
+            "name"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "ordinary"
+          },
+          "system": {
+            "kind": "object",
+            "value": {
+              "password": {
+                "kind": "text",
+                "value": "private-contact-314159"
+              }
+            }
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "property/sibling_literal",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "invalid_type",
+          "path": [
+            "contact_phone"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "private-contact-314159"
+          },
+          "system": {
+            "kind": "absent",
+            "value": null
+          },
+          "message": "Rejected private-contact-314159",
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        },
+        {
+          "rule": "required",
+          "path": [
+            "name"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "ordinary"
+          },
+          "system": {
+            "kind": "absent",
+            "value": null
+          },
+          "message": "Fix private-contact-314159 first",
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "property/projected_secret_None",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": "secret",
+        "legacy": null,
+        "renderer": "echo",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "min",
+          "path": [
+            "entry_list",
+            0,
+            "contact_phone"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "private-contact-314159"
+          },
+          "system": {
+            "kind": "u64",
+            "value": 40
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "catalog",
+          "key": "second"
+        },
+        {
+          "action": "clear_message",
+          "index": 0
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "rule",
+          "index": 0,
+          "rule": "max"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "input",
+          "index": 0,
+          "value": {
+            "kind": "text",
+            "value": "new input"
+          }
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "property/projected_None_secret",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": "secret",
+        "renderer": "echo",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "min",
+          "path": [
+            "entry_list",
+            0,
+            "contact_phone"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "private-contact-314159"
+          },
+          "system": {
+            "kind": "u64",
+            "value": 40
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "catalog",
+          "key": "second"
+        },
+        {
+          "action": "clear_message",
+          "index": 0
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "rule",
+          "index": 0,
+          "rule": "max"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "input",
+          "index": 0,
+          "value": {
+            "kind": "text",
+            "value": "new input"
+          }
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "property/projected_length_None",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": "length",
+        "legacy": null,
+        "renderer": "echo",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "min_string_length",
+          "path": [
+            "entry_list",
+            0,
+            "contact_phone"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "private-contact-314159"
+          },
+          "system": {
+            "kind": "u64",
+            "value": 40
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "catalog",
+          "key": "second"
+        },
+        {
+          "action": "clear_message",
+          "index": 0
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "rule",
+          "index": 0,
+          "rule": "max"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "input",
+          "index": 0,
+          "value": {
+            "kind": "text",
+            "value": "new input"
+          }
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "property/projected_None_length",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": "length",
+        "renderer": "echo",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "min_string_length",
+          "path": [
+            "entry_list",
+            0,
+            "contact_phone"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "private-contact-314159"
+          },
+          "system": {
+            "kind": "u64",
+            "value": 40
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "catalog",
+          "key": "second"
+        },
+        {
+          "action": "clear_message",
+          "index": 0
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "rule",
+          "index": 0,
+          "rule": "max"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "input",
+          "index": 0,
+          "value": {
+            "kind": "text",
+            "value": "new input"
+          }
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "property/message_only_values",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "invalid_type",
+          "path": [],
+          "input": {
+            "kind": "absent",
+            "value": null
+          },
+          "system": {
+            "kind": "absent",
+            "value": null
+          },
+          "message": "Input private-contact-314159 rejected",
+          "entity": null,
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "checker",
+          "values": {
+            "contact_phone": {
+              "kind": "text",
+              "value": "private-contact-314159"
+            }
+          }
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Entry"
+        }
+      ]
+    },
+    {
+      "id": "property/cached_checker_values",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "invalid_type",
+          "path": [
+            "contact_phone"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "private-contact-314159"
+          },
+          "system": {
+            "kind": "absent",
+            "value": null
+          },
+          "message": "Rejected private-contact-314159",
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "checker",
+          "values": {}
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Entry"
+        },
+        {
+          "action": "checker",
+          "values": {}
+        }
+      ]
+    },
+    {
+      "id": "property/untrusted_renderer_literal",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "secret",
+        "masking": "property"
+      },
+      "findings": [
+        {
+          "rule": "min",
+          "path": [
+            "contact_phone"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "private-contact-314159"
+          },
+          "system": {
+            "kind": "i64",
+            "value": 2
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "relation/masked_text",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "relation"
+      },
+      "findings": [
+        {
+          "rule": "min_string_length",
+          "path": [
+            "entry_list",
+            0,
+            "contact"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "private-contact-314159"
+          },
+          "system": {
+            "kind": "u64",
+            "value": 30
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "clone"
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "relation/masked_numeric",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "relation"
+      },
+      "findings": [
+        {
+          "rule": "invalid_type",
+          "path": [
+            "entry_list",
+            0,
+            "contact"
+          ],
+          "input": {
+            "kind": "i64",
+            "value": 12345
+          },
+          "system": {
+            "kind": "u64",
+            "value": 30
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "clone"
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "relation/sibling_literal",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "relation"
+      },
+      "findings": [
+        {
+          "rule": "invalid_type",
+          "path": [
+            "contact"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "private-contact-314159"
+          },
+          "system": {
+            "kind": "absent",
+            "value": null
+          },
+          "message": "Rejected private-contact-314159",
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        },
+        {
+          "rule": "required",
+          "path": [
+            "name"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "ordinary"
+          },
+          "system": {
+            "kind": "absent",
+            "value": null
+          },
+          "message": "Fix private-contact-314159 first",
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "relation/projected_secret_None",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": "secret",
+        "legacy": null,
+        "renderer": "echo",
+        "masking": "relation"
+      },
+      "findings": [
+        {
+          "rule": "min",
+          "path": [
+            "entry_list",
+            0,
+            "contact"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "private-contact-314159"
+          },
+          "system": {
+            "kind": "u64",
+            "value": 40
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "catalog",
+          "key": "second"
+        },
+        {
+          "action": "clear_message",
+          "index": 0
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "rule",
+          "index": 0,
+          "rule": "max"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "input",
+          "index": 0,
+          "value": {
+            "kind": "text",
+            "value": "new input"
+          }
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "relation/projected_None_secret",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": "secret",
+        "renderer": "echo",
+        "masking": "relation"
+      },
+      "findings": [
+        {
+          "rule": "min",
+          "path": [
+            "entry_list",
+            0,
+            "contact"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "private-contact-314159"
+          },
+          "system": {
+            "kind": "u64",
+            "value": 40
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "catalog",
+          "key": "second"
+        },
+        {
+          "action": "clear_message",
+          "index": 0
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "rule",
+          "index": 0,
+          "rule": "max"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "input",
+          "index": 0,
+          "value": {
+            "kind": "text",
+            "value": "new input"
+          }
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "relation/message_only_values",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "relation"
+      },
+      "findings": [
+        {
+          "rule": "invalid_type",
+          "path": [],
+          "input": {
+            "kind": "absent",
+            "value": null
+          },
+          "system": {
+            "kind": "absent",
+            "value": null
+          },
+          "message": "Input private-contact-314159 rejected",
+          "entity": null,
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "checker",
+          "values": {
+            "contact": {
+              "kind": "text",
+              "value": "private-contact-314159"
+            }
+          }
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Entry"
+        }
+      ]
+    },
+    {
+      "id": "relation/cached_checker_values",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "relation"
+      },
+      "findings": [
+        {
+          "rule": "invalid_type",
+          "path": [
+            "contact"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "private-contact-314159"
+          },
+          "system": {
+            "kind": "absent",
+            "value": null
+          },
+          "message": "Rejected private-contact-314159",
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "checker",
+          "values": {}
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Entry"
+        },
+        {
+          "action": "checker",
+          "values": {}
+        }
+      ]
+    },
+    {
+      "id": "relation/untrusted_renderer_literal",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "secret",
+        "masking": "relation"
+      },
+      "findings": [
+        {
+          "rule": "min",
+          "path": [
+            "contact"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "private-contact-314159"
+          },
+          "system": {
+            "kind": "i64",
+            "value": 2
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "dynamic/masked_text",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "none"
+      },
+      "findings": [
+        {
+          "rule": "min_string_length",
+          "path": [
+            "entry_list",
+            0,
+            "#contact_phone"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "private-contact-314159"
+          },
+          "system": {
+            "kind": "u64",
+            "value": 30
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "clone"
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "dynamic/masked_short",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "none"
+      },
+      "findings": [
+        {
+          "rule": "min_string_length",
+          "path": [
+            "entry_list",
+            0,
+            "#contact_phone"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "短🔑文"
+          },
+          "system": {
+            "kind": "u64",
+            "value": 30
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "clone"
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "dynamic/projected_length_None",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": "length",
+        "legacy": null,
+        "renderer": "echo",
+        "masking": "none"
+      },
+      "findings": [
+        {
+          "rule": "min_string_length",
+          "path": [
+            "entry_list",
+            0,
+            "#contact_phone"
+          ],
+          "input": {
+            "kind": "text",
+            "value": "private-contact-314159"
+          },
+          "system": {
+            "kind": "u64",
+            "value": 40
+          },
+          "message": null,
+          "entity": "Entry",
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "catalog",
+          "key": "second"
+        },
+        {
+          "action": "clear_message",
+          "index": 0
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        },
+        {
+          "action": "rule",
+          "index": 0,
+          "rule": "max"
+        },
+        {
+          "action": "render",
+          "language": "zh-CN",
+          "origin": "Catalog"
+        },
+        {
+          "action": "input",
+          "index": 0,
+          "value": {
+            "kind": "text",
+            "value": "new input"
+          }
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Catalog"
+        }
+      ]
+    },
+    {
+      "id": "dynamic/message_only_values",
+      "profiles": [
+        "default",
+        "wrong",
+        "explicit"
+      ],
+      "init": {
+        "model": "base",
+        "catalog": null,
+        "legacy": null,
+        "renderer": "standard",
+        "masking": "none"
+      },
+      "findings": [
+        {
+          "rule": "invalid_type",
+          "path": [],
+          "input": {
+            "kind": "absent",
+            "value": null
+          },
+          "system": {
+            "kind": "absent",
+            "value": null
+          },
+          "message": "Input private-contact-314159 rejected",
+          "entity": null,
+          "sourcePath": "/submitted/items/0/quantity"
+        }
+      ],
+      "steps": [
+        {
+          "action": "checker",
+          "values": {
+            "#contact_phone": {
+              "kind": "text",
+              "value": "private-contact-314159"
+            }
+          }
+        },
+        {
+          "action": "render",
+          "language": "en",
+          "origin": "Entry"
+        }
+      ]
+    }
+  ]
+}

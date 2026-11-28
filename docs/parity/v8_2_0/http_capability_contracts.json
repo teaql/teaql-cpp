@@ -1,0 +1,101 @@
+{
+  "schema": "teaql.cpp.http_capability_contracts.v1",
+  "references": {
+    "runtime": {
+      "commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+      "source_sha256": {
+        "teaql-runtime/src/http.rs": "8db484d7392b9bde426e20fc841fd383db2962302e937427adcc8b2f96bfb839",
+        "teaql-runtime/src/context.rs": "566063698611271db1c7123bc42061bf7a35edd0b32ba4139a208996378dc2ec",
+        "teaql-core/src/request_tree.rs": "4e3c74a01afccd6710e83b768e2301eb5fd4b61f7c3149eb5713935509cba038",
+        "teaql-core/src/trace.rs": "f0e2df57db00fe20033801c9f78327351344490f5f7da5e7531d9cc2708c2791"
+      }
+    },
+    "generator": {
+      "commit": "2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7",
+      "source_sha256": {}
+    }
+  },
+  "contracts": [
+    {
+      "id": "http_values",
+      "responsibility": "Preserve all HTTP enums, value-free failures, immutable call/response data, source validation and masked Debug.",
+      "cpp_contracts": [
+        "http_capability_ordinary_differential",
+        "http_capability_values"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "business_lineage",
+      "responsibility": "Snapshot initiating business lineage and preserve source parent-chain validation and control-free diagnostic projection.",
+      "cpp_contracts": [
+        "http_capability_ordinary_differential",
+        "http_capability_values"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "context_provider",
+      "responsibility": "Trusted Context installation/lookup uses checked Global/User borrows; missing services fail explicitly and providers receive the full Context.",
+      "cpp_contracts": [
+        "http_capability_context",
+        "http_capability_ordinary_differential"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "shared_cancellation",
+      "responsibility": "One registered cancellation identity wakes multiple waiters/calls; biased readiness and dropped futures preserve the source outcomes.",
+      "cpp_contracts": [
+        "http_capability_cancellation",
+        "http_capability_ordinary_differential"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "native_cleanup",
+      "responsibility": "Explicit native signalling and Context close detach wake borrows and join provider host-memory use before reclamation.",
+      "cpp_contracts": [
+        "http_capability_lifetime",
+        "http_capability_cancellation"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "ownership_and_override",
+      "responsibility": "Reject foreign domains, retain explicit destination copies, preserve checked old service borrows and virtual cancellation overrides.",
+      "cpp_contracts": [
+        "http_capability_context",
+        "http_capability_values"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "acceptance_preflight",
+      "responsibility": "Complete canonical exact-source receipts and typed LF-framed protocol output reject corruption under ordinary/optimized Python and import before execution.",
+      "cpp_contracts": [
+        "http_capability_ordinary_controls",
+        "http_capability_optimized_controls"
+      ],
+      "status": "focused_runtime_verified"
+    }
+  ],
+  "shared_corpus_cases": 180,
+  "initial_exact_matches": 180,
+  "final_exact_matches": 180,
+  "unchanged_original_tests_passed": 4,
+  "production_corrections_after_initial_compare": false,
+  "comparison_scope": "Public HTTP values, trusted service lookup and default cancellation over a scripted service; no live transport or network SDK.",
+  "cpp_adaptations": [
+    "Explicit Global/User allocation and destination copies",
+    "Checked non-owning service/token bindings",
+    "Native cancellation signal requires caller quiescence before Context close"
+  ],
+  "whole_stage_complete": false,
+  "whole_goal_complete": false,
+  "remaining": [
+    "Core/runtime object storage",
+    "Separate module/installed-consumer delivery",
+    "Other M5 and complete M0-M7 requirements"
+  ]
+}

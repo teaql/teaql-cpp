@@ -113,16 +113,25 @@ struct SampleDataState {
     References references;
     SampleDataReport::Counts generated;
     Vector<SampleDataSkipped> skipped;
+    std::optional<String> log_target;
 
     SampleDataState(std::allocator_arg_t,
                     Allocator a,
-                    SampleDataPlan selected = SampleDataPlan::small())
+                    SampleDataPlan selected = SampleDataPlan::small(),
+                    std::optional<std::string_view> target = std::nullopt)
         : plan(selected), references(a.resource()), generated(a.resource()), skipped(a.resource()) {
+        if (target) {
+            log_target.emplace(*target, a.resource());
+        }
     }
 
     SampleDataState(std::allocator_arg_t, Allocator a, const SampleDataState& other)
         : plan(other.plan), references(other.references, a.resource()),
-          generated(other.generated, a.resource()), skipped(other.skipped, a.resource()) {}
+          generated(other.generated, a.resource()), skipped(other.skipped, a.resource()) {
+        if (other.log_target) {
+            log_target.emplace(*other.log_target, a.resource());
+        }
+    }
 
     SampleDataState(std::allocator_arg_t, Allocator a, SampleDataState&& other)
         : SampleDataState(detail::move_to(a.resource(), std::move(other))) {}
@@ -318,7 +327,7 @@ public:
                         reason += dependency;
                         reason += " is missing in reference pool";
                         state.recordSkipped(Recipe::name, reason);
-                        sample_info(user_context_, [&](Memory r) {
+                        sample_info(user_context_, state.log_target, [&](Memory r) {
                             String message("Skipped generating ", r);
                             message += Recipe::name;
                             message += ": ";
@@ -331,7 +340,7 @@ public:
                 }
                 count_ = sample_fanout(state.plan.scale, Recipe::object_fields);
                 initialized_ = true;
-                sample_info(user_context_, [&](Memory r) {
+                sample_info(user_context_, state.log_target, [&](Memory r) {
                     String message("Generating sample data for ", r);
                     message += Recipe::name;
                     message += " (expected: ";
@@ -363,7 +372,7 @@ public:
                 }
                 state.recordGenerated(Recipe::name);
                 if (index_ % 20 == 0) {
-                    sample_info(user_context_, [&](Memory r) {
+                    sample_info(user_context_, state.log_target, [&](Memory r) {
                         String message("Generating ", r);
                         message += Recipe::name;
                         message += ": ";
@@ -378,7 +387,7 @@ public:
                 }
                 ++index_;
             }
-            sample_info(user_context_, [&](Memory r) {
+            sample_info(user_context_, state.log_target, [&](Memory r) {
                 String message("Successfully generated sample records for ", r);
                 message += Recipe::name;
                 message += '.';
@@ -431,15 +440,16 @@ public:
                                      Allocator a,
                                      UserContext& user_context,
                                      SampleDataPlan plan,
-                                     std::span<const GeneratedSampleStep> steps)
+                                     std::span<const GeneratedSampleStep> steps,
+                                     std::optional<std::string_view> target = std::nullopt)
         : resource_(a.resource()), user_context_(user_context),
-          state_(user_context.make<SampleDataState>(plan)),
+          state_(user_context.make<SampleDataState>(plan, target)),
           steps_(steps.begin(), steps.end(), a.resource()) {}
 
     std::optional<SampleDataResult> poll(WakeSignal& wake) {
         if (!started_) {
             started_ = true;
-            sample_info(user_context_, [&](Memory r) {
+            sample_info(user_context_, state_.log_target, [&](Memory r) {
                 String message("Starting sample data generation. Scale: ", r);
                 message += state_.plan.scale == SampleDataScale::Tiny    ? "Tiny"
                            : state_.plan.scale == SampleDataScale::Small ? "Small"
@@ -470,7 +480,7 @@ public:
             }
             ++index_;
         }
-        sample_info(user_context_, [&](Memory r) {
+        sample_info(user_context_, state_.log_target, [&](Memory r) {
             String message("Sample data generation completed successfully. Generated: ", r);
             sample_log_number(message, state_.generated.size());
             message += " tables, Skipped: ";
@@ -562,5 +572,13 @@ inline SampleDataFuture& run_generated_sample_data(UserContext& user_context,
                                                    std::span<const GeneratedSampleStep> steps) {
     return make_operation<SampleDataResult, detail::GeneratedSampleSequenceOperation>(
         user_context.memory_resource(), user_context, plan, steps);
+}
+
+inline SampleDataFuture& run_generated_sample_data(UserContext& user_context,
+                                                   SampleDataPlan plan,
+                                                   std::span<const GeneratedSampleStep> steps,
+                                                   std::string_view target) {
+    return make_operation<SampleDataResult, detail::GeneratedSampleSequenceOperation>(
+        user_context.memory_resource(), user_context, plan, steps, target);
 }
 }

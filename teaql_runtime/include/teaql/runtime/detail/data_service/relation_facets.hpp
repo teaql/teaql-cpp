@@ -109,6 +109,9 @@ public:
             }
             outer.comment_text.emplace(intent.value().comment(), r);
             outer.purpose_text.emplace(intent.value().purpose(), r);
+            if (const auto* scope = EntityDataServiceAccess::request_scope(service_)) {
+                outer.with_request_scope(*scope);
+            }
             auto prefix = EntityDataServiceAccess::trace(service_);
             TraceChain trace(prefix.begin(), prefix.end(), r);
             for (const auto& node : outer.trace_chain) {

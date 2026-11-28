@@ -1,6 +1,7 @@
 #pragma once
 #include <teaql/runtime/detail/query_results.hpp>
 #include <teaql/core/request.hpp>
+#include <teaql/runtime/detail/data_service/relation_facets.hpp>
 
 namespace teaql::detail {
 // Keep the bare source query separate from runtime option application.
@@ -56,6 +57,7 @@ capture_generated_selection(const SelectQuery& core,
             projection.property_name,
             request::UnsafeRawSqlSegment::trusted(r, projection.raw_sql_segment));
     }
+    options.page_count_operation = clone_in(r, origins.page_count_operation);
     for (const auto& aggregate : origins.relation_aggregates) {
         options.relation_aggregates.emplace_back(aggregate);
     }
@@ -81,109 +83,133 @@ public:
     using allocator_type = Allocator;
     using Error = DataServiceError<typename E::Error>;
     using Output = Result<SmartList<T>, Error>;
-    using FacetOutput = Result<SmartList<CompactRow>, Error>;
+    using RowsOutput = Result<Vector<CompactRow>, Error>;
+    using CountOutput = Result<std::uint64_t, Error>;
+    using FacetOutput = Result<FacetResults, RuntimeError>;
 
     GeneratedFacetListOperation(std::allocator_arg_t,
                                 Allocator a,
                                 const EntityDataService<E>& service,
-                                const PurposedSelectQuery& query)
+                                const PurposedSelectQuery& query,
+                                const request::QueryOptions& options)
         : service_(std::allocator_arg, a, service), query_(std::allocator_arg, a, query),
-          facets_(a.resource()) {}
+          options_(std::allocator_arg, a, options) {
+        if (options_.facets.empty()) {
+            for (const auto& facet : query_.as_query().facets) {
+                options_.facets.emplace_back(facet);
+            }
+        }
+    }
 
     std::optional<Output> poll(WakeSignal& wake) {
         auto r = service_.memory_resource();
+        if (!initialized_) {
+            auto requested = query_.take_requested_list_count(options_);
+            if (requested) {
+                requested_count_.emplace(std::move(*requested));
+            }
+            query_.with_facet_diagnostics(options_);
+            initialized_ = true;
+        }
+        if (requested_count_ && !query_.as_query().id_set_pagination && !count_) {
+            auto result = poll_count(wake);
+            if (!result) {
+                return {};
+            }
+            if (!*result) {
+                return Output::err(r, std::move(*result).error());
+            }
+            count_ = result->value();
+        }
         if (!rows_) {
-            if (!main_) {
-                main_ = &service_.template fetch_enhanced_entities_with_relation_aggregates<T>(
-                    query_, query_.as_query().relation_aggregates);
+            const auto& body = query_.as_query();
+            if (!body.group_by_fields.empty() || !body.object_group_bys.empty()) {
+                return Output::err(
+                    r,
+                    Error::runtime(
+                        r, RuntimeError::graph(r, "grouped projections require executeForRows")));
             }
-            forwarding_.attach(main_->wake_signal(), wake);
-            if (!main_->poll()) {
-                return {};
-            }
-            forwarding_.reset();
-            auto result = main_->take_result();
-            if (!result) {
-                return Output::err(r, generated_query_error(r, result.error()));
-            }
-            rows_.emplace(std::move(result).value());
-        }
-        const auto& outer = query_.as_query();
-        while (index_ < outer.facets.size()) {
-            const auto& facet = outer.facets[index_];
-            if (!facet_work_) {
-                auto selection =
-                    request::QuerySelection(std::allocator_arg, Allocator(r), facet.query);
-                request::merge_outer_filter_into_facet_aggregates(selection, outer);
-                const auto& context = EntityDataServiceAccess::context(service_);
-                if (!facet.include_all_facets) {
-                    auto* descriptor = context.entity(outer.entity);
-                    if (!descriptor) {
-                        String message("missing entity: ", r);
-                        message += outer.entity;
-                        return Output::err(r, Error::runtime(r, RuntimeError::graph(r, message)));
-                    }
-                    auto* relation = descriptor->relation_by_name(facet.relation_name);
-                    if (!relation) {
-                        return Output::err(
-                            r,
-                            Error::runtime(r,
-                                           RuntimeError::missing_relation(
-                                               r, outer.entity, facet.relation_name)));
-                    }
-                    auto subquery = outer.clone(r);
-                    subquery.projection.clear();
-                    subquery.expr_projection.clear();
-                    subquery.order_by.clear();
-                    subquery.slice.reset();
-                    subquery.aggregates.clear();
-                    subquery.group_by_fields.clear();
-                    subquery.relations.clear();
-                    selection.query.and_filter(Expr::in_subquery(
-                        r, relation->foreign_key, *descriptor, subquery, relation->local_key));
+            if (!body.aggregates.empty()) {
+                if (!scalar_) {
+                    scalar_ = &service_.fetch_all(query_);
                 }
-                auto aggregates = request::runtime_relation_aggregates(r, selection.query_options);
-                auto query = request::apply_runtime_metadata(std::move(selection.query),
-                                                             selection.query_options,
-                                                             selection.child_enhancements);
-                auto repository = context.template entity_data_service<E>(query.entity);
-                if (!repository) {
-                    return Output::err(
-                        r,
-                        Error::runtime(r, RuntimeError::graph(r, repository.error().to_string(r))));
+                forwarding_.attach(scalar_->wake_signal(), wake);
+                if (!scalar_->poll()) {
+                    return {};
                 }
-                facet_service_.emplace(std::allocator_arg, Allocator(r), repository.value().get());
-                TraceChain chain(outer.trace_chain, r);
-                chain.emplace_back(query.entity, facet.facet_name);
-                facet_service_->with_trace_context(chain);
-                String purpose("Calculate facet ", r);
-                purpose += facet.facet_name;
-                PurposedSelectQuery authorized(std::allocator_arg, Allocator(r), query, purpose);
-                facet_work_ = &facet_service_->fetch_smart_list_with_relation_aggregates(
-                    authorized, aggregates);
+                forwarding_.reset();
+                auto result = scalar_->take_result();
+                scalar_ = nullptr;
+                if (!result) {
+                    return Output::err(r, generated_query_error(r, result.error()));
+                }
+                rows_.emplace(std::allocator_arg, Allocator(r));
+                rows_->is_loaded = true;
+                if (!result.value().empty()) {
+                    rows_->aggregations = std::move(result.value().front()).into_map(r);
+                }
+            } else {
+                if (!main_) {
+                    main_ = &service_.template fetch_enhanced_entities_with_relation_aggregates<T>(
+                        query_, body.relation_aggregates);
+                }
+                forwarding_.attach(main_->wake_signal(), wake);
+                if (!main_->poll()) {
+                    return {};
+                }
+                forwarding_.reset();
+                auto result = main_->take_result();
+                main_ = nullptr;
+                if (!result) {
+                    return Output::err(r, generated_query_error(r, result.error()));
+                }
+                rows_.emplace(std::move(result).value());
             }
-            forwarding_.attach(facet_work_->wake_signal(), wake);
-            if (!facet_work_->poll()) {
-                return {};
-            }
-            forwarding_.reset();
-            auto result = facet_work_->take_result();
-            if (!result) {
-                return Output::err(r, generated_query_error(r, result.error()));
-            }
-            facets_.insert_or_assign(String(facet.facet_name, r), std::move(result).value());
-            facet_work_ = nullptr;
-            facet_service_.reset();
-            ++index_;
         }
-        request::attach_facets(*rows_, facets_);
+        if (!facets_done_) {
+            if (!options_.facets.empty()) {
+                if (!facets_) {
+                    const auto& context = EntityDataServiceAccess::context(service_);
+                    auto& runtime = context.template make<EntityFacetRuntime<E>>(service_);
+                    facets_ = &execute_facets(runtime, query_.as_query(), options_);
+                }
+                forwarding_.attach(facets_->wake_signal(), wake);
+                if (!facets_->poll()) {
+                    return {};
+                }
+                forwarding_.reset();
+                auto result = facets_->take_result();
+                facets_ = nullptr;
+                if (!result) {
+                    return Output::err(r, Error::runtime(r, std::move(result).error()));
+                }
+                request::attach_facets(*rows_, result.value());
+            }
+            facets_done_ = true;
+        }
+        if (requested_count_) {
+            if (!count_) {
+                count_ = rows_->total_count;
+                if (!count_) {
+                    auto result = poll_count(wake);
+                    if (!result) {
+                        return {};
+                    }
+                    if (!*result) {
+                        return Output::err(r, std::move(*result).error());
+                    }
+                    count_ = result->value();
+                }
+            }
+            rows_->total_count = count_;
+            rows_->aggregations.insert_or_assign(String(requested_count_->first, r),
+                                                 Value(r, *count_));
+        }
         return Output::ok(r, std::move(*rows_));
     }
 
     void finish_and_wait() noexcept {
         forwarding_.reset();
-        main_ = nullptr;
-        facet_work_ = nullptr;
     }
 
     void cancel_and_wait() noexcept {
@@ -191,34 +217,75 @@ public:
         if (main_) {
             main_->cancel();
         }
-        if (facet_work_) {
-            facet_work_->cancel();
+        if (scalar_) {
+            scalar_->cancel();
+        }
+        if (count_rows_) {
+            count_rows_->cancel();
+        }
+        if (facets_) {
+            facets_->cancel();
         }
         main_ = nullptr;
-        facet_work_ = nullptr;
+        scalar_ = nullptr;
+        count_rows_ = nullptr;
+        facets_ = nullptr;
     }
 
 private:
+    std::optional<CountOutput> poll_count(WakeSignal& wake) {
+        auto r = service_.memory_resource();
+        if (!count_rows_) {
+            count_rows_ = &service_.fetch_all(requested_count_->second);
+        }
+        forwarding_.attach(count_rows_->wake_signal(), wake);
+        if (!count_rows_->poll()) {
+            return {};
+        }
+        forwarding_.reset();
+        auto result = count_rows_->take_result();
+        count_rows_ = nullptr;
+        if (!result) {
+            return CountOutput::err(r, generated_query_error(r, result.error()));
+        }
+        if (!result.value().empty()) {
+            if (const auto* value = result.value().front().get(requested_count_->first)) {
+                if (auto number = value->try_u64()) {
+                    return CountOutput::ok(r, *number);
+                }
+            }
+        }
+        return CountOutput::err(
+            r, Error::runtime(r, RuntimeError::graph(r, "count result is missing or not numeric")));
+    }
+
     EntityDataService<E> service_;
     PurposedSelectQuery query_;
+    request::QueryOptions options_;
+    std::optional<std::pair<String, PurposedSelectQuery>> requested_count_;
+    std::optional<std::uint64_t> count_;
     std::optional<SmartList<T>> rows_;
-    std::pmr::map<String, SmartList<CompactRow>, std::less<>> facets_;
-    std::optional<EntityDataService<E>> facet_service_;
     AsyncOperation<Output>* main_ = nullptr;
-    AsyncOperation<FacetOutput>* facet_work_ = nullptr;
+    AsyncOperation<RowsOutput>* scalar_ = nullptr;
+    AsyncOperation<RowsOutput>* count_rows_ = nullptr;
+    AsyncOperation<FacetOutput>* facets_ = nullptr;
     WakeSignal::Forward forwarding_;
-    std::size_t index_ = 0;
+    bool initialized_ = false, facets_done_ = false;
 };
 
 template <Entity T, class E>
 auto& execute_generated_list_query(const EntityDataService<E>& service,
-                                   const PurposedSelectQuery& query) {
-    if (query.as_query().facets.empty()) {
-        return generated_query_result(
-            service.template fetch_enhanced_entities_with_relation_aggregates<T>(
-                query, query.as_query().relation_aggregates));
-    }
+                                   const PurposedSelectQuery& query,
+                                   const request::QueryOptions& options) {
     using State = GeneratedFacetListOperation<T, E>;
-    return make_operation<typename State::Output, State>(service.memory_resource(), service, query);
+    return make_operation<typename State::Output, State>(
+        service.memory_resource(), service, query, options);
+}
+
+template <Entity T, class E>
+auto& execute_generated_list_query(const EntityDataService<E>& service,
+                                   const PurposedSelectQuery& query) {
+    request::QueryOptions options(std::allocator_arg, Allocator(service.memory_resource()));
+    return execute_generated_list_query<T>(service, query, options);
 }
 }

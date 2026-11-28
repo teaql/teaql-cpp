@@ -1,0 +1,6 @@
+<root teaql_rs_version="8.2.0" teaql_rs_generated_symbols="true" name="cpp_sample_workflows_relations_8_2_0" org="teaql" data_service="sqlite">
+    <platform name="string()" />
+    <school name="string()" platform="platform()" />
+    <profile name="string()" platform="platform(relationType=oneToOne reverseName=profile)" />
+    <device name="string()" platform="platform()?" />
+</root>

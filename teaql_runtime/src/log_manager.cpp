@@ -1,17 +1,42 @@
 #include <teaql/runtime/log_manager.hpp>
 #include <teaql/runtime/context.hpp>
 #include <teaql/runtime/detail/audit_privacy.hpp>
+#include <teaql/runtime/runtime_logging.hpp>
 #include <teaql/core/detail/debug.hpp>
 #include <teaql/core/detail/text.hpp>
-#include "log_header.hpp"
 #include <cstdio>
 #include <cstdlib>
+#include <exception>
 #include <memory>
 #if defined(__linux__)
 #include <unistd.h>
 #endif
 namespace teaql {
 namespace {
+Arena& log_owner(Memory memory) {
+    auto& owner = detail::resource_arena(memory);
+    owner.check_thread();
+    if (owner.closed()) {
+        throw std::logic_error("Log output Context is closed");
+    }
+    return owner;
+}
+
+class LogActivity {
+public:
+    explicit LogActivity(Memory memory) {
+        auto& owner = log_owner(memory);
+        if (!owner.closing()) {
+            active_.attach(owner, nullptr, [](void*) noexcept {
+                std::terminate();
+            });
+        }
+    }
+
+private:
+    Arena::Quiescence active_;
+};
+
 std::optional<std::string_view> env(Memory r, const char* name) {
     auto* value = std::getenv(name);
     if (!value) {
@@ -131,6 +156,7 @@ LogManager& GlobalContext::log_manager() {
 }
 
 const LogConfig& LogManager::config() {
+    LogActivity active(resource_);
     if (!config_) {
         config_.emplace(LogConfig::load(resource_));
     }
@@ -138,12 +164,15 @@ const LogConfig& LogManager::config() {
 }
 
 void LogManager::require_scope(Memory r) const {
+    (void)log_owner(resource_);
+    (void)log_owner(r);
     if (&detail::application_context(r) != &global_) {
         throw std::invalid_argument("Log output Context belongs to another application");
     }
 }
 
 bool LogManager::plaintext_enabled() {
+    LogActivity active(resource_);
     auto* value = std::getenv("TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS");
     bool enabled =
         value && std::string_view(value) == "I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK";
@@ -202,51 +231,31 @@ const std::optional<String>& LogManager::debug_endpoint(bool sql) {
     return result;
 }
 
-void LogManager::write_header(std::string_view endpoint) {
-    if (endpoint == "off") {
-        return;
-    }
-    if (header_ == Once::Poisoned) {
-        throw std::runtime_error("Log header initialization was poisoned");
-    }
-    if (header_ == Once::Fresh) {
-        header_ = Once::Poisoned;
-        output(endpoint, detail::log_header);
-        header_ = Once::Done;
-    }
-}
-
-void LogManager::write_ordinary(std::string_view text) {
-    auto path = endpoint();
-    if (path == "off") {
-        return;
-    }
-    write_header(path);
-    output(path, text);
-}
-
 void LogManager::write_sql_log(Memory r,
                                std::span<const TraceNode> trace,
                                const SqlLogEntry& entry) {
     require_scope(r);
+    LogActivity active(r);
+    if (endpoint() == "off") {
+        return;
+    }
     auto source = detail::clone_in(r, entry);
     source.trace_path.clear();
     for (const auto& n : trace) {
         source.trace_path.emplace_back(n);
     }
     auto safe = detail::sql_entry_projection(r, source, false);
-    if (!config().should_log_sql(safe.sql) || endpoint() == "off") {
+    if (!config().should_log_sql(safe.sql)) {
         return;
     }
-    auto text =
-        global_.log_formatter_factory().get_formatter().format_sql_log(r, safe.trace_path, safe);
-    write_ordinary(text);
+    (void)global_.default_runtime_logger(r).sql(r, safe);
 }
 
 void LogManager::write_sensitive_sql_log(Memory r,
                                          std::span<const TraceNode> trace,
                                          const SqlLogEntry& entry) {
     require_scope(r);
+    LogActivity active(r);
     if (!plaintext_enabled()) {
         return;
     }
@@ -270,12 +279,20 @@ void LogManager::write_sensitive_sql_log(Memory r,
 
 void LogManager::write_audit_log(Memory r, const RawAuditEvent& event) {
     require_scope(r);
-    if (!config().should_log_audit(event.entity) || endpoint() == "off") {
+    LogActivity active(r);
+    if (!config().should_log_audit(event.entity)) {
         return;
     }
-    auto safe = detail::audit_event_projection(r, event, false);
-    auto text = global_.log_formatter_factory().get_formatter().format_audit_log(r, safe);
-    write_ordinary(text);
+    if (endpoint() != "off") {
+        auto safe = detail::audit_event_projection(r, event, false);
+        (void)global_.default_runtime_logger(r).audit(r, safe.build_safe_event(r, {}, 1024));
+    }
+    write_sensitive_audit_log(r, event);
+}
+
+void LogManager::write_sensitive_audit_log(Memory r, const RawAuditEvent& event) {
+    require_scope(r);
+    LogActivity active(r);
     if (!config().should_log_sensitive_audit(event.entity) || !plaintext_enabled()) {
         return;
     }

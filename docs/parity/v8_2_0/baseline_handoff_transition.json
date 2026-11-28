@@ -1,0 +1,94 @@
+{
+  "schema": "teaql.cpp.m7.baseline_handoff_transition.v1",
+  "complete": true,
+  "applied": true,
+  "applied_at_utc": "2026-11-28T20:15:16.775664+00:00",
+  "proposal_sha256": "eeaae21a627ddae822a24e1bb6ff62609ce3739fa2f091d362ec0fc541952e57",
+  "status_only_transitions": [
+    {
+      "workspace": "teaql_cpp",
+      "path": "/home/philip/githome/teaql-cpp/migration_targets.lock.json",
+      "before": "{\n  \"schema\": \"teaql.cpp.migration_targets.v1\",\n  \"status\": \"implementation_in_progress\",\n  \"plan\": \"docs/migration_8_2_0_plan.md\",\n  \"historical_runtime_lock\": \"docs/parity/baselines/v5_0_6.lock.json\",\n  \"runtime\": {\n    \"repository\": \"https://github.com/teaql/teaql-rs.git\",\n    \"tag\": \"v8.2.0\",\n    \"version\": \"8.2.0\",\n    \"commit\": \"ebbc6c3ef3f241e4f35f4db997944fe31853cc51\",\n    \"reference\": \".reference/teaql_rs_8_2_0\"\n  },\n  \"generator\": {\n    \"repository\": \"https://github.com/teaql/teaql-code-gen.git\",\n    \"tag\": \"v4.3.0\",\n    \"version\": \"4.3.0\",\n    \"commit\": \"2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7\",\n    \"reference\": \".reference/teaql_code_gen_4_3_0\"\n  },\n  \"policy\": \"Use these exact source commits for the new migration. Preserve historical 5.0.6 locks and evidence until an explicit qualified handoff. Target pinning is not migration acceptance.\"\n}\n",
+      "before_sha256": "41584df636c876f722c877094f5d87a31dd303e4669bdaf91617085317cb87e4",
+      "after": "{\n  \"schema\": \"teaql.cpp.migration_targets.v1\",\n  \"status\": \"qualified\",\n  \"plan\": \"docs/migration_8_2_0_plan.md\",\n  \"historical_runtime_lock\": \"docs/parity/baselines/v5_0_6.lock.json\",\n  \"runtime\": {\n    \"repository\": \"https://github.com/teaql/teaql-rs.git\",\n    \"tag\": \"v8.2.0\",\n    \"version\": \"8.2.0\",\n    \"commit\": \"ebbc6c3ef3f241e4f35f4db997944fe31853cc51\",\n    \"reference\": \".reference/teaql_rs_8_2_0\"\n  },\n  \"generator\": {\n    \"repository\": \"https://github.com/teaql/teaql-code-gen.git\",\n    \"tag\": \"v4.3.0\",\n    \"version\": \"4.3.0\",\n    \"commit\": \"2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7\",\n    \"reference\": \".reference/teaql_code_gen_4_3_0\"\n  },\n  \"policy\": \"Use these exact source commits for the new migration. Preserve historical 5.0.6 locks and evidence until an explicit qualified handoff. Target pinning is not migration acceptance.\"\n}\n",
+      "after_sha256": "14e4b815f17fcdc6c1fc7ccc7318985d738a0ed4203c72b78007d0e47b800be6"
+    },
+    {
+      "workspace": "teaql_code_gen_cpp",
+      "path": "/home/philip/githome/teaql_code_gen_cpp/migration_targets.lock.json",
+      "before": "{\n  \"schema\": \"teaql.cpp.generator_migration_targets.v1\",\n  \"status\": \"implementation_in_progress\",\n  \"generator\": {\n    \"version\": \"4.3.0\",\n    \"commit\": \"2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7\"\n  },\n  \"runtime\": {\n    \"version\": \"8.2.0\",\n    \"commit\": \"ebbc6c3ef3f241e4f35f4db997944fe31853cc51\"\n  },\n  \"historical_reference\": \"cpp_generator.lock.json\",\n  \"policy\": \"Compile and observe the exact locked reference. Keep historical 5.0.6 protocols and evidence distinct. Target pinning and synthetic protocol acceptance do not establish generated runtime compatibility.\"\n}\n",
+      "before_sha256": "41b9ebf007a72d8c2f47cfa0e1409a255adbda13c24df48037356f7e613de9a2",
+      "after": "{\n  \"schema\": \"teaql.cpp.generator_migration_targets.v1\",\n  \"status\": \"qualified\",\n  \"generator\": {\n    \"version\": \"4.3.0\",\n    \"commit\": \"2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7\"\n  },\n  \"runtime\": {\n    \"version\": \"8.2.0\",\n    \"commit\": \"ebbc6c3ef3f241e4f35f4db997944fe31853cc51\"\n  },\n  \"historical_reference\": \"cpp_generator.lock.json\",\n  \"policy\": \"Compile and observe the exact locked reference. Keep historical 5.0.6 protocols and evidence distinct. Target pinning and synthetic protocol acceptance do not establish generated runtime compatibility.\"\n}\n",
+      "after_sha256": "abc9a1bc6fc6a30d2a90af77d72974d246ff238a5f3b5edb9ee1b1a6be156d06"
+    }
+  ],
+  "documentation_transitions": {
+    "/home/philip/githome/teaql-cpp/migration_targets.lock.json": {
+      "before_sha256": "41584df636c876f722c877094f5d87a31dd303e4669bdaf91617085317cb87e4",
+      "after_sha256": "14e4b815f17fcdc6c1fc7ccc7318985d738a0ed4203c72b78007d0e47b800be6"
+    },
+    "/home/philip/githome/teaql_code_gen_cpp/migration_targets.lock.json": {
+      "before_sha256": "41b9ebf007a72d8c2f47cfa0e1409a255adbda13c24df48037356f7e613de9a2",
+      "after_sha256": "abc9a1bc6fc6a30d2a90af77d72974d246ff238a5f3b5edb9ee1b1a6be156d06"
+    },
+    "/home/philip/githome/teaql-cpp/README.md": {
+      "before_sha256": "98cef56ac12b9e4c94297b4e6d37d758e17e0afd048da857b06710a55527a9e2",
+      "after_sha256": "2281536e8f5ea6723aa534743602dbe1b8fc009dfd8a5cd1923c1999a5177d08"
+    },
+    "/home/philip/githome/teaql-cpp/AGENTS.md": {
+      "before_sha256": "415b7cbbcfe51f268f6585586cbaf748e4e718b562afdf673efe115127684baf",
+      "after_sha256": "71a194a26e13b423c472088230e42e01d2f837eb78f35c13c129952e70df99f6"
+    },
+    "/home/philip/githome/teaql_code_gen_cpp/AGENTS.md": {
+      "before_sha256": "3633dfea6a47456787d41a6fda281eb589a592110123e21b98e93b845f76b082",
+      "after_sha256": "ac8069b7372f7e7f310990463f92e1cb6f7f9ae2354dc9362121f99691b023eb"
+    },
+    "/home/philip/githome/teaql_code_gen_cpp/docs/cpp_migration_8_2_0.md": {
+      "before_sha256": "dc69360336150213687b9891321220511e89b590f8fa3919cdbca1b8f2f5e2d6",
+      "after_sha256": "70935e47f99ed244ce62c8824849789d95ef74c8962b2122c5c2a5020759277c"
+    },
+    "/home/philip/githome/teaql_code_gen_cpp/README.md": {
+      "before_sha256": "853f5d051d857a76db4b6ca211eb2791be142737f669107a86893d0c3d1afdd4",
+      "after_sha256": "4189f8bc58b5bff20f0ea6a8358ff784892d66488a4b2ef56aeaf4faf0e99abe"
+    },
+    "/home/philip/githome/teaql-cpp/docs/parity/v8_2_0/m6_sample_progress_disposition.md": {
+      "before_sha256": "d95f1d1a49fc6b39dc069d2333ae9576436273696db08921548f2d633400ec25",
+      "after_sha256": "871a128ccad2eafbaaf0642cec0e793d994c9b1fd0bea085ccd5ac526bea596d"
+    },
+    "/home/philip/githome/teaql-cpp/docs/parity/v8_2_0/m6_generated_inherited_graph_report.md": {
+      "before_sha256": "66def51e63477e1cb4b75607399eef380cba9c6fa6cee7e3b2667c38e23abb35",
+      "after_sha256": "b4e0d56be91d8106e4a001b9884c17b42d5eb2791f963f803477cb12a6572ffa"
+    },
+    "/home/philip/githome/teaql-cpp/docs/parity/v8_2_0/upstream_bug_tracking.md": {
+      "before_sha256": "d77054975c526e49a73d48f6383464991871972346c1639f3d82574deea17512",
+      "after_sha256": "c2a0d2714cc50b28ebb51700550d410dc209deec3b46d1610e9567beadbff596"
+    },
+    "/home/philip/githome/teaql-cpp/docs/migration_8_2_0_plan.md": {
+      "before_sha256": "af144e03b181396391475a33c2afd8b3ce000b29322d46af955dc7a45323f3f2",
+      "after_sha256": "5115163af3845dcf9a3e4374dd7137ef66f9493f1661e6b1c6f0024e4388090a"
+    },
+    "/home/philip/githome/teaql-cpp/docs/parity/v8_2_0/m6_exit_reconciliation.md": {
+      "before_sha256": "96598bc78fff6ac15dd3d008ead9169d52daa8770d4c66ab593df4c512cff60d",
+      "after_sha256": "6c56655e6a5ec7ce41de9313c3478f72f355f51a72a24cc51d946add0083c493"
+    },
+    "/home/philip/githome/teaql-cpp/docs/development_toolchain.md": {
+      "before_sha256": "cf44357f23184b57512165c6a77a03d37e6a69d14d8a108391c3c25fd6ccadf0",
+      "after_sha256": "fb7953a9cf775d0c05970fae80d16e5e6e61766b7a9baaa407a49da82eda8319"
+    },
+    "/home/philip/githome/teaql-cpp/docs/parity/v8_2_0/migration_status.json": {
+      "before_sha256": "59845b3dea32b143a06c1d6e8e9dae174297c9ff9d77646041273371bf9bdbd3",
+      "after_sha256": "003411bcd99af0001b465a65102b0725860623e223a4a32fb6266c6e8af40f46"
+    },
+    "/home/philip/githome/teaql-cpp/docs/parity/v8_2_0/generator_capability_ledger.json": {
+      "before_sha256": "fc771dc09337c00dcf5a0cbe966734620e269e7430dd9ae790b79eb270846296",
+      "after_sha256": "d95470e8208ced2fd16bb30fe9e1ec05a5e3de5c2b434e4aaca704459ed221cf"
+    }
+  },
+  "accepted_dispositions": [
+    "D1",
+    "D2"
+  ],
+  "new_release_published": false,
+  "original_evidence_rewritten": false,
+  "whole_goal_complete": true
+}

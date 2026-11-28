@@ -1,0 +1,903 @@
+{
+  "schema": "teaql.cpp.statistical_sql_corpus.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "cases": [
+    {
+      "name": "layered",
+      "input": {
+        "mode": "layered"
+      }
+    },
+    {
+      "name": "layered/extra",
+      "input": {
+        "mode": "layered",
+        "extra": true
+      }
+    },
+    {
+      "name": "layered/null",
+      "input": {
+        "mode": "layered",
+        "null_label": true
+      }
+    },
+    {
+      "name": "layered/literal",
+      "input": {
+        "mode": "layered",
+        "literal_root": 3,
+        "literal_parent": 7
+      }
+    },
+    {
+      "name": "global",
+      "input": {
+        "mode": "global"
+      }
+    },
+    {
+      "name": "global/extra",
+      "input": {
+        "mode": "global",
+        "extra": true
+      }
+    },
+    {
+      "name": "global/null",
+      "input": {
+        "mode": "global",
+        "null_label": true
+      }
+    },
+    {
+      "name": "global/literal",
+      "input": {
+        "mode": "global",
+        "literal_root": 3,
+        "literal_parent": 7
+      }
+    },
+    {
+      "name": "multihop",
+      "input": {
+        "mode": "multihop"
+      }
+    },
+    {
+      "name": "multihop/extra",
+      "input": {
+        "mode": "multihop",
+        "extra": true
+      }
+    },
+    {
+      "name": "multihop/null",
+      "input": {
+        "mode": "multihop",
+        "null_label": true
+      }
+    },
+    {
+      "name": "multihop/literal",
+      "input": {
+        "mode": "multihop",
+        "literal_root": 3,
+        "literal_parent": 7
+      }
+    },
+    {
+      "name": "ordinary",
+      "input": {
+        "mode": "ordinary"
+      }
+    },
+    {
+      "name": "ordinary/extra",
+      "input": {
+        "mode": "ordinary",
+        "extra": true
+      }
+    },
+    {
+      "name": "ordinary/null",
+      "input": {
+        "mode": "ordinary",
+        "null_label": true
+      }
+    },
+    {
+      "name": "ordinary/literal",
+      "input": {
+        "mode": "ordinary",
+        "literal_root": 3,
+        "literal_parent": 7
+      }
+    },
+    {
+      "name": "populations/-1/0/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 0,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/-1/0/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 0,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/-1/1/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 1,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/-1/1/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 1,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/-1/2/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 2,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/-1/2/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 2,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/-1/10/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 10,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/-1/10/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 10,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/100/0/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 0,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/100/0/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 0,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/100/1/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 1,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/100/1/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 1,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/100/2/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 2,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/100/2/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 2,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/100/10/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 10,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/100/10/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 10,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/799/0/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 0,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/799/0/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 0,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/799/1/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 1,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/799/1/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 1,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/799/2/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 2,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/799/2/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 2,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/799/10/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 10,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/799/10/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 10,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/800/0/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 0,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/800/0/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 0,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/800/1/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 1,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/800/1/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 1,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/800/2/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 2,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/800/2/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 2,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/800/10/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 10,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/800/10/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 10,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/1000/0/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 0,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/1000/0/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 0,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/1000/1/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 1,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/1000/1/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 1,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/1000/2/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 2,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/1000/2/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 2,
+        "extra": true
+      }
+    },
+    {
+      "name": "populations/1000/10/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 10,
+        "extra": false
+      }
+    },
+    {
+      "name": "populations/1000/10/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 10,
+        "extra": true
+      }
+    },
+    {
+      "name": "parent/label/-1",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": -1,
+        "parent_limit": 1
+      }
+    },
+    {
+      "name": "parent/label/0",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": 0,
+        "parent_limit": 1
+      }
+    },
+    {
+      "name": "parent/label/1",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": 1,
+        "parent_limit": 1
+      }
+    },
+    {
+      "name": "parent/label/2",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": 2,
+        "parent_limit": 1
+      }
+    },
+    {
+      "name": "parent/ranks/-1",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": -1,
+        "parent_limit": 1
+      }
+    },
+    {
+      "name": "parent/ranks/0",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": 0,
+        "parent_limit": 1
+      }
+    },
+    {
+      "name": "parent/ranks/1",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": 1,
+        "parent_limit": 1
+      }
+    },
+    {
+      "name": "parent/ranks/2",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": 2,
+        "parent_limit": 1
+      }
+    },
+    {
+      "name": "parent/types/-1",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": -1,
+        "parent_limit": 1
+      }
+    },
+    {
+      "name": "parent/types/0",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": 0,
+        "parent_limit": 1
+      }
+    },
+    {
+      "name": "parent/types/1",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": 1,
+        "parent_limit": 1
+      }
+    },
+    {
+      "name": "parent/types/2",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": 2,
+        "parent_limit": 1
+      }
+    },
+    {
+      "name": "root/mean/0",
+      "input": {
+        "extra": true,
+        "root_order": "mean",
+        "root_offset": 0,
+        "root_limit": 1
+      }
+    },
+    {
+      "name": "root/mean/1",
+      "input": {
+        "extra": true,
+        "root_order": "mean",
+        "root_offset": 1,
+        "root_limit": 1
+      }
+    },
+    {
+      "name": "root/mean/2",
+      "input": {
+        "extra": true,
+        "root_order": "mean",
+        "root_offset": 2,
+        "root_limit": 1
+      }
+    },
+    {
+      "name": "root/schools/0",
+      "input": {
+        "extra": true,
+        "root_order": "schools",
+        "root_offset": 0,
+        "root_limit": 1
+      }
+    },
+    {
+      "name": "root/schools/1",
+      "input": {
+        "extra": true,
+        "root_order": "schools",
+        "root_offset": 1,
+        "root_limit": 1
+      }
+    },
+    {
+      "name": "root/schools/2",
+      "input": {
+        "extra": true,
+        "root_order": "schools",
+        "root_offset": 2,
+        "root_limit": 1
+      }
+    },
+    {
+      "name": "root/total/0",
+      "input": {
+        "extra": true,
+        "root_order": "total",
+        "root_offset": 0,
+        "root_limit": 1
+      }
+    },
+    {
+      "name": "root/total/1",
+      "input": {
+        "extra": true,
+        "root_order": "total",
+        "root_offset": 1,
+        "root_limit": 1
+      }
+    },
+    {
+      "name": "root/total/2",
+      "input": {
+        "extra": true,
+        "root_order": "total",
+        "root_offset": 2,
+        "root_limit": 1
+      }
+    },
+    {
+      "name": "root/having/0",
+      "input": {
+        "extra": true,
+        "root_having": 0,
+        "root_order": "mean",
+        "root_limit": 1
+      }
+    },
+    {
+      "name": "root/having/3",
+      "input": {
+        "extra": true,
+        "root_having": 3,
+        "root_order": "mean",
+        "root_limit": 1
+      }
+    },
+    {
+      "name": "root/having/5",
+      "input": {
+        "extra": true,
+        "root_having": 5,
+        "root_order": "mean",
+        "root_limit": 1
+      }
+    },
+    {
+      "name": "parent/limit/0",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_limit": 0
+      }
+    },
+    {
+      "name": "parent/limit/1",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_limit": 1
+      }
+    },
+    {
+      "name": "parent/limit/2",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_limit": 2
+      }
+    },
+    {
+      "name": "membership/0/False",
+      "input": {
+        "nested": 0,
+        "negative": false
+      }
+    },
+    {
+      "name": "membership/0/True",
+      "input": {
+        "nested": 0,
+        "negative": true
+      }
+    },
+    {
+      "name": "membership/1/False",
+      "input": {
+        "nested": 1,
+        "negative": false
+      }
+    },
+    {
+      "name": "membership/1/True",
+      "input": {
+        "nested": 1,
+        "negative": true
+      }
+    },
+    {
+      "name": "membership/3/False",
+      "input": {
+        "nested": 3,
+        "negative": false
+      }
+    },
+    {
+      "name": "membership/3/True",
+      "input": {
+        "nested": 3,
+        "negative": true
+      }
+    },
+    {
+      "name": "membership/4/False",
+      "input": {
+        "nested": 4,
+        "negative": false
+      }
+    },
+    {
+      "name": "membership/4/True",
+      "input": {
+        "nested": 4,
+        "negative": true
+      }
+    },
+    {
+      "name": "membership/5/False",
+      "input": {
+        "nested": 5,
+        "negative": false
+      }
+    },
+    {
+      "name": "membership/5/True",
+      "input": {
+        "nested": 5,
+        "negative": true
+      }
+    },
+    {
+      "name": "membership/descriptor/False",
+      "input": {
+        "nested": 1,
+        "tampered": false
+      }
+    },
+    {
+      "name": "membership/descriptor/True",
+      "input": {
+        "nested": 1,
+        "tampered": true
+      }
+    },
+    {
+      "name": "layered/unselected_order",
+      "input": {
+        "mode": "layered",
+        "bad_order": true
+      }
+    },
+    {
+      "name": "layered/gbk",
+      "input": {
+        "mode": "layered",
+        "gbk": true
+      }
+    },
+    {
+      "name": "ordinary/unselected_order",
+      "input": {
+        "mode": "ordinary",
+        "bad_order": true
+      }
+    },
+    {
+      "name": "ordinary/gbk",
+      "input": {
+        "mode": "ordinary",
+        "gbk": true
+      }
+    },
+    {
+      "name": "shape/partition",
+      "input": {
+        "shape": "partition"
+      }
+    },
+    {
+      "name": "shape/raw",
+      "input": {
+        "shape": "raw"
+      }
+    },
+    {
+      "name": "shape/projection",
+      "input": {
+        "shape": "projection"
+      }
+    },
+    {
+      "name": "ambiguous_order",
+      "input": {
+        "ambiguous": true
+      }
+    },
+    {
+      "name": "named_dimension",
+      "input": {
+        "named_dimension": true
+      }
+    },
+    {
+      "name": "literal_measure_order",
+      "input": {
+        "literal_root": 3,
+        "root_order": "literal"
+      }
+    },
+    {
+      "name": "source_mask",
+      "input": {
+        "mask_source": true,
+        "source_gt": 700
+      }
+    },
+    {
+      "name": "parent_mask",
+      "input": {
+        "mask_parent": true,
+        "parent_gt": 0
+      }
+    },
+    {
+      "name": "empty_plan",
+      "input": {
+        "mode": "empty"
+      }
+    },
+    {
+      "name": "compile_only/CountDistinct",
+      "input": {
+        "extra_function": "CountDistinct",
+        "execute": false
+      }
+    },
+    {
+      "name": "compile_only/Stddev",
+      "input": {
+        "extra_function": "Stddev",
+        "execute": false
+      }
+    },
+    {
+      "name": "compile_only/StddevPop",
+      "input": {
+        "extra_function": "StddevPop",
+        "execute": false
+      }
+    },
+    {
+      "name": "compile_only/VarSamp",
+      "input": {
+        "extra_function": "VarSamp",
+        "execute": false
+      }
+    },
+    {
+      "name": "compile_only/VarPop",
+      "input": {
+        "extra_function": "VarPop",
+        "execute": false
+      }
+    },
+    {
+      "name": "compile_only/BitAnd",
+      "input": {
+        "extra_function": "BitAnd",
+        "execute": false
+      }
+    },
+    {
+      "name": "compile_only/BitOr",
+      "input": {
+        "extra_function": "BitOr",
+        "execute": false
+      }
+    },
+    {
+      "name": "compile_only/BitXor",
+      "input": {
+        "extra_function": "BitXor",
+        "execute": false
+      }
+    }
+  ]
+}

@@ -6,6 +6,7 @@
 
 namespace teaql {
 class DebugWriter;
+class SqlStatementTelemetry;
 
 // Runtime metadata is independent of the data-service SchemaProvider SPI.
 class MetadataStore {
@@ -13,9 +14,15 @@ public:
     virtual ~MetadataStore() = default;
     virtual Memory memory_resource() const noexcept = 0;
     virtual const EntityDescriptor* entity(std::string_view name) const = 0;
+    virtual const EntityDescriptor* entity_by_symbols(const EntitySymbols&) const;
     virtual Vector<const EntityDescriptor*> all_entities(Memory) const = 0;
 
     virtual void record_metadata_log(const ExecutionMetadata&) const {}
+
+    // Borrowed for Context-scoped execution; absence preserves ambient telemetry.
+    virtual const SqlStatementTelemetry* sql_statement_telemetry() const {
+        return nullptr;
+    }
 
     virtual bool capture_query_debug() const {
         return true;
@@ -43,10 +50,9 @@ public:
     using allocator_type = Allocator;
 
     InMemoryMetadataStore(std::allocator_arg_t, Allocator a)
-        : entities_(std::less<>{}, a.resource()) {}
+        : entities_(std::less<>{}, a.resource()), models_(a.resource()) {}
 
-    InMemoryMetadataStore(std::allocator_arg_t, Allocator a, const InMemoryMetadataStore& other)
-        : entities_(other.entities_, a.resource()) {}
+    InMemoryMetadataStore(std::allocator_arg_t, Allocator, const InMemoryMetadataStore&);
 
     InMemoryMetadataStore(std::allocator_arg_t, Allocator a, InMemoryMetadataStore&& other)
         : InMemoryMetadataStore(detail::move_to(a.resource(), std::move(other))) {}
@@ -83,6 +89,8 @@ public:
         return found == entities_.end() ? nullptr : &found->second;
     }
 
+    const EntityDescriptor* entity_by_symbols(const EntitySymbols&) const override;
+
     Vector<const EntityDescriptor*> all_entities(Memory) const override;
 
     const EntityDescriptor* get_entity(std::string_view name) const override {
@@ -94,6 +102,7 @@ public:
 private:
     friend void write_debug(DebugWriter&, const InMemoryMetadataStore&);
     std::pmr::map<String, EntityDescriptor, std::less<>> entities_;
+    std::pmr::map<const ModelSymbols*, Vector<const EntityDescriptor*>> models_;
 };
 
 class InMemoryEntityRegistry final : public EntityRegistry {

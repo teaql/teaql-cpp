@@ -182,8 +182,8 @@ static void entity_contracts() {
             .with_dynamic("amount", *Decimal::parse("123.4500"))
             .with_dynamic("title", "a dynamic title long enough to allocate");
         check(base.dynamic_decimal("amount") == Decimal::parse("123.45") &&
-                  base.dynamic_i64("amount") == 123,
-              "dynamic conversion delegates to Value");
+                  !base.dynamic_i64("amount"),
+              "dynamic conversion preserves Decimal values and rejects fractional integers");
         check(base.dynamic_text("title") && !base.dynamic_bool("amount") &&
                   !base.dynamic("missing"),
               "dynamic accessor distinctions");

@@ -104,7 +104,7 @@ public:
         // Only native transaction operations must stay in the owning Context.
         if (auto* entity = state.entity_descriptor(schema_provider, query.entity)) {
             try {
-                auto q = state.compile_select_cached(r, dialect, *entity, query);
+                auto q = state.compile_select_cached(r, dialect, schema_provider, *entity, query);
                 return SqlIntentRedactions::from_bindings(r, q.log_context, q.params, q.sql);
             } catch (const SqlCompileError&) {
             }
@@ -131,7 +131,8 @@ public:
                                                     std::move(request.mutation),
                                                     true,
                                                     std::move(observer),
-                                                    std::optional<Expr>(std::move(request.guard))));
+                                                    std::optional<Expr>(std::move(request.guard)),
+                                                    true));
     }
 
     QueryStream<Error>& query_stream(Memory r, QueryRequest request, std::size_t size) override {
@@ -160,6 +161,25 @@ public:
 protected:
     TransactionResourceScope do_bind_transaction_resources(Memory r) override {
         return transport.bind_transaction_resources(r);
+    }
+
+    QueryStream<Error>&
+    query_stream_in_context(WakeSignal& wake,
+                            Memory r,
+                            QueryRequest request,
+                            std::size_t size,
+                            std::optional<ExecutionObserver> observer = {}) override {
+        this->require_domain(r);
+        this->require_active();
+        return this->track(detail::buffered_transaction_stream<E>(r,
+                                                                  dialect,
+                                                                  transport,
+                                                                  schema_provider,
+                                                                  state,
+                                                                  std::move(request),
+                                                                  size,
+                                                                  std::move(observer),
+                                                                  &wake));
     }
 
     void cancel_transaction() noexcept override {
@@ -198,7 +218,9 @@ protected:
                                         state,
                                         std::move(request),
                                         true,
-                                        std::move(observer));
+                                        std::move(observer),
+                                        {},
+                                        true);
     }
 
     DataServiceOperationResult<std::monostate, Error>& commit_transaction(Memory r) override {

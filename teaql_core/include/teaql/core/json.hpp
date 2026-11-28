@@ -49,6 +49,10 @@ struct Json {
 
     Json(Memory r, const String& v) : Json(r, std::string_view(v)) {}
 
+    template <class T>
+        requires std::convertible_to<const T&, std::string_view>
+    Json(Memory r, const T& v) : Json(r, std::string_view(v)) {}
+
     Json(Memory, const Array&);
     Json(Memory, const Object&);
     Json(Memory, const Json&);

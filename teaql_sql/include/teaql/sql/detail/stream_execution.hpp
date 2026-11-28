@@ -43,8 +43,11 @@ public:
     using allocator_type = Allocator;
     using Item = Result<StreamChunk, SqlExecutorError<E>>;
 
-    MappedSqlStream(std::allocator_arg_t, Allocator a, QueryStream<E>& source)
-        : resource_(a.resource()), source_(&source) {
+    MappedSqlStream(std::allocator_arg_t,
+                    Allocator a,
+                    QueryStream<E>& source,
+                    ScopedBox<StatisticalPlan> plan = {})
+        : resource_(a.resource()), source_(&source), statistical_plan_(std::move(plan)) {
         if (source.memory_resource() != resource_) {
             source.cancel();
             throw std::invalid_argument("SQL cursor belongs to a different Context");
@@ -72,7 +75,18 @@ public:
                           SqlExecutorError<E>::transport(
                               resource_, copy_or_take_error(*source_, *next.item))));
         }
-        return std::optional<Item>(Item::ok(resource_, clone_in(resource_, next.item->value())));
+        auto chunk = clone_in(resource_, next.item->value());
+        if (statistical_plan_) {
+            auto decoded =
+                decode_statistical_rows(resource_, *statistical_plan_, std::move(chunk.rows));
+            if (!decoded) {
+                auto error = SqlExecutorError<E>::persisted_record(resource_, decoded.error());
+                stop(&wake);
+                return std::optional<Item>(Item::err(resource_, std::move(error)));
+            }
+            chunk.rows = std::move(decoded).value();
+        }
+        return std::optional<Item>(Item::ok(resource_, std::move(chunk)));
     }
 
     void finish_and_wait() noexcept {
@@ -83,17 +97,27 @@ public:
         stop();
     }
 
+    void cancel_and_wait(WakeSignal& wake) noexcept {
+        stop(&wake);
+    }
+
 private:
-    void stop() noexcept {
+    void stop(WakeSignal* wake = nullptr) noexcept {
         if (source_) {
-            source_->cancel();
+            if (wake) {
+                source_->cancel_in_context(*wake);
+            } else {
+                source_->cancel();
+            }
         }
         forwarding_.reset();
         source_ = nullptr;
+        statistical_plan_.reset();
     }
 
     Memory resource_;
     QueryStream<E>* source_;
+    ScopedBox<StatisticalPlan> statistical_plan_;
     WakeSignal::Forward forwarding_;
 };
 
@@ -109,12 +133,27 @@ public:
                      Allocator a,
                      QueryStream<E>& source,
                      ExecutionMetadata metadata,
-                     ExecutionObserver observer)
+                     ExecutionObserver observer,
+                     WakeSignal* wake = nullptr)
         : resource_(a.resource()), source_(&source),
           metadata_(move_in(a.resource(), std::move(metadata))),
           observer_(std::allocator_arg, a, std::move(observer)) {
         if (source.memory_resource() != resource_) {
             throw std::invalid_argument("Diagnostic cursor belongs to a different Context");
+        }
+        if (wake) {
+            scope_ =
+                start_sql_statement(*wake, resource_, metadata_->backend, metadata_->operation);
+            if (scope_) {
+                try {
+                    SqlTelemetryState telemetry(std::allocator_arg, a);
+                    telemetry.correlation = sql_statement_correlation(resource_, scope_);
+                    metadata_->sql_log.set_telemetry(telemetry);
+                } catch (...) {
+                    discard_sql_statement(scope_);
+                    throw;
+                }
+            }
         }
     }
 
@@ -122,16 +161,19 @@ public:
         if (!source_) {
             return std::optional<Item>{};
         }
+        wake_ = &wake;
         try {
             forwarding_.attach(source_->wake_signal(), wake);
-            auto next = source_->poll_next();
+            auto next = poll_sql_statement(scope_, [&] {
+                return source_->poll_next();
+            });
             using Kind = typename StreamPoll<Item>::Kind;
             if (next.kind == Kind::Pending) {
                 return {};
             }
             forwarding_.reset();
             if (next.kind == Kind::End) {
-                finish(SqlExecutionOutcome::Success);
+                finish(SqlExecutionOutcome::Success, &wake);
                 return std::optional<Item>{};
             }
             auto item = copy_or_take_item(*source_, *next.item);
@@ -140,16 +182,12 @@ public:
                     std::numeric_limits<std::size_t>::max() - delivered_) {
                     throw std::overflow_error("delivered row count overflow");
                 }
-                delivered_ += item.value().rows.size();
-                if (item.value().is_last) {
-                    finish(SqlExecutionOutcome::Success);
-                }
             } else {
-                finish(SqlExecutionOutcome::Failure);
+                finish(SqlExecutionOutcome::Failure, &wake);
             }
             return std::optional<Item>(std::move(item));
         } catch (...) {
-            finish(SqlExecutionOutcome::Failure);
+            finish(SqlExecutionOutcome::Failure, &wake);
             throw;
         }
     }
@@ -163,13 +201,37 @@ public:
                                           : SqlExecutionOutcome::Cancelled);
     }
 
+    void cancel_and_wait(WakeSignal& wake) noexcept {
+        finish(std::uncaught_exceptions() ? SqlExecutionOutcome::Failure
+                                          : SqlExecutionOutcome::Cancelled,
+               &wake);
+    }
+
+    void fail_and_wait(WakeSignal& wake) noexcept {
+        finish(SqlExecutionOutcome::Failure, &wake);
+    }
+
+    void item_delivered(const Item& item) noexcept {
+        if (item) {
+            delivered_ += item.value().rows.size();
+            if (item.value().is_last) {
+                finish(SqlExecutionOutcome::Success, wake_);
+            }
+        }
+    }
+
 private:
-    void finish(SqlExecutionOutcome outcome) noexcept {
+    void finish(SqlExecutionOutcome outcome, WakeSignal* wake = nullptr) noexcept {
         if (source_) {
-            source_->cancel();
+            if (wake) {
+                source_->cancel_in_context(*wake);
+            } else {
+                source_->cancel();
+            }
         }
         forwarding_.reset();
         source_ = nullptr;
+        finish_sql_statement(scope_, outcome);
         auto metadata = std::move(metadata_);
         metadata_.reset();
         if (!metadata) {
@@ -187,7 +249,9 @@ private:
     Memory resource_;
     QueryStream<E>* source_;
     std::optional<ExecutionMetadata> metadata_;
+    WakeSignal* wake_ = nullptr;
     ExecutionObserver observer_;
+    ContextBox<SqlStatementTelemetryScope>* scope_ = nullptr;
     std::size_t delivered_ = 0;
     WakeSignal::Forward forwarding_;
 };
@@ -196,10 +260,11 @@ template <class E>
 QueryStream<E>& diagnostic_stream(Memory r,
                                   QueryStream<E>& source,
                                   ExecutionMetadata metadata,
-                                  ExecutionObserver observer) {
+                                  ExecutionObserver observer,
+                                  WakeSignal* wake = nullptr) {
     try {
         return make_stream<Result<StreamChunk, E>, DiagnosticStream<E>>(
-            r, source, std::move(metadata), std::move(observer));
+            r, source, std::move(metadata), std::move(observer), wake);
     } catch (...) {
         source.cancel();
         throw;
@@ -214,8 +279,10 @@ QueryStream<SqlExecutorError<E>>& native_sql_stream(Memory r,
                                                     SqlExecutorState& cache,
                                                     QueryRequest request,
                                                     std::size_t chunk_size,
-                                                    std::optional<ExecutionObserver> observer) {
+                                                    std::optional<ExecutionObserver> observer,
+                                                    WakeSignal* wake = nullptr) {
     std::optional<CompiledQuery> compiled;
+    ScopedBox<StatisticalPlan> statistical_plan;
     try {
         auto* entity = cache.entity_descriptor(schema, request.query.entity);
         if (!entity) {
@@ -224,7 +291,10 @@ QueryStream<SqlExecutorError<E>>& native_sql_stream(Memory r,
                                   SqlCompileError::Code::UnknownEntity,
                                   request.query.entity);
         }
-        compiled.emplace(cache.compile_select_cached(r, dialect, *entity, request.query));
+        auto [plan, statement] =
+            cache.compile_select_for_execution(r, dialect, schema, *entity, request.query);
+        statistical_plan = std::move(plan);
+        compiled.emplace(std::move(statement));
     } catch (const SqlCompileError& error) {
         return sql_error_stream<E>(r, clone_in(r, error));
     }
@@ -235,14 +305,14 @@ QueryStream<SqlExecutorError<E>>& native_sql_stream(Memory r,
     auto& source = transport.stream_sql(r, std::move(*compiled), chunk_size);
     QueryStream<SqlExecutorError<E>>* mapped;
     try {
-        mapped =
-            &make_stream<Result<StreamChunk, SqlExecutorError<E>>, MappedSqlStream<E>>(r, source);
+        mapped = &make_stream<Result<StreamChunk, SqlExecutorError<E>>, MappedSqlStream<E>>(
+            r, source, std::move(statistical_plan));
     } catch (...) {
         source.cancel();
         throw;
     }
     if (metadata) {
-        return diagnostic_stream(r, *mapped, std::move(*metadata), std::move(*observer));
+        return diagnostic_stream(r, *mapped, std::move(*metadata), std::move(*observer), wake);
     }
     return *mapped;
 }
@@ -320,10 +390,18 @@ public:
         stop();
     }
 
+    void cancel_and_wait(WakeSignal& wake) noexcept {
+        stop(&wake);
+    }
+
 private:
-    void stop() noexcept {
+    void stop(WakeSignal* wake = nullptr) noexcept {
         if (pending_) {
-            pending_->cancel();
+            if (wake) {
+                pending_->cancel_in_context(*wake);
+            } else {
+                pending_->cancel();
+            }
         }
         forwarding_.reset();
         pending_ = nullptr;
@@ -353,7 +431,8 @@ buffered_transaction_stream(Memory r,
                             SqlExecutorState& cache,
                             QueryRequest request,
                             std::size_t chunk_size,
-                            std::optional<ExecutionObserver> observer) {
+                            std::optional<ExecutionObserver> observer,
+                            WakeSignal* wake = nullptr) {
     std::optional<ExecutionMetadata> metadata;
     if (observer && request.capture_execution_metadata) {
         try {
@@ -364,7 +443,7 @@ buffered_transaction_stream(Memory r,
                                       SqlCompileError::Code::UnknownEntity,
                                       request.query.entity);
             }
-            auto compiled = cache.compile_select_cached(r, dialect, *entity, request.query);
+            auto compiled = cache.compile_select_cached(r, dialect, schema, *entity, request.query);
             metadata.emplace(query_diagnostic_metadata(r, dialect, compiled, request));
         } catch (const SqlCompileError& error) {
             return sql_error_stream<E>(r, clone_in(r, error));
@@ -375,7 +454,7 @@ buffered_transaction_stream(Memory r,
         make_stream<Result<StreamChunk, SqlExecutorError<E>>, BufferedTransactionStream<E>>(
             r, dialect, transport, schema, cache, std::move(request), chunk_size);
     if (metadata) {
-        return diagnostic_stream(r, source, std::move(*metadata), std::move(*observer));
+        return diagnostic_stream(r, source, std::move(*metadata), std::move(*observer), wake);
     }
     return source;
 }
@@ -401,6 +480,30 @@ public:
                                      std::size_t size,
                                      DynamicFieldStreamPlan plan,
                                      std::optional<ExecutionObserver> observer) override {
+        return open_dynamic_stream(
+            r, std::move(request), size, std::move(plan), std::move(observer), nullptr);
+    }
+
+    Result<QueryStream<SqlExecutorError<E>>*, DynamicFieldError>
+    query_stream_with_dynamic_fields_in_context(
+        WakeSignal& wake,
+        Memory r,
+        QueryRequest request,
+        std::size_t size,
+        DynamicFieldStreamPlan plan,
+        std::optional<ExecutionObserver> observer) override {
+        return open_dynamic_stream(
+            r, std::move(request), size, std::move(plan), std::move(observer), &wake);
+    }
+
+private:
+    Result<QueryStream<SqlExecutorError<E>>*, DynamicFieldError>
+    open_dynamic_stream(Memory r,
+                        QueryRequest request,
+                        std::size_t size,
+                        DynamicFieldStreamPlan plan,
+                        std::optional<ExecutionObserver> observer,
+                        WakeSignal* wake) {
         using Output = Result<QueryStream<SqlExecutorError<E>>*, DynamicFieldError>;
         request.require_valid_intent();
         if (plan.definitions().owner_type() != request.query.entity) {
@@ -423,7 +526,8 @@ public:
                                       SqlCompileError::Code::UnknownEntity,
                                       request.query.entity);
             }
-            compiled.emplace(cache_.compile_select_cached(r, dialect_, *entity, request.query));
+            compiled.emplace(
+                cache_.compile_select_cached(r, dialect_, schema_, *entity, request.query));
         } catch (const SqlCompileError& error) {
             return Output::ok(r, &sql_error_stream<E>(r, clone_in(r, error)));
         }
@@ -453,15 +557,34 @@ public:
             throw;
         }
         if (metadata && observer) {
-            mapped = &diagnostic_stream(r, *mapped, std::move(*metadata), std::move(*observer));
+            mapped =
+                &diagnostic_stream(r, *mapped, std::move(*metadata), std::move(*observer), wake);
         }
         return Output::ok(r, mapped);
     }
 
+public:
     QueryStream<SqlExecutorError<E>>&
     query_stream(Memory r, QueryRequest request, std::size_t size) override {
         return native_sql_stream<E>(
             r, dialect_, transport_, schema_, cache_, std::move(request), size, {});
+    }
+
+    QueryStream<SqlExecutorError<E>>&
+    query_stream_in_context(WakeSignal& wake,
+                            Memory r,
+                            QueryRequest request,
+                            std::size_t size,
+                            std::optional<ExecutionObserver> observer = {}) override {
+        return native_sql_stream<E>(r,
+                                    dialect_,
+                                    transport_,
+                                    schema_,
+                                    cache_,
+                                    std::move(request),
+                                    size,
+                                    std::move(observer),
+                                    &wake);
     }
 
     QueryStream<SqlExecutorError<E>>& query_stream_observed(Memory r,

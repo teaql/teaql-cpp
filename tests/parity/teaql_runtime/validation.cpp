@@ -526,8 +526,8 @@ static void user_context_language_switch_translates_checker_errors() {
     check(!result && result.error().kind() == RuntimeError::Kind::Check,
           "original translated missing-name error");
     const auto& errors = result.error().check_results();
-    check(errors.size() == 1 && errors[0].message &&
-              errors[0].message->find("必填") != String::npos,
+    check(errors.size() == 1 && errors[0].rule == CheckRule::Required && errors[0].message &&
+              *errors[0].message == "请填写name。\n位置：当前对象",
           "original Chinese required message");
     PlainFixture switched;
     switched.user->with_language(Language::English);

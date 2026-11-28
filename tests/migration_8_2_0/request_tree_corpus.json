@@ -1,0 +1,5706 @@
+{
+  "schema": "teaql.cpp.request_tree_corpus.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "cases": [
+    {
+      "name": "NamedCount/none/False/0",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "none",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "NamedCount/none/False/1",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "NamedCount/none/False/2",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "NamedCount/none/False/3",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "NamedCount/none/False/4",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "NamedCount/none/False/5",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "NamedCount/none/False/6",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "NamedCount/none/True/0",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "NamedCount/none/True/1",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "NamedCount/none/True/2",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "NamedCount/none/True/3",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "NamedCount/none/True/4",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "NamedCount/none/True/5",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "NamedCount/none/True/6",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "NamedCount/one/False/0",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "one",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "NamedCount/one/False/1",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "NamedCount/one/False/2",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "NamedCount/one/False/3",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "NamedCount/one/False/4",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "NamedCount/one/False/5",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "NamedCount/one/False/6",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "NamedCount/one/True/0",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "NamedCount/one/True/1",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "NamedCount/one/True/2",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "NamedCount/one/True/3",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "NamedCount/one/True/4",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "NamedCount/one/True/5",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "NamedCount/one/True/6",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "NamedCount/repeated/False/0",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "repeated",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "NamedCount/repeated/False/1",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "NamedCount/repeated/False/2",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "NamedCount/repeated/False/3",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "NamedCount/repeated/False/4",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "NamedCount/repeated/False/5",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "NamedCount/repeated/False/6",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "NamedCount/repeated/True/0",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "NamedCount/repeated/True/1",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "NamedCount/repeated/True/2",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "NamedCount/repeated/True/3",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "NamedCount/repeated/True/4",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "NamedCount/repeated/True/5",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "NamedCount/repeated/True/6",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "NamedCount/siblings/False/0",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "siblings",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "NamedCount/siblings/False/1",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "NamedCount/siblings/False/2",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "NamedCount/siblings/False/3",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "NamedCount/siblings/False/4",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "NamedCount/siblings/False/5",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "NamedCount/siblings/False/6",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "NamedCount/siblings/True/0",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "NamedCount/siblings/True/1",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "NamedCount/siblings/True/2",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "NamedCount/siblings/True/3",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "NamedCount/siblings/True/4",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "NamedCount/siblings/True/5",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "NamedCount/siblings/True/6",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "NamedCount/operations/False/0",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "operations",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "NamedCount/operations/False/1",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "NamedCount/operations/False/2",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "NamedCount/operations/False/3",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "NamedCount/operations/False/4",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "NamedCount/operations/False/5",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "NamedCount/operations/False/6",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "NamedCount/operations/True/0",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "NamedCount/operations/True/1",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "NamedCount/operations/True/2",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "NamedCount/operations/True/3",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "NamedCount/operations/True/4",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "NamedCount/operations/True/5",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "NamedCount/operations/True/6",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "NamedCount/separate_roots/False/0",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "separate_roots",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "NamedCount/separate_roots/False/1",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "NamedCount/separate_roots/False/2",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "NamedCount/separate_roots/False/3",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "NamedCount/separate_roots/False/4",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "NamedCount/separate_roots/False/5",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "NamedCount/separate_roots/False/6",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "NamedCount/separate_roots/True/0",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "NamedCount/separate_roots/True/1",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "NamedCount/separate_roots/True/2",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "NamedCount/separate_roots/True/3",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "NamedCount/separate_roots/True/4",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "NamedCount/separate_roots/True/5",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "NamedCount/separate_roots/True/6",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "NamedCount/nested/False/0",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "nested",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "NamedCount/nested/False/1",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "NamedCount/nested/False/2",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "NamedCount/nested/False/3",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "NamedCount/nested/False/4",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "NamedCount/nested/False/5",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "NamedCount/nested/False/6",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "NamedCount/nested/True/0",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "NamedCount/nested/True/1",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "NamedCount/nested/True/2",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "NamedCount/nested/True/3",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "NamedCount/nested/True/4",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "NamedCount/nested/True/5",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "NamedCount/nested/True/6",
+      "input": {
+        "kind": "NamedCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Facet/none/False/0",
+      "input": {
+        "kind": "Facet",
+        "shape": "none",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Facet/none/False/1",
+      "input": {
+        "kind": "Facet",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Facet/none/False/2",
+      "input": {
+        "kind": "Facet",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Facet/none/False/3",
+      "input": {
+        "kind": "Facet",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Facet/none/False/4",
+      "input": {
+        "kind": "Facet",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Facet/none/False/5",
+      "input": {
+        "kind": "Facet",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Facet/none/False/6",
+      "input": {
+        "kind": "Facet",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Facet/none/True/0",
+      "input": {
+        "kind": "Facet",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Facet/none/True/1",
+      "input": {
+        "kind": "Facet",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Facet/none/True/2",
+      "input": {
+        "kind": "Facet",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Facet/none/True/3",
+      "input": {
+        "kind": "Facet",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Facet/none/True/4",
+      "input": {
+        "kind": "Facet",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Facet/none/True/5",
+      "input": {
+        "kind": "Facet",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Facet/none/True/6",
+      "input": {
+        "kind": "Facet",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Facet/one/False/0",
+      "input": {
+        "kind": "Facet",
+        "shape": "one",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Facet/one/False/1",
+      "input": {
+        "kind": "Facet",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Facet/one/False/2",
+      "input": {
+        "kind": "Facet",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Facet/one/False/3",
+      "input": {
+        "kind": "Facet",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Facet/one/False/4",
+      "input": {
+        "kind": "Facet",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Facet/one/False/5",
+      "input": {
+        "kind": "Facet",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Facet/one/False/6",
+      "input": {
+        "kind": "Facet",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Facet/one/True/0",
+      "input": {
+        "kind": "Facet",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Facet/one/True/1",
+      "input": {
+        "kind": "Facet",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Facet/one/True/2",
+      "input": {
+        "kind": "Facet",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Facet/one/True/3",
+      "input": {
+        "kind": "Facet",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Facet/one/True/4",
+      "input": {
+        "kind": "Facet",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Facet/one/True/5",
+      "input": {
+        "kind": "Facet",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Facet/one/True/6",
+      "input": {
+        "kind": "Facet",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Facet/repeated/False/0",
+      "input": {
+        "kind": "Facet",
+        "shape": "repeated",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Facet/repeated/False/1",
+      "input": {
+        "kind": "Facet",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Facet/repeated/False/2",
+      "input": {
+        "kind": "Facet",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Facet/repeated/False/3",
+      "input": {
+        "kind": "Facet",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Facet/repeated/False/4",
+      "input": {
+        "kind": "Facet",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Facet/repeated/False/5",
+      "input": {
+        "kind": "Facet",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Facet/repeated/False/6",
+      "input": {
+        "kind": "Facet",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Facet/repeated/True/0",
+      "input": {
+        "kind": "Facet",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Facet/repeated/True/1",
+      "input": {
+        "kind": "Facet",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Facet/repeated/True/2",
+      "input": {
+        "kind": "Facet",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Facet/repeated/True/3",
+      "input": {
+        "kind": "Facet",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Facet/repeated/True/4",
+      "input": {
+        "kind": "Facet",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Facet/repeated/True/5",
+      "input": {
+        "kind": "Facet",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Facet/repeated/True/6",
+      "input": {
+        "kind": "Facet",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Facet/siblings/False/0",
+      "input": {
+        "kind": "Facet",
+        "shape": "siblings",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Facet/siblings/False/1",
+      "input": {
+        "kind": "Facet",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Facet/siblings/False/2",
+      "input": {
+        "kind": "Facet",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Facet/siblings/False/3",
+      "input": {
+        "kind": "Facet",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Facet/siblings/False/4",
+      "input": {
+        "kind": "Facet",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Facet/siblings/False/5",
+      "input": {
+        "kind": "Facet",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Facet/siblings/False/6",
+      "input": {
+        "kind": "Facet",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Facet/siblings/True/0",
+      "input": {
+        "kind": "Facet",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Facet/siblings/True/1",
+      "input": {
+        "kind": "Facet",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Facet/siblings/True/2",
+      "input": {
+        "kind": "Facet",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Facet/siblings/True/3",
+      "input": {
+        "kind": "Facet",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Facet/siblings/True/4",
+      "input": {
+        "kind": "Facet",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Facet/siblings/True/5",
+      "input": {
+        "kind": "Facet",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Facet/siblings/True/6",
+      "input": {
+        "kind": "Facet",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Facet/operations/False/0",
+      "input": {
+        "kind": "Facet",
+        "shape": "operations",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Facet/operations/False/1",
+      "input": {
+        "kind": "Facet",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Facet/operations/False/2",
+      "input": {
+        "kind": "Facet",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Facet/operations/False/3",
+      "input": {
+        "kind": "Facet",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Facet/operations/False/4",
+      "input": {
+        "kind": "Facet",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Facet/operations/False/5",
+      "input": {
+        "kind": "Facet",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Facet/operations/False/6",
+      "input": {
+        "kind": "Facet",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Facet/operations/True/0",
+      "input": {
+        "kind": "Facet",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Facet/operations/True/1",
+      "input": {
+        "kind": "Facet",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Facet/operations/True/2",
+      "input": {
+        "kind": "Facet",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Facet/operations/True/3",
+      "input": {
+        "kind": "Facet",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Facet/operations/True/4",
+      "input": {
+        "kind": "Facet",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Facet/operations/True/5",
+      "input": {
+        "kind": "Facet",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Facet/operations/True/6",
+      "input": {
+        "kind": "Facet",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Facet/separate_roots/False/0",
+      "input": {
+        "kind": "Facet",
+        "shape": "separate_roots",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Facet/separate_roots/False/1",
+      "input": {
+        "kind": "Facet",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Facet/separate_roots/False/2",
+      "input": {
+        "kind": "Facet",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Facet/separate_roots/False/3",
+      "input": {
+        "kind": "Facet",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Facet/separate_roots/False/4",
+      "input": {
+        "kind": "Facet",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Facet/separate_roots/False/5",
+      "input": {
+        "kind": "Facet",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Facet/separate_roots/False/6",
+      "input": {
+        "kind": "Facet",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Facet/separate_roots/True/0",
+      "input": {
+        "kind": "Facet",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Facet/separate_roots/True/1",
+      "input": {
+        "kind": "Facet",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Facet/separate_roots/True/2",
+      "input": {
+        "kind": "Facet",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Facet/separate_roots/True/3",
+      "input": {
+        "kind": "Facet",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Facet/separate_roots/True/4",
+      "input": {
+        "kind": "Facet",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Facet/separate_roots/True/5",
+      "input": {
+        "kind": "Facet",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Facet/separate_roots/True/6",
+      "input": {
+        "kind": "Facet",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Facet/nested/False/0",
+      "input": {
+        "kind": "Facet",
+        "shape": "nested",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Facet/nested/False/1",
+      "input": {
+        "kind": "Facet",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Facet/nested/False/2",
+      "input": {
+        "kind": "Facet",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Facet/nested/False/3",
+      "input": {
+        "kind": "Facet",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Facet/nested/False/4",
+      "input": {
+        "kind": "Facet",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Facet/nested/False/5",
+      "input": {
+        "kind": "Facet",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Facet/nested/False/6",
+      "input": {
+        "kind": "Facet",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Facet/nested/True/0",
+      "input": {
+        "kind": "Facet",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Facet/nested/True/1",
+      "input": {
+        "kind": "Facet",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Facet/nested/True/2",
+      "input": {
+        "kind": "Facet",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Facet/nested/True/3",
+      "input": {
+        "kind": "Facet",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Facet/nested/True/4",
+      "input": {
+        "kind": "Facet",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Facet/nested/True/5",
+      "input": {
+        "kind": "Facet",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Facet/nested/True/6",
+      "input": {
+        "kind": "Facet",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationCount/none/False/0",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "none",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "RelationCount/none/False/1",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationCount/none/False/2",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationCount/none/False/3",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationCount/none/False/4",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationCount/none/False/5",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationCount/none/False/6",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationCount/none/True/0",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "RelationCount/none/True/1",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationCount/none/True/2",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationCount/none/True/3",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationCount/none/True/4",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationCount/none/True/5",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationCount/none/True/6",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationCount/one/False/0",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "one",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "RelationCount/one/False/1",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationCount/one/False/2",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationCount/one/False/3",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationCount/one/False/4",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationCount/one/False/5",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationCount/one/False/6",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationCount/one/True/0",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "RelationCount/one/True/1",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationCount/one/True/2",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationCount/one/True/3",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationCount/one/True/4",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationCount/one/True/5",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationCount/one/True/6",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationCount/repeated/False/0",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "repeated",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "RelationCount/repeated/False/1",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationCount/repeated/False/2",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationCount/repeated/False/3",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationCount/repeated/False/4",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationCount/repeated/False/5",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationCount/repeated/False/6",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationCount/repeated/True/0",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "RelationCount/repeated/True/1",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationCount/repeated/True/2",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationCount/repeated/True/3",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationCount/repeated/True/4",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationCount/repeated/True/5",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationCount/repeated/True/6",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationCount/siblings/False/0",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "siblings",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "RelationCount/siblings/False/1",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationCount/siblings/False/2",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationCount/siblings/False/3",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationCount/siblings/False/4",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationCount/siblings/False/5",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationCount/siblings/False/6",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationCount/siblings/True/0",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "RelationCount/siblings/True/1",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationCount/siblings/True/2",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationCount/siblings/True/3",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationCount/siblings/True/4",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationCount/siblings/True/5",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationCount/siblings/True/6",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationCount/operations/False/0",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "operations",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "RelationCount/operations/False/1",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationCount/operations/False/2",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationCount/operations/False/3",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationCount/operations/False/4",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationCount/operations/False/5",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationCount/operations/False/6",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationCount/operations/True/0",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "RelationCount/operations/True/1",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationCount/operations/True/2",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationCount/operations/True/3",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationCount/operations/True/4",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationCount/operations/True/5",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationCount/operations/True/6",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationCount/separate_roots/False/0",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "separate_roots",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "RelationCount/separate_roots/False/1",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationCount/separate_roots/False/2",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationCount/separate_roots/False/3",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationCount/separate_roots/False/4",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationCount/separate_roots/False/5",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationCount/separate_roots/False/6",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationCount/separate_roots/True/0",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "RelationCount/separate_roots/True/1",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationCount/separate_roots/True/2",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationCount/separate_roots/True/3",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationCount/separate_roots/True/4",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationCount/separate_roots/True/5",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationCount/separate_roots/True/6",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationCount/nested/False/0",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "nested",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "RelationCount/nested/False/1",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationCount/nested/False/2",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationCount/nested/False/3",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationCount/nested/False/4",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationCount/nested/False/5",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationCount/nested/False/6",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationCount/nested/True/0",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "RelationCount/nested/True/1",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationCount/nested/True/2",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationCount/nested/True/3",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationCount/nested/True/4",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationCount/nested/True/5",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationCount/nested/True/6",
+      "input": {
+        "kind": "RelationCount",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationSelect/none/False/0",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "none",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "RelationSelect/none/False/1",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationSelect/none/False/2",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationSelect/none/False/3",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationSelect/none/False/4",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationSelect/none/False/5",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationSelect/none/False/6",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationSelect/none/True/0",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "RelationSelect/none/True/1",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationSelect/none/True/2",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationSelect/none/True/3",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationSelect/none/True/4",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationSelect/none/True/5",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationSelect/none/True/6",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationSelect/one/False/0",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "one",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "RelationSelect/one/False/1",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationSelect/one/False/2",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationSelect/one/False/3",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationSelect/one/False/4",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationSelect/one/False/5",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationSelect/one/False/6",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationSelect/one/True/0",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "RelationSelect/one/True/1",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationSelect/one/True/2",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationSelect/one/True/3",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationSelect/one/True/4",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationSelect/one/True/5",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationSelect/one/True/6",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationSelect/repeated/False/0",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "repeated",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "RelationSelect/repeated/False/1",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationSelect/repeated/False/2",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationSelect/repeated/False/3",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationSelect/repeated/False/4",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationSelect/repeated/False/5",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationSelect/repeated/False/6",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationSelect/repeated/True/0",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "RelationSelect/repeated/True/1",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationSelect/repeated/True/2",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationSelect/repeated/True/3",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationSelect/repeated/True/4",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationSelect/repeated/True/5",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationSelect/repeated/True/6",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationSelect/siblings/False/0",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "siblings",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "RelationSelect/siblings/False/1",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationSelect/siblings/False/2",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationSelect/siblings/False/3",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationSelect/siblings/False/4",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationSelect/siblings/False/5",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationSelect/siblings/False/6",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationSelect/siblings/True/0",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "RelationSelect/siblings/True/1",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationSelect/siblings/True/2",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationSelect/siblings/True/3",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationSelect/siblings/True/4",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationSelect/siblings/True/5",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationSelect/siblings/True/6",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationSelect/operations/False/0",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "operations",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "RelationSelect/operations/False/1",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationSelect/operations/False/2",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationSelect/operations/False/3",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationSelect/operations/False/4",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationSelect/operations/False/5",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationSelect/operations/False/6",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationSelect/operations/True/0",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "RelationSelect/operations/True/1",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationSelect/operations/True/2",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationSelect/operations/True/3",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationSelect/operations/True/4",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationSelect/operations/True/5",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationSelect/operations/True/6",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationSelect/separate_roots/False/0",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "separate_roots",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "RelationSelect/separate_roots/False/1",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationSelect/separate_roots/False/2",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationSelect/separate_roots/False/3",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationSelect/separate_roots/False/4",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationSelect/separate_roots/False/5",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationSelect/separate_roots/False/6",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationSelect/separate_roots/True/0",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "RelationSelect/separate_roots/True/1",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationSelect/separate_roots/True/2",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationSelect/separate_roots/True/3",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationSelect/separate_roots/True/4",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationSelect/separate_roots/True/5",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationSelect/separate_roots/True/6",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationSelect/nested/False/0",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "nested",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "RelationSelect/nested/False/1",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationSelect/nested/False/2",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationSelect/nested/False/3",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationSelect/nested/False/4",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationSelect/nested/False/5",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationSelect/nested/False/6",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "RelationSelect/nested/True/0",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "RelationSelect/nested/True/1",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "RelationSelect/nested/True/2",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "RelationSelect/nested/True/3",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "RelationSelect/nested/True/4",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "RelationSelect/nested/True/5",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "RelationSelect/nested/True/6",
+      "input": {
+        "kind": "RelationSelect",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Aggregate/none/False/0",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "none",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Aggregate/none/False/1",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Aggregate/none/False/2",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Aggregate/none/False/3",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Aggregate/none/False/4",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Aggregate/none/False/5",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Aggregate/none/False/6",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Aggregate/none/True/0",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Aggregate/none/True/1",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Aggregate/none/True/2",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Aggregate/none/True/3",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Aggregate/none/True/4",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Aggregate/none/True/5",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Aggregate/none/True/6",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Aggregate/one/False/0",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "one",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Aggregate/one/False/1",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Aggregate/one/False/2",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Aggregate/one/False/3",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Aggregate/one/False/4",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Aggregate/one/False/5",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Aggregate/one/False/6",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Aggregate/one/True/0",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Aggregate/one/True/1",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Aggregate/one/True/2",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Aggregate/one/True/3",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Aggregate/one/True/4",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Aggregate/one/True/5",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Aggregate/one/True/6",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Aggregate/repeated/False/0",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "repeated",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Aggregate/repeated/False/1",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Aggregate/repeated/False/2",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Aggregate/repeated/False/3",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Aggregate/repeated/False/4",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Aggregate/repeated/False/5",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Aggregate/repeated/False/6",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Aggregate/repeated/True/0",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Aggregate/repeated/True/1",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Aggregate/repeated/True/2",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Aggregate/repeated/True/3",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Aggregate/repeated/True/4",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Aggregate/repeated/True/5",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Aggregate/repeated/True/6",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Aggregate/siblings/False/0",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "siblings",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Aggregate/siblings/False/1",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Aggregate/siblings/False/2",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Aggregate/siblings/False/3",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Aggregate/siblings/False/4",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Aggregate/siblings/False/5",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Aggregate/siblings/False/6",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Aggregate/siblings/True/0",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Aggregate/siblings/True/1",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Aggregate/siblings/True/2",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Aggregate/siblings/True/3",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Aggregate/siblings/True/4",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Aggregate/siblings/True/5",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Aggregate/siblings/True/6",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Aggregate/operations/False/0",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "operations",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Aggregate/operations/False/1",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Aggregate/operations/False/2",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Aggregate/operations/False/3",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Aggregate/operations/False/4",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Aggregate/operations/False/5",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Aggregate/operations/False/6",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Aggregate/operations/True/0",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Aggregate/operations/True/1",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Aggregate/operations/True/2",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Aggregate/operations/True/3",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Aggregate/operations/True/4",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Aggregate/operations/True/5",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Aggregate/operations/True/6",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Aggregate/separate_roots/False/0",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "separate_roots",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Aggregate/separate_roots/False/1",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Aggregate/separate_roots/False/2",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Aggregate/separate_roots/False/3",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Aggregate/separate_roots/False/4",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Aggregate/separate_roots/False/5",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Aggregate/separate_roots/False/6",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Aggregate/separate_roots/True/0",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Aggregate/separate_roots/True/1",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Aggregate/separate_roots/True/2",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Aggregate/separate_roots/True/3",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Aggregate/separate_roots/True/4",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Aggregate/separate_roots/True/5",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Aggregate/separate_roots/True/6",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Aggregate/nested/False/0",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "nested",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Aggregate/nested/False/1",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Aggregate/nested/False/2",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Aggregate/nested/False/3",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Aggregate/nested/False/4",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Aggregate/nested/False/5",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Aggregate/nested/False/6",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Aggregate/nested/True/0",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Aggregate/nested/True/1",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Aggregate/nested/True/2",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Aggregate/nested/True/3",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Aggregate/nested/True/4",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Aggregate/nested/True/5",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Aggregate/nested/True/6",
+      "input": {
+        "kind": "Aggregate",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Pagination/none/False/0",
+      "input": {
+        "kind": "Pagination",
+        "shape": "none",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Pagination/none/False/1",
+      "input": {
+        "kind": "Pagination",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Pagination/none/False/2",
+      "input": {
+        "kind": "Pagination",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Pagination/none/False/3",
+      "input": {
+        "kind": "Pagination",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Pagination/none/False/4",
+      "input": {
+        "kind": "Pagination",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Pagination/none/False/5",
+      "input": {
+        "kind": "Pagination",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Pagination/none/False/6",
+      "input": {
+        "kind": "Pagination",
+        "shape": "none",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Pagination/none/True/0",
+      "input": {
+        "kind": "Pagination",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Pagination/none/True/1",
+      "input": {
+        "kind": "Pagination",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Pagination/none/True/2",
+      "input": {
+        "kind": "Pagination",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Pagination/none/True/3",
+      "input": {
+        "kind": "Pagination",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Pagination/none/True/4",
+      "input": {
+        "kind": "Pagination",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Pagination/none/True/5",
+      "input": {
+        "kind": "Pagination",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Pagination/none/True/6",
+      "input": {
+        "kind": "Pagination",
+        "shape": "none",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Pagination/one/False/0",
+      "input": {
+        "kind": "Pagination",
+        "shape": "one",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Pagination/one/False/1",
+      "input": {
+        "kind": "Pagination",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Pagination/one/False/2",
+      "input": {
+        "kind": "Pagination",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Pagination/one/False/3",
+      "input": {
+        "kind": "Pagination",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Pagination/one/False/4",
+      "input": {
+        "kind": "Pagination",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Pagination/one/False/5",
+      "input": {
+        "kind": "Pagination",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Pagination/one/False/6",
+      "input": {
+        "kind": "Pagination",
+        "shape": "one",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Pagination/one/True/0",
+      "input": {
+        "kind": "Pagination",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Pagination/one/True/1",
+      "input": {
+        "kind": "Pagination",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Pagination/one/True/2",
+      "input": {
+        "kind": "Pagination",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Pagination/one/True/3",
+      "input": {
+        "kind": "Pagination",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Pagination/one/True/4",
+      "input": {
+        "kind": "Pagination",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Pagination/one/True/5",
+      "input": {
+        "kind": "Pagination",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Pagination/one/True/6",
+      "input": {
+        "kind": "Pagination",
+        "shape": "one",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Pagination/repeated/False/0",
+      "input": {
+        "kind": "Pagination",
+        "shape": "repeated",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Pagination/repeated/False/1",
+      "input": {
+        "kind": "Pagination",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Pagination/repeated/False/2",
+      "input": {
+        "kind": "Pagination",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Pagination/repeated/False/3",
+      "input": {
+        "kind": "Pagination",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Pagination/repeated/False/4",
+      "input": {
+        "kind": "Pagination",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Pagination/repeated/False/5",
+      "input": {
+        "kind": "Pagination",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Pagination/repeated/False/6",
+      "input": {
+        "kind": "Pagination",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Pagination/repeated/True/0",
+      "input": {
+        "kind": "Pagination",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Pagination/repeated/True/1",
+      "input": {
+        "kind": "Pagination",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Pagination/repeated/True/2",
+      "input": {
+        "kind": "Pagination",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Pagination/repeated/True/3",
+      "input": {
+        "kind": "Pagination",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Pagination/repeated/True/4",
+      "input": {
+        "kind": "Pagination",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Pagination/repeated/True/5",
+      "input": {
+        "kind": "Pagination",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Pagination/repeated/True/6",
+      "input": {
+        "kind": "Pagination",
+        "shape": "repeated",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Pagination/siblings/False/0",
+      "input": {
+        "kind": "Pagination",
+        "shape": "siblings",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Pagination/siblings/False/1",
+      "input": {
+        "kind": "Pagination",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Pagination/siblings/False/2",
+      "input": {
+        "kind": "Pagination",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Pagination/siblings/False/3",
+      "input": {
+        "kind": "Pagination",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Pagination/siblings/False/4",
+      "input": {
+        "kind": "Pagination",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Pagination/siblings/False/5",
+      "input": {
+        "kind": "Pagination",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Pagination/siblings/False/6",
+      "input": {
+        "kind": "Pagination",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Pagination/siblings/True/0",
+      "input": {
+        "kind": "Pagination",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Pagination/siblings/True/1",
+      "input": {
+        "kind": "Pagination",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Pagination/siblings/True/2",
+      "input": {
+        "kind": "Pagination",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Pagination/siblings/True/3",
+      "input": {
+        "kind": "Pagination",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Pagination/siblings/True/4",
+      "input": {
+        "kind": "Pagination",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Pagination/siblings/True/5",
+      "input": {
+        "kind": "Pagination",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Pagination/siblings/True/6",
+      "input": {
+        "kind": "Pagination",
+        "shape": "siblings",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Pagination/operations/False/0",
+      "input": {
+        "kind": "Pagination",
+        "shape": "operations",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Pagination/operations/False/1",
+      "input": {
+        "kind": "Pagination",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Pagination/operations/False/2",
+      "input": {
+        "kind": "Pagination",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Pagination/operations/False/3",
+      "input": {
+        "kind": "Pagination",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Pagination/operations/False/4",
+      "input": {
+        "kind": "Pagination",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Pagination/operations/False/5",
+      "input": {
+        "kind": "Pagination",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Pagination/operations/False/6",
+      "input": {
+        "kind": "Pagination",
+        "shape": "operations",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Pagination/operations/True/0",
+      "input": {
+        "kind": "Pagination",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Pagination/operations/True/1",
+      "input": {
+        "kind": "Pagination",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Pagination/operations/True/2",
+      "input": {
+        "kind": "Pagination",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Pagination/operations/True/3",
+      "input": {
+        "kind": "Pagination",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Pagination/operations/True/4",
+      "input": {
+        "kind": "Pagination",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Pagination/operations/True/5",
+      "input": {
+        "kind": "Pagination",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Pagination/operations/True/6",
+      "input": {
+        "kind": "Pagination",
+        "shape": "operations",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Pagination/separate_roots/False/0",
+      "input": {
+        "kind": "Pagination",
+        "shape": "separate_roots",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Pagination/separate_roots/False/1",
+      "input": {
+        "kind": "Pagination",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Pagination/separate_roots/False/2",
+      "input": {
+        "kind": "Pagination",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Pagination/separate_roots/False/3",
+      "input": {
+        "kind": "Pagination",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Pagination/separate_roots/False/4",
+      "input": {
+        "kind": "Pagination",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Pagination/separate_roots/False/5",
+      "input": {
+        "kind": "Pagination",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Pagination/separate_roots/False/6",
+      "input": {
+        "kind": "Pagination",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Pagination/separate_roots/True/0",
+      "input": {
+        "kind": "Pagination",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Pagination/separate_roots/True/1",
+      "input": {
+        "kind": "Pagination",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Pagination/separate_roots/True/2",
+      "input": {
+        "kind": "Pagination",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Pagination/separate_roots/True/3",
+      "input": {
+        "kind": "Pagination",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Pagination/separate_roots/True/4",
+      "input": {
+        "kind": "Pagination",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Pagination/separate_roots/True/5",
+      "input": {
+        "kind": "Pagination",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Pagination/separate_roots/True/6",
+      "input": {
+        "kind": "Pagination",
+        "shape": "separate_roots",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Pagination/nested/False/0",
+      "input": {
+        "kind": "Pagination",
+        "shape": "nested",
+        "relation": "order_lines"
+      }
+    },
+    {
+      "name": "Pagination/nested/False/1",
+      "input": {
+        "kind": "Pagination",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Pagination/nested/False/2",
+      "input": {
+        "kind": "Pagination",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Pagination/nested/False/3",
+      "input": {
+        "kind": "Pagination",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Pagination/nested/False/4",
+      "input": {
+        "kind": "Pagination",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Pagination/nested/False/5",
+      "input": {
+        "kind": "Pagination",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Pagination/nested/False/6",
+      "input": {
+        "kind": "Pagination",
+        "shape": "nested",
+        "relation": "order_lines",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "Pagination/nested/True/0",
+      "input": {
+        "kind": "Pagination",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2"
+      }
+    },
+    {
+      "name": "Pagination/nested/True/1",
+      "input": {
+        "kind": "Pagination",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": ""
+      }
+    },
+    {
+      "name": "Pagination/nested/True/2",
+      "input": {
+        "kind": "Pagination",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "orders"
+      }
+    },
+    {
+      "name": "Pagination/nested/True/3",
+      "input": {
+        "kind": "Pagination",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "quote\"slash\\line\n"
+      }
+    },
+    {
+      "name": "Pagination/nested/True/4",
+      "input": {
+        "kind": "Pagination",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "中🙂"
+      }
+    },
+    {
+      "name": "Pagination/nested/True/5",
+      "input": {
+        "kind": "Pagination",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "\u0000\u001b"
+      }
+    },
+    {
+      "name": "Pagination/nested/True/6",
+      "input": {
+        "kind": "Pagination",
+        "shape": "nested",
+        "relation": "order_lines",
+        "method": "rollUpToKind2",
+        "alias": "é"
+      }
+    },
+    {
+      "name": "method/''",
+      "input": {
+        "method": ""
+      }
+    },
+    {
+      "name": "method/'9count'",
+      "input": {
+        "method": "9count"
+      }
+    },
+    {
+      "name": "method/'with-name'",
+      "input": {
+        "method": "with-name"
+      }
+    },
+    {
+      "name": "method/'method()'",
+      "input": {
+        "method": "method()"
+      }
+    },
+    {
+      "name": "method/'order.lines'",
+      "input": {
+        "method": "order.lines"
+      }
+    },
+    {
+      "name": "method/'x y'",
+      "input": {
+        "method": "x y"
+      }
+    },
+    {
+      "name": "method/'方法'",
+      "input": {
+        "method": "方法"
+      }
+    },
+    {
+      "name": "method/'_'",
+      "input": {
+        "method": "_"
+      }
+    },
+    {
+      "name": "method/'A0_b'",
+      "input": {
+        "method": "A0_b"
+      }
+    },
+    {
+      "name": "intent/comment/0",
+      "input": {
+        "comment": ""
+      }
+    },
+    {
+      "name": "intent/comment/1",
+      "input": {
+        "comment": " \t\n"
+      }
+    },
+    {
+      "name": "intent/comment/2",
+      "input": {
+        "comment": "　"
+      }
+    },
+    {
+      "name": "intent/comment/3",
+      "input": {
+        "comment": "Business operation"
+      }
+    },
+    {
+      "name": "intent/comment/4",
+      "input": {
+        "comment": "业务条件🙂"
+      }
+    },
+    {
+      "name": "intent/purpose/0",
+      "input": {
+        "purpose": ""
+      }
+    },
+    {
+      "name": "intent/purpose/1",
+      "input": {
+        "purpose": " \t\n"
+      }
+    },
+    {
+      "name": "intent/purpose/2",
+      "input": {
+        "purpose": "　"
+      }
+    },
+    {
+      "name": "intent/purpose/3",
+      "input": {
+        "purpose": "Business operation"
+      }
+    },
+    {
+      "name": "intent/purpose/4",
+      "input": {
+        "purpose": "业务条件🙂"
+      }
+    },
+    {
+      "name": "intent/local_comment/0",
+      "input": {
+        "local_comment": ""
+      }
+    },
+    {
+      "name": "intent/local_comment/1",
+      "input": {
+        "local_comment": " \t\n"
+      }
+    },
+    {
+      "name": "intent/local_comment/2",
+      "input": {
+        "local_comment": "　"
+      }
+    },
+    {
+      "name": "intent/local_comment/3",
+      "input": {
+        "local_comment": "Business operation"
+      }
+    },
+    {
+      "name": "intent/local_comment/4",
+      "input": {
+        "local_comment": "业务条件🙂"
+      }
+    },
+    {
+      "name": "depth/0",
+      "input": {
+        "shape": "nested",
+        "depth": 0,
+        "method": "groupByKind",
+        "local_comment": "Group business objects"
+      }
+    },
+    {
+      "name": "depth/1",
+      "input": {
+        "shape": "nested",
+        "depth": 1,
+        "method": "groupByKind",
+        "local_comment": "Group business objects"
+      }
+    },
+    {
+      "name": "depth/3",
+      "input": {
+        "shape": "nested",
+        "depth": 3,
+        "method": "groupByKind",
+        "local_comment": "Group business objects"
+      }
+    },
+    {
+      "name": "depth/8",
+      "input": {
+        "shape": "nested",
+        "depth": 8,
+        "method": "groupByKind",
+        "local_comment": "Group business objects"
+      }
+    },
+    {
+      "name": "depth/32",
+      "input": {
+        "shape": "nested",
+        "depth": 32,
+        "method": "groupByKind",
+        "local_comment": "Group business objects"
+      }
+    },
+    {
+      "name": "depth/64",
+      "input": {
+        "shape": "nested",
+        "depth": 64,
+        "method": "groupByKind",
+        "local_comment": "Group business objects"
+      }
+    }
+  ]
+}

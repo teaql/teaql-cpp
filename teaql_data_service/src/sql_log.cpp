@@ -1,28 +1,54 @@
 #include <teaql/data_service/sql_log.hpp>
 #include <teaql/core/detail/number_text.hpp>
+#include <teaql/core/detail/binary.hpp>
 #include <algorithm>
 #include <charconv>
 
 namespace teaql {
 SqlParameterLogPolicy SqlIntentRedactions::field_policy(const EntityDescriptor& entity,
                                                         std::string_view field) {
-    auto* property = entity.property_by_name(field);
     using P = SqlParameterLogPolicy;
-    if (!property) {
-        return P::Unknown;
-    }
-    if (is_credential_log_name(property->name) || is_credential_log_name(property->column_name)) {
-        return P::Credential;
-    }
-    if (!entity.audit_mask_fields_declared) {
-        return P::Unknown;
-    }
-    for (const auto& masked : entity.audit_mask_fields) {
-        if (masked == property->name) {
-            return P::Masked;
+    const auto local = [&](const EntityDescriptor& descriptor) {
+        const auto* property = descriptor.property_by_name(field);
+        if (!property) {
+            return P::Unknown;
         }
+        if (is_credential_log_name(property->name) ||
+            is_credential_log_name(property->column_name)) {
+            return P::Credential;
+        }
+        if (!descriptor.audit_mask_fields_declared) {
+            return P::Unknown;
+        }
+        for (const auto& masked : descriptor.audit_mask_fields) {
+            if (masked == property->name) {
+                return P::Masked;
+            }
+        }
+        return P::Plain;
+    };
+    auto policy = local(entity);
+    const auto* parent = entity.joined_parent.get();
+    std::size_t depth = 0;
+    while (parent) {
+        if (!parent->property_by_name(field)) {
+            break;
+        }
+        if (depth == 64) {
+            return policy == P::Credential ? policy : P::Unknown;
+        }
+        const auto inherited = local(*parent);
+        if (policy == P::Credential || inherited == P::Credential) {
+            policy = P::Credential;
+        } else if (policy == P::Unknown || inherited == P::Unknown) {
+            policy = P::Unknown;
+        } else if (policy == P::Masked || inherited == P::Masked) {
+            policy = P::Masked;
+        }
+        parent = parent->joined_parent.get();
+        ++depth;
     }
-    return P::Plain;
+    return policy;
 }
 
 std::string_view as_str(SqlExecutionOutcome outcome) {
@@ -78,14 +104,61 @@ bool is_credential_log_name(std::string_view name) {
 }
 
 SqlLogContext::SqlLogContext(std::allocator_arg_t, Allocator a, const SqlLogContext& other)
-    : projection_state(std::allocator_arg, a, other.projection_state),
-      intent_redactions(std::allocator_arg, a, other.intent_redactions),
+    : SqlLogContext(std::allocator_arg, a, other, true) {}
+
+SqlLogContext::SqlLogContext(std::allocator_arg_t,
+                             Allocator a,
+                             const SqlLogContext& other,
+                             bool retain_request_data)
+    : request_trace_chain(retain_request_data ? TraceChain(other.request_trace_chain, a.resource())
+                                              : TraceChain(a.resource())),
+      request_tree(retain_request_data ? detail::clone_in(a.resource(), other.request_tree)
+                                       : std::optional<Vector<QueryRequestTraceNode>>{}),
+      projection_state(std::allocator_arg, a, other.projection_state),
+      intent_redactions(retain_request_data
+                            ? detail::clone_in(a.resource(), other.intent_redactions)
+                            : SqlIntentRedactions(a.resource())),
       execution_outcome(other.execution_outcome),
       database_kind(detail::clone_in(a.resource(), other.database_kind)),
       parameter_policies(other.parameter_policies, a.resource()),
       generated_sql(other.generated_sql), masked_parameters(other.masked_parameters, a.resource()),
       mode(detail::clone_in(a.resource(), other.mode)),
-      omission_reason(detail::clone_in(a.resource(), other.omission_reason)) {}
+      omission_reason(detail::clone_in(a.resource(), other.omission_reason)) {
+    if (retain_request_data && other.telemetry) {
+        set_telemetry(*other.telemetry);
+    }
+}
+
+SqlTelemetryState& SqlLogContext::ensure_telemetry() {
+    if (!telemetry) {
+        auto& state = detail::context_arena(memory_resource()).make<SqlTelemetryState>();
+        telemetry =
+            detail::ScopedBox<SqlTelemetryState>(&state, detail::ScopedDelete<SqlTelemetryState>{});
+    }
+    return *telemetry;
+}
+
+void SqlLogContext::set_telemetry(const SqlTelemetryState& source) {
+    auto& state = detail::context_arena(memory_resource()).make<SqlTelemetryState>(source);
+    telemetry =
+        detail::ScopedBox<SqlTelemetryState>(&state, detail::ScopedDelete<SqlTelemetryState>{});
+}
+
+bool SqlLogContext::operator==(const SqlLogContext& other) const {
+    const bool same_telemetry = (!telemetry && !other.telemetry) ||
+                                (telemetry && other.telemetry && *telemetry == *other.telemetry);
+    return same_telemetry && request_trace_chain == other.request_trace_chain &&
+           request_tree == other.request_tree && projection_state == other.projection_state &&
+           intent_redactions == other.intent_redactions &&
+           execution_outcome == other.execution_outcome && database_kind == other.database_kind &&
+           parameter_policies == other.parameter_policies && generated_sql == other.generated_sql &&
+           masked_parameters == other.masked_parameters && mode == other.mode &&
+           omission_reason == other.omission_reason;
+}
+
+SqlLogContext SqlLogContext::plan_template(Memory memory) const {
+    return SqlLogContext(std::allocator_arg, Allocator(memory), *this, false);
+}
 
 namespace {
 template <class T>
@@ -169,6 +242,10 @@ SqlIntentRedactions SqlIntentRedactions::from_bindings(Memory r,
                 for (const auto& child : *list) {
                     pending.push_back(&child);
                 }
+                continue;
+            }
+            if (auto bytes = item->try_binary()) {
+                detail::collect_binary_strings(*bytes, strings);
                 continue;
             }
             if (auto* json = std::get_if<Json>(&item->data)) {

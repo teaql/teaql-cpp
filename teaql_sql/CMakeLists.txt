@@ -5,6 +5,10 @@ add_library(teaql_sql
     src/schema.cpp
     src/mutation.cpp
     src/query_plan.cpp
+    src/inheritance.cpp
+    src/inherited_mutation.cpp
+    src/statistical.cpp
+    src/having.cpp
     src/diagnostic.cpp
     src/mutation_execution.cpp
 )

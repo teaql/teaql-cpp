@@ -500,8 +500,15 @@ public:
         items.reserve(incoming.size());
         for (auto& item : incoming) {
             auto entity = std::move(item);
+            const auto recovering = [&] {
+                if constexpr (requires { entity.is_marked_as_recover(); }) {
+                    return entity.is_marked_as_recover();
+                } else {
+                    return false;
+                }
+            };
             if (entity.is_new() || entity.dirty_fields().has_value() ||
-                entity.is_marked_as_delete()) {
+                entity.is_marked_as_delete() || recovering()) {
                 changes = true;
             }
             auto values = std::move(entity).into_values();

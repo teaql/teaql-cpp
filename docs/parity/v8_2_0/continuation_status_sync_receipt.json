@@ -1,0 +1,71 @@
+{
+  "schema": "teaql.cpp.m7.status_sync.v1",
+  "verified_at_utc": "2026-11-28T10:12:48.679924+00:00",
+  "complete": true,
+  "scope": "Documentation/status reconciliation and link checks; no runtime execution, source promotion or pending semantic decision acceptance.",
+  "changed_documents": [
+    {
+      "path": "docs/migration_8_2_0_plan.md",
+      "before_sha256": "5051f7c18b30f9e0356a6a9894bb7534c12fd00d08eade6d815ebf02652bf22f",
+      "after_sha256": "af144e03b181396391475a33c2afd8b3ce000b29322d46af955dc7a45323f3f2"
+    },
+    {
+      "path": "docs/parity/v8_2_0/migration_status.json",
+      "before_sha256": "86e6a24562237dbeb845b5ef2e2494efebaf0bf3b21cb2904a30bdb30edef7c3",
+      "after_sha256": "634d767464486610e07c072c8e24b2f9a87fef4db8bb5a26bc60971960d3d1b1"
+    },
+    {
+      "path": "docs/parity/v8_2_0/m6_sample_progress_disposition.md",
+      "before_sha256": "d5719f6e964396c229c5e969ea9e55773daa6cb1da321d1bbb0a8090d66630b5",
+      "after_sha256": "d95f1d1a49fc6b39dc069d2333ae9576436273696db08921548f2d633400ec25"
+    },
+    {
+      "path": "docs/parity/v8_2_0/m6_generated_inherited_graph_report.md",
+      "before_sha256": "d77e664394dcf8bc7992c03fcb67547ca67be2f5b84fe2b15879b2c4bc61d6aa",
+      "after_sha256": "66def51e63477e1cb4b75607399eef380cba9c6fa6cee7e3b2667c38e23abb35"
+    },
+    {
+      "path": "docs/parity/v8_2_0/m6_exit_reconciliation.md",
+      "before_sha256": "d3058d575a0b42e9d6ec755074768aca3bb35d18fb5c463fb160ce96f8bdfada",
+      "after_sha256": "96598bc78fff6ac15dd3d008ead9169d52daa8770d4c66ab593df4c512cff60d"
+    },
+    {
+      "path": "docs/parity/v8_2_0/m7_test_execution_plan.md",
+      "before_sha256": "d9a1ace9136f3d325c382dffd5801f7b20bcbc0ba9ca2e8c86e61b863ca9f99b",
+      "after_sha256": "8d8153e3e84355eb0321c4239e0e2a2472a36eaf5a7cedb16aa90d3ed3edf4d3"
+    }
+  ],
+  "created_documents": [
+    {
+      "path": "docs/parity/v8_2_0/upstream_bug_tracking.md",
+      "sha256": "d77054975c526e49a73d48f6383464991871972346c1639f3d82574deea17512"
+    },
+    {
+      "path": "docs/parity/v8_2_0/continuation_readiness_receipt.json",
+      "sha256": "cfdbfe4a9a5be00adafe4d6888960d3c83c16497e95b1700a3207a0e28cc3f48"
+    }
+  ],
+  "existing_local_links_checked": 243,
+  "active_locks_unchanged": [
+    {
+      "workspace": "teaql_cpp",
+      "sha256": "41584df636c876f722c877094f5d87a31dd303e4669bdaf91617085317cb87e4",
+      "status": "implementation_in_progress"
+    },
+    {
+      "workspace": "teaql_code_gen_cpp",
+      "sha256": "41b9ebf007a72d8c2f47cfa0e1409a255adbda13c24df48037356f7e613de9a2",
+      "status": "implementation_in_progress"
+    }
+  ],
+  "d5_qualified": true,
+  "d6_qualified": true,
+  "pending_dispositions": [
+    "D1",
+    "D2"
+  ],
+  "accepted_exception_count_unchanged": 5,
+  "m6_complete": false,
+  "m7_complete": false,
+  "whole_goal_complete": false
+}

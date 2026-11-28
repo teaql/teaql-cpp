@@ -1,0 +1,3589 @@
+{
+  "schema": "teaql.cpp.stream_capture_corpus.v1",
+  "cases": [
+    {
+      "name": "s0_d0_bits0000_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d0_bits0000_one",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d0_bits0000_end",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d0_bits0000_pending",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d0_bits0001_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d0_bits0001_one",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d0_bits0001_end",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d0_bits0001_pending",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d0_bits0010_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d0_bits0010_one",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d0_bits0010_end",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d0_bits0010_pending",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d0_bits0011_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d0_bits0011_one",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d0_bits0011_end",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d0_bits0011_pending",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d0_bits0100_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d0_bits0100_one",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d0_bits0100_end",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d0_bits0100_pending",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d0_bits0101_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d0_bits0101_one",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d0_bits0101_end",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d0_bits0101_pending",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d0_bits0110_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d0_bits0110_one",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d0_bits0110_end",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d0_bits0110_pending",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d0_bits0111_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d0_bits0111_one",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d0_bits0111_end",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d0_bits0111_pending",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d0_bits1000_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d0_bits1000_one",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d0_bits1000_end",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d0_bits1000_pending",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d0_bits1001_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d0_bits1001_one",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d0_bits1001_end",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d0_bits1001_pending",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d0_bits1010_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d0_bits1010_one",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d0_bits1010_end",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d0_bits1010_pending",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d0_bits1011_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d0_bits1011_one",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d0_bits1011_end",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d0_bits1011_pending",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d0_bits1100_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d0_bits1100_one",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d0_bits1100_end",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d0_bits1100_pending",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d0_bits1101_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d0_bits1101_one",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d0_bits1101_end",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d0_bits1101_pending",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d0_bits1110_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d0_bits1110_one",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d0_bits1110_end",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d0_bits1110_pending",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d0_bits1111_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d0_bits1111_one",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d0_bits1111_end",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d0_bits1111_pending",
+      "input": {
+        "select": false,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d1_bits0000_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d1_bits0000_one",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d1_bits0000_end",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d1_bits0000_pending",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d1_bits0001_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d1_bits0001_one",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d1_bits0001_end",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d1_bits0001_pending",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d1_bits0010_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d1_bits0010_one",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d1_bits0010_end",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d1_bits0010_pending",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d1_bits0011_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d1_bits0011_one",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d1_bits0011_end",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d1_bits0011_pending",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d1_bits0100_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d1_bits0100_one",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d1_bits0100_end",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d1_bits0100_pending",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d1_bits0101_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d1_bits0101_one",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d1_bits0101_end",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d1_bits0101_pending",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d1_bits0110_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d1_bits0110_one",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d1_bits0110_end",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d1_bits0110_pending",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d1_bits0111_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d1_bits0111_one",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d1_bits0111_end",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d1_bits0111_pending",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d1_bits1000_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d1_bits1000_one",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d1_bits1000_end",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d1_bits1000_pending",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d1_bits1001_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d1_bits1001_one",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d1_bits1001_end",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d1_bits1001_pending",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d1_bits1010_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d1_bits1010_one",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d1_bits1010_end",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d1_bits1010_pending",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d1_bits1011_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d1_bits1011_one",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d1_bits1011_end",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d1_bits1011_pending",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d1_bits1100_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d1_bits1100_one",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d1_bits1100_end",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d1_bits1100_pending",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d1_bits1101_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d1_bits1101_one",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d1_bits1101_end",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d1_bits1101_pending",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d1_bits1110_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d1_bits1110_one",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d1_bits1110_end",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d1_bits1110_pending",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s0_d1_bits1111_unpolled",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s0_d1_bits1111_one",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s0_d1_bits1111_end",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s0_d1_bits1111_pending",
+      "input": {
+        "select": false,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d0_bits0000_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d0_bits0000_one",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d0_bits0000_end",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d0_bits0000_pending",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d0_bits0001_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d0_bits0001_one",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d0_bits0001_end",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d0_bits0001_pending",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d0_bits0010_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d0_bits0010_one",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d0_bits0010_end",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d0_bits0010_pending",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d0_bits0011_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d0_bits0011_one",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d0_bits0011_end",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d0_bits0011_pending",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d0_bits0100_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d0_bits0100_one",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d0_bits0100_end",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d0_bits0100_pending",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d0_bits0101_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d0_bits0101_one",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d0_bits0101_end",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d0_bits0101_pending",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d0_bits0110_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d0_bits0110_one",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d0_bits0110_end",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d0_bits0110_pending",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d0_bits0111_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d0_bits0111_one",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d0_bits0111_end",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d0_bits0111_pending",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d0_bits1000_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d0_bits1000_one",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d0_bits1000_end",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d0_bits1000_pending",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d0_bits1001_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d0_bits1001_one",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d0_bits1001_end",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d0_bits1001_pending",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d0_bits1010_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d0_bits1010_one",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d0_bits1010_end",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d0_bits1010_pending",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d0_bits1011_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d0_bits1011_one",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d0_bits1011_end",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d0_bits1011_pending",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d0_bits1100_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d0_bits1100_one",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d0_bits1100_end",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d0_bits1100_pending",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d0_bits1101_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d0_bits1101_one",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d0_bits1101_end",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d0_bits1101_pending",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d0_bits1110_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d0_bits1110_one",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d0_bits1110_end",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d0_bits1110_pending",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d0_bits1111_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d0_bits1111_one",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d0_bits1111_end",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d0_bits1111_pending",
+      "input": {
+        "select": true,
+        "dynamic": false,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d1_bits0000_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d1_bits0000_one",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d1_bits0000_end",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d1_bits0000_pending",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d1_bits0001_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d1_bits0001_one",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d1_bits0001_end",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d1_bits0001_pending",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d1_bits0010_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d1_bits0010_one",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d1_bits0010_end",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d1_bits0010_pending",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d1_bits0011_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d1_bits0011_one",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d1_bits0011_end",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d1_bits0011_pending",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d1_bits0100_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d1_bits0100_one",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d1_bits0100_end",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d1_bits0100_pending",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d1_bits0101_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d1_bits0101_one",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d1_bits0101_end",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d1_bits0101_pending",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d1_bits0110_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d1_bits0110_one",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d1_bits0110_end",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d1_bits0110_pending",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d1_bits0111_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d1_bits0111_one",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d1_bits0111_end",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d1_bits0111_pending",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d1_bits1000_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d1_bits1000_one",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d1_bits1000_end",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d1_bits1000_pending",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d1_bits1001_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d1_bits1001_one",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d1_bits1001_end",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d1_bits1001_pending",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d1_bits1010_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d1_bits1010_one",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d1_bits1010_end",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d1_bits1010_pending",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d1_bits1011_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d1_bits1011_one",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d1_bits1011_end",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d1_bits1011_pending",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d1_bits1100_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d1_bits1100_one",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d1_bits1100_end",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d1_bits1100_pending",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d1_bits1101_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d1_bits1101_one",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d1_bits1101_end",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d1_bits1101_pending",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d1_bits1110_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d1_bits1110_one",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d1_bits1110_end",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d1_bits1110_pending",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "consume": "pending"
+      }
+    },
+    {
+      "name": "s1_d1_bits1111_unpolled",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "consume": "unpolled"
+      }
+    },
+    {
+      "name": "s1_d1_bits1111_one",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "consume": "one"
+      }
+    },
+    {
+      "name": "s1_d1_bits1111_end",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "consume": "end"
+      }
+    },
+    {
+      "name": "s1_d1_bits1111_pending",
+      "input": {
+        "select": true,
+        "dynamic": true,
+        "diagnostics": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "consume": "pending"
+      }
+    }
+  ]
+}

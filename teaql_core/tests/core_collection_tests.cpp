@@ -1,6 +1,8 @@
 #include <teaql/core/list.hpp>
 #include <teaql/runtime/context.hpp>
+#include <algorithm>
 #include <iostream>
+#include <ranges>
 
 using namespace teaql;
 
@@ -345,6 +347,118 @@ static void list_transforms() {
           "mapped list retained domain");
 }
 
+struct DualTextView {
+    const String& value;
+
+    operator const String&() const {
+        return value;
+    }
+
+    operator std::string_view() const {
+        return value;
+    }
+};
+
+static_assert(std::constructible_from<Json, Memory, const DualTextView&>);
+static_assert(std::constructible_from<Value, Memory, const DualTextView&>);
+
+static void metadata_string_compatibility() {
+    NoDefaultAllocator guard;
+    GlobalContext global;
+    auto source = global.make_user_context();
+    auto destination = global.make_user_context();
+    auto r = destination->memory_resource();
+    auto& descriptor = source->make<EntityDescriptor>("ExampleEntity");
+    descriptor.table_name = "original_table";
+    auto& unchanged = source->make<EntityDescriptor>(descriptor);
+    descriptor.table_name.assign(63, 'a').append(2, 'b');
+    descriptor.table_name += '"';
+    check(descriptor.table_name.size() == 66 && unchanged.table_name == "original_table",
+          "legacy string mutators detach the metadata payload without changing its peer");
+
+    Json entity_name(r, descriptor.name);
+    Value table_name(r, descriptor.table_name);
+    auto& binary_text = source->make<String>(std::string_view("left\0right", 10));
+    Json binary_json(r, DualTextView{binary_text});
+    Value binary_value(r, DualTextView{binary_text});
+    Json ordinary_json(r, "literal");
+    Value ordinary_value(r, std::uint64_t(42));
+    source.reset();
+
+    const auto& copied_name = std::get<String>(entity_name.data);
+    const auto& copied_table = std::get<String>(table_name.data);
+    check(
+        copied_name == "ExampleEntity" && copied_table.size() == 66 && copied_table.back() == '"' &&
+            copied_name.get_allocator().resource() == r &&
+            copied_table.get_allocator().resource() == r,
+        "metadata string-like inputs copy into the destination Context before source destruction");
+    check(std::get<String>(binary_json.data) == std::string_view("left\0right", 10) &&
+              std::get<String>(binary_value.data) == std::string_view("left\0right", 10) &&
+              std::get<String>(binary_json.data).get_allocator().resource() == r &&
+              std::get<String>(binary_value.data).get_allocator().resource() == r,
+          "ambiguous string-like inputs preserve embedded NULs and explicit allocation domains");
+    check(std::get<String>(ordinary_json.data) == "literal" &&
+              std::get<std::uint64_t>(ordinary_value.data) == 42,
+          "existing literal and numeric constructor selection remains unchanged");
+}
+
+template <class T>
+concept HasArrowAccess = requires(T& value) { value.operator->(); };
+
+static void metadata_range_compatibility() {
+    NoDefaultAllocator guard;
+    GlobalContext global;
+    auto user_context = global.make_user_context();
+    auto r = user_context->memory_resource();
+    auto& descriptor = user_context->make<EntityDescriptor>("RangeEntity");
+    descriptor.property("name", DataType::Text);
+    descriptor.property("count", DataType::I64);
+    descriptor.relation("items", "RangeEntity");
+    static_assert(!std::input_or_output_iterator<decltype(descriptor.properties)>);
+    static_assert(!std::input_or_output_iterator<decltype(descriptor.relations)>);
+    static_assert(!HasArrowAccess<decltype(descriptor.properties)>);
+    static_assert(!HasArrowAccess<decltype(descriptor.relations)>);
+    static_assert(HasArrowAccess<decltype(descriptor.data_service)>);
+    static_assert(HasArrowAccess<decltype(descriptor.symbols)>);
+    check(
+        std::ranges::count(descriptor.properties, String("name", r), &PropertyDescriptor::name) ==
+                1 &&
+            std::ranges::count(std::as_const(descriptor).relations,
+                               String("items", r),
+                               &RelationDescriptor::name) == 1,
+        "metadata collections participate in the range overload without an invalid iterator dereference");
+    descriptor.audit_value_max_len = 7;
+    auto& unchanged = user_context->make<EntityDescriptor>(descriptor);
+    *descriptor.audit_value_max_len = 9;
+    check(*std::as_const(descriptor).audit_value_max_len == 9 &&
+              *std::as_const(unchanged).audit_value_max_len == 7,
+          "optional metadata dereference remains available and preserves COW isolation");
+    check(std::as_const(descriptor).properties.rbegin()->name == "count" &&
+              std::distance(std::as_const(descriptor).properties.rbegin(),
+                            std::as_const(descriptor).properties.rend()) == 2,
+          "const reverse iteration reads the complete metadata collection");
+    descriptor.properties.rbegin()->name = "changed_count";
+    check(std::as_const(descriptor).properties.back().name == "changed_count" &&
+              std::as_const(unchanged).properties.back().name == "count",
+          "mutable reverse iteration isolates the shared metadata peer");
+    descriptor.properties.pop_back();
+    descriptor.relations.pop_back();
+    check(descriptor.properties.size() == 1 && descriptor.relations.empty() &&
+              unchanged.properties.size() == 2 && unchanged.relations.size() == 1,
+          "metadata collection removal preserves the unchanged shared peer");
+
+    descriptor.data_service = String("edge_database", r);
+    auto& service_peer = user_context->make<EntityDescriptor>(descriptor);
+    descriptor.data_service->append("_modified");
+    check(descriptor.data_service->compare("edge_database_modified") == 0 &&
+              std::as_const(service_peer).data_service->compare("edge_database") == 0 &&
+              descriptor.data_service->get_allocator().resource() == r,
+          "optional arrow access detaches and retains the explicit allocator");
+    check(descriptor.symbols.operator->() == nullptr &&
+              std::as_const(descriptor).symbols.operator->() == nullptr,
+          "raw pointer field arrow access remains available without an invalid container overload");
+}
+
 int main() {
     try {
         recursive_values();
@@ -352,6 +466,8 @@ int main() {
         smart_lists();
         failed_growth();
         list_transforms();
+        metadata_string_compatibility();
+        metadata_range_compatibility();
         std::cout << "Core collection contracts passed\n";
     } catch (const std::exception& error) {
         std::cerr << error.what() << '\n';

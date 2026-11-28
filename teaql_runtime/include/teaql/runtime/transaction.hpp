@@ -213,6 +213,9 @@ public:
             auto& transaction = TransactionScopeAccess::transaction(scope);
             UserContextMetadata metadata(std::allocator_arg, Allocator(r), context);
             if constexpr (std::same_as<Request, QueryRequest>) {
+                if (context.records_sql_diagnostics()) {
+                    request_.capture_execution_metadata = true;
+                }
                 child_ = &transaction.query_observed(
                     r, std::move(request_), metadata.query_diagnostic_observer(r));
             } else {

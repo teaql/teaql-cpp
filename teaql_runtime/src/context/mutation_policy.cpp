@@ -33,6 +33,13 @@ UserContext::review_mutation_plan(const MutationPlan& plan) const {
     check_public();
     auto r = memory_resource();
     MutationReviewScope active(detail::resource_arena(r));
+    for (const auto& operation : plan.operations) {
+        auto valid = validate_final_plan_scalars(operation.entity.entity, operation.changed_values);
+        if (!valid) {
+            return Result<MutationGovernanceSnapshot, RuntimeError>::err(r,
+                                                                         std::move(valid).error());
+        }
+    }
     auto policy = mutation_policy_registry_
                       ? mutation_policy_registry_->get().resolve(r, plan.request_key)
                       : std::optional<MutationPolicyBorrow>{};
@@ -74,7 +81,7 @@ UserContext::review_mutation_plan(const MutationPlan& plan) const {
     }
     for (const auto& operation : plan.operations) {
         snapshot.operations.emplace_back(operation.kind, operation.entity);
-        for (const auto& [field, value] : operation.changed_values) {
+        for (const auto& [field, value] : operation.changed_values.named_entries()) {
             snapshot.operations.back().changed_fields.emplace_back(field);
         }
     }

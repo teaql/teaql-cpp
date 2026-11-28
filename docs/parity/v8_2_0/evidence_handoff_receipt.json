@@ -1,0 +1,23 @@
+{
+  "schema": "teaql.cpp.m7.evidence_handoff.v1",
+  "complete": true,
+  "qualified_success": true,
+  "finalization_receipt_sha256": "5f7f546b3e064363cef86ada2059577b025dc19752d38edbcadffc5c292f28ea",
+  "catalog_sha256": "80040f678260ab97221f61222724d4aa09fd395fa9635e734071b0551dde9ec4",
+  "raw_prefix": "measurements/migration/2026_11_23_rust_8_2_0",
+  "raw_tracked_files": 0,
+  "raw_prefix_ignored": true,
+  "raw_ignore_rule": ".gitignore:62:/measurements/migration/2026_11_23_rust_8_2_0/\tmeasurements/migration/2026_11_23_rust_8_2_0/m7_d5_integration_exit.json",
+  "visible_delivery_files": 10244,
+  "delivery_file_bytes": 404079618,
+  "maximum_delivery_file_bytes": 11754239,
+  "gitignore_sha256": "a33fd3a0156d55ea5a14fa1065877922fc38be92f9f7c6a9e13cd6204be0f486",
+  "development_preparation_documented_before_configuration": true,
+  "original_raw_tree_preserved": true,
+  "temporary_restore_and_stage_bytes_removed": 9301131719,
+  "d6_qualified": true,
+  "d1_d2_dispositions_pending": true,
+  "d7_baseline_promotion_complete": false,
+  "new_release_published": false,
+  "whole_goal_complete": false
+}

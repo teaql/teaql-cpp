@@ -5740,6 +5740,235 @@
       "source": "tests/parity/narrow_integer_codec_probe.cpp",
       "import_module": "teaql_runtime",
       "cases": []
+    },
+    {
+      "package": "teaql_runtime",
+      "stem": "optional_http_capability_8_2_0_probe",
+      "source": "tests/migration_8_2_0/http_capability_probe.cpp",
+      "import_module": "teaql_runtime",
+      "cases": [
+        {
+          "name": "migration_8_2_0_http_capability_values",
+          "arguments": [
+            "values"
+          ],
+          "environment": [
+            "TEAQL_LOG_ENDPOINT=off",
+            "TEAQL_TELEMETRY_ENABLED=false"
+          ]
+        },
+        {
+          "name": "migration_8_2_0_http_capability_cancellation",
+          "arguments": [
+            "cancellation"
+          ],
+          "environment": [
+            "TEAQL_LOG_ENDPOINT=off",
+            "TEAQL_TELEMETRY_ENABLED=false"
+          ]
+        },
+        {
+          "name": "migration_8_2_0_http_capability_context",
+          "arguments": [
+            "context"
+          ],
+          "environment": [
+            "TEAQL_LOG_ENDPOINT=off",
+            "TEAQL_TELEMETRY_ENABLED=false"
+          ]
+        },
+        {
+          "name": "migration_8_2_0_http_capability_lifetime",
+          "arguments": [
+            "lifetime"
+          ],
+          "environment": [
+            "TEAQL_LOG_ENDPOINT=off",
+            "TEAQL_TELEMETRY_ENABLED=false"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "teaql_runtime",
+      "stem": "optional_object_storage_8_2_0_probe",
+      "source": "tests/migration_8_2_0/object_storage_probe.cpp",
+      "import_module": "teaql_runtime",
+      "cases": [
+        {
+          "name": "migration_8_2_0_object_storage_values",
+          "arguments": [
+            "values"
+          ],
+          "environment": [
+            "TEAQL_LOG_ENDPOINT=off",
+            "TEAQL_TELEMETRY_ENABLED=false"
+          ]
+        },
+        {
+          "name": "migration_8_2_0_object_storage_context",
+          "arguments": [
+            "context"
+          ],
+          "environment": [
+            "TEAQL_LOG_ENDPOINT=off",
+            "TEAQL_TELEMETRY_ENABLED=false"
+          ]
+        },
+        {
+          "name": "migration_8_2_0_object_storage_streams",
+          "arguments": [
+            "streams"
+          ],
+          "environment": [
+            "TEAQL_LOG_ENDPOINT=off",
+            "TEAQL_TELEMETRY_ENABLED=false"
+          ]
+        },
+        {
+          "name": "migration_8_2_0_object_storage_lifetime",
+          "arguments": [
+            "lifetime"
+          ],
+          "environment": [
+            "TEAQL_LOG_ENDPOINT=off",
+            "TEAQL_TELEMETRY_ENABLED=false"
+          ]
+        },
+        {
+          "name": "migration_8_2_0_object_storage_telemetry",
+          "arguments": [
+            "telemetry"
+          ],
+          "environment": [
+            "TEAQL_LOG_ENDPOINT=off",
+            "TEAQL_TELEMETRY_ENABLED=false"
+          ]
+        },
+        {
+          "name": "migration_8_2_0_object_storage_publication",
+          "arguments": [
+            "publication"
+          ],
+          "environment": [
+            "TEAQL_LOG_ENDPOINT=off",
+            "TEAQL_TELEMETRY_ENABLED=false"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "teaql_runtime",
+      "stem": "inherited_graph_differential_8_2_0_probe",
+      "source": "tests/parity/inherited_graph_differential_8_2_0_probe.cpp",
+      "import_module": "teaql_provider_sqlite",
+      "cases": []
+    },
+    {
+      "package": "teaql_runtime",
+      "stem": "joined_inheritance_8_2_0_probe",
+      "source": "tests/parity/joined_inheritance_8_2_0_probe.cpp",
+      "import_module": "teaql_provider_sqlite",
+      "cases": []
+    },
+    {
+      "package": "teaql_runtime",
+      "stem": "joined_mutation_8_2_0_probe",
+      "source": "tests/parity/joined_mutation_8_2_0_probe.cpp",
+      "import_module": "teaql_provider_sqlite",
+      "cases": []
+    },
+    {
+      "package": "teaql_runtime",
+      "stem": "joined_mutation_async_8_2_0_tests",
+      "source": "teaql_runtime/tests/joined_mutation_async_8_2_0_tests.cpp",
+      "import_module": "teaql_provider_sqlite",
+      "cases": [
+        {
+          "name": "migration_8_2_0_joined_mutation_async_cancel",
+          "arguments": [
+            "cancel"
+          ],
+          "environment": []
+        },
+        {
+          "name": "migration_8_2_0_joined_mutation_async_context_close",
+          "arguments": [
+            "context_close"
+          ],
+          "environment": []
+        },
+        {
+          "name": "migration_8_2_0_joined_mutation_async_exception",
+          "arguments": [
+            "exception"
+          ],
+          "environment": []
+        },
+        {
+          "name": "migration_8_2_0_joined_mutation_async_failure",
+          "arguments": [
+            "failure"
+          ],
+          "environment": []
+        },
+        {
+          "name": "migration_8_2_0_joined_mutation_async_native_waiter",
+          "arguments": [
+            "native_waiter"
+          ],
+          "environment": []
+        },
+        {
+          "name": "migration_8_2_0_joined_mutation_async_resume",
+          "arguments": [
+            "resume"
+          ],
+          "environment": []
+        },
+        {
+          "name": "migration_8_2_0_joined_mutation_async_throwing_sink",
+          "arguments": [
+            "throwing_sink"
+          ],
+          "environment": []
+        },
+        {
+          "name": "migration_8_2_0_joined_mutation_async_transaction_cancel",
+          "arguments": [
+            "transaction_cancel"
+          ],
+          "environment": []
+        },
+        {
+          "name": "migration_8_2_0_joined_mutation_async_unpolled",
+          "arguments": [
+            "unpolled"
+          ],
+          "environment": []
+        }
+      ]
+    },
+    {
+      "package": "teaql_runtime",
+      "stem": "runtime_subtype_8_2_0_probe",
+      "source": "tests/parity/runtime_subtype_8_2_0_probe.cpp",
+      "import_module": "teaql_provider_sqlite",
+      "cases": []
+    },
+    {
+      "package": "teaql_runtime",
+      "stem": "sqlite_decimal_integration_8_2_0_probe",
+      "source": "tests/parity/sqlite_decimal_integration_8_2_0_probe.cpp",
+      "import_module": "teaql_provider_sqlite",
+      "cases": []
+    },
+    {
+      "package": "teaql_runtime",
+      "stem": "shared_observation_8_2_0_probe",
+      "source": "tests/migration_8_2_0/shared_observation_probe.cpp",
+      "import_module": "teaql_runtime",
+      "cases": []
     }
   ],
   "fixtures": [

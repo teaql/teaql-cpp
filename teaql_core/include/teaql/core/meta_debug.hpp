@@ -1,6 +1,7 @@
 #pragma once
 #include <teaql/core/debug.hpp>
 #include <teaql/core/meta.hpp>
+#include <teaql/core/symbol_debug.hpp>
 
 namespace teaql {
 namespace detail {
@@ -37,6 +38,9 @@ inline void write_debug(DebugWriter& writer, const PropertyDescriptor& value) {
         fields.field("is_version", [&](auto& out) {
             out.boolean(value.is_version);
         });
+        fields.field("is_int32", [&](auto& out) {
+            out.boolean(value.is_int32);
+        });
         fields.field("max_length", [&](auto& out) {
             detail::debug_optional_integer(out, value.max_length);
         });
@@ -45,6 +49,15 @@ inline void write_debug(DebugWriter& writer, const PropertyDescriptor& value) {
         });
         fields.field("numeric_scale", [&](auto& out) {
             detail::debug_optional_integer(out, value.numeric_scale);
+        });
+        fields.field("context_root_entity", [&](auto& out) {
+            if (value.context_root_entity) {
+                out.tuple("Some", [&](auto& inner) {
+                    inner.text(*value.context_root_entity);
+                });
+            } else {
+                out.raw("None");
+            }
         });
     });
 }
@@ -75,10 +88,35 @@ inline void write_debug(DebugWriter& writer, const RelationDescriptor& value) {
     });
 }
 
-inline void write_debug(DebugWriter& writer, const EntityDescriptor& value) {
-    writer.structure("EntityDescriptor", [&](auto& fields) {
+inline void write_debug(DebugWriter& writer, const InheritanceChild& value) {
+    writer.structure("InheritanceChild", [&](auto& fields) {
         fields.field("name", [&](auto& out) {
             out.text(value.name);
+        });
+        fields.field("table_name", [&](auto& out) {
+            out.text(value.table_name);
+        });
+        fields.field("id_column", [&](auto& out) {
+            out.text(value.id_column);
+        });
+    });
+}
+
+inline void write_debug(DebugWriter&, const EntityDescriptor&);
+
+inline void write_debug(DebugWriter& writer, const EntityDescriptorData& value) {
+    writer.structure("EntityDescriptorData", [&](auto& fields) {
+        fields.field("name", [&](auto& out) {
+            out.text(value.name);
+        });
+        fields.field("symbols", [&](auto& out) {
+            if (value.symbols) {
+                out.tuple("Some", [&](auto& inner) {
+                    write_debug(inner, *value.symbols);
+                });
+            } else {
+                out.raw("None");
+            }
         });
         fields.field("table_name", [&](auto& out) {
             out.text(value.table_name);
@@ -106,6 +144,27 @@ inline void write_debug(DebugWriter& writer, const EntityDescriptor& value) {
         });
         fields.field("audit_value_max_len", [&](auto& out) {
             detail::debug_optional_integer(out, value.audit_value_max_len);
+        });
+        fields.field("joined_parent", [&](auto& out) {
+            if (value.joined_parent) {
+                out.tuple("Some", [&](auto& inner) {
+                    write_debug(inner, *value.joined_parent);
+                });
+            } else {
+                out.raw("None");
+            }
+        });
+        fields.field("inheritance_children", [&](auto& out) {
+            out.sequence(value.inheritance_children, DefaultDebugElement{});
+        });
+    });
+}
+
+inline void write_debug(DebugWriter& writer, const EntityDescriptor& value) {
+    const auto& data = value.read();
+    writer.structure("EntityDescriptor", [&](auto& fields) {
+        fields.field("shared", [&](auto& out) {
+            write_debug(out, data);
         });
     });
 }

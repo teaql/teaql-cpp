@@ -1,0 +1,9 @@
+<root name="cpp_graph_save" teaql_rs_generated_symbols="true" org="teaql" data_service="sqlite">
+    <tenant name="string()" />
+    <document tenant="tenant(contextRoot=true)" name="string(min=2 max=24)"
+              created_by="string(createFunction=actorName createFunctionArgNames=prefix prefix=CREATED)"
+              stamp="string(updateFunction=actorName updateFunctionArgNames=prefix prefix=UPDATED)" />
+    <entry document="document()" note="string(min=2 max=24)" quantity="integer(min=1 max=10)"
+           created_by="string(createFunction=actorName createFunctionArgNames=prefix prefix=CREATED)"
+           stamp="string(updateFunction=actorName updateFunctionArgNames=prefix prefix=UPDATED)" />
+</root>

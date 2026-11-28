@@ -6,6 +6,7 @@
 #include <teaql/sql/types.hpp>
 #include <teaql/core/detail/debug.hpp>
 #include <teaql/core/detail/number_text.hpp>
+#include <teaql/core/detail/binary.hpp>
 #include <teaql/data_service/sql_log.hpp>
 #include <algorithm>
 #include <cstdlib>
@@ -129,6 +130,8 @@ void collect(const Value& value, Vector<String>& out) {
                 if (!v.empty()) {
                     out.emplace_back(v);
                 }
+            } else if constexpr (std::same_as<T, Value::Binary>) {
+                detail::collect_binary_strings(v, out);
             } else if constexpr (std::same_as<T, Value::Object>) {
                 for (const auto& [_, x] : v) {
                     collect(x, out);
@@ -206,6 +209,14 @@ bool nested_credentials(const EntityPropertyChange& change) {
 
 namespace detail {
 bool audit_plaintext_enabled(Memory r) {
+    auto& arena = resource_arena(r);
+    arena.check_thread();
+    Arena::Quiescence active;
+    if (!arena.closing()) {
+        active.attach(arena, nullptr, [](void*) noexcept {
+            std::terminate();
+        });
+    }
     return application_context(r).log_manager().plaintext_enabled();
 }
 
@@ -274,19 +285,19 @@ std::pair<String, bool> limit_audit_value(Memory r, std::string_view value, std:
     return {std::move(out), true};
 }
 
-SafeAuditField build_safe_audit_field(Memory r,
-                                      std::string_view field,
-                                      std::optional<std::string_view> raw,
-                                      std::span<const String> masks,
-                                      std::optional<std::size_t> maximum) {
+static SafeAuditField build_safe_audit_field_inner(Memory r,
+                                                   std::string_view field,
+                                                   std::optional<std::string_view> raw,
+                                                   std::span<const String> masks,
+                                                   std::optional<std::size_t> maximum,
+                                                   bool allow) {
     SafeAuditField out(std::allocator_arg, Allocator(r), field);
     if (!raw) {
         return out;
     }
     out.raw_length = boundaries(r, *raw).size() - 1;
     bool credential = is_credential_log_name(field);
-    out.masked = credential || ((marked(masks, field) || field.starts_with('#')) &&
-                                !detail::audit_plaintext_enabled(r));
+    out.masked = credential || ((marked(masks, field) || field.starts_with('#')) && !allow);
     out.value.emplace(credential   ? String("[REDACTED]", r)
                       : out.masked ? mask(r, *raw)
                                    : String(*raw, r));
@@ -305,11 +316,34 @@ SafeAuditField build_safe_audit_field(Memory r,
     return out;
 }
 
+SafeAuditField build_safe_audit_field(Memory r,
+                                      std::string_view field,
+                                      std::optional<std::string_view> raw,
+                                      std::span<const String> masks,
+                                      std::optional<std::size_t> maximum) {
+    const bool allow = raw && !is_credential_log_name(field) &&
+                       (marked(masks, field) || field.starts_with('#')) &&
+                       detail::audit_plaintext_enabled(r);
+    return build_safe_audit_field_inner(r, field, raw, masks, maximum, allow);
+}
+
 SafeAuditEvent RawAuditEvent::build_safe_event(Memory r,
                                                std::span<const String> masks,
                                                std::optional<std::size_t> maximum) const {
+    return build_safe_event_inner(r, masks, maximum, detail::audit_plaintext_enabled(r));
+}
+
+SafeAuditEvent RawAuditEvent::build_runtime_log_event(Memory r,
+                                                      std::span<const String> masks,
+                                                      std::optional<std::size_t> maximum) const {
+    return build_safe_event_inner(r, masks, maximum, false);
+}
+
+SafeAuditEvent RawAuditEvent::build_safe_event_inner(Memory r,
+                                                     std::span<const String> masks,
+                                                     std::optional<std::size_t> maximum,
+                                                     bool allow) const {
     SafeAuditEvent out(std::allocator_arg, Allocator(r), kind, entity);
-    auto allow = detail::audit_plaintext_enabled(r);
     Vector<String> secrets(r);
     if (const auto* provenance = diagnostic_redactions()) {
         provenance->extend_secrets(allow, secrets);
@@ -345,11 +379,12 @@ SafeAuditEvent RawAuditEvent::build_safe_event(Memory r,
             }
         }
         auto field =
-            build_safe_audit_field(r,
-                                   change.field,
-                                   raw ? std::optional<std::string_view>(*raw) : std::nullopt,
-                                   masks,
-                                   maximum);
+            build_safe_audit_field_inner(r,
+                                         change.field,
+                                         raw ? std::optional<std::string_view>(*raw) : std::nullopt,
+                                         masks,
+                                         maximum,
+                                         allow);
         if (nested_credentials(change)) {
             field.value.emplace("[REDACTED]", r);
             field.masked = true;
@@ -400,7 +435,7 @@ Value mask_business_value(Memory r, const Value& value) {
         }
         return Value(r, result);
     }
-    if (value.as_object() || std::holds_alternative<Json>(value.data)) {
+    if (value.as_object() || std::holds_alternative<Json>(value.data) || value.try_binary()) {
         return Value(r, "[REDACTED]");
     }
     Vector<String> texts(r);
@@ -442,6 +477,20 @@ void scrub_intent(SqlLogEntry& entry, const Vector<String>& secrets) {
     }
     scrub(entry.result_summary, secrets);
     scrub_trace(entry.trace_path, secrets);
+    scrub_trace(entry.trace_chain, secrets);
+    scrub_trace(entry.log_context.request_trace_chain, secrets);
+    if (entry.log_context.telemetry) {
+        scrub_trace(entry.log_context.telemetry->mutation_lineage, secrets);
+    }
+    if (entry.log_context.request_tree) {
+        for (auto& node : *entry.log_context.request_tree) {
+            scrub(node.name, secrets);
+            scrub(node.detail, secrets);
+            if (node.method) {
+                scrub(*node.method, secrets);
+            }
+        }
+    }
 }
 
 SqlLogEntry sql_entry_inner(Memory r, const SqlLogEntry& entry, bool allow, bool hide_intent) {
@@ -480,6 +529,8 @@ SqlLogEntry sql_entry_inner(Memory r, const SqlLogEntry& entry, bool allow, bool
     entry.log_context.intent_redactions.extend_secrets(allow, secrets);
     sort_secrets(secrets);
     scrub_intent(result, secrets);
+    // The projected outer chain owns business intent; do not retain a second copy.
+    result.log_context.request_trace_chain.clear();
     result.log_context.intent_redactions.clear();
     result.log_context.masked_parameters = std::move(masked);
     result.log_context.mode.emplace(allow ? "debug_plaintext" : "safe", r);
@@ -592,9 +643,30 @@ SqlLogEntry sql_entry_inner(Memory r, const SqlLogEntry& entry, bool allow, bool
             }
         }
         result.result_summary = "[REDACTED]";
+        if (result.log_context.telemetry) {
+            for (auto& node : result.log_context.telemetry->mutation_lineage) {
+                node.comment = "[REDACTED]";
+                node.entity_type = "[REDACTED]";
+            }
+        }
         for (auto& node : result.trace_path) {
             node.comment = "[REDACTED]";
             node.entity_type = "[REDACTED]";
+        }
+        for (auto* trace : {&result.trace_chain, &result.log_context.request_trace_chain}) {
+            for (auto& node : *trace) {
+                node.comment = "[REDACTED]";
+                node.entity_type = "[REDACTED]";
+            }
+        }
+        if (result.log_context.request_tree) {
+            for (auto& node : *result.log_context.request_tree) {
+                node.name = "[REDACTED]";
+                node.detail = "[REDACTED]";
+                if (node.method) {
+                    *node.method = "[REDACTED]";
+                }
+            }
         }
     }
     std::optional<std::uint64_t> count;
@@ -648,5 +720,23 @@ SqlLogEntry sql_entry_projection(Memory r, const SqlLogEntry& entry, bool allow)
     }
     return result;
 }
+}
+}
+
+namespace teaql::detail {
+bool checker_has_credentials(const Value& value) {
+    return ::teaql::credentials(value);
+}
+
+void checker_collect_strings(const Value& value, Vector<String>& out) {
+    ::teaql::collect(value, out);
+}
+
+void checker_scrub(String& text, const Vector<String>& secrets) {
+    ::teaql::scrub(text, secrets);
+}
+
+Value checker_mask_business_value(Memory r, const Value& value) {
+    return ::teaql::mask_business_value(r, value);
 }
 }

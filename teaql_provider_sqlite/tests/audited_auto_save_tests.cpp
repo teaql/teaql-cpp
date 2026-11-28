@@ -55,8 +55,8 @@ static void entry_order_and_evidence() {
         auto& result = work.wait();
         check(!result && checker.calls == unsigned(!ledger),
               "plain preflight precedes missing saver; ledger lookup precedes preflight");
-        check(user->last_fix_evidence().empty(),
-              "missing saver/plain entry does not publish ledger Fix evidence");
+        check(user->last_fix_evidence().size() == unsigned(!ledger),
+              "every completed 8.2.0 Save scope publishes its own Fix evidence");
     }
     auto user = global.make_user_context();
     auto r = user->memory_resource();
@@ -392,19 +392,20 @@ static void save_entry_order() {
                 }
                 Vector<std::string_view> expected(r);
                 if (ledger) {
-                    expected = {"audit", "ledger_carrier", "descriptor"};
-                } else if (dynamic && carrier) {
-                    expected = {"descriptor", "audit", "generic_carrier", "descriptor"};
+                    expected = {"audit", "ledger_carrier", "descriptor", "descriptor"};
+                } else if (carrier) {
+                    expected = {
+                        "descriptor", "audit", "generic_carrier", "descriptor", "descriptor"};
                 } else if (dynamic) {
                     expected = {"descriptor", "audit", "generic_carrier"};
                 } else {
-                    expected = {"descriptor", "audit", "descriptor"};
+                    expected = {"descriptor", "audit", "generic_carrier", "descriptor"};
                 }
                 check(
                     EntryOrderModel::count == expected.size() &&
                         std::equal(
                             expected.begin(), expected.end(), EntryOrderModel::events.begin()),
-                    "generic and ledger entries preserve original descriptor/audit/carrier ordering");
+                    "generic and ledger entries preserve locked 8.2.0 descriptor/audit/carrier ordering");
             }
         }
     }

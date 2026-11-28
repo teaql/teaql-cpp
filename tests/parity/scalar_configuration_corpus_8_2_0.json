@@ -1,0 +1,845 @@
+{
+  "schema": "teaql.cpp.scalar_configuration_cases.v1",
+  "cases": [
+    {
+      "id": "plain_text/missing",
+      "profile": "camel",
+      "field": "plain_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "plain_text/null",
+      "profile": "camel",
+      "field": "plain_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"plainText\":null}"
+    },
+    {
+      "id": "plain_text/value",
+      "profile": "camel",
+      "field": "plain_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"plainText\":\"é🐾\"}"
+    },
+    {
+      "id": "plain_text/wrong_type",
+      "profile": "camel",
+      "field": "plain_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"plainText\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "optional_plain_text/missing",
+      "profile": "camel",
+      "field": "optional_plain_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "optional_plain_text/null",
+      "profile": "camel",
+      "field": "optional_plain_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalPlainText\":null}"
+    },
+    {
+      "id": "optional_plain_text/value",
+      "profile": "camel",
+      "field": "optional_plain_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalPlainText\":\"é🐾\"}"
+    },
+    {
+      "id": "optional_plain_text/wrong_type",
+      "profile": "camel",
+      "field": "optional_plain_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalPlainText\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "large_text/missing",
+      "profile": "camel",
+      "field": "large_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "large_text/null",
+      "profile": "camel",
+      "field": "large_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"largeText\":null}"
+    },
+    {
+      "id": "large_text/value",
+      "profile": "camel",
+      "field": "large_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"largeText\":\"é🐾\"}"
+    },
+    {
+      "id": "large_text/wrong_type",
+      "profile": "camel",
+      "field": "large_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"largeText\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "optional_large_text/missing",
+      "profile": "camel",
+      "field": "optional_large_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "optional_large_text/null",
+      "profile": "camel",
+      "field": "optional_large_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalLargeText\":null}"
+    },
+    {
+      "id": "optional_large_text/value",
+      "profile": "camel",
+      "field": "optional_large_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalLargeText\":\"é🐾\"}"
+    },
+    {
+      "id": "optional_large_text/wrong_type",
+      "profile": "camel",
+      "field": "optional_large_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalLargeText\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "secret_text/missing",
+      "profile": "camel",
+      "field": "secret_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "secret_text/null",
+      "profile": "camel",
+      "field": "secret_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"secretText\":null}"
+    },
+    {
+      "id": "secret_text/value",
+      "profile": "camel",
+      "field": "secret_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"secretText\":\"fixture\"}"
+    },
+    {
+      "id": "secret_text/wrong_type",
+      "profile": "camel",
+      "field": "secret_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"secretText\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "optional_secret_text/missing",
+      "profile": "camel",
+      "field": "optional_secret_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "optional_secret_text/null",
+      "profile": "camel",
+      "field": "optional_secret_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalSecretText\":null}"
+    },
+    {
+      "id": "optional_secret_text/value",
+      "profile": "camel",
+      "field": "optional_secret_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalSecretText\":\"fixture\"}"
+    },
+    {
+      "id": "optional_secret_text/wrong_type",
+      "profile": "camel",
+      "field": "optional_secret_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalSecretText\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "unique_text/missing",
+      "profile": "camel",
+      "field": "unique_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "unique_text/null",
+      "profile": "camel",
+      "field": "unique_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"uniqueText\":null}"
+    },
+    {
+      "id": "unique_text/value",
+      "profile": "camel",
+      "field": "unique_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"uniqueText\":\"é🐾\"}"
+    },
+    {
+      "id": "unique_text/wrong_type",
+      "profile": "camel",
+      "field": "unique_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"uniqueText\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "optional_unique_text/missing",
+      "profile": "camel",
+      "field": "optional_unique_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "optional_unique_text/null",
+      "profile": "camel",
+      "field": "optional_unique_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalUniqueText\":null}"
+    },
+    {
+      "id": "optional_unique_text/value",
+      "profile": "camel",
+      "field": "optional_unique_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalUniqueText\":\"é🐾\"}"
+    },
+    {
+      "id": "optional_unique_text/wrong_type",
+      "profile": "camel",
+      "field": "optional_unique_text",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalUniqueText\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "integer_value/missing",
+      "profile": "camel",
+      "field": "integer_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "integer_value/null",
+      "profile": "camel",
+      "field": "integer_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"integerValue\":null}"
+    },
+    {
+      "id": "integer_value/value",
+      "profile": "camel",
+      "field": "integer_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"integerValue\":7}"
+    },
+    {
+      "id": "integer_value/wrong_type",
+      "profile": "camel",
+      "field": "integer_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"integerValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "optional_integer_value/missing",
+      "profile": "camel",
+      "field": "optional_integer_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "optional_integer_value/null",
+      "profile": "camel",
+      "field": "optional_integer_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalIntegerValue\":null}"
+    },
+    {
+      "id": "optional_integer_value/value",
+      "profile": "camel",
+      "field": "optional_integer_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalIntegerValue\":7}"
+    },
+    {
+      "id": "optional_integer_value/wrong_type",
+      "profile": "camel",
+      "field": "optional_integer_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalIntegerValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "long_value/missing",
+      "profile": "camel",
+      "field": "long_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "long_value/null",
+      "profile": "camel",
+      "field": "long_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"longValue\":null}"
+    },
+    {
+      "id": "long_value/value",
+      "profile": "camel",
+      "field": "long_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"longValue\":\"9223372036854775807\"}"
+    },
+    {
+      "id": "long_value/wrong_type",
+      "profile": "camel",
+      "field": "long_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"longValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "optional_long_value/missing",
+      "profile": "camel",
+      "field": "optional_long_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "optional_long_value/null",
+      "profile": "camel",
+      "field": "optional_long_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalLongValue\":null}"
+    },
+    {
+      "id": "optional_long_value/value",
+      "profile": "camel",
+      "field": "optional_long_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalLongValue\":\"9223372036854775807\"}"
+    },
+    {
+      "id": "optional_long_value/wrong_type",
+      "profile": "camel",
+      "field": "optional_long_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalLongValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "float_value/missing",
+      "profile": "camel",
+      "field": "float_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "float_value/null",
+      "profile": "camel",
+      "field": "float_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"floatValue\":null}"
+    },
+    {
+      "id": "float_value/value",
+      "profile": "camel",
+      "field": "float_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"floatValue\":1.25}"
+    },
+    {
+      "id": "float_value/wrong_type",
+      "profile": "camel",
+      "field": "float_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"floatValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "optional_float_value/missing",
+      "profile": "camel",
+      "field": "optional_float_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "optional_float_value/null",
+      "profile": "camel",
+      "field": "optional_float_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalFloatValue\":null}"
+    },
+    {
+      "id": "optional_float_value/value",
+      "profile": "camel",
+      "field": "optional_float_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalFloatValue\":1.25}"
+    },
+    {
+      "id": "optional_float_value/wrong_type",
+      "profile": "camel",
+      "field": "optional_float_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalFloatValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "double_value/missing",
+      "profile": "camel",
+      "field": "double_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "double_value/null",
+      "profile": "camel",
+      "field": "double_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"doubleValue\":null}"
+    },
+    {
+      "id": "double_value/value",
+      "profile": "camel",
+      "field": "double_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"doubleValue\":2.5}"
+    },
+    {
+      "id": "double_value/wrong_type",
+      "profile": "camel",
+      "field": "double_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"doubleValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "optional_double_value/missing",
+      "profile": "camel",
+      "field": "optional_double_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "optional_double_value/null",
+      "profile": "camel",
+      "field": "optional_double_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalDoubleValue\":null}"
+    },
+    {
+      "id": "optional_double_value/value",
+      "profile": "camel",
+      "field": "optional_double_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalDoubleValue\":2.5}"
+    },
+    {
+      "id": "optional_double_value/wrong_type",
+      "profile": "camel",
+      "field": "optional_double_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalDoubleValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "decimal_value/missing",
+      "profile": "camel",
+      "field": "decimal_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "decimal_value/null",
+      "profile": "camel",
+      "field": "decimal_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"decimalValue\":null}"
+    },
+    {
+      "id": "decimal_value/value",
+      "profile": "camel",
+      "field": "decimal_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"decimalValue\":\"123.4500\"}"
+    },
+    {
+      "id": "decimal_value/wrong_type",
+      "profile": "camel",
+      "field": "decimal_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"decimalValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "optional_decimal_value/missing",
+      "profile": "camel",
+      "field": "optional_decimal_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "optional_decimal_value/null",
+      "profile": "camel",
+      "field": "optional_decimal_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalDecimalValue\":null}"
+    },
+    {
+      "id": "optional_decimal_value/value",
+      "profile": "camel",
+      "field": "optional_decimal_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalDecimalValue\":\"123.4500\"}"
+    },
+    {
+      "id": "optional_decimal_value/wrong_type",
+      "profile": "camel",
+      "field": "optional_decimal_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalDecimalValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "bool_value/missing",
+      "profile": "camel",
+      "field": "bool_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "bool_value/null",
+      "profile": "camel",
+      "field": "bool_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"boolValue\":null}"
+    },
+    {
+      "id": "bool_value/value",
+      "profile": "camel",
+      "field": "bool_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"boolValue\":true}"
+    },
+    {
+      "id": "bool_value/wrong_type",
+      "profile": "camel",
+      "field": "bool_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"boolValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "optional_bool_value/missing",
+      "profile": "camel",
+      "field": "optional_bool_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "optional_bool_value/null",
+      "profile": "camel",
+      "field": "optional_bool_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalBoolValue\":null}"
+    },
+    {
+      "id": "optional_bool_value/value",
+      "profile": "camel",
+      "field": "optional_bool_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalBoolValue\":true}"
+    },
+    {
+      "id": "optional_bool_value/wrong_type",
+      "profile": "camel",
+      "field": "optional_bool_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalBoolValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "json_value/missing",
+      "profile": "camel",
+      "field": "json_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "json_value/null",
+      "profile": "camel",
+      "field": "json_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"jsonValue\":null}"
+    },
+    {
+      "id": "json_value/value",
+      "profile": "camel",
+      "field": "json_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"jsonValue\":{\"nested\":[1,null,\"é\"]}}"
+    },
+    {
+      "id": "json_value/wrong_type",
+      "profile": "camel",
+      "field": "json_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"jsonValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "optional_json_value/missing",
+      "profile": "camel",
+      "field": "optional_json_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "optional_json_value/null",
+      "profile": "camel",
+      "field": "optional_json_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalJsonValue\":null}"
+    },
+    {
+      "id": "optional_json_value/value",
+      "profile": "camel",
+      "field": "optional_json_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalJsonValue\":{\"nested\":[1,null,\"é\"]}}"
+    },
+    {
+      "id": "optional_json_value/wrong_type",
+      "profile": "camel",
+      "field": "optional_json_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalJsonValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "date_value/missing",
+      "profile": "camel",
+      "field": "date_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "date_value/null",
+      "profile": "camel",
+      "field": "date_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"dateValue\":null}"
+    },
+    {
+      "id": "date_value/value",
+      "profile": "camel",
+      "field": "date_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"dateValue\":\"2024-02-29\"}"
+    },
+    {
+      "id": "date_value/wrong_type",
+      "profile": "camel",
+      "field": "date_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"dateValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "optional_date_value/missing",
+      "profile": "camel",
+      "field": "optional_date_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "optional_date_value/null",
+      "profile": "camel",
+      "field": "optional_date_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalDateValue\":null}"
+    },
+    {
+      "id": "optional_date_value/value",
+      "profile": "camel",
+      "field": "optional_date_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalDateValue\":\"2024-02-29\"}"
+    },
+    {
+      "id": "optional_date_value/wrong_type",
+      "profile": "camel",
+      "field": "optional_date_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalDateValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "time_value/missing",
+      "profile": "camel",
+      "field": "time_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "time_value/null",
+      "profile": "camel",
+      "field": "time_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"timeValue\":null}"
+    },
+    {
+      "id": "time_value/value",
+      "profile": "camel",
+      "field": "time_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"timeValue\":\"12:34:56.125\"}"
+    },
+    {
+      "id": "time_value/wrong_type",
+      "profile": "camel",
+      "field": "time_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"timeValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "optional_time_value/missing",
+      "profile": "camel",
+      "field": "optional_time_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "optional_time_value/null",
+      "profile": "camel",
+      "field": "optional_time_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalTimeValue\":null}"
+    },
+    {
+      "id": "optional_time_value/value",
+      "profile": "camel",
+      "field": "optional_time_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalTimeValue\":\"12:34:56.125\"}"
+    },
+    {
+      "id": "optional_time_value/wrong_type",
+      "profile": "camel",
+      "field": "optional_time_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalTimeValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "timestamp_value/missing",
+      "profile": "camel",
+      "field": "timestamp_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "timestamp_value/null",
+      "profile": "camel",
+      "field": "timestamp_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"timestampValue\":null}"
+    },
+    {
+      "id": "timestamp_value/value",
+      "profile": "camel",
+      "field": "timestamp_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"timestampValue\":\"2024-03-01T01:02:03.004Z\"}"
+    },
+    {
+      "id": "timestamp_value/wrong_type",
+      "profile": "camel",
+      "field": "timestamp_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"timestampValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "optional_timestamp_value/missing",
+      "profile": "camel",
+      "field": "optional_timestamp_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "optional_timestamp_value/null",
+      "profile": "camel",
+      "field": "optional_timestamp_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalTimestampValue\":null}"
+    },
+    {
+      "id": "optional_timestamp_value/value",
+      "profile": "camel",
+      "field": "optional_timestamp_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalTimestampValue\":\"2024-03-01T01:02:03.004Z\"}"
+    },
+    {
+      "id": "optional_timestamp_value/wrong_type",
+      "profile": "camel",
+      "field": "optional_timestamp_value",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"optionalTimestampValue\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "created_at/missing",
+      "profile": "camel",
+      "field": "created_at",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "created_at/null",
+      "profile": "camel",
+      "field": "created_at",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"createdAt\":null}"
+    },
+    {
+      "id": "created_at/value",
+      "profile": "camel",
+      "field": "created_at",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"createdAt\":\"2024-03-01T01:02:03.004Z\"}"
+    },
+    {
+      "id": "created_at/wrong_type",
+      "profile": "camel",
+      "field": "created_at",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"createdAt\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "updated_at/missing",
+      "profile": "camel",
+      "field": "updated_at",
+      "payload": "{\"id\":\"7\",\"version\":\"1\"}"
+    },
+    {
+      "id": "updated_at/null",
+      "profile": "camel",
+      "field": "updated_at",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"updatedAt\":null}"
+    },
+    {
+      "id": "updated_at/value",
+      "profile": "camel",
+      "field": "updated_at",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"updatedAt\":\"2024-03-01T01:02:03.004Z\"}"
+    },
+    {
+      "id": "updated_at/wrong_type",
+      "profile": "camel",
+      "field": "updated_at",
+      "payload": "{\"id\":\"7\",\"version\":\"1\",\"updatedAt\":[\"wrong\",\"shape\"]}"
+    },
+    {
+      "id": "plain_text/profile/snake",
+      "profile": "snake",
+      "field": "plain_text",
+      "payload": "{\"id\":\"7\",\"plain_text\":\"é🐾\"}"
+    },
+    {
+      "id": "plain_text/profile/pascal",
+      "profile": "pascal",
+      "field": "plain_text",
+      "payload": "{\"Id\":\"7\",\"PlainText\":\"é🐾\"}"
+    },
+    {
+      "id": "large_text/profile/snake",
+      "profile": "snake",
+      "field": "large_text",
+      "payload": "{\"id\":\"7\",\"large_text\":\"é🐾\"}"
+    },
+    {
+      "id": "large_text/profile/pascal",
+      "profile": "pascal",
+      "field": "large_text",
+      "payload": "{\"Id\":\"7\",\"LargeText\":\"é🐾\"}"
+    },
+    {
+      "id": "secret_text/profile/snake",
+      "profile": "snake",
+      "field": "secret_text",
+      "payload": "{\"id\":\"7\",\"secret_text\":\"é🐾\"}"
+    },
+    {
+      "id": "secret_text/profile/pascal",
+      "profile": "pascal",
+      "field": "secret_text",
+      "payload": "{\"Id\":\"7\",\"SecretText\":\"é🐾\"}"
+    },
+    {
+      "id": "unique_text/profile/snake",
+      "profile": "snake",
+      "field": "unique_text",
+      "payload": "{\"id\":\"7\",\"unique_text\":\"é🐾\"}"
+    },
+    {
+      "id": "unique_text/profile/pascal",
+      "profile": "pascal",
+      "field": "unique_text",
+      "payload": "{\"Id\":\"7\",\"UniqueText\":\"é🐾\"}"
+    },
+    {
+      "id": "plain_text/length/empty",
+      "profile": "camel",
+      "field": "plain_text",
+      "payload": "{\"id\":\"7\",\"plainText\":\"\"}"
+    },
+    {
+      "id": "plain_text/length/unicode_at_bound",
+      "profile": "camel",
+      "field": "plain_text",
+      "payload": "{\"id\":\"7\",\"plainText\":\"éééééééé\"}"
+    },
+    {
+      "id": "plain_text/length/unicode_over_bound",
+      "profile": "camel",
+      "field": "plain_text",
+      "payload": "{\"id\":\"7\",\"plainText\":\"ééééééééé\"}"
+    },
+    {
+      "id": "large_text/length/empty",
+      "profile": "camel",
+      "field": "large_text",
+      "payload": "{\"id\":\"7\",\"largeText\":\"\"}"
+    },
+    {
+      "id": "large_text/length/unicode_at_bound",
+      "profile": "camel",
+      "field": "large_text",
+      "payload": "{\"id\":\"7\",\"largeText\":\"éééééééé\"}"
+    },
+    {
+      "id": "large_text/length/unicode_over_bound",
+      "profile": "camel",
+      "field": "large_text",
+      "payload": "{\"id\":\"7\",\"largeText\":\"ééééééééé\"}"
+    },
+    {
+      "id": "secret_text/length/empty",
+      "profile": "camel",
+      "field": "secret_text",
+      "payload": "{\"id\":\"7\",\"secretText\":\"\"}"
+    },
+    {
+      "id": "secret_text/length/unicode_at_bound",
+      "profile": "camel",
+      "field": "secret_text",
+      "payload": "{\"id\":\"7\",\"secretText\":\"éééééééé\"}"
+    },
+    {
+      "id": "secret_text/length/unicode_over_bound",
+      "profile": "camel",
+      "field": "secret_text",
+      "payload": "{\"id\":\"7\",\"secretText\":\"ééééééééé\"}"
+    },
+    {
+      "id": "unique_text/length/empty",
+      "profile": "camel",
+      "field": "unique_text",
+      "payload": "{\"id\":\"7\",\"uniqueText\":\"\"}"
+    },
+    {
+      "id": "unique_text/length/unicode_at_bound",
+      "profile": "camel",
+      "field": "unique_text",
+      "payload": "{\"id\":\"7\",\"uniqueText\":\"éééééééé\"}"
+    },
+    {
+      "id": "unique_text/length/unicode_over_bound",
+      "profile": "camel",
+      "field": "unique_text",
+      "payload": "{\"id\":\"7\",\"uniqueText\":\"ééééééééé\"}"
+    }
+  ]
+}

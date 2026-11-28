@@ -1,3 +1,4 @@
+#include "../../tests/support/runtime_logging_fixture.hpp"
 #include <teaql/runtime/context.hpp>
 #include <teaql/runtime/log_manager.hpp>
 #include <teaql/runtime/detail/audit_privacy.hpp>
@@ -113,8 +114,9 @@ static void warning_domains() {
     Redirect errors(stderr);
     {
         GlobalContext global;
-        auto one = global.make_user_context();
-        auto two = global.make_user_context();
+        test::RuntimeLoggingFixture logging_fixture(global);
+        auto one = logging_fixture.make_user_context();
+        auto two = logging_fixture.make_user_context();
         auto r = one->memory_resource();
         Vector<String> masks(r);
         masks.emplace_back("name");
@@ -138,7 +140,8 @@ static void warning_domains() {
     }
     {
         GlobalContext independent;
-        auto user = independent.make_user_context();
+        test::RuntimeLoggingFixture independent_logging_fixture(independent);
+        auto user = independent_logging_fixture.make_user_context();
         (void)event(user->memory_resource()).build_safe_event(user->memory_resource(), {}, {});
     }
     check(occurrences(errors.read(), "TeaQL WARNING:") == 2,
@@ -148,8 +151,9 @@ static void warning_domains() {
 static void domains_and_reclamation() {
     reset_env();
     GlobalContext global;
+    test::RuntimeLoggingFixture logging_fixture(global);
     GlobalContext other;
-    auto user = global.make_user_context();
+    auto user = logging_fixture.make_user_context();
     auto r = user->memory_resource();
     auto& manager = global.log_manager();
     check(&manager == &global.log_manager(), "one manager per application");
@@ -175,7 +179,7 @@ static void domains_and_reclamation() {
     user.reset();
     auto before = global.allocation_stats();
     for (unsigned i = 0; i < 32; ++i) {
-        auto request = global.make_user_context();
+        auto request = logging_fixture.make_user_context();
         auto memory = request->memory_resource();
         {
             auto e = event(memory);
@@ -191,7 +195,7 @@ static void domains_and_reclamation() {
     check(
         after.live_bytes == before.live_bytes && after.total_blocks == before.total_blocks,
         "Global manager retains configuration only, not per-request payloads or temporary projections");
-    auto closed = global.make_user_context();
+    auto closed = logging_fixture.make_user_context();
     auto* arena = closed->memory_resource();
     closed->close();
     auto e = event(global.memory_resource());
@@ -216,7 +220,8 @@ static void quiescence() {
     Evidence root{};
     {
         GlobalContext global;
-        auto user = global.make_user_context();
+        test::RuntimeLoggingFixture logging_fixture(global);
+        auto user = logging_fixture.make_user_context();
         Evidence child{&global, user->memory_resource(), &user_done};
         Arena::Quiescence user_stop;
         auto callback = [](void* raw) noexcept {
@@ -244,7 +249,8 @@ static void poison_and_fail_open() {
     reset_env();
     setenv("TEAQL_LOG_ENDPOINT", "stdout", 1);
     GlobalContext global;
-    auto user = global.make_user_context();
+    test::RuntimeLoggingFixture logging_fixture(global);
+    auto user = logging_fixture.make_user_context();
     auto r = user->memory_resource();
     auto e = event(r);
     auto& manager = global.log_manager();
@@ -268,7 +274,8 @@ static void poison_and_fail_open() {
     reset_env();
     setenv("TEAQL_LOG_ENDPOINT", "/dev/full", 1);
     GlobalContext file;
-    auto request = file.make_user_context();
+    test::RuntimeLoggingFixture file_logging_fixture(file);
+    auto request = file_logging_fixture.make_user_context();
     file.log_manager().write_audit_log(request->memory_resource(), e);
     file.log_manager().write_audit_log(request->memory_resource(), e);
     setenv("TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS",

@@ -1,0 +1,65 @@
+{
+  "schema": "teaql.cpp.m7.baseline_handoff_proposal.v1",
+  "complete": true,
+  "applied": false,
+  "semantic_dispositions_pending": [
+    "D1",
+    "D2"
+  ],
+  "status_only_transitions": [
+    {
+      "workspace": "teaql_cpp",
+      "path": "migration_targets.lock.json",
+      "before": "{\n  \"schema\": \"teaql.cpp.migration_targets.v1\",\n  \"status\": \"implementation_in_progress\",\n  \"plan\": \"docs/migration_8_2_0_plan.md\",\n  \"historical_runtime_lock\": \"docs/parity/baselines/v5_0_6.lock.json\",\n  \"runtime\": {\n    \"repository\": \"https://github.com/teaql/teaql-rs.git\",\n    \"tag\": \"v8.2.0\",\n    \"version\": \"8.2.0\",\n    \"commit\": \"ebbc6c3ef3f241e4f35f4db997944fe31853cc51\",\n    \"reference\": \".reference/teaql_rs_8_2_0\"\n  },\n  \"generator\": {\n    \"repository\": \"https://github.com/teaql/teaql-code-gen.git\",\n    \"tag\": \"v4.3.0\",\n    \"version\": \"4.3.0\",\n    \"commit\": \"2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7\",\n    \"reference\": \".reference/teaql_code_gen_4_3_0\"\n  },\n  \"policy\": \"Use these exact source commits for the new migration. Preserve historical 5.0.6 locks and evidence until an explicit qualified handoff. Target pinning is not migration acceptance.\"\n}\n",
+      "before_sha256": "41584df636c876f722c877094f5d87a31dd303e4669bdaf91617085317cb87e4",
+      "proposed_after": "{\n  \"schema\": \"teaql.cpp.migration_targets.v1\",\n  \"status\": \"qualified\",\n  \"plan\": \"docs/migration_8_2_0_plan.md\",\n  \"historical_runtime_lock\": \"docs/parity/baselines/v5_0_6.lock.json\",\n  \"runtime\": {\n    \"repository\": \"https://github.com/teaql/teaql-rs.git\",\n    \"tag\": \"v8.2.0\",\n    \"version\": \"8.2.0\",\n    \"commit\": \"ebbc6c3ef3f241e4f35f4db997944fe31853cc51\",\n    \"reference\": \".reference/teaql_rs_8_2_0\"\n  },\n  \"generator\": {\n    \"repository\": \"https://github.com/teaql/teaql-code-gen.git\",\n    \"tag\": \"v4.3.0\",\n    \"version\": \"4.3.0\",\n    \"commit\": \"2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7\",\n    \"reference\": \".reference/teaql_code_gen_4_3_0\"\n  },\n  \"policy\": \"Use these exact source commits for the new migration. Preserve historical 5.0.6 locks and evidence until an explicit qualified handoff. Target pinning is not migration acceptance.\"\n}\n",
+      "proposed_after_sha256": "14e4b815f17fcdc6c1fc7ccc7318985d738a0ed4203c72b78007d0e47b800be6"
+    },
+    {
+      "workspace": "teaql_code_gen_cpp",
+      "path": "migration_targets.lock.json",
+      "before": "{\n  \"schema\": \"teaql.cpp.generator_migration_targets.v1\",\n  \"status\": \"implementation_in_progress\",\n  \"generator\": {\n    \"version\": \"4.3.0\",\n    \"commit\": \"2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7\"\n  },\n  \"runtime\": {\n    \"version\": \"8.2.0\",\n    \"commit\": \"ebbc6c3ef3f241e4f35f4db997944fe31853cc51\"\n  },\n  \"historical_reference\": \"cpp_generator.lock.json\",\n  \"policy\": \"Compile and observe the exact locked reference. Keep historical 5.0.6 protocols and evidence distinct. Target pinning and synthetic protocol acceptance do not establish generated runtime compatibility.\"\n}\n",
+      "before_sha256": "41b9ebf007a72d8c2f47cfa0e1409a255adbda13c24df48037356f7e613de9a2",
+      "proposed_after": "{\n  \"schema\": \"teaql.cpp.generator_migration_targets.v1\",\n  \"status\": \"qualified\",\n  \"generator\": {\n    \"version\": \"4.3.0\",\n    \"commit\": \"2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7\"\n  },\n  \"runtime\": {\n    \"version\": \"8.2.0\",\n    \"commit\": \"ebbc6c3ef3f241e4f35f4db997944fe31853cc51\"\n  },\n  \"historical_reference\": \"cpp_generator.lock.json\",\n  \"policy\": \"Compile and observe the exact locked reference. Keep historical 5.0.6 protocols and evidence distinct. Target pinning and synthetic protocol acceptance do not establish generated runtime compatibility.\"\n}\n",
+      "proposed_after_sha256": "abc9a1bc6fc6a30d2a90af77d72974d246ff238a5f3b5edb9ee1b1a6be156d06"
+    }
+  ],
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "generator_commit": "2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7",
+  "historical_lock_sha256": {
+    "upstream.lock.json": "289895ccb9ebbada5dc05ca2e3b2d286895f40eb91d7b0935f6864a08214d246",
+    "docs/parity/baselines/v5_0_6.lock.json": "289895ccb9ebbada5dc05ca2e3b2d286895f40eb91d7b0935f6864a08214d246"
+  },
+  "evidence_catalog_sha256": "80040f678260ab97221f61222724d4aa09fd395fa9635e734071b0551dde9ec4",
+  "new_release_published": false,
+  "source_pin_checks": [
+    {
+      "optimized": false,
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-c",
+        "import copy,json,sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path.cwd()/\"scripts\"))\nfrom migration_source_inventory_8_2_0 import validate_targets\nr=json.loads(Path(sys.argv[1]).read_bytes())\nrow=next(x for x in r[\"status_only_transitions\"] if x[\"workspace\"]==\"teaql_cpp\")\nfor key in (\"before\",\"proposed_after\"):validate_targets(json.loads(row[key]))\nrefused=0\nfor kind in (\"commit\",\"reference\"):\n value=json.loads(row[\"proposed_after\"])\n value[\"runtime\"][kind]=\"0\"*40 if kind==\"commit\" else \"/unqualified/reference\"\n try:validate_targets(value)\n except ValueError:refused+=1\n else:raise RuntimeError(\"An incorrect source reference was admitted\")\nif refused!=2:raise RuntimeError(\"Incomplete source-reference controls\")\nprint(json.dumps({\"valid_original_and_proposed\":2,\"invalid_source_references_rejected\":refused,\"semantic_acceptance_claimed\":False}))\n",
+        "/home/philip/githome/teaql-cpp/docs/parity/v8_2_0/baseline_handoff_proposal.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"valid_original_and_proposed\": 2, \"invalid_source_references_rejected\": 2, \"semantic_acceptance_claimed\": false}\n",
+      "stderr": ""
+    },
+    {
+      "optimized": true,
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-O",
+        "-c",
+        "import copy,json,sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path.cwd()/\"scripts\"))\nfrom migration_source_inventory_8_2_0 import validate_targets\nr=json.loads(Path(sys.argv[1]).read_bytes())\nrow=next(x for x in r[\"status_only_transitions\"] if x[\"workspace\"]==\"teaql_cpp\")\nfor key in (\"before\",\"proposed_after\"):validate_targets(json.loads(row[key]))\nrefused=0\nfor kind in (\"commit\",\"reference\"):\n value=json.loads(row[\"proposed_after\"])\n value[\"runtime\"][kind]=\"0\"*40 if kind==\"commit\" else \"/unqualified/reference\"\n try:validate_targets(value)\n except ValueError:refused+=1\n else:raise RuntimeError(\"An incorrect source reference was admitted\")\nif refused!=2:raise RuntimeError(\"Incomplete source-reference controls\")\nprint(json.dumps({\"valid_original_and_proposed\":2,\"invalid_source_references_rejected\":refused,\"semantic_acceptance_claimed\":False}))\n",
+        "/home/philip/githome/teaql-cpp/docs/parity/v8_2_0/baseline_handoff_proposal.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"valid_original_and_proposed\": 2, \"invalid_source_references_rejected\": 2, \"semantic_acceptance_claimed\": false}\n",
+      "stderr": ""
+    }
+  ],
+  "whole_goal_complete": false
+}

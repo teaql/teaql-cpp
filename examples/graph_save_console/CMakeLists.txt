@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 4.4)
+project(teaql_application LANGUAGES CXX)
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
+enable_testing()
+include(cmake/teaql_runtime.cmake)
+add_subdirectory(cpp_lib_core)
+add_subdirectory(cpp_app_console)

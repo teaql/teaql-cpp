@@ -1,0 +1,1 @@
+<root name="cpp_m7_column_attribute_shape" data_service="sqlite"><platform name="string()"/><item platform="platform(contextRoot=true)" name="string(column=first&quot;,max_length=7,column=&quot;chosen)" _audit_value_max_len="17"/><child _parent="item" secret="string()"/></root>

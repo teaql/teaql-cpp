@@ -1,4 +1,5 @@
 #pragma once
+#include <teaql/data_service/statement_telemetry.hpp>
 #include <teaql/runtime/detail/data_service/declarations.hpp>
 #include <teaql/core/detail/debug.hpp>
 #include <charconv>
@@ -159,14 +160,27 @@ public:
                         "Runtime mutation must belong to its result Context");
                 }
                 child_ = &work;
+                statement_factory_ = metadata_.get().sql_statement_telemetry();
+                if (statement_factory_ && !resource_arena(statement_factory_->memory_resource())
+                                               .can_lend_to(resource_arena(resource_))) {
+                    throw std::invalid_argument(
+                        "Metadata statement factory cannot outlive its allocation Context");
+                }
             }
             forwarding_.attach(child_->wake_signal(), wake);
-            auto* result = child_->poll();
+            auto* result = [&] {
+                std::optional<SqlStatementTelemetryActivation> activation;
+                if (statement_factory_) {
+                    activation.emplace(wake, *statement_factory_);
+                }
+                return child_->poll();
+            }();
             if (!result) {
                 return {};
             }
             forwarding_.reset();
             auto* completed = std::exchange(child_, nullptr);
+            statement_factory_ = nullptr;
             if (!*result) {
                 return R::err(resource_,
                               DataServiceError<Error>::executor(
@@ -227,6 +241,7 @@ public:
     void finish_and_wait() noexcept {
         forwarding_.reset();
         child_ = nullptr;
+        statement_factory_ = nullptr;
     }
 
     void cancel_and_wait() noexcept {
@@ -235,6 +250,7 @@ public:
             child_->cancel();
             child_ = nullptr;
         }
+        statement_factory_ = nullptr;
     }
 
 private:
@@ -252,6 +268,7 @@ private:
     std::optional<SqlIntentRedactions> privacy_;
     std::optional<MutationRequest> request_;
     AsyncOperation<Result<MutationResult, Error>>* child_ = nullptr;
+    const SqlStatementTelemetry* statement_factory_ = nullptr;
     WakeSignal::Forward forwarding_;
     std::size_t index_ = 0;
     std::uint64_t total_ = 0;

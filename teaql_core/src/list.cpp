@@ -1,5 +1,6 @@
 #include <teaql/core/list.hpp>
 #include <teaql/core/detail/number_text.hpp>
+#include <teaql/core/detail/binary.hpp>
 #include <charconv>
 
 namespace teaql::detail {
@@ -32,6 +33,8 @@ String list_id_key(Memory r, const Value& value) {
             } else if constexpr (std::same_as<T, String>) {
                 result = "t:";
                 result += item;
+            } else if constexpr (std::same_as<T, Value::Binary>) {
+                result = binary_key(r, item);
             } else if constexpr (std::same_as<T, Decimal>) {
                 result = "decimal:";
                 result += item.to_string(r);

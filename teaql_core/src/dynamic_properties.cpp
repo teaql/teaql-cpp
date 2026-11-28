@@ -62,6 +62,8 @@ DynamicPropertyDefinitions::validate_value(std::string_view name, const Value& v
                 return *declared == DataType::Decimal;
             } else if constexpr (std::same_as<T, String>) {
                 return *declared == DataType::Text || *declared == DataType::LargeText;
+            } else if constexpr (std::same_as<T, Value::Binary>) {
+                return *declared == DataType::Binary;
             } else if constexpr (std::same_as<T, Date>) {
                 return *declared == DataType::Date;
             } else if constexpr (std::same_as<T, Timestamp>) {

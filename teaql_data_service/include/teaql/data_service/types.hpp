@@ -14,6 +14,17 @@ struct DataServiceCapabilities {
 };
 enum class DataServiceOperation { Query, Insert, Update, Delete, Recover, Batch, Schema };
 
+struct QueryScopeOwnerMismatch {
+    static constexpr std::string_view message =
+        "QUERY_SCOPE_OWNER_MISMATCH: replacement belongs to another query invocation";
+
+    String to_string(Memory resource) const {
+        return String(message, resource);
+    }
+
+    bool operator==(const QueryScopeOwnerMismatch&) const = default;
+};
+
 struct QueryRequest {
     using allocator_type = Allocator;
     SelectQuery query;
@@ -32,10 +43,7 @@ struct QueryRequest {
                  const SelectQuery& query,
                  const QueryIntent& intent,
                  bool debug = false,
-                 bool metadata = true)
-        : query(std::allocator_arg, a, (intent.require_valid(), query)),
-          trace_chain(query.trace_chain, a.resource()), intent(std::allocator_arg, a, intent),
-          capture_debug_query(debug), capture_execution_metadata(metadata) {}
+                 bool metadata = true);
 
     QueryRequest(std::allocator_arg_t, Allocator a, const QueryRequest& other)
         : query(std::allocator_arg, a, other.query), trace_chain(other.trace_chain, a.resource()),
@@ -92,6 +100,15 @@ struct QueryRequest {
         return intent.purpose();
     }
 
+    QueryRequestScope request_scope() const;
+    TraceChain business_trace_chain() const;
+    Result<QueryRequest, QueryScopeOwnerMismatch> with_query(const SelectQuery&) const;
+    QueryRequest derive_operation(const SelectQuery&, const QueryOperation&) const;
+    Result<QueryRequest, RequestIntentError>
+    derive(const SelectQuery&,
+           std::string_view relation,
+           const std::optional<QueryOperation>& operation = {}) const;
+
     TraceChain execution_trace_chain() const {
         auto r = memory_resource();
         std::string_view root = query.entity;
@@ -120,6 +137,8 @@ struct QueryRequest {
     }
 
 private:
+    QueryRequest clone_with_body(const SelectQuery&) const;
+
     static QueryIntent validated(Memory resource, const SelectQuery& query) {
         auto request = QueryIntent::from_optional(
             resource,

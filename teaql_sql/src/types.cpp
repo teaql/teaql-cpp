@@ -1,11 +1,37 @@
 #include <teaql/sql/types.hpp>
 #include <teaql/core/detail/number_text.hpp>
 #include <teaql/core/detail/debug.hpp>
+#include <teaql/core/detail/binary.hpp>
 #include <algorithm>
 #include <charconv>
 #include <cmath>
 
 namespace teaql {
+SqlCompileError SqlCompileError::from_mutation_version(Memory resource,
+                                                       const MutationVersionError& cause) {
+    Code code;
+    switch (cause.code) {
+    case MutationVersionError::Code::InvalidUpdate:
+        code = Code::InvalidUpdateVersion;
+        break;
+    case MutationVersionError::Code::InvalidDelete:
+        code = Code::InvalidDeleteVersion;
+        break;
+    case MutationVersionError::Code::InvalidRecovery:
+        code = Code::InvalidRecoverVersion;
+        break;
+    case MutationVersionError::Code::Exhausted:
+        code = Code::VersionExhausted;
+        break;
+    default:
+        throw std::invalid_argument("Unknown mutation version error");
+    }
+    SqlCompileError error(std::allocator_arg, Allocator(resource), code);
+    error.version = cause.version();
+    error.operation = cause.operation;
+    return error;
+}
+
 bool SqlCompileError::operator==(const SqlCompileError& other) const {
     if (code != other.code) {
         return false;
@@ -14,7 +40,11 @@ bool SqlCompileError::operator==(const SqlCompileError& other) const {
     case Code::EmptyInList:
         return true;
     case Code::InvalidRecoverVersion:
+    case Code::InvalidUpdateVersion:
+    case Code::InvalidDeleteVersion:
         return version == other.version;
+    case Code::VersionExhausted:
+        return version == other.version && operation == other.operation;
     case Code::UnsupportedSchemaType:
         return data_type == other.data_type;
     case Code::InvalidSchemaShape:
@@ -82,6 +112,10 @@ String literal(Memory r, const Value& value) {
                 out = v.to_string(r);
             } else if constexpr (std::same_as<T, String>) {
                 out = quote(r, v);
+            } else if constexpr (std::same_as<T, Value::Binary>) {
+                out = "X'";
+                detail::append_binary_hex(out, v);
+                out += '\'';
             } else if constexpr (std::same_as<T, Json>) {
                 out = quote(r, v.dump(r));
             } else if constexpr (std::same_as<T, Date>) {
@@ -266,6 +300,17 @@ String SqlCompileError::to_string(Memory r) const {
         out = "recover requires a negative version, got ";
         number(out, version);
         break;
+    case Code::InvalidUpdateVersion:
+        return MutationVersionError{
+            MutationVersionError::Code::InvalidUpdate, MutationKind::Update, version}
+            .to_string(r);
+    case Code::InvalidDeleteVersion:
+        return MutationVersionError{
+            MutationVersionError::Code::InvalidDelete, MutationKind::Delete, version}
+            .to_string(r);
+    case Code::VersionExhausted:
+        return MutationVersionError{MutationVersionError::Code::Exhausted, operation, version}
+            .to_string(r);
     case Code::UnsupportedSchemaType: {
         constexpr std::string_view names[] = {"Bool",
                                               "I64",

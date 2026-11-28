@@ -1,0 +1,716 @@
+{
+  "schema": "teaql.cpp.generated_checker_cases.v1",
+  "cases": [
+    {
+      "id": "typed/create",
+      "mode": "typed",
+      "status": "create",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "typed/business",
+      "mode": "typed",
+      "status": "update",
+      "dirty": [
+        "score"
+      ],
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "typed/unchanged",
+      "mode": "typed",
+      "status": "update",
+      "dirty": [],
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "typed/no_hint",
+      "mode": "typed",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "typed/managed_only",
+      "mode": "typed",
+      "status": "update",
+      "dirty": [
+        "stamp"
+      ],
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "typed/custom_declared",
+      "mode": "typed",
+      "status": "update",
+      "dirty": [
+        "custom_note"
+      ],
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": true,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "typed/custom_ordinary",
+      "mode": "typed",
+      "status": "update",
+      "dirty": [
+        "custom_note"
+      ],
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "typed/identity_only",
+      "mode": "typed",
+      "status": "update",
+      "dirty": [
+        "id",
+        "version"
+      ],
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "typed/runtime_only",
+      "mode": "typed",
+      "status": "update",
+      "dirty": [
+        "_extra"
+      ],
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "typed/repair",
+      "mode": "typed",
+      "status": "update",
+      "dirty": [
+        "score"
+      ],
+      "action": "repair",
+      "effective": null,
+      "values": {
+        "score": 99,
+        "name": "x"
+      },
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "typed/invalidate",
+      "mode": "typed",
+      "status": "update",
+      "dirty": [
+        "score"
+      ],
+      "action": "invalidate",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "typed/resolver_fail",
+      "mode": "typed",
+      "status": "create",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "fail",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "typed/resolver_wrong",
+      "mode": "typed",
+      "status": "create",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "wrong",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "typed/unknown",
+      "mode": "typed",
+      "status": "unknown",
+      "dirty": [
+        "score"
+      ],
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "erased/create",
+      "mode": "erased",
+      "status": "create",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "erased/business",
+      "mode": "erased",
+      "status": "update",
+      "dirty": [
+        "score"
+      ],
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "erased/unchanged",
+      "mode": "erased",
+      "status": "update",
+      "dirty": [],
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "erased/no_hint",
+      "mode": "erased",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "erased/managed_only",
+      "mode": "erased",
+      "status": "update",
+      "dirty": [
+        "stamp"
+      ],
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "erased/custom_declared",
+      "mode": "erased",
+      "status": "update",
+      "dirty": [
+        "custom_note"
+      ],
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": true,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "erased/custom_ordinary",
+      "mode": "erased",
+      "status": "update",
+      "dirty": [
+        "custom_note"
+      ],
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "erased/identity_only",
+      "mode": "erased",
+      "status": "update",
+      "dirty": [
+        "id",
+        "version"
+      ],
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "erased/runtime_only",
+      "mode": "erased",
+      "status": "update",
+      "dirty": [
+        "_extra"
+      ],
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "erased/repair",
+      "mode": "erased",
+      "status": "update",
+      "dirty": [
+        "score"
+      ],
+      "action": "repair",
+      "effective": null,
+      "values": {
+        "score": 99,
+        "name": "x"
+      },
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "erased/invalidate",
+      "mode": "erased",
+      "status": "update",
+      "dirty": [
+        "score"
+      ],
+      "action": "invalidate",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "erased/resolver_fail",
+      "mode": "erased",
+      "status": "create",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "fail",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "erased/resolver_wrong",
+      "mode": "erased",
+      "status": "create",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "wrong",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "erased/unknown",
+      "mode": "erased",
+      "status": "unknown",
+      "dirty": [
+        "score"
+      ],
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "erased/effective_false",
+      "mode": "erased",
+      "status": "update",
+      "dirty": [
+        "score"
+      ],
+      "action": "none",
+      "effective": false,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "erased/effective_true",
+      "mode": "erased",
+      "status": "update",
+      "dirty": [
+        "stamp"
+      ],
+      "action": "none",
+      "effective": true,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": null
+    },
+    {
+      "id": "erased/partial_load",
+      "mode": "erased",
+      "status": "update",
+      "dirty": [
+        "score"
+      ],
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": false,
+      "loaded": [
+        "id",
+        "version",
+        "name"
+      ]
+    },
+    {
+      "id": "bounds/absent",
+      "mode": "finalized",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {},
+      "custom": false,
+      "resolver": "ok",
+      "sparse": true,
+      "loaded": null
+    },
+    {
+      "id": "bounds/null",
+      "mode": "finalized",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {
+        "name": null,
+        "score": null
+      },
+      "custom": false,
+      "resolver": "ok",
+      "sparse": true,
+      "loaded": null
+    },
+    {
+      "id": "bounds/string_short",
+      "mode": "finalized",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {
+        "name": "x"
+      },
+      "custom": false,
+      "resolver": "ok",
+      "sparse": true,
+      "loaded": null
+    },
+    {
+      "id": "bounds/string_unicode",
+      "mode": "finalized",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {
+        "name": "é🐾"
+      },
+      "custom": false,
+      "resolver": "ok",
+      "sparse": true,
+      "loaded": null
+    },
+    {
+      "id": "bounds/string_long",
+      "mode": "finalized",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {
+        "name": "é🐾三四五"
+      },
+      "custom": false,
+      "resolver": "ok",
+      "sparse": true,
+      "loaded": null
+    },
+    {
+      "id": "bounds/integer_min",
+      "mode": "finalized",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {
+        "score": 0
+      },
+      "custom": false,
+      "resolver": "ok",
+      "sparse": true,
+      "loaded": null
+    },
+    {
+      "id": "bounds/integer_max",
+      "mode": "finalized",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {
+        "score": 5
+      },
+      "custom": false,
+      "resolver": "ok",
+      "sparse": true,
+      "loaded": null
+    },
+    {
+      "id": "bounds/integer_wrong",
+      "mode": "finalized",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {
+        "score": "wrong"
+      },
+      "custom": false,
+      "resolver": "ok",
+      "sparse": true,
+      "loaded": null
+    },
+    {
+      "id": "bounds/long_min",
+      "mode": "finalized",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {
+        "long_value": -11
+      },
+      "custom": false,
+      "resolver": "ok",
+      "sparse": true,
+      "loaded": null
+    },
+    {
+      "id": "bounds/long_max",
+      "mode": "finalized",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {
+        "long_value": 11
+      },
+      "custom": false,
+      "resolver": "ok",
+      "sparse": true,
+      "loaded": null
+    },
+    {
+      "id": "bounds/double_min",
+      "mode": "finalized",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {
+        "ratio": 1.09999999
+      },
+      "custom": false,
+      "resolver": "ok",
+      "sparse": true,
+      "loaded": null
+    },
+    {
+      "id": "bounds/double_max",
+      "mode": "finalized",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {
+        "ratio": 2.3
+      },
+      "custom": false,
+      "resolver": "ok",
+      "sparse": true,
+      "loaded": null
+    },
+    {
+      "id": "bounds/float_rounded_equal",
+      "mode": "finalized",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {
+        "weight": 1.09999999
+      },
+      "custom": false,
+      "resolver": "ok",
+      "sparse": true,
+      "loaded": null
+    },
+    {
+      "id": "bounds/float_min",
+      "mode": "finalized",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {
+        "weight": 1.0
+      },
+      "custom": false,
+      "resolver": "ok",
+      "sparse": true,
+      "loaded": null
+    },
+    {
+      "id": "bounds/float_max",
+      "mode": "finalized",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {
+        "weight": 2.3
+      },
+      "custom": false,
+      "resolver": "ok",
+      "sparse": true,
+      "loaded": null
+    },
+    {
+      "id": "bounds/decimal_min",
+      "mode": "finalized",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {
+        "amount": "-5.51"
+      },
+      "custom": false,
+      "resolver": "ok",
+      "sparse": true,
+      "loaded": null
+    },
+    {
+      "id": "bounds/decimal_max",
+      "mode": "finalized",
+      "status": "update",
+      "dirty": null,
+      "action": "none",
+      "effective": null,
+      "values": {
+        "amount": "10.01"
+      },
+      "custom": false,
+      "resolver": "ok",
+      "sparse": true,
+      "loaded": null
+    }
+  ]
+}

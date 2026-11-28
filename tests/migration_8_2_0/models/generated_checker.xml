@@ -1,0 +1,13 @@
+<root name="cpp_checker" teaql_rs_generated_symbols="true" org="teaql" data_service="sqlite">
+    <tenant name="string()" />
+    <probe tenant="tenant(contextRoot=true)" name="string(min=2 max=4)"
+           score="integer(min=1 max=4)" long_value="long(min=-10 max=10)"
+           ratio="double(min=1.1 max=2.2)" weight="float(min=1.1 max=2.2)"
+           amount="number(min=-5.5 max=10)"
+           managed_note="string(createFunction=actorName createFunctionArgNames=prefix prefix=CREATED)"
+           stamp="string(updateFunction=actorName updateFunctionArgNames=prefix prefix=UPDATED)"
+           custom_note="string()"
+           created_at="dateTime(createFunction=now)" updated_at="dateTime(updateFunction=now)"
+           assigned_tenant="tenant(optional=true createFunction=tenantFromContext)" />
+    <special_probe _parent="probe" code="string(min=2 max=3)" />
+</root>

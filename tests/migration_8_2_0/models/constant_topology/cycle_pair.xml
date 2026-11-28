@@ -1,0 +1,9 @@
+<root name="cpp_constant_topology_cycle_pair_8_2_0" org="teaql" data_service="sqlite" teaql_rs_version="8.2.0" teaql_rs_generated_symbols="true">
+    <platform name="string()" />
+    <alpha beta="beta()" code="string()" _constant="true" _identifier="code">
+        <_value id="1" code="A" />
+    </alpha>
+    <beta alpha="alpha()" code="string()" _constant="true" _identifier="code">
+        <_value id="1" code="B" />
+    </beta>
+</root>

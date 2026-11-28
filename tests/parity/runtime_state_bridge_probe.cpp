@@ -187,9 +187,11 @@ static void kernel_contracts() {
                 String("{\"mode\":\"clear_flags\",\"pending\":true,\"typed\":", r) +
                     (typed ? "true" : "false") + ",\"root\":" + (root ? "true" : "false") + "}");
             auto result = dispatch(*user_context, *input);
-            if (text(field(field(result, "common"), "route")) != "carrier_error") {
+            if (text(field(field(result, "common"), "route")) != "missing_saver" ||
+                field(field(result, "common"), "core_calls") != Json(r, std::uint64_t(1)) ||
+                field(field(result, "common"), "typed_calls") != Json(r, std::uint64_t(0))) {
                 throw std::runtime_error(
-                    "Missing core state must fail before mutable flags are read again");
+                    "Core hooks precede dynamic-flag inspection without typed fallback");
             }
         }
     }

@@ -1,0 +1,430 @@
+{
+  "schema": "teaql.cpp.runtime_subtype_corpus.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "cases": [
+    {
+      "name": "subtype_0",
+      "input": {
+        "carrier": "core",
+        "hint": "missing",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_1",
+      "input": {
+        "carrier": "core",
+        "hint": "missing",
+        "action": "clone"
+      }
+    },
+    {
+      "name": "subtype_2",
+      "input": {
+        "carrier": "core",
+        "hint": "null",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_3",
+      "input": {
+        "carrier": "core",
+        "hint": "null",
+        "action": "clone"
+      }
+    },
+    {
+      "name": "subtype_4",
+      "input": {
+        "carrier": "core",
+        "hint": "School",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_5",
+      "input": {
+        "carrier": "core",
+        "hint": "School",
+        "action": "clone"
+      }
+    },
+    {
+      "name": "subtype_6",
+      "input": {
+        "carrier": "core",
+        "hint": "Academy",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_7",
+      "input": {
+        "carrier": "core",
+        "hint": "Academy",
+        "action": "clone"
+      }
+    },
+    {
+      "name": "subtype_8",
+      "input": {
+        "carrier": "core",
+        "hint": "College",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_9",
+      "input": {
+        "carrier": "core",
+        "hint": "College",
+        "action": "clone"
+      }
+    },
+    {
+      "name": "subtype_10",
+      "input": {
+        "carrier": "core",
+        "hint": "PRIVATE-INVALID-SUBTYPE",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_11",
+      "input": {
+        "carrier": "core",
+        "hint": "__teaql_ambiguous_subtype__",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_12",
+      "input": {
+        "carrier": "core",
+        "hint": "integer",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_13",
+      "input": {
+        "carrier": "core",
+        "hint": "unsigned",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_14",
+      "input": {
+        "carrier": "core",
+        "hint": "boolean",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_15",
+      "input": {
+        "carrier": "core",
+        "hint": "typed_null",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_16",
+      "input": {
+        "carrier": "core",
+        "hint": "json",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_17",
+      "input": {
+        "carrier": "core",
+        "hint": "",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_18",
+      "input": {
+        "carrier": "core",
+        "hint": "academy",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_19",
+      "input": {
+        "carrier": "runtime",
+        "hint": "missing",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_20",
+      "input": {
+        "carrier": "runtime",
+        "hint": "missing",
+        "action": "clone"
+      }
+    },
+    {
+      "name": "subtype_21",
+      "input": {
+        "carrier": "runtime",
+        "hint": "missing",
+        "action": "shared"
+      }
+    },
+    {
+      "name": "subtype_22",
+      "input": {
+        "carrier": "runtime",
+        "hint": "missing",
+        "action": "loaded"
+      }
+    },
+    {
+      "name": "subtype_23",
+      "input": {
+        "carrier": "runtime",
+        "hint": "missing",
+        "action": "fresh"
+      }
+    },
+    {
+      "name": "subtype_24",
+      "input": {
+        "carrier": "runtime",
+        "hint": "null",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_25",
+      "input": {
+        "carrier": "runtime",
+        "hint": "null",
+        "action": "clone"
+      }
+    },
+    {
+      "name": "subtype_26",
+      "input": {
+        "carrier": "runtime",
+        "hint": "null",
+        "action": "shared"
+      }
+    },
+    {
+      "name": "subtype_27",
+      "input": {
+        "carrier": "runtime",
+        "hint": "null",
+        "action": "loaded"
+      }
+    },
+    {
+      "name": "subtype_28",
+      "input": {
+        "carrier": "runtime",
+        "hint": "null",
+        "action": "fresh"
+      }
+    },
+    {
+      "name": "subtype_29",
+      "input": {
+        "carrier": "runtime",
+        "hint": "School",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_30",
+      "input": {
+        "carrier": "runtime",
+        "hint": "School",
+        "action": "clone"
+      }
+    },
+    {
+      "name": "subtype_31",
+      "input": {
+        "carrier": "runtime",
+        "hint": "School",
+        "action": "shared"
+      }
+    },
+    {
+      "name": "subtype_32",
+      "input": {
+        "carrier": "runtime",
+        "hint": "School",
+        "action": "loaded"
+      }
+    },
+    {
+      "name": "subtype_33",
+      "input": {
+        "carrier": "runtime",
+        "hint": "School",
+        "action": "fresh"
+      }
+    },
+    {
+      "name": "subtype_34",
+      "input": {
+        "carrier": "runtime",
+        "hint": "Academy",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_35",
+      "input": {
+        "carrier": "runtime",
+        "hint": "Academy",
+        "action": "clone"
+      }
+    },
+    {
+      "name": "subtype_36",
+      "input": {
+        "carrier": "runtime",
+        "hint": "Academy",
+        "action": "shared"
+      }
+    },
+    {
+      "name": "subtype_37",
+      "input": {
+        "carrier": "runtime",
+        "hint": "Academy",
+        "action": "loaded"
+      }
+    },
+    {
+      "name": "subtype_38",
+      "input": {
+        "carrier": "runtime",
+        "hint": "Academy",
+        "action": "fresh"
+      }
+    },
+    {
+      "name": "subtype_39",
+      "input": {
+        "carrier": "runtime",
+        "hint": "College",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_40",
+      "input": {
+        "carrier": "runtime",
+        "hint": "College",
+        "action": "clone"
+      }
+    },
+    {
+      "name": "subtype_41",
+      "input": {
+        "carrier": "runtime",
+        "hint": "College",
+        "action": "shared"
+      }
+    },
+    {
+      "name": "subtype_42",
+      "input": {
+        "carrier": "runtime",
+        "hint": "College",
+        "action": "loaded"
+      }
+    },
+    {
+      "name": "subtype_43",
+      "input": {
+        "carrier": "runtime",
+        "hint": "College",
+        "action": "fresh"
+      }
+    },
+    {
+      "name": "subtype_44",
+      "input": {
+        "carrier": "runtime",
+        "hint": "PRIVATE-INVALID-SUBTYPE",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_45",
+      "input": {
+        "carrier": "runtime",
+        "hint": "__teaql_ambiguous_subtype__",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_46",
+      "input": {
+        "carrier": "runtime",
+        "hint": "integer",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_47",
+      "input": {
+        "carrier": "runtime",
+        "hint": "unsigned",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_48",
+      "input": {
+        "carrier": "runtime",
+        "hint": "boolean",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_49",
+      "input": {
+        "carrier": "runtime",
+        "hint": "typed_null",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_50",
+      "input": {
+        "carrier": "runtime",
+        "hint": "json",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_51",
+      "input": {
+        "carrier": "runtime",
+        "hint": "",
+        "action": "plain"
+      }
+    },
+    {
+      "name": "subtype_52",
+      "input": {
+        "carrier": "runtime",
+        "hint": "academy",
+        "action": "plain"
+      }
+    }
+  ]
+}

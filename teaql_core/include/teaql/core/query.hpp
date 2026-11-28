@@ -3,9 +3,14 @@
 #include <teaql/core/meta.hpp>
 #include <teaql/core/row.hpp>
 #include <teaql/core/trace.hpp>
+#include <teaql/core/request_tree.hpp>
 #include <stdexcept>
 
 namespace teaql {
+namespace detail {
+struct QueryProvenance;
+struct QueryProvenanceAccess;
+}
 enum class SortDirection { Asc, Desc };
 
 struct NamedExpr {
@@ -28,6 +33,8 @@ struct NamedExpr {
         return alias.get_allocator().resource();
     }
 
+    // Classification only. Statistical binding validates arity and scalar domains.
+    bool is_aggregate() const;
     bool operator==(const NamedExpr&) const = default;
 };
 
@@ -73,7 +80,8 @@ enum class AggregateFunction {
     VarPop,
     BitAnd,
     BitOr,
-    BitXor
+    BitXor,
+    CountDistinct
 };
 
 struct Aggregate {
@@ -99,6 +107,7 @@ struct Aggregate {
 
     static Aggregate count(Memory, std::string_view);
     static Aggregate count_field(Memory, std::string_view, std::string_view);
+    static Aggregate count_distinct(Memory, std::string_view, std::string_view);
     static Aggregate sum(Memory, std::string_view, std::string_view);
     static Aggregate avg(Memory, std::string_view, std::string_view);
     static Aggregate min(Memory, std::string_view, std::string_view);
@@ -123,6 +132,7 @@ struct RelationLoad {
     using allocator_type = Allocator;
     String name;
     detail::ScopedBox<SelectQuery> query;
+    std::optional<QueryOperation> operation;
     RelationLoad(std::allocator_arg_t, Allocator, std::string_view);
     RelationLoad(std::allocator_arg_t, Allocator, std::string_view, const SelectQuery&);
     RelationLoad(std::allocator_arg_t, Allocator, const RelationLoad&);
@@ -136,6 +146,11 @@ struct RelationLoad {
     }
 
     bool operator==(const RelationLoad&) const;
+
+    RelationLoad& with_operation(const QueryOperation& value) {
+        operation.emplace(std::allocator_arg, Allocator(memory_resource()), value);
+        return *this;
+    }
 };
 
 struct RawSqlProjection {
@@ -288,6 +303,9 @@ struct SelectQuery {
 
     SelectQuery clone(Memory) const;
     bool operator==(const SelectQuery&) const;
+    const QueryRequestScope* request_scope() const;
+    SelectQuery& with_request_scope(const QueryRequestScope&);
+    void clear_request_scope();
 
     SelectQuery& project(std::string_view field) {
         projection.emplace_back(field);
@@ -331,9 +349,15 @@ struct SelectQuery {
     SelectQuery& order_gbk_asc(std::string_view);
     SelectQuery& order_gbk_desc(std::string_view);
     SelectQuery& group_by(std::string_view);
+    SelectQuery& group_by_expr(std::string_view, const Expr&);
     SelectQuery& aggregate(const Aggregate&);
+    SelectQuery& aggregate_expression(const NamedExpr&);
+    bool has_aggregate_projection() const;
+    bool has_layered_statistics() const;
+    bool requires_statistical_plan() const;
     SelectQuery& count(std::string_view);
     SelectQuery& count_field(std::string_view, std::string_view);
+    SelectQuery& count_distinct(std::string_view, std::string_view);
     SelectQuery& sum(std::string_view, std::string_view);
     SelectQuery& avg(std::string_view, std::string_view);
     SelectQuery& min(std::string_view, std::string_view);
@@ -372,6 +396,8 @@ struct SelectQuery {
     SelectQuery& stream_default();
 
 private:
+    friend struct detail::QueryProvenanceAccess;
+    detail::ScopedBox<detail::QueryProvenance> provenance_;
     void apply_list_limit(std::uint64_t);
 };
 
@@ -380,6 +406,7 @@ struct RelationAggregate {
     String relation_name, alias;
     SelectQuery query;
     bool single_result;
+    std::optional<QueryOperation> operation;
     RelationAggregate(std::allocator_arg_t,
                       Allocator,
                       std::string_view,
@@ -402,12 +429,18 @@ struct RelationAggregate {
     }
 
     bool operator==(const RelationAggregate&) const = default;
+
+    RelationAggregate& with_operation(const QueryOperation& value) {
+        operation.emplace(std::allocator_arg, Allocator(memory_resource()), value);
+        return *this;
+    }
 };
 
 struct ObjectGroupBy {
     using allocator_type = Allocator;
     String property_name, storage_field;
     SelectQuery query;
+    std::optional<QueryOperation> operation;
     ObjectGroupBy(
         std::allocator_arg_t, Allocator, std::string_view, std::string_view, const SelectQuery&);
     ObjectGroupBy(std::allocator_arg_t, Allocator, const ObjectGroupBy&);
@@ -426,6 +459,11 @@ struct ObjectGroupBy {
     }
 
     bool operator==(const ObjectGroupBy&) const = default;
+
+    ObjectGroupBy& with_operation(const QueryOperation& value) {
+        operation.emplace(std::allocator_arg, Allocator(memory_resource()), value);
+        return *this;
+    }
 };
 
 // Storage of the core SubQuery expression, distinct from a runtime relation plan.

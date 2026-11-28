@@ -95,8 +95,13 @@ static void catalog_copies_and_output_owners() {
     next->translate_check_results(requests);
     check(*requests[0].message == "Custom First name", "new User chooses its own default language");
     next->destroy(next->rebind_global(kept));
-    // Source checks do not access the catalog when every message is already set.
-    next->translate_check_results(requests);
+    // Current Context rendering validates its registered resources even when
+    // retained messages already exist; explicit destruction expires the borrow.
+    rejected<ReferenceError>(
+        [&] {
+            next->translate_check_results(requests);
+        },
+        "retained findings do not revive an explicitly destroyed catalog");
     requests[0].message.reset();
     rejected<ReferenceError>(
         [&] {
@@ -143,8 +148,8 @@ static void domain_rejection_and_terminal_close() {
     auto replacement = user->make_ref<I18nCatalog>(I18nCatalog::builtin(user->memory_resource()));
     user->set_i18n_catalog(replacement);
     user->translate_check_results(checks);
-    check(*checks[0].message == "The First name is required",
-          "catalog replacement restores translation");
+    check(*checks[0].message == "The firstName is required.\nLocation: current object",
+          "catalog replacement restores current natural Context translation");
     bool wrong_thread = false;
     std::thread worker([&] {
         try {

@@ -1,3 +1,4 @@
+#include "../../tests/support/runtime_logging_fixture.hpp"
 #include <teaql/runtime/detail/governance_scope.hpp>
 #include <teaql/runtime/event.hpp>
 #include <teaql/runtime/module.hpp>
@@ -5,6 +6,7 @@
 #include <chrono>
 #include <iostream>
 #include <fstream>
+#include <filesystem>
 #include <unistd.h>
 using namespace teaql;
 using Outcome = Result<std::monostate, RuntimeError>;
@@ -167,7 +169,8 @@ static RawAuditEvent event(Memory r) {
 
 static void pipeline() {
     GlobalContext global;
-    auto user = global.make_user_context();
+    test::RuntimeLoggingFixture logging_fixture(global);
+    auto user = logging_fixture.make_user_context();
     auto r = user->memory_resource();
     auto& state = global.make<State>();
     auto& raw = global.make_resource<Raw>(state);
@@ -221,7 +224,7 @@ static void pipeline() {
     check(caught && state.calls.size() == 3 && state.calls.back() == "drop",
           "exception abandons telemetry without false failure/success");
     state.raw_throw = false;
-    auto sibling = global.make_user_context();
+    auto sibling = logging_fixture.make_user_context();
     auto& local = user->make_resource<Raw>(state);
     rejected(
         [&] {
@@ -304,9 +307,10 @@ struct Nested {
 
 static void scopes() {
     GlobalContext global, isolated;
-    auto user = global.make_user_context();
-    auto sibling = global.make_user_context();
-    auto other = isolated.make_user_context();
+    test::RuntimeLoggingFixture logging_fixture(global), isolated_logging_fixture(isolated);
+    auto user = logging_fixture.make_user_context();
+    auto sibling = logging_fixture.make_user_context();
+    auto other = isolated_logging_fixture.make_user_context();
     auto& state = global.make<State>();
     auto r = user->memory_resource();
     auto& s = user->make<MutationGovernanceSnapshot>(snapshot(r, "outer"));
@@ -410,7 +414,8 @@ static GeneratedSchemaBootstrapFuture& bootstrap(const UserContext& c) {
 
 static void bootstrap_identity() {
     GlobalContext global;
-    auto user = global.make_user_context();
+    test::RuntimeLoggingFixture logging_fixture(global);
+    auto user = logging_fixture.make_user_context();
     auto& state = global.make<State>();
     auto& sink = global.make_resource<Raw>(state);
     auto& provider = global.make_resource<Provider>();
@@ -465,9 +470,16 @@ static void log_order() {
     unsetenv("TEAQL_AUDIT_LOG_ENTITIES");
     {
         GlobalContext global;
-        auto user = global.make_user_context();
+        test::RuntimeLoggingFixture logging_fixture(global);
+        auto user = logging_fixture.make_user_context();
         auto& state = global.make<State>();
-        state.path = path;
+        state.path = user->runtime_logger().path->c_str();
+        state.previous_size = file_text(state.path).size();
+        auto& module = global.make<RuntimeModule>();
+        EntityDescriptor descriptor(
+            std::allocator_arg, Allocator(global.memory_resource()), "Order");
+        descriptor.audit_mask_fields.emplace_back("name");
+        module.descriptor(std::move(descriptor)).apply_to(*user);
         auto& raw = global.make_resource<Raw>(state);
         auto& safe = global.make_resource<Safe>(state);
         auto& telemetry = global.make<Telemetry>(state);
@@ -476,22 +488,32 @@ static void log_order() {
             .with_runtime_telemetry(global, telemetry);
         auto e = event(user->memory_resource());
         check(bool(user->send_event(e)), "event reaches file");
-        auto output = file_text(path);
-        check(output.find("[AUDIT_LOG]") != output.npos &&
+        auto output = file_text(state.path);
+        check(output.find("audit.event") != output.npos &&
                   output.find("private name") == output.npos,
               "ordinary event log projects private values");
         state.previous_size = output.size();
         state.safe_error = true;
-        check(!user->send_event(e) && file_text(path).size() == state.previous_size,
-              "safe sink error prevents log output");
+        check(!user->send_event(e), "safe sink rejection preserves its error");
+        auto after_safe = file_text(state.path);
+        check(after_safe.starts_with(output) &&
+                  after_safe.find("operation.failure", output.size()) != after_safe.npos &&
+                  after_safe.find("audit.event", output.size()) == after_safe.npos,
+              "safe sink rejection records only operation failure");
+        state.previous_size = after_safe.size();
         state.raw_error = true;
-        check(!user->send_event(e) && file_text(path).size() == state.previous_size,
-              "raw sink error prevents safe sink and log");
+        check(!user->send_event(e), "raw sink rejection preserves its error");
+        auto after_raw = file_text(state.path);
+        check(after_raw.starts_with(after_safe) &&
+                  after_raw.find("operation.failure", after_safe.size()) != after_raw.npos &&
+                  after_raw.find("audit.event", after_safe.size()) == after_raw.npos,
+              "raw sink rejection prevents safe delivery and records operation failure");
     }
     setenv("TEAQL_LOG_ENDPOINT", "stdout", 1);
     {
         GlobalContext global;
-        auto user = global.make_user_context();
+        test::RuntimeLoggingFixture logging_fixture(global);
+        auto user = logging_fixture.make_user_context();
         auto& state = global.make<State>();
         auto& raw = global.make_resource<Raw>(state);
         auto& safe = global.make_resource<Safe>(state);
@@ -500,6 +522,9 @@ static void log_order() {
             .with_custom_event_sink(global, safe)
             .with_runtime_telemetry(global, telemetry);
         auto e = event(user->memory_resource());
+        auto ordinary_path = std::filesystem::path(*user->runtime_logger().path);
+        std::filesystem::remove(ordinary_path);
+        std::filesystem::create_directory(ordinary_path);
         int saved = dup(fileno(stdout));
         auto* full = std::fopen("/dev/full", "wb");
         check(saved >= 0 && full, "stdout failure setup");
@@ -516,9 +541,10 @@ static void log_order() {
         close(saved);
         std::fclose(full);
         std::clearerr(stdout);
-        check(failed && state.calls.size() == 4 && state.calls[1] == "raw" &&
-                  state.calls[2] == "safe" && state.calls[3] == "drop",
-              "log exception occurs after sinks and abandons telemetry without a false result");
+        check(!failed && state.calls.size() == 5 && state.calls[1] == "raw" &&
+                  state.calls[2] == "safe" && state.calls[3] == "success" &&
+                  state.calls[4] == "drop",
+              "a broken ordinary destination preserves successful sink delivery and telemetry");
     }
     setenv("TEAQL_LOG_ENDPOINT", "off", 1);
 }

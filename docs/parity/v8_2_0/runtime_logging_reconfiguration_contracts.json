@@ -1,0 +1,38 @@
+{
+  "schema": "teaql.cpp.runtime_logging_reconfiguration_contracts.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "document": "docs/parity/v8_2_0/runtime_logging_reconfiguration.md",
+  "plan": "docs/parity/v8_2_0/runtime_logging_reconfiguration_plan.md",
+  "source": "teaql-runtime/src/runtime_logging.rs",
+  "corpus": "tests/migration_8_2_0/runtime_logging_reconfiguration_corpus.json",
+  "original": "tests/migration_8_2_0/original_runtime_logging_reconfiguration.rs",
+  "candidate": "tests/migration_8_2_0/runtime_logging_reconfiguration_probe.cpp",
+  "mutable_fields": ["log_name", "log_format", "path", "max_size", "max_files"],
+  "cpp_updates": ["set_log_name", "set_log_format", "set_path", "set_max_size", "set_max_files"],
+  "original_sequences": 84,
+  "matched_sequences": 84,
+  "preceding_cases_retained": 415,
+  "total_public_observations": 499,
+  "native_tests": 35,
+  "sanitizer_tests": 35,
+  "new_native_contracts": ["ownership", "growth_overlap", "mutation_overlap", "thread", "text_nul"],
+  "new_controls_per_python_mode": {
+    "malformed_receipts": 16,
+    "malformed_corpora": 21,
+    "cli_rejections": 1,
+    "typed_comparisons": 2
+  },
+  "ownership": "Configuration stays in its allocation owner; field views are borrows invalid after mutation/close; caller-exclusive owner-thread updates and active-writer exclusion preserve Rust mutable-borrow responsibility",
+  "qualification": "measurements/migration/2026_11_23_rust_8_2_0/runtime_logging_reconfiguration_qualification.json",
+  "remaining": [
+    "Trusted Context assembly and application-owned default logger caching",
+    "Runtime SQL/audit privacy routing and local classified telemetry",
+    "Generated list/request/stream ownership, physical SQL correlation/export and cancellation cleanup",
+    "Umbrella/module exports and installed consumers",
+    "All remaining complete M0-M7 exits"
+  ],
+  "leak_scanning": false,
+  "whole_module_complete": false,
+  "whole_stage_complete": false,
+  "whole_goal_complete": false
+}

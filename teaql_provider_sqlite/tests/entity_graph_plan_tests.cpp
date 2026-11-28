@@ -97,10 +97,22 @@ static void pending_and_duplicate_identity() {
         EntityDataService<Executor>::for_executor(*user, "Missing", *user, executor);
     auto& removed = missing_service.plan_graph(detail::clone_in(r, remove));
     auto* deletion = removed.poll();
-    check(deletion && *deletion && deletion->value().items[0].scope_token &&
-              deletion->value().items[0].scope_token->recover_trace_chain(r).back().comment ==
+    check(deletion && !*deletion &&
+              deletion->error().kind() == DataServiceError<Executor::Error>::Kind::Runtime &&
+              deletion->error().runtime_error().kind() == RuntimeError::Kind::MissingEntity &&
+              executor.requests.size() == 2,
+          "Remove validates entity metadata before provider access");
+    auto& known_remove = user->make<GraphNode>("Parent");
+    known_remove.value("id", std::uint64_t(1)).value("version", std::int64_t(4));
+    known_remove.remove().with_comment("inspect deletion");
+    auto& known_operation = service.plan_graph(detail::clone_in(r, known_remove));
+    auto* known_deletion = known_operation.poll();
+    check(known_deletion && *known_deletion && executor.requests.size() == 2 &&
+              known_deletion->value().items[0].kind == GraphMutationKind::Delete &&
+              known_deletion->value().items[0].scope_token &&
+              known_deletion->value().items[0].scope_token->recover_trace_chain(r).back().comment ==
                   "inspect deletion",
-          "Remove bypasses descriptor lookup and preserves its own intent scope");
+          "admitted Remove preserves its intent scope without a provider lookup");
 }
 
 static void authoritative_readback() {

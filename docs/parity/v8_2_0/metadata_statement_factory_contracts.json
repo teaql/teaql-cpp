@@ -1,0 +1,109 @@
+{
+  "schema": "teaql.cpp.metadata_statement_factory_contracts.v1",
+  "references": {
+    "runtime": {
+      "commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+      "source_sha256": {
+        "teaql-runtime/src/registry.rs": "d478c2afb078d256d01422defb49bb300cd7f6d09d9356784bc164978e2610fb",
+        "teaql-runtime/src/data_service/types.rs": "c7829af9f1a8fc2b6a1663361637c87ca592a714460081f88bda25074efffea6",
+        "teaql-runtime/src/data_service/base.rs": "6d638f91d4f7a1560708cc1fedfc7496c46f087b85c64d439e2cdcec7ac58e63",
+        "teaql-runtime/src/data_service/context_observation_tests.rs": "b1a34d0ef05b4bbb559c1774535ad32c41a8466ec3d4809b0cb81d5694c288f3",
+        "teaql-data-service/src/statement_telemetry.rs": "19ef25dbeea3bd63917fceae933e6ad98660a27867cc2df2766a02ce6f10c446",
+        "teaql-runtime/src/data_service/resolved.rs": "cac2027315da919758b27be93775fd60fab8364ea1a2963775925935735dbb72"
+      }
+    },
+    "generator": {
+      "commit": "2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7",
+      "source_sha256": {}
+    }
+  },
+  "contracts": [
+    {
+      "id": "optional_factory_spi",
+      "responsibility": "MetadataStore defaults to no factory; UserContextMetadata reads its current Context capability.",
+      "cpp_contracts": [
+        "metadata"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "independent_dynamic_capture_gates",
+      "responsibility": "Select/mutation logging and SDK SQL diagnostics determine observers and capture independently of SDK noop.",
+      "cpp_contracts": [
+        "metadata"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "source_mutation_capture_boundary",
+      "responsibility": "Construct provider work before factory selection; capture once per command and retain it over Pending.",
+      "cpp_contracts": [
+        "mutation",
+        "batch"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "ambient_fallback_and_restoration",
+      "responsibility": "No metadata override preserves ambient activation; restore the frame before base result logging.",
+      "cpp_contracts": [
+        "mutation"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "generic_query_boundary",
+      "responsibility": "Generic base queries retain source behavior and do not select the mutation metadata factory.",
+      "cpp_contracts": [
+        "mutation",
+        "sqlite"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "checked_allocation_domains",
+      "responsibility": "Global factories lend to User work; sibling factories reject before polling and cancel created work.",
+      "cpp_contracts": [
+        "lifecycle"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "exception_and_close_lifecycle",
+      "responsibility": "Provider/metadata exceptions, typed errors, unpolled cancellation and Context close retain cleanup responsibilities.",
+      "cpp_contracts": [
+        "lifecycle"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "actual_sqlite_custom_metadata",
+      "responsibility": "A custom store supplies physical statement correlation for an actual SQLite mutation without a Context SDK.",
+      "cpp_contracts": [
+        "sqlite"
+      ],
+      "status": "focused_runtime_verified"
+    }
+  ],
+  "whole_stage_complete": false,
+  "whole_goal_complete": false,
+  "shared_differential_claimed": false,
+  "remaining": [
+    "Complete dynamic metadata/privacy and stream/transaction extension boundaries",
+    "Shared original/candidate observation corpora",
+    "Standalone logging, HTTP/storage and generator delivery",
+    "M0-M7 module, consumer and integration acceptance"
+  ],
+  "open_findings": [
+    {
+      "id": "stream_observer_capture_recheck",
+      "status": "source_difference_requires_runtime_qualification",
+      "reference": "teaql-runtime/src/data_service/resolved.rs::fetch_stream",
+      "candidate": [
+        "teaql_runtime/include/teaql/runtime/detail/data_service/entity_stream.hpp",
+        "teaql_runtime/include/teaql/runtime/detail/data_service/entity_service.hpp"
+      ],
+      "responsibility": "An already-decided stream capture branch must construct its observer without an additional live capability gate; qualify the observable effect with changing SDK diagnostics."
+    }
+  ]
+}

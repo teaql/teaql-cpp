@@ -1,0 +1,550 @@
+{
+  "schema": "teaql.cpp.scalar_sqlite_cases.v1",
+  "sql": "CREATE TABLE tenant_data(id INTEGER,name TEXT,version INTEGER);\nINSERT INTO tenant_data VALUES(1,'Tenant',1);\nCREATE TABLE scalar_probe_data(id INTEGER,tenant INTEGER,plain_text TEXT,optional_plain_text TEXT,large_text TEXT,optional_large_text TEXT,secret_text TEXT,optional_secret_text TEXT,unique_text TEXT,optional_unique_text TEXT,integer_value INTEGER,optional_integer_value INTEGER,long_value INTEGER,optional_long_value INTEGER,float_value REAL,optional_float_value REAL,double_value REAL,optional_double_value REAL,decimal_value TEXT,optional_decimal_value TEXT,bool_value INTEGER,optional_bool_value INTEGER,json_value TEXT,optional_json_value TEXT,date_value TEXT,optional_date_value TEXT,time_value TEXT,optional_time_value TEXT,timestamp_value INTEGER,optional_timestamp_value INTEGER,created_at INTEGER,updated_at INTEGER,version INTEGER);\nINSERT INTO scalar_probe_data VALUES(11,1,'Alpha','Alpha','Alpha','Alpha','Alpha','Alpha','Alpha','Alpha',7,7,7,7,1.25,1.25,1.25,1.25,'1.2300','1.2300',1,1,'{\"nested\":[\"é\",null]}','{\"nested\":[\"é\",null]}','2024-02-29','2024-02-29','12:34:56.125','12:34:56.125',1709254923004,1709254923004,1709254923004,1709254923004,1);\nINSERT INTO scalar_probe_data VALUES(12,1,'beta','beta','beta','beta','beta','beta','beta','beta',-7,-7,-7,-7,-1.5,-1.5,-1.5,-1.5,'-7.2500','-7.2500',0,0,'[1,true,null]','[1,true,null]','2024-03-01','2024-03-01','05:06:07','05:06:07',0,0,0,0,1);\nINSERT INTO scalar_probe_data VALUES(13,1,'éTail',NULL,NULL,NULL,'éTail',NULL,'éTail',NULL,0,NULL,0,NULL,2.5,NULL,2.5,NULL,'9.25',NULL,1,NULL,NULL,NULL,'1970-01-01',NULL,'00:00:00',NULL,-1,NULL,-1,-1,1);\n",
+  "columns": [
+    "id",
+    "tenant",
+    "plain_text",
+    "optional_plain_text",
+    "large_text",
+    "optional_large_text",
+    "secret_text",
+    "optional_secret_text",
+    "unique_text",
+    "optional_unique_text",
+    "integer_value",
+    "optional_integer_value",
+    "long_value",
+    "optional_long_value",
+    "float_value",
+    "optional_float_value",
+    "double_value",
+    "optional_double_value",
+    "decimal_value",
+    "optional_decimal_value",
+    "bool_value",
+    "optional_bool_value",
+    "json_value",
+    "optional_json_value",
+    "date_value",
+    "optional_date_value",
+    "time_value",
+    "optional_time_value",
+    "timestamp_value",
+    "optional_timestamp_value",
+    "created_at",
+    "updated_at",
+    "version"
+  ],
+  "rows": [
+    [
+      11,
+      1,
+      "Alpha",
+      "Alpha",
+      "Alpha",
+      "Alpha",
+      "Alpha",
+      "Alpha",
+      "Alpha",
+      "Alpha",
+      7,
+      7,
+      7,
+      7,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      "1.2300",
+      "1.2300",
+      1,
+      1,
+      "{\"nested\":[\"é\",null]}",
+      "{\"nested\":[\"é\",null]}",
+      "2024-02-29",
+      "2024-02-29",
+      "12:34:56.125",
+      "12:34:56.125",
+      1709254923004,
+      1709254923004,
+      1709254923004,
+      1709254923004,
+      1
+    ],
+    [
+      12,
+      1,
+      "beta",
+      "beta",
+      "beta",
+      "beta",
+      "beta",
+      "beta",
+      "beta",
+      "beta",
+      -7,
+      -7,
+      -7,
+      -7,
+      -1.5,
+      -1.5,
+      -1.5,
+      -1.5,
+      "-7.2500",
+      "-7.2500",
+      0,
+      0,
+      "[1,true,null]",
+      "[1,true,null]",
+      "2024-03-01",
+      "2024-03-01",
+      "05:06:07",
+      "05:06:07",
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      13,
+      1,
+      "éTail",
+      null,
+      null,
+      null,
+      "éTail",
+      null,
+      "éTail",
+      null,
+      0,
+      null,
+      0,
+      null,
+      2.5,
+      null,
+      2.5,
+      null,
+      "9.25",
+      null,
+      1,
+      null,
+      null,
+      null,
+      "1970-01-01",
+      null,
+      "00:00:00",
+      null,
+      -1,
+      null,
+      -1,
+      -1,
+      1
+    ]
+  ],
+  "cases": [
+    {
+      "id": "minimal",
+      "field": "plain_text",
+      "operation": "minimal",
+      "value": null
+    },
+    {
+      "id": "plain_text/projection",
+      "field": "plain_text",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "optional_plain_text/projection",
+      "field": "optional_plain_text",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "large_text/projection",
+      "field": "large_text",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "optional_large_text/projection",
+      "field": "optional_large_text",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "secret_text/projection",
+      "field": "secret_text",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "optional_secret_text/projection",
+      "field": "optional_secret_text",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "unique_text/projection",
+      "field": "unique_text",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "optional_unique_text/projection",
+      "field": "optional_unique_text",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "integer_value/projection",
+      "field": "integer_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "optional_integer_value/projection",
+      "field": "optional_integer_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "long_value/projection",
+      "field": "long_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "optional_long_value/projection",
+      "field": "optional_long_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "float_value/projection",
+      "field": "float_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "optional_float_value/projection",
+      "field": "optional_float_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "double_value/projection",
+      "field": "double_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "optional_double_value/projection",
+      "field": "optional_double_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "decimal_value/projection",
+      "field": "decimal_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "optional_decimal_value/projection",
+      "field": "optional_decimal_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "bool_value/projection",
+      "field": "bool_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "optional_bool_value/projection",
+      "field": "optional_bool_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "json_value/projection",
+      "field": "json_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "optional_json_value/projection",
+      "field": "optional_json_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "date_value/projection",
+      "field": "date_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "optional_date_value/projection",
+      "field": "optional_date_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "time_value/projection",
+      "field": "time_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "optional_time_value/projection",
+      "field": "optional_time_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "timestamp_value/projection",
+      "field": "timestamp_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "optional_timestamp_value/projection",
+      "field": "optional_timestamp_value",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "created_at/projection",
+      "field": "created_at",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "updated_at/projection",
+      "field": "updated_at",
+      "operation": "projection",
+      "value": null
+    },
+    {
+      "id": "plain_text/is",
+      "field": "plain_text",
+      "operation": "is",
+      "value": "beta"
+    },
+    {
+      "id": "plain_text/is_not",
+      "field": "plain_text",
+      "operation": "is_not",
+      "value": "beta"
+    },
+    {
+      "id": "plain_text/containing",
+      "field": "plain_text",
+      "operation": "containing",
+      "value": "ph"
+    },
+    {
+      "id": "plain_text/starting_with",
+      "field": "plain_text",
+      "operation": "starting_with",
+      "value": "A"
+    },
+    {
+      "id": "plain_text/ending_with",
+      "field": "plain_text",
+      "operation": "ending_with",
+      "value": "Tail"
+    },
+    {
+      "id": "optional_plain_text/is_null",
+      "field": "optional_plain_text",
+      "operation": "is_null",
+      "value": null
+    },
+    {
+      "id": "optional_plain_text/is_not_null",
+      "field": "optional_plain_text",
+      "operation": "is_not_null",
+      "value": null
+    },
+    {
+      "id": "large_text/is",
+      "field": "large_text",
+      "operation": "is",
+      "value": "beta"
+    },
+    {
+      "id": "large_text/is_not",
+      "field": "large_text",
+      "operation": "is_not",
+      "value": "beta"
+    },
+    {
+      "id": "large_text/containing",
+      "field": "large_text",
+      "operation": "containing",
+      "value": "ph"
+    },
+    {
+      "id": "large_text/starting_with",
+      "field": "large_text",
+      "operation": "starting_with",
+      "value": "A"
+    },
+    {
+      "id": "large_text/ending_with",
+      "field": "large_text",
+      "operation": "ending_with",
+      "value": "Tail"
+    },
+    {
+      "id": "optional_large_text/is_null",
+      "field": "optional_large_text",
+      "operation": "is_null",
+      "value": null
+    },
+    {
+      "id": "optional_large_text/is_not_null",
+      "field": "optional_large_text",
+      "operation": "is_not_null",
+      "value": null
+    },
+    {
+      "id": "secret_text/is",
+      "field": "secret_text",
+      "operation": "is",
+      "value": "beta"
+    },
+    {
+      "id": "secret_text/is_not",
+      "field": "secret_text",
+      "operation": "is_not",
+      "value": "beta"
+    },
+    {
+      "id": "secret_text/containing",
+      "field": "secret_text",
+      "operation": "containing",
+      "value": "ph"
+    },
+    {
+      "id": "secret_text/starting_with",
+      "field": "secret_text",
+      "operation": "starting_with",
+      "value": "A"
+    },
+    {
+      "id": "secret_text/ending_with",
+      "field": "secret_text",
+      "operation": "ending_with",
+      "value": "Tail"
+    },
+    {
+      "id": "optional_secret_text/is_null",
+      "field": "optional_secret_text",
+      "operation": "is_null",
+      "value": null
+    },
+    {
+      "id": "optional_secret_text/is_not_null",
+      "field": "optional_secret_text",
+      "operation": "is_not_null",
+      "value": null
+    },
+    {
+      "id": "unique_text/is",
+      "field": "unique_text",
+      "operation": "is",
+      "value": "beta"
+    },
+    {
+      "id": "unique_text/is_not",
+      "field": "unique_text",
+      "operation": "is_not",
+      "value": "beta"
+    },
+    {
+      "id": "unique_text/containing",
+      "field": "unique_text",
+      "operation": "containing",
+      "value": "ph"
+    },
+    {
+      "id": "unique_text/starting_with",
+      "field": "unique_text",
+      "operation": "starting_with",
+      "value": "A"
+    },
+    {
+      "id": "unique_text/ending_with",
+      "field": "unique_text",
+      "operation": "ending_with",
+      "value": "Tail"
+    },
+    {
+      "id": "optional_unique_text/is_null",
+      "field": "optional_unique_text",
+      "operation": "is_null",
+      "value": null
+    },
+    {
+      "id": "optional_unique_text/is_not_null",
+      "field": "optional_unique_text",
+      "operation": "is_not_null",
+      "value": null
+    },
+    {
+      "id": "plain_text/not_containing",
+      "field": "plain_text",
+      "operation": "not_containing",
+      "value": "ph"
+    },
+    {
+      "id": "plain_text/not_starting_with",
+      "field": "plain_text",
+      "operation": "not_starting_with",
+      "value": "A"
+    },
+    {
+      "id": "plain_text/not_ending_with",
+      "field": "plain_text",
+      "operation": "not_ending_with",
+      "value": "Tail"
+    },
+    {
+      "id": "plain_text/sounding_like",
+      "field": "plain_text",
+      "operation": "sounding_like",
+      "value": "Alpha"
+    },
+    {
+      "id": "unique_text/not_containing",
+      "field": "unique_text",
+      "operation": "not_containing",
+      "value": "ph"
+    },
+    {
+      "id": "unique_text/not_starting_with",
+      "field": "unique_text",
+      "operation": "not_starting_with",
+      "value": "A"
+    },
+    {
+      "id": "unique_text/not_ending_with",
+      "field": "unique_text",
+      "operation": "not_ending_with",
+      "value": "Tail"
+    },
+    {
+      "id": "unique_text/sounding_like",
+      "field": "unique_text",
+      "operation": "sounding_like",
+      "value": "Alpha"
+    }
+  ]
+}

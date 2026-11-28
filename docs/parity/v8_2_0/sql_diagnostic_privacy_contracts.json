@@ -1,0 +1,103 @@
+{
+  "schema": "teaql.cpp.sql_diagnostic_privacy_contracts.v1",
+  "references": {
+    "runtime": {
+      "commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+      "source_sha256": {
+        "teaql-runtime/src/context/logging.rs": "b2cd46154922a0487772f667504ce90b87b3f694f40c999885273f91a48bab20",
+        "teaql-runtime/src/telemetry_sql.rs": "8f005b2ca61058d66a7a0996c8354c50b12fcf3dd9e6f6314060922b7ab7746d",
+        "teaql-runtime/src/log_privacy.rs": "e184e2f7ab24d77a2d4ff1a9c9184f2aa2cde71f66d23a6524382bbd1b09ac7c",
+        "teaql-runtime/src/telemetry.rs": "d27f80bb9b3e37ffd3615d6b731640fd610b8ab3e19d6f543fa1f6c85ed799f0",
+        "teaql-core/src/request_tree.rs": "4e3c74a01afccd6710e83b768e2301eb5fd4b61f7c3149eb5713935509cba038",
+        "teaql-core/src/value.rs": "bcd56628b937036feb1be9918eaf150263498fc2e14545602800359206f48995",
+        "teaql-sql/src/types.rs": "161a4aac0b02f1973266f5a101a94672b4e482cbb0fb4fe5ced33e57c332691a",
+        "teaql-runtime/src/log_formatter.rs": "b681619bad9baf29f4ae1d57acdfcef1455a8dd8db355cff4530f499e7c79f60"
+      }
+    },
+    "generator": {
+      "commit": "2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7",
+      "source_sha256": {}
+    }
+  },
+  "contracts": [
+    {
+      "id": "safe_metadata_projection",
+      "responsibility": "Retained logs, unified SQL payloads and correlated diagnostic attributes use the same safe projection without changing observed source metadata.",
+      "cpp_contracts": [
+        "sql_diagnostic_privacy_ordinary_differential",
+        "sql_diagnostic_privacy_optimized_differential"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "untrusted_binding_provenance",
+      "responsibility": "Unknown/mismatched policies or masks, unsafe/unrenderable SQL and prior omission preserve protected bindings and value-free omission reasons.",
+      "cpp_contracts": [
+        "sql_diagnostic_privacy_ordinary_differential"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "request_tree_and_lineage",
+      "responsibility": "Request-tree names/details/methods and actual mutation lineage are projected while original source state remains unchanged.",
+      "cpp_contracts": [
+        "sql_diagnostic_privacy_ordinary_differential"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "time_and_count_domains",
+      "responsibility": "Reverse/large times, host-sized result counts and maximum affected counts preserve exact source conversions and limits.",
+      "cpp_contracts": [
+        "sql_diagnostic_privacy_ordinary_differential"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "debug_acknowledgement_boundary",
+      "responsibility": "Plaintext opt-in retains safe ordinary SQL projection; the actual sensitive-logging warning remains part of shared observations.",
+      "cpp_contracts": [
+        "sql_diagnostic_privacy_ordinary_differential"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "child_statement_and_fault_routing",
+      "responsibility": "Child statements retain independent projection; optional diagnostic capability/sink faults preserve successful business results.",
+      "cpp_contracts": [
+        "sql_diagnostic_privacy_ordinary_differential"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "local_category_precedence",
+      "responsibility": "The existing local-operation fixture follows the locked cancellation/timeout/authorization priority.",
+      "cpp_contracts": [
+        "runtime_logging_routing_local_scope",
+        "generated_list_configuration"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "strict_acceptance_preflight",
+      "responsibility": "Complete canonical source-bound receipts and typed outputs reject corrupt inputs under ordinary/optimized Python and import before candidate execution.",
+      "cpp_contracts": [
+        "sql_diagnostic_privacy_ordinary_controls",
+        "sql_diagnostic_privacy_optimized_controls"
+      ],
+      "status": "focused_runtime_verified"
+    }
+  ],
+  "shared_corpus_cases": 192,
+  "initial_exact_matches": 192,
+  "final_exact_matches": 192,
+  "production_corrections_required": false,
+  "existing_cpp_test_expectation_corrected": true,
+  "comparison_scope": "Public original transaction metadata routing and C++ Context privacy/export over scripted metadata; actual file/SQLite regressions retain separate owners.",
+  "whole_stage_complete": false,
+  "whole_goal_complete": false,
+  "remaining": [
+    "Broader request/generated observation corpora",
+    "Standalone logging, HTTP/storage, generator and remaining M0-M7 delivery"
+  ]
+}

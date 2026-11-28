@@ -1,5 +1,8 @@
 #pragma once
+#include <teaql/runtime/operation_observation.hpp>
 #include <teaql/runtime/detail/data_service/graph_saver.hpp>
+#include <teaql/runtime/detail/save_restoration.hpp>
+#include <teaql/runtime/detail/ledger_keys.hpp>
 
 namespace teaql {
 // Allocator-aware equivalent of the source (entity, optional pending ledger).
@@ -83,7 +86,8 @@ public:
                         Audited<T> audited,
                         const ResourceBorrow<E>& executor)
         : context_(context), audited_(std::allocator_arg, a, std::move(audited)),
-          executor_(std::allocator_arg, a, executor), id_property_(a.resource()) {}
+          executor_(std::allocator_arg, a, executor), id_property_(a.resource()),
+          original_relations_(a.resource()) {}
 
     std::optional<R> poll(WakeSignal& wake) {
         auto r = context_.memory_resource();
@@ -103,6 +107,8 @@ public:
                     return fail(std::move(provider).error());
                 }
             }
+            auto original_state = entity.loaded_state_snapshot();
+            original_relations_ = loaded_relation_fields(entity);
             auto node = extract_graph_node_from_entity(context_, std::move(entity));
             if (!node) {
                 return fail(std::move(node).error());
@@ -120,10 +126,19 @@ public:
                 if (!cancelled) {
                     return fail(std::move(cancelled).error());
                 }
-                auto changes = root_->current_change_set();
-                if (auto record = changes.changes().find(*root_key_);
-                    record != changes.changes().end()) {
-                    for (const auto& [field, value] : record->second.fields) {
+                auto initial_changes = root_->current_change_set(r);
+                if (auto record = initial_changes.changes().find(*root_key_);
+                    record != initial_changes.changes().end()) {
+                    auto descriptor = context_.require_entity(node_->entity);
+                    if (!descriptor) {
+                        return fail(std::move(descriptor).error());
+                    }
+                    auto storage =
+                        storage_values_from_ledger(r, descriptor.value().get(), record->second);
+                    if (!storage) {
+                        return fail(std::move(storage).error());
+                    }
+                    for (const auto& [field, value] : storage.value().fields) {
                         node_->values.fields.insert_or_assign(String(field, r), Value(r, value));
                     }
                 }
@@ -133,14 +148,23 @@ public:
                 if (!hydrate) {
                     return fail(std::move(hydrate).error());
                 }
+                auto restored = prepare_restored_changes(context_, *root_, *node_);
+                if (!restored) {
+                    return fail(std::move(restored).error());
+                }
+                undo_.emplace(std::allocator_arg, Allocator(r), context_, *root_, *node_);
                 auto preflight =
                     preflight_graph(context_, *node_, ObjectLocation::root(r), &*root_);
                 if (!preflight) {
                     return fail(std::move(preflight).error());
                 }
-                auto merge = merge_relation_mutations_into_root(*root_, *node_);
+                auto merge = merge_relation_mutations_into_root(context_, *root_, *node_);
                 if (!merge) {
                     return fail(std::move(merge).error());
+                }
+                restored = prepare_restored_changes(context_, *root_, *node_);
+                if (!restored) {
+                    return fail(std::move(restored).error());
                 }
                 auto pending = preflight_pending_dynamic_entities(context_, *root_, *node_);
                 if (!pending) {
@@ -150,9 +174,12 @@ public:
                 if (!captured) {
                     return fail(std::move(captured).error());
                 }
-                bool dirty = root_->has_pending_dynamic_mutations() ||
-                             !root_->current_change_set().changes().empty() ||
-                             !root_->deleted_keys().empty() || !root_->new_keys().empty();
+                auto frozen =
+                    context_.template make_ref<EntityChangeSet>(root_->current_change_set(r));
+                changes_ = Ref<const EntityChangeSet>(frozen.id());
+                const auto& changes = context_.get(changes_);
+                bool dirty = !changes.is_empty() || !root_->deleted_keys().empty() ||
+                             !root_->new_keys().empty() || !root_->recovered_keys().empty();
                 if (dirty) {
                     auto descriptor = context_.require_entity(node_->entity);
                     if (!descriptor) {
@@ -177,23 +204,41 @@ public:
                     if (!bound) {
                         return fail(std::move(bound).error());
                     }
-                    auto privacy = EntityDataServiceAccess::bind_ledger_privacy(*service_, *root_);
+                    auto privacy =
+                        EntityDataServiceAccess::bind_ledger_privacy(*service_, *root_, changes);
                     if (!privacy) {
                         return fail(std::move(privacy).error());
                     }
                     auto locations = ledger_object_locations(r, *node_);
-                    auto policy = ledger_policy_plan(context_, *node_, *root_);
-                    auto governance = context_.review_mutation_plan(policy);
+                    auto policy = ledger_policy_plan_from(context_, *node_, *root_, changes);
+                    if (!policy) {
+                        return fail(std::move(policy).error());
+                    }
+                    auto governance = context_.review_mutation_plan(policy.value());
                     if (!governance) {
                         return fail(std::move(governance).error());
                     }
-                    ledger_ = &EntityDataServiceAccess::execute_ledger_plan_internal(
-                        *service_, *root_, locations);
+                    ledger_ = &EntityDataServiceAccess::execute_ledger_plan_internal_with_changes(
+                        *service_, *root_, locations, changes_);
                     ledger_ = &with_mutation_governance(context_, governance.value(), *ledger_);
                     phase_ = Phase::Ledger;
+                } else if (graph_is_unchanged(*node_)) {
+                    undo_->accept();
+                    undo_.reset();
+                    auto unchanged = decode_unchanged_ledger_entity<T>(
+                        r, std::move(*node_), *root_, original_state, original_relations_);
+                    if (!unchanged) {
+                        return fail(std::move(unchanged).error());
+                    }
+                    AuditedLedgerResult<T> result(std::allocator_arg,
+                                                  Allocator(r),
+                                                  std::move(unchanged).value(),
+                                                  std::nullopt);
+                    return R::ok(r, std::move(result));
                 }
             }
             if (phase_ == Phase::Start) {
+                undo_.reset();
                 // Source deliberately performs this second pass when a runtime
                 // state exists but its post-preflight ledger is still empty.
                 auto preflight =
@@ -218,6 +263,8 @@ public:
             if (!*result) {
                 return fail(save_runtime_error(r, result->error()));
             }
+            undo_->accept();
+            undo_.reset();
             if (auto* readbacks = result->value().dynamic_readbacks.get()) {
                 if (auto fields = readbacks->rows.find(*root_key_);
                     fields != readbacks->rows.end()) {
@@ -277,6 +324,7 @@ public:
 
     void finish_and_wait() noexcept {
         forwarding_.reset();
+        undo_.reset();
     }
 
     void cancel_and_wait() noexcept {
@@ -290,25 +338,31 @@ public:
         if (graph_) {
             graph_->cancel();
         }
+        undo_.reset();
     }
 
 private:
     R fail(RuntimeError error) {
+        if (undo_ && error.kind() == RuntimeError::Kind::AuditAfterCommit) {
+            undo_->accept();
+        }
+        undo_.reset();
         return R::err(context_.memory_resource(), std::move(error));
     }
 
     R materialize(CompactRow row, bool ledger) {
         auto r = context_.memory_resource();
-        auto entity = ledger && preserve_
-                          ? T::from_compact_row_with_context(r, std::move(row), AnyRef(*root_))
-                          : T::from_compact_row(r, std::move(row));
+        GraphNode saved(std::allocator_arg, Allocator(r), node_->entity);
+        saved.values.fields = row.into_map(r);
+        saved.dynamic_fields = std::move(node_->dynamic_fields);
+        EntityRuntimeState empty_root(std::allocator_arg, Allocator(r));
+        auto entity = decode_saved_ledger_entity<T>(r,
+                                                    std::move(saved),
+                                                    ledger ? *root_ : empty_root,
+                                                    ledger && preserve_,
+                                                    original_relations_);
         if (!entity) {
-            return fail(RuntimeError::graph(r, entity.error().to_string(r)));
-        }
-        auto installed =
-            install_saved_dynamic_fields(r, entity.value(), node_->dynamic_fields.get());
-        if (!installed) {
-            return fail(std::move(installed).error());
+            return fail(std::move(entity).error());
         }
         std::optional<EntityRuntimeState> none;
         const auto& pending = ledger ? root_ : none;
@@ -321,9 +375,12 @@ private:
     Audited<T> audited_;
     ResourceBorrow<E> executor_;
     std::optional<EntityRuntimeState> root_;
+    Ref<const EntityChangeSet> changes_;
+    std::optional<ContextUndo> undo_;
     std::optional<GraphNode> node_;
     std::optional<EntityKey> root_key_;
     String id_property_;
+    Vector<String> original_relations_;
     bool preserve_ = false;
     EntityDataService<E>* service_ = nullptr;
     AsyncOperation<Result<LedgerExecutionOutcome, Error>>* ledger_ = nullptr;
@@ -342,7 +399,9 @@ save_audited_ledger_entity_with_executor(Audited<T> audited,
     using R = Result<AuditedLedgerResult<T>, RuntimeError>;
     auto& work = make_operation<R, detail::AuditedWithExecutor<T, E>>(
         context.memory_resource(), context, std::move(audited), executor);
-    return detail::with_graph_fix_scope(context, work);
+    auto& fixed = detail::with_graph_fix_scope(context, work);
+    return detail::defer_runtime_request_observation(
+        context, true, detail::MutationRequestEntityName<T>{context.memory_resource()}, fixed);
 }
 
 template <LedgerEntity T, class E>

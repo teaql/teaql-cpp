@@ -5,7 +5,7 @@
 
 using namespace cpp_inheritance;
 
-static void sql(sqlite3* database, const std::string& command) {
+static void execute_fixture_sql(sqlite3* database, const std::string& command) {
     if (sqlite3_exec(database, command.c_str(), nullptr, nullptr, nullptr) != SQLITE_OK) {
         throw std::runtime_error(sqlite3_errmsg(database));
     }
@@ -109,7 +109,8 @@ int main() {
             auto user_context = global.make_user_context();
             auto executor = setup(*user_context);
             auto* database = user_context->get(executor).transport.connection().native_handle();
-            sql(database,
+            execute_fixture_sql(
+                database,
                 "UPDATE platform_data SET name='root',version=3 WHERE id=1;"
                 "INSERT INTO school_data(id,name,rank,platform,version) VALUES(7,'school',1,1,3),(8,'next',2,1,3),(9,'last',3,1,3);"
                 "INSERT INTO academy_data(id,name,rank,platform,version,campus_code) VALUES(7,'academy',7,1,4,'north'),(8,'next',8,1,4,'south'),(9,'last',9,1,4,'east');"
@@ -127,8 +128,9 @@ int main() {
                 auto table = model == "school"    ? "school_data"
                              : model == "academy" ? "academy_data"
                                                   : "research_academy_data";
-                sql(database,
-                    "UPDATE " + std::string(table) + " SET rank='invalid rank' WHERE id=8");
+                execute_fixture_sql(database,
+                                    "UPDATE " + std::string(table) +
+                                        " SET rank='invalid rank' WHERE id=8");
             }
             std::cout << observe(*user_context, *input).dump(user_context->memory_resource())
                       << '\n';

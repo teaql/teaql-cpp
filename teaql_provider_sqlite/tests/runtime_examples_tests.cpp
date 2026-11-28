@@ -2,14 +2,22 @@
 #include <iostream>
 #include <fstream>
 #include <iterator>
+#include <filesystem>
 using namespace teaql;
 
-static void ownership_and_provenance(const Json& reference) {
+static void ownership_and_provenance(const Json& reference, const Json& historical) {
     for (bool graph : {false, true}) {
         GlobalContext global;
         auto user = global.make_user_context();
         auto r = user->memory_resource();
         const auto& rows = graph ? example::relations_graph(*user) : example::schema_crud(*user);
+        const auto& expected_rows =
+            std::get<Json::Object>(std::get<Json::Object>(reference.data)
+                                       .at(String("business_rows", reference.memory_resource()))
+                                       .data)
+                .at(String(graph ? "relations" : "schema", reference.memory_resource()));
+        example::require(example::observations(r, rows) == expected_rows,
+                         "complete business rows match the current original example flow");
         auto before = example::observations(r, rows).dump(global.memory_resource());
         auto& retained = global.make<SmartList<example::Order>>(rows);
         bool audited = false, purposed = false;
@@ -55,7 +63,22 @@ static void ownership_and_provenance(const Json& reference) {
                     .at(String(graph ? "relations" : "schema", reference.memory_resource()));
             example::require(
                 Json(r, observed) == expected,
-                "operation/purpose/audit provenance matches the 5.0.6 explicit-intent example flow");
+                "operation/purpose/audit provenance matches the 8.2.0 saved-state example flow");
+            const auto& old_expected =
+                std::get<Json::Object>(historical.data)
+                    .at(String(graph ? "relations" : "schema", historical.memory_resource()));
+            auto business_changes = [&](const Json& logs) {
+                Json::Array changes(r);
+                for (const auto& item : std::get<Json::Array>(logs.data)) {
+                    const auto& fields = std::get<Json::Object>(item.data);
+                    if (fields.at(String("operation", r)) != Json(r, "Select")) {
+                        changes.emplace_back(item);
+                    }
+                }
+                return Json(r, changes);
+            };
+            example::require(business_changes(expected) == business_changes(old_expected),
+                             "historical business changes retain their operation and audit intent");
         }
         user.reset();
         auto target = global.memory_resource();
@@ -139,7 +162,20 @@ int main(int argc, char** argv) {
         GlobalContext evidence;
         auto reference = Json::parse(evidence.memory_resource(), source);
         example::require(reference.has_value(), "parse original provenance fixture");
-        ownership_and_provenance(*reference);
+        auto current_path =
+            std::filesystem::path(argv[1]).parent_path() / "runtime_examples_provenance_8_2_0.json";
+        std::ifstream current_input(current_path);
+        example::require(bool(current_input), "open current provenance fixture");
+        std::string current_source{std::istreambuf_iterator<char>(current_input),
+                                   std::istreambuf_iterator<char>()};
+        auto current = Json::parse(evidence.memory_resource(), current_source);
+        example::require(current.has_value(), "parse current provenance fixture");
+        example::require(
+            std::get<Json::Object>(current->data)
+                    .at(String("baseline", evidence.memory_resource())) ==
+                Json(evidence.memory_resource(), "ebbc6c3ef3f241e4f35f4db997944fe31853cc51"),
+            "current provenance belongs to the locked Rust 8.2.0 source");
+        ownership_and_provenance(*current, *reference);
         graph_failure_rolls_back_all_nodes();
         std::pmr::set_default_resource(previous);
         std::cout << "Runtime example ownership and graph rollback contracts passed\n";

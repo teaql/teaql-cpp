@@ -1,0 +1,85 @@
+{
+  "schema": "teaql.cpp.generated_business_id_cases.v1",
+  "cases": [
+    {
+      "id": "permuted/create",
+      "profile": "permuted",
+      "mode": "create"
+    },
+    {
+      "id": "permuted/provider",
+      "profile": "permuted",
+      "mode": "provider"
+    },
+    {
+      "id": "permuted/immutable",
+      "profile": "permuted",
+      "mode": "immutable"
+    },
+    {
+      "id": "permuted/preset",
+      "profile": "permuted",
+      "mode": "preset"
+    },
+    {
+      "id": "permuted/key_missing",
+      "profile": "permuted",
+      "mode": "key_missing"
+    },
+    {
+      "id": "permuted/root_missing",
+      "profile": "permuted",
+      "mode": "root_missing"
+    },
+    {
+      "id": "permuted/next",
+      "profile": "permuted",
+      "mode": "next"
+    },
+    {
+      "id": "permuted/day",
+      "profile": "permuted",
+      "mode": "day"
+    },
+    {
+      "id": "sequence/create",
+      "profile": "sequence",
+      "mode": "create"
+    },
+    {
+      "id": "sequence/provider",
+      "profile": "sequence",
+      "mode": "provider"
+    },
+    {
+      "id": "sequence/immutable",
+      "profile": "sequence",
+      "mode": "immutable"
+    },
+    {
+      "id": "sequence/preset",
+      "profile": "sequence",
+      "mode": "preset"
+    },
+    {
+      "id": "sequence/key_missing",
+      "profile": "sequence",
+      "mode": "key_missing"
+    },
+    {
+      "id": "sequence/root_missing",
+      "profile": "sequence",
+      "mode": "root_missing"
+    },
+    {
+      "id": "sequence/next",
+      "profile": "sequence",
+      "mode": "next"
+    },
+    {
+      "id": "sequence/day",
+      "profile": "sequence",
+      "mode": "day"
+    }
+  ]
+}

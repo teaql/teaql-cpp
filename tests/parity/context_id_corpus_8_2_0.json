@@ -1,0 +1,2018 @@
+[
+  {
+    "id": 0,
+    "mode": "none",
+    "seed": 0,
+    "metadata": "none",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "mode": "fixed",
+    "seed": 0,
+    "metadata": "none",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "mode": "fixed",
+    "seed": 1,
+    "metadata": "none",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "mode": "fixed",
+    "seed": 18446744073709551615,
+    "metadata": "none",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "mode": "error",
+    "seed": 0,
+    "metadata": "none",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "mode": "counter",
+    "seed": 18446744073709551614,
+    "metadata": "none",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "mode": "counter",
+    "seed": 18446744073709551615,
+    "metadata": "none",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "mode": "family",
+    "seed": 0,
+    "metadata": "none",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "mode": "none",
+    "seed": 0,
+    "metadata": "all",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "mode": "fixed",
+    "seed": 0,
+    "metadata": "all",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "mode": "fixed",
+    "seed": 1,
+    "metadata": "all",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "mode": "fixed",
+    "seed": 18446744073709551615,
+    "metadata": "all",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "mode": "error",
+    "seed": 0,
+    "metadata": "all",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "mode": "counter",
+    "seed": 18446744073709551614,
+    "metadata": "all",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "mode": "counter",
+    "seed": 18446744073709551615,
+    "metadata": "all",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "mode": "family",
+    "seed": 0,
+    "metadata": "all",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "mode": "none",
+    "seed": 0,
+    "metadata": "leaf",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "mode": "fixed",
+    "seed": 0,
+    "metadata": "leaf",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "mode": "fixed",
+    "seed": 1,
+    "metadata": "leaf",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "mode": "fixed",
+    "seed": 18446744073709551615,
+    "metadata": "leaf",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "mode": "error",
+    "seed": 0,
+    "metadata": "leaf",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "mode": "counter",
+    "seed": 18446744073709551614,
+    "metadata": "leaf",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "mode": "counter",
+    "seed": 18446744073709551615,
+    "metadata": "leaf",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "mode": "family",
+    "seed": 0,
+    "metadata": "leaf",
+    "actions": [
+      {
+        "op": "generate",
+        "entity": "School"
+      },
+      {
+        "op": "next",
+        "entity": "School"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "next",
+        "entity": "Unrelated"
+      },
+      {
+        "op": "metadata",
+        "root": "OtherSchool"
+      },
+      {
+        "op": "generate",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "next",
+        "entity": "TrainingAcademy"
+      },
+      {
+        "op": "generate",
+        "entity": "Academy"
+      },
+      {
+        "op": "next",
+        "entity": "Academy"
+      },
+      {
+        "op": "generate",
+        "entity": ""
+      },
+      {
+        "op": "next",
+        "entity": ""
+      },
+      {
+        "op": "generate",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "next",
+        "entity": "  Unknown  "
+      },
+      {
+        "op": "generate",
+        "entity": "学校"
+      },
+      {
+        "op": "next",
+        "entity": "学校"
+      }
+    ]
+  }
+]

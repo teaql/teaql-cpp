@@ -56,6 +56,30 @@ inline void write_debug(DebugWriter& writer, const CheckResult& result) {
         fields.field("source_instance_path", [&](auto& out) {
             optional(out, result.source_instance_path);
         });
+        fields.field("presentation", [&](auto& out) {
+            if (!checker_messages::detail::has_rendered_state(result)) {
+                out.raw("None");
+                return;
+            }
+            out.tuple("Some", [&](auto& value) {
+                value.structure(
+                    "CheckerMessageState",
+                    [&](auto& state) {
+                        state.field("original_length", [&](auto& length) {
+                            auto original =
+                                checker_messages::detail::rendered_original_length(result);
+                            if (original) {
+                                length.tuple("Some", [&](auto& item) {
+                                    item.integer(*original);
+                                });
+                            } else {
+                                length.raw("None");
+                            }
+                        });
+                    },
+                    true);
+            });
+        });
     });
 }
 }

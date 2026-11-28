@@ -1,7 +1,10 @@
 #pragma once
 #include <teaql/runtime/check_result.hpp>
 #include <teaql/runtime/graph.hpp>
+#include <teaql/runtime/entity_key.hpp>
+#include <teaql/runtime/detail/ledger_keys.hpp>
 #include <teaql/core/entity.hpp>
+#include <typeindex>
 
 namespace teaql {
 inline constexpr std::string_view check_object_status_field = "__teaql_object_status";
@@ -18,6 +21,23 @@ class Checker {
 public:
     virtual ~Checker() = default;
     virtual std::string_view entity() const = 0;
+
+    virtual std::span<const std::string_view> managed_context_fields() const {
+        return {};
+    }
+
+    virtual std::span<const std::string_view> custom_context_fields() const {
+        return {};
+    }
+
+    virtual void check_and_fix_for_mutation(const UserContext& user_context,
+                                            EntityValues& values,
+                                            const ObjectLocation& location,
+                                            CheckResults& results,
+                                            bool) const {
+        check_and_fix(user_context, values, location, results);
+    }
+
     virtual void check_and_fix(const UserContext&,
                                EntityValues&,
                                const ObjectLocation&,
@@ -48,6 +68,24 @@ public:
 };
 
 namespace detail {
+using EntityDescriptorFactory = EntityDescriptor (*)(const UserContext&, Memory);
+EntityDescriptor
+context_entity_descriptor(const UserContext&, std::type_index, EntityDescriptorFactory);
+
+template <TeaqlEntity T>
+EntityDescriptor typed_entity_descriptor(const UserContext& user_context) {
+    auto factory = +[](const UserContext& context, Memory memory) -> EntityDescriptor {
+        if constexpr (requires {
+                          { T::entity_descriptor(context) } -> std::same_as<EntityDescriptor>;
+                      }) {
+            return T::entity_descriptor(context);
+        } else {
+            return T::entity_descriptor(memory);
+        }
+    };
+    return context_entity_descriptor(user_context, std::type_index(typeid(T)), factory);
+}
+
 Arena& checker_reference_origin(const UserContext&, std::uint64_t id);
 Arena& checker_call_arena(const UserContext&);
 
@@ -95,6 +133,15 @@ typed_checker_borrow(Allocator a, const UserContext& user_context, Ref<C> refere
 
 std::optional<FieldSet> take_checker_fields(EntityValues&, std::string_view name);
 bool missing_or_untyped_null(const Record&, std::string_view name);
+bool missing_or_untyped_null(const MutationValues&, std::string_view name);
+bool checker_business_field(Memory,
+                            const EntityDescriptor&,
+                            std::string_view,
+                            std::span<const std::string_view> managed,
+                            std::span<const std::string_view> custom);
+std::optional<MutationValues>
+checker_native_intent(Memory, std::optional<AnyRef>, const EntityKey&);
+void checker_mapping_failure(const RuntimeError&, const ObjectLocation&, CheckResults&);
 }
 
 class InMemoryCheckerRegistry final : public CheckerRegistry {
@@ -158,6 +205,19 @@ public:
     }
 
 private:
+    friend class RuntimeModule;
+
+    bool contains_checker(std::string_view entity) const {
+        return checkers_.contains(entity);
+    }
+
+    void remove_checker(std::string_view entity) {
+        auto found = checkers_.find(entity);
+        if (found != checkers_.end()) {
+            checkers_.erase(found);
+        }
+    }
+
     void install(CheckerBorrow borrow) {
         detail::CheckerCallScope active(detail::resource_arena(memory_resource()));
         String name(borrow.get().entity(), memory_resource());
@@ -176,8 +236,36 @@ template <class T>
 class TypedChecker {
 public:
     virtual ~TypedChecker() = default;
+
+    virtual bool separate_fix_and_check() const {
+        return false;
+    }
+
+    virtual std::span<const std::string_view> managed_context_fields() const {
+        return {};
+    }
+
+    virtual std::span<const std::string_view> custom_context_fields() const {
+        return {};
+    }
+
+    virtual void fix_typed(
+        const UserContext&, T&, CheckObjectStatus, const ObjectLocation&, CheckResults&) const {}
+
+    virtual void check_typed(const UserContext&,
+                             const T&,
+                             CheckObjectStatus,
+                             const ObjectLocation&,
+                             CheckResults&,
+                             bool) const {}
+
     virtual void check_and_fix_typed(
         const UserContext&, T&, CheckObjectStatus, const ObjectLocation&, CheckResults&) const = 0;
+
+    virtual void check_fixed_values(const UserContext&,
+                                    const EntityValues&,
+                                    const ObjectLocation&,
+                                    CheckResults&) const {}
 };
 
 // Generic construction does not confer an erased Checker capability. As in
@@ -247,21 +335,85 @@ public:
         return name_;
     }
 
+    std::span<const std::string_view> managed_context_fields() const override {
+        detail::CheckerCallScope active(detail::resource_arena(checker_.origin_memory_resource()));
+        return checker_.get().managed_context_fields();
+    }
+
+    std::span<const std::string_view> custom_context_fields() const override {
+        detail::CheckerCallScope active(detail::resource_arena(checker_.origin_memory_resource()));
+        return checker_.get().custom_context_fields();
+    }
+
     void check_and_fix(const UserContext& context,
                        EntityValues& values,
                        const ObjectLocation& location,
                        CheckResults& results) const override {
+        check_and_fix_scoped(context, values, location, results, std::nullopt);
+    }
+
+    void check_and_fix_for_mutation(const UserContext& context,
+                                    EntityValues& values,
+                                    const ObjectLocation& location,
+                                    CheckResults& results,
+                                    bool changed) const override {
+        check_and_fix_scoped(context, values, location, results, changed);
+    }
+
+private:
+    void check_and_fix_scoped(const UserContext& context,
+                              EntityValues& values,
+                              const ObjectLocation& location,
+                              CheckResults& results,
+                              std::optional<bool> changed) const {
         detail::CheckerCallScope active(detail::checker_call_arena(context));
         // Validate before taking values, including when decoding would fail.
-        const auto& checker = checker_.get();
+        (void)checker_.get();
+        std::optional<detail::CheckerCallScope> checker_active;
+        auto origin = checker_.origin_memory_resource();
+        if (origin != &detail::checker_call_arena(context)) {
+            checker_active.emplace(detail::resource_arena(origin));
+        }
         auto r = values.memory_resource();
+        const auto descriptor = detail::typed_entity_descriptor<T>(context);
+        auto mapped = detail::map_checker_values(descriptor, values, false);
+        if (!mapped) {
+            detail::checker_mapping_failure(mapped.error(), location, results);
+            return;
+        }
         auto status = check_object_status(values);
-        EntityValues original(std::allocator_arg, Allocator(r));
-        original.fields.swap(values.fields);
+        EntityValues original(std::move(values));
         auto loaded = detail::take_checker_fields(original, "_loaded_fields");
         auto dirty = detail::take_checker_fields(original, "_dirty_fields");
-        auto decoded =
-            T::from_compact_row(r, CompactRow(std::allocator_arg, Allocator(r), original.fields));
+        if constexpr (requires { T::symbols(); }) {
+            if (const auto* symbols = T::symbols()) {
+                original.bind_symbols(*symbols);
+            }
+        }
+        bool eligible = status == CheckObjectStatus::Create;
+        if (!eligible) {
+            if (changed) {
+                eligible = *changed;
+            } else {
+                auto business = [&](std::string_view field) {
+                    return detail::checker_business_field(r,
+                                                          descriptor,
+                                                          field,
+                                                          checker_.get().managed_context_fields(),
+                                                          checker_.get().custom_context_fields());
+                };
+                if (dirty) {
+                    for (const auto& field : *dirty) {
+                        eligible = eligible || business(field);
+                    }
+                } else {
+                    for (const auto& [field, value] : original.named_entries()) {
+                        eligible = eligible || business(field);
+                    }
+                }
+            }
+        }
+        auto decoded = T::from_compact_row(r, original.to_compact_row(r));
         if (!decoded) {
             values = std::move(original);
             String error("failed to materialize ", results.get_allocator().resource());
@@ -270,6 +422,7 @@ public:
             error += decoded.error().to_string(error.get_allocator().resource());
             results.emplace_back(CheckRule::InvalidType, location);
             results.back().with_message(error);
+            check_finalized_values(context, descriptor, values, location, results);
             return;
         }
         auto& entity = decoded.value();
@@ -277,40 +430,122 @@ public:
             entity.set_checker_loaded_fields(std::move(*loaded));
         }
         if (dirty) {
-            auto changes = original.into_mutation_values(r);
-            entity.set_checker_dirty_fields(std::move(*dirty), changes);
+            auto checker_values = detail::clone_in(r, original);
+            auto canonical = detail::map_checker_values(descriptor, checker_values, true);
+            if (!canonical) {
+                values = std::move(original);
+                detail::checker_mapping_failure(canonical.error(), location, results);
+                return;
+            }
+            FieldSet fields(r);
+            for (const auto& field : *dirty) {
+                auto canonical_field = detail::canonical_field_from_storage(r, descriptor, field);
+                fields.emplace(canonical_field ? std::string_view(canonical_field.value())
+                                               : std::string_view(field));
+            }
+            auto changes = checker_values.into_mutation_values(r);
+            entity.set_checker_dirty_fields(std::move(fields), changes);
         }
         auto before = detail::clone_in(r, entity);
         auto before_values = std::move(before).into_values();
-        checker.check_and_fix_typed(context, entity, status, location, results);
+        std::optional<EntityKey> key;
+        if (const auto* id = descriptor.id_property()) {
+            if (const auto* found = before_values.get(id->name)) {
+                key.emplace(std::allocator_arg, Allocator(r), name_, *found);
+            }
+        }
+        auto intent = [&]() -> std::optional<MutationValues> {
+            return key ? detail::checker_native_intent(r, entity.runtime_state_any(), *key)
+                       : std::nullopt;
+        };
+        auto before_intent = intent();
+        try {
+            if (checker_.get().separate_fix_and_check()) {
+                if (eligible) {
+                    checker_.get().fix_typed(context, entity, status, location, results);
+                }
+                checker_.get().check_typed(context, entity, status, location, results, eligible);
+            } else {
+                checker_.get().check_and_fix_typed(context, entity, status, location, results);
+            }
+        } catch (...) {
+            values = std::move(original);
+            (void)detail::map_checker_values(descriptor, values, true);
+            throw;
+        }
+        auto after_intent = intent();
         auto after = std::move(entity).into_values();
-        auto descriptor = T::entity_descriptor(r);
+        values = std::move(original);
+        for (const auto& [field, value] : after.named_entries()) {
+            const auto* found = before_values.get(field);
+            if (!found || *found != value) {
+                values.insert_named(field, Value(r, value));
+            }
+        }
+        // Raw setters can retain exact NULL/type intent that native members
+        // cannot represent. Only new Fix intent overrides direct typed edits.
+        if (after_intent) {
+            MutationValues changes(r);
+            for (const auto& [field, value] : after_intent->named_entries()) {
+                const auto* found = before_intent ? before_intent->get(field) : nullptr;
+                if (!found || *found != value) {
+                    changes.insert_named(field, Value(r, value));
+                }
+            }
+            auto storage = detail::storage_values_from_ledger(r, descriptor, changes);
+            if (!storage) {
+                detail::checker_mapping_failure(storage.error(), location, results);
+                return;
+            }
+            for (const auto& [field, value] : storage.value().named_entries()) {
+                values.insert_named(field, Value(r, value));
+            }
+        }
         for (const auto& property : descriptor.properties) {
             if (property.nullable || property.is_id || property.is_version) {
                 continue;
             }
-            auto found = after.fields.find(property.name);
-            auto prior = before_values.fields.find(property.name);
-            if (detail::missing_or_untyped_null(original.fields, property.name) &&
-                (found == after.fields.end() ||
-                 std::holds_alternative<std::monostate>(found->second.data) ||
-                 (prior != before_values.fields.end() && prior->second == found->second))) {
+            if (detail::missing_or_untyped_null(values.mutation_values(), property.name)) {
                 auto path = detail::clone_in(results.get_allocator().resource(), location);
-                path.member(property.name);
+                auto canonical = detail::canonical_field_from_storage(r, descriptor, property.name);
+                path.member(canonical ? std::string_view(canonical.value())
+                                      : std::string_view(property.name));
                 results.emplace_back(
                     CheckResult::required(results.get_allocator().resource(), std::move(path)));
             }
         }
-        values = std::move(original);
-        for (auto& [field, value] : after.fields) {
-            auto found = before_values.fields.find(field);
-            if (found == before_values.fields.end() || found->second != value) {
-                values.fields.insert_or_assign(String(field, r), Value(r, std::move(value)));
+        check_finalized_values(context, descriptor, values, location, results);
+    }
+
+    void check_finalized_values(const UserContext& context,
+                                const EntityDescriptor& descriptor,
+                                EntityValues& values,
+                                const ObjectLocation& location,
+                                CheckResults& results) const {
+        auto mapped = detail::map_checker_values(descriptor, values, true);
+        if (!mapped) {
+            detail::checker_mapping_failure(mapped.error(), location, results);
+            return;
+        }
+        auto first_model_result = results.size();
+        checker_.get().check_fixed_values(context, values, location, results);
+        for (auto index = first_model_result; index < results.size();) {
+            bool duplicate = false;
+            for (std::size_t prior = 0; prior < index; ++prior) {
+                if (results[prior].rule == results[index].rule &&
+                    results[prior].location == results[index].location) {
+                    duplicate = true;
+                    break;
+                }
+            }
+            if (duplicate) {
+                results.erase(results.begin() + index);
+            } else {
+                ++index;
             }
         }
     }
 
-private:
     static ResourceBorrow<const C>
     borrow(Allocator a, const UserContext& context, Ref<C> reference) {
         return detail::typed_checker_borrow<C>(a, context, reference);

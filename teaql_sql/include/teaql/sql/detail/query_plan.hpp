@@ -1,5 +1,6 @@
 #pragma once
 #include <teaql/sql/dialect.hpp>
+#include <teaql/sql/statistical.hpp>
 #include <teaql/data_service/executor.hpp>
 
 namespace teaql::detail {
@@ -15,6 +16,10 @@ SqlBindings collect_select_bindings(Memory,
                                     bool large_in_uses_array_param);
 const Value::List* partition_probe_values(const SelectQuery&);
 std::optional<SelectQuery> scalar_partition_probe_query(Memory, const SelectQuery&, const Value&);
+std::optional<String> normalize_exact_decimal_aggregates(Memory,
+                                                         const EntityDescriptor&,
+                                                         const SelectQuery&,
+                                                         std::span<CompactRow>);
 
 struct CachedSelectPlan {
     using allocator_type = Allocator;
@@ -29,9 +34,7 @@ struct CachedSelectPlan {
                      SelectQuery key,
                      const CompiledQuery& compiled)
         : descriptor(std::allocator_arg, a, descriptor), key(std::allocator_arg, a, std::move(key)),
-          sql(compiled.sql, a.resource()), log(std::allocator_arg, a, compiled.log_context) {
-        log.intent_redactions = SqlIntentRedactions(a.resource());
-    }
+          sql(compiled.sql, a.resource()), log(compiled.log_context.plan_template(a.resource())) {}
 };
 
 // Explicit Context-owned caches; never a singleton or ambient process cache.
@@ -48,6 +51,19 @@ public:
                                         const SqlDialect&,
                                         const EntityDescriptor&,
                                         const SelectQuery&) const;
+    CompiledQuery compile_select_cached(Memory,
+                                        const SqlDialect&,
+                                        const SchemaProvider&,
+                                        const EntityDescriptor&,
+                                        const SelectQuery&) const;
+    // Only statistical result queries allocate a decoder plan. Its ownership
+    // stays in the operation/cursor's explicit Context, never in the plan cache.
+    std::pair<ScopedBox<StatisticalPlan>, CompiledQuery>
+    compile_select_for_execution(Memory,
+                                 const SqlDialect&,
+                                 const SchemaProvider&,
+                                 const EntityDescriptor&,
+                                 const SelectQuery&) const;
 
     Memory memory_resource() const {
         return plans_.get_allocator().resource();

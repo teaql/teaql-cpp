@@ -1,0 +1,4431 @@
+{
+  "schema": "teaql.cpp.m6_source_responsibility_review.v1",
+  "generator_commit": "2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "source_inventory": "docs/parity/v8_2_0/generator_source_inventory.json",
+  "source_inventory_sha256": "9e11dd2de2cc2357440457a51267de8515e4c96a560236d1dbe13da695533ad0",
+  "review_document": "docs/parity/v8_2_0/m6_exit_reconciliation.md",
+  "responsibilities": {
+    "compiler": {
+      "responsibility": "Exact original compiler/reference/configuration/source-package binding and fail-closed publication.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_compiler_metadata_checkpoint.md",
+        "docs/parity/v8_2_0/m6_current_consumer_delivery_checkpoint.md",
+        "docs/parity/v8_2_0/m6_scalar_configuration_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "packaging": {
+      "responsibility": "Language-native library paths, exact CMake runtime identity, source manifest and outside markers.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_library_delivery_checkpoint.md",
+        "docs/parity/v8_2_0/m6_current_consumer_delivery_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "scalars": {
+      "responsibility": "Eighteen builtin carriers, configured aliases, required/optional values and actual original compiler refusals.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_scalar_configuration_checkpoint.md",
+        "docs/parity/v8_2_0/m6_scalar_sqlite_checkpoint.md",
+        "docs/parity/v8_2_0/m6_generated_sample_types_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "bounds": {
+      "responsibility": "Variable min/max keys, Unicode lengths, checked numeric bound literals, finalized validation and SQL scalar shape.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_generated_checker_checkpoint.md",
+        "docs/parity/v8_2_0/m6_checker_model_delivery_report.md",
+        "docs/parity/v8_2_0/m6_scalar_configuration_checkpoint.md",
+        "docs/parity/v8_2_0/m6_scalar_sqlite_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "metadata": {
+      "responsibility": "Canonical/storage/query identities, descriptors, layouts, symbols, source coordinates and audit metadata.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_compiler_metadata_checkpoint.md",
+        "docs/parity/v8_2_0/m4_exit_audit.md",
+        "docs/parity/v8_2_0/m6_scalar_configuration_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "symbols": {
+      "responsibility": "Independent per-entity dictionaries and opt-in sorted shared model symbols without execution-order changes.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_compiler_metadata_checkpoint.md",
+        "docs/parity/v8_2_0/m6_scalar_configuration_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "relations": {
+      "responsibility": "Forward/reverse cardinality, boxed native reads, loaded relations and explicit destination ownership.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_generated_json_checkpoint.md",
+        "docs/parity/v8_2_0/m6_generated_views_checkpoint.md",
+        "docs/parity/v8_2_0/m6_inherited_consumer_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "inheritance": {
+      "responsibility": "Declaring tables, subtype hints, static/write identity, full projections and joined versions.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_generated_views_checkpoint.md",
+        "docs/parity/v8_2_0/m6_inherited_consumer_checkpoint.md",
+        "docs/parity/v8_2_0/m6_generated_inherited_graph_report.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "lifecycle": {
+      "responsibility": "Reserved creation, snapshots, dirty/generated values, audited graph Save, delete/recover and explicit composition.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_compiler_metadata_checkpoint.md",
+        "docs/parity/v8_2_0/m6_checker_model_delivery_report.md",
+        "docs/parity/v8_2_0/m6_recovery_action_checkpoint.md",
+        "docs/parity/v8_2_0/m6_outer_transaction_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "checker": {
+      "responsibility": "Generated Behavior/Checker registries, split Fix/Check, configured Context functions and borrowed inputs.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_generated_checker_checkpoint.md",
+        "docs/parity/v8_2_0/m6_checker_model_delivery_report.md",
+        "docs/parity/v8_2_0/m6_runtime_custom_assist_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "root_clock": {
+      "responsibility": "Context-root ownership, managed create/update functions, argument lists and Clock/Context provenance.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m2_exit_audit.md",
+        "docs/parity/v8_2_0/m6_generated_checker_checkpoint.md",
+        "docs/parity/v8_2_0/m6_checker_model_delivery_report.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "json": {
+      "responsibility": "Model naming/mappings, typed single/batch codecs, strict errors, NULL/NotLoaded and input authority.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_generated_json_checkpoint.md",
+        "docs/parity/v8_2_0/m6_json_configuration_batch_checkpoint.md",
+        "docs/parity/v8_2_0/m6_json_expression_consumer_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "expressions": {
+      "responsibility": "Generated E constructors, scalar/reference/list/candidate paths, terminals and structured diagnostics without SQL.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_generated_expression_checkpoint.md",
+        "docs/parity/v8_2_0/m6_generated_candidates_checkpoint.md",
+        "docs/parity/v8_2_0/m6_generated_nullable_candidates_checkpoint.md",
+        "docs/parity/v8_2_0/m6_json_expression_consumer_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "requests": {
+      "responsibility": "Q state, intent, projections, filtering, matching, consuming conversion, counts, hints, pages and Top-N.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_request_state_checkpoint.md",
+        "docs/parity/v8_2_0/m6_request_execution_checkpoint.md",
+        "docs/parity/v8_2_0/m6_matching_checkpoint.md",
+        "docs/parity/v8_2_0/m6_page_convenience_checkpoint.md",
+        "docs/parity/v8_2_0/m6_generated_top_n_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "statistics": {
+      "responsibility": "Aggregates/HAVING/ordering, relation statistics and declared unsupported SQLite/GBK capabilities.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_query_adapter_checkpoint.md",
+        "docs/parity/v8_2_0/m6_generated_scalar_candidates_checkpoint.md",
+        "docs/parity/v8_2_0/m6_remaining_consumer_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "rollup": {
+      "responsibility": "Live publication, source/target identity, copy/move, relation metadata and first-poll resolution.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_generated_rollup_checkpoint.md",
+        "docs/parity/v8_2_0/m6_parent_execution_publication_checkpoint.md",
+        "docs/parity/v8_2_0/m6_remaining_consumer_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "runtime": {
+      "responsibility": "SQLite executor/schema/provider delegation, registries, module factories, service config and trusted assembly.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_compiler_metadata_checkpoint.md",
+        "docs/parity/v8_2_0/m6_runtime_custom_assist_checkpoint.md",
+        "docs/parity/v8_2_0/module_default_factories_checkpoint.md",
+        "docs/parity/v8_2_0/m6_current_consumer_delivery_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "observation": {
+      "responsibility": "Trusted raw query metadata, independent safe SQL evidence, typed traces, cleanup and independent switches.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_query_metadata_observer_checkpoint.md",
+        "docs/parity/v8_2_0/m6_debug_trace_checkpoint.md",
+        "docs/parity/v8_2_0/m5_exit_audit.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "business_ids": {
+      "responsibility": "Typed identifier definitions/values, immutable fields, allocation/lookup/sample and source-refused inheritance.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_generated_business_id_checkpoint.md",
+        "docs/parity/v8_2_0/m6_business_id_variants_checkpoint.md",
+        "docs/parity/v8_2_0/m6_business_id_lookups_checkpoint.md",
+        "docs/parity/v8_2_0/m6_business_id_sample_checkpoint.md",
+        "docs/parity/v8_2_0/m6_remaining_consumer_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "constants": {
+      "responsibility": "Candidate names/values, identities, dependency topology, bootstrap reconciliation and governed failures.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_generated_candidates_checkpoint.md",
+        "docs/parity/v8_2_0/m6_generated_nullable_candidates_checkpoint.md",
+        "docs/parity/v8_2_0/m6_constant_topology_checkpoint.md",
+        "docs/parity/v8_2_0/m6_constant_metadata_checkpoint.md",
+        "docs/parity/v8_2_0/m6_constant_id_checkpoint.md",
+        "docs/parity/v8_2_0/m6_constant_variants_governance_checkpoint.md",
+        "docs/parity/v8_2_0/m6_constant_temporal_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "samples": {
+      "responsibility": "Sorted root/constant/business models, seed/clock recipes, dependency skips, repeated calls and partial commits.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_sample_workflows_checkpoint.md",
+        "docs/parity/v8_2_0/m6_sample_operands_checkpoint.md",
+        "docs/parity/v8_2_0/m6_generated_sample_fields_checkpoint.md",
+        "docs/parity/v8_2_0/m6_generated_sample_types_checkpoint.md",
+        "docs/parity/v8_2_0/m6_custom_sample_checkpoint.md",
+        "docs/parity/v8_2_0/m6_sample_progress_disposition.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "sample_info": {
+      "responsibility": "Filtered Info records, actual native target/coordinates, callback lifetimes and explicit retention.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_sample_info_checkpoint.md",
+        "docs/parity/v8_2_0/m6_business_id_sample_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "presentation": {
+      "responsibility": "Generated Checker JSON model, aliases/labels/classifiers, locale rendering and typed location ownership.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/checker_messages_foundation_checkpoint.md",
+        "docs/parity/v8_2_0/m6_checker_model_delivery_report.md",
+        "docs/parity/v8_2_0/m5_checker_message_exit_audit.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "guidance": {
+      "responsibility": "Model/action/field discovery, complete native examples, actual capabilities and marker maintenance.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_progressive_assist_checkpoint.md",
+        "docs/parity/v8_2_0/m6_runtime_custom_assist_checkpoint.md",
+        "docs/parity/v8_2_0/m6_recovery_action_checkpoint.md",
+        "docs/parity/v8_2_0/m6_debug_trace_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "workspace": {
+      "responsibility": "Editable console, application ownership, initialization, markers, explicit source/release selection and origins.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_console_delivery_checkpoint.md",
+        "docs/parity/v8_2_0/m6_current_consumer_delivery_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "language": {
+      "responsibility": "Rust-specific crate/path/version/dependency/env naming and ownership-layout adaptation into approved C++ packaging and Context domains.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_compiler_metadata_checkpoint.md",
+        "docs/parity/v8_2_0/m6_console_delivery_checkpoint.md",
+        "docs/parity/v8_2_0/m6_library_delivery_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "versions": {
+      "responsibility": "Locked 8.2.0 layered/joined/graph ABI branches; explicit historical and unknown-reference boundaries.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_compiler_metadata_checkpoint.md",
+        "docs/parity/v8_2_0/m6_generated_rollup_checkpoint.md",
+        "docs/parity/v8_2_0/m6_inherited_consumer_checkpoint.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "external": {
+      "responsibility": "Exclude concrete non-SQLite/web/search implementations while preserving independently identified core protocols.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m0_source_responsibility_review.md",
+        "docs/parity/v8_2_0/m5_exit_audit.md",
+        "docs/parity/v8_2_0/m6_exit_reconciliation.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "tool_facade": {
+      "responsibility": "Separate teaql-tool-context 2.0.0 facade; accurate MISSING_ASSIST guidance without invented C++ Context methods.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_progressive_assist_checkpoint.md",
+        "docs/parity/v8_2_0/m6_exit_reconciliation.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "inference": {
+      "responsibility": "Independent rust-lib-inference frozen Order/artifact POC, not selected by rust-lib-core; no C++ target acceptance claimed.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_exit_reconciliation.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    },
+    "inert_patch": {
+      "responsibility": "Retain request/index.stg.patch identity as a patch artifact, not an emitted template.",
+      "component_evidence": [
+        "docs/parity/v8_2_0/m6_exit_reconciliation.md"
+      ],
+      "qualification_scope": "Use each component report's actual source/model/profile boundary; this route is not executed branch coverage."
+    }
+  },
+  "files": [
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/inference/RustCelExpressionRenderer.java",
+      "sha256": "9eae5b6ae9090e877bf7ecbfeead20b16640e7859eb177c86729263ed390cfe0",
+      "scope": "separate_inference_target_review_required",
+      "disposition": "separate_target_not_accepted",
+      "responsibility_ids": [
+        "inference"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/inference/RustConfidenceRoutedTransitionRenderer.java",
+      "sha256": "0a3af07d3aa475b1126ce575f592b49bf6c8a45cc4a7051a6f4e2d8cdd17ca0f",
+      "scope": "separate_inference_target_review_required",
+      "disposition": "separate_target_not_accepted",
+      "responsibility_ids": [
+        "inference"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/inference/RustConstraintEnvironment.java",
+      "sha256": "951bc26c667a1463c6bc08735db807fe392158ec8ccdf6f1449ab36acc82c79d",
+      "scope": "separate_inference_target_review_required",
+      "disposition": "separate_target_not_accepted",
+      "responsibility_ids": [
+        "inference"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/inference/RustConstraintRenderSpec.java",
+      "sha256": "f67b7de50f97977d803488d00fd2611335793d7c8aa84ef66cc78e9e6aa89819",
+      "scope": "separate_inference_target_review_required",
+      "disposition": "separate_target_not_accepted",
+      "responsibility_ids": [
+        "inference"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/inference/RustDecisionTransitionRenderModel.java",
+      "sha256": "966d2afee061208831512a308888b9b2c183451733a9f4e5dc2f9c523291385d",
+      "scope": "separate_inference_target_review_required",
+      "disposition": "separate_target_not_accepted",
+      "responsibility_ids": [
+        "inference"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/inference/RustInventoryGatedTransitionRenderer.java",
+      "sha256": "4a8312ef7f664376c546242c1b5e6f1886723b9cec24db68ada8b483ff33b0df",
+      "scope": "separate_inference_target_review_required",
+      "disposition": "separate_target_not_accepted",
+      "responsibility_ids": [
+        "inference"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/inference/RustInventoryGatedTransitionServiceRenderer.java",
+      "sha256": "0b965134da5d2551ee05154e9a7218d899dd3037dd506f484dafe5d753cb1b8b",
+      "scope": "separate_inference_target_review_required",
+      "disposition": "separate_target_not_accepted",
+      "responsibility_ids": [
+        "inference"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/inference/RustLibInferenceGenerator.java",
+      "sha256": "151c13976e3fb98d3d71415f6ff998206bafecbd043e6e689c2b64a1ef55be28",
+      "scope": "separate_inference_target_review_required",
+      "disposition": "separate_target_not_accepted",
+      "responsibility_ids": [
+        "inference"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": [
+        {
+          "value": "systemManaged",
+          "line": 195
+        },
+        {
+          "value": "externalManaged",
+          "line": 198
+        },
+        {
+          "value": "optional",
+          "line": 207
+        }
+      ]
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/inference/RustLibInferencePreviewRenderer.java",
+      "sha256": "0672cbc9600283bade6b2215ce7d512097a049d69ee3d9336dd482db389c7d40",
+      "scope": "separate_inference_target_review_required",
+      "disposition": "separate_target_not_accepted",
+      "responsibility_ids": [
+        "inference"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/inference/RustOwnedComponentRenderModel.java",
+      "sha256": "c792f8aa5c6042f7772ec6710f7d9a0abce7c123538d9e0e57600101c1490878",
+      "scope": "separate_inference_target_review_required",
+      "disposition": "separate_target_not_accepted",
+      "responsibility_ids": [
+        "inference"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/inference/RustTransitionRenderModel.java",
+      "sha256": "f80885f96798bd2aa32ad7c5c6979026947a9506ef1803cf5a24f4a6b99c5076",
+      "scope": "separate_inference_target_review_required",
+      "disposition": "separate_target_not_accepted",
+      "responsibility_ids": [
+        "inference"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/CargoTomlGenerator.java",
+      "sha256": "8efac610ce3e01a27e0ad0f797d8e2a5cca689dbe4cd120d3e81351aea605038",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "packaging",
+        "language"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustBehaviorGenerator.java",
+      "sha256": "4e6562194caaccdb18aea4386151973bbb14086584573db42ba1436f35f288eb",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "checker"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustCheckerGenerator.java",
+      "sha256": "93908b86c70cbf91eb8e35ca8310dd9b0f1c9e85576b877f88365b179d86b4cb",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "checker",
+        "bounds",
+        "root_clock",
+        "business_ids"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustEntityExpressionGenerator.java",
+      "sha256": "c6ee6fe1cba2601f2bdd9e6ab11e0ca4a69c317cfb3c15ef6ed695cbf6f9e266",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "expressions"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustEntityModGenerator.java",
+      "sha256": "c7a69607eb5ec2abf7d5d309757c84165ea0bbe3c87de25fbb4c9b6cd37959ec",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "packaging",
+        "metadata"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustEntityStructGenerator.java",
+      "sha256": "f3153962a118d8560dcea60c2f832757a8884f2422edaab2aaf32a3aee51a364",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "metadata",
+        "lifecycle",
+        "inheritance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustExpressionGenerator.java",
+      "sha256": "70fd8bc9b9e6f4d922620acd46b38fa917f22c23c9d470342b87bf218a770ab3",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "expressions"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustLibGenerator.java",
+      "sha256": "9299f280d9ff5e7254b8a64255b4114fd9572c065ee71300b91e52aab0630431",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "packaging",
+        "symbols"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustQGenerator.java",
+      "sha256": "fc94482c9cadeaf3256f59564f64e56c6b6571999678a11b36238e2ff86df49c",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "requests",
+        "lifecycle"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustRequestEntityGenerator.java",
+      "sha256": "1bac3346b86a4a9483723d84e59bc32a62430a18ba750d4d8a8c614b770c01fb",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "requests",
+        "statistics",
+        "rollup"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustRequestGenerator.java",
+      "sha256": "15d470a5d52bc57d8024174c5cd72002b9bd5fdccebbf19183f96e10b23ae645",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "requests"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustRollupSupportGenerator.java",
+      "sha256": "9c1cff604140a4268e00a4a2b4ba44f57eb72b3193f627c2f6a786eba4094176",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "rollup"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustRuntimeGenerator.java",
+      "sha256": "88c605831f27141a3a0f09895b0606b56665c0ac184168223c6aaa0366a4528e",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "runtime",
+        "json",
+        "presentation",
+        "observation"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustSampleDataGenerator.java",
+      "sha256": "171b8424b25e01109ab6236509a882323a54b6b0fc2b8b752abfa1ce2aa40e39",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "samples",
+        "constants",
+        "sample_info"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustWorkspaceAgentInstructionsGenerator.java",
+      "sha256": "f361c83121acb3e04353e4ef3eb5931be4ef0e9b7ad9ea59f116e7ca0b18c5e9",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustWorkspaceCargoTomlGenerator.java",
+      "sha256": "e11fb2d07bcdfce1f87410b24285c72be2e14f674467373b16cf83c77806b135",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustWorkspaceGenerator.java",
+      "sha256": "49ec0542191360fe55c82e6ab4c391d00fa2856921c7a1e0ee3b8a0d2888a8b6",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustWorkspaceGitIgnoreGenerator.java",
+      "sha256": "1f5893a2eaeba7a3474b6dd4c976d6b0c7aabc71626db4fc666793950846a044",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustWorkspaceI18nGenerator.java",
+      "sha256": "33f44c81a6fd393fa6aaa187dd0395c80ed49cd6226e74dc1638b07d453418ba",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustWorkspaceLibGenerator.java",
+      "sha256": "41e5534af908196346da5cc89457e1e1b81946bb8225a1d6c0b0bf1d264d2f42",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustWorkspaceMainGenerator.java",
+      "sha256": "09db01e192880dfe385aae5b08df5fd3f119edf429a9e458d7804f719d3b2898",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustWorkspaceMakefileGenerator.java",
+      "sha256": "fca9f548486ada36ba1ac5e6e354912956b29391fe84fc3f9ebbc6eed0b342e7",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustWorkspaceReadmeGenerator.java",
+      "sha256": "76e6e9889d927986115de6e73389bfaed9d468eedf6cb722ab9646e0180f12bf",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustWorkspaceRuntimeCustomGuideGenerator.java",
+      "sha256": "a78cf825ea65f59f3fcc54126d45ec682b548d441fa5187a676955b302034add",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/java/com/skynet/codegenerator/rust/RustWorkspaceToolApiGenerator.java",
+      "sha256": "696681da504843c30a8ba47b150c2f0ef3893fd6fbcb10e23dc1385c77b508de",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-app-console/AGENTS.md.stg",
+      "sha256": "8c5447555639a06fc6112002985c6cf9d7d22454eb1f5745330769fe214be981",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-app-console/Cargo.toml.stg",
+      "sha256": "294ae528a20ce4eceb5ce14efda8e44ee5b110b66878fc35aca73b0c2e8b5bf8",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-app-console/Makefile.stg",
+      "sha256": "66bf952ae65b857fa702eb72d4dd2101e0bc5aaa2d59ef81cc80154973ec4a25",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-app-console/README.md.stg",
+      "sha256": "200a01db83795404b15086d25df60abb0a0c0776bcc099cd12fcc1f9b5a346d1",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-app-console/RUNTIME_CUSTOM_GUIDE.md.stg",
+      "sha256": "afb1c18a28bb2c43444261c4a15dfa468f1dfde9acfde992d85a5c7a4cbb8280",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-app-console/TOOL_API_GUIDE.md.stg",
+      "sha256": "fb136913cb5051acbd869e5733984d40d14a9c5e8f363ea171a28a4b686b705c",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-app-console/gitignore.stg",
+      "sha256": "a7161f658149b036a2d3fdd7f9fcb41771cd317956212f79aea8ec595a5be1b5",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-app-console/lib.rs.stg",
+      "sha256": "48589c8f8ae80aa08e7c29e9f897c3d645698522b2df8d8f128deb3be1eec815",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-app-console/main.rs.stg",
+      "sha256": "e65f955fd3b260af85e5d9ceb77d3094407504300ce1b8e459115beb5af281bb",
+      "scope": "editable_workspace_and_shared_delivery",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "workspace",
+        "language",
+        "guidance"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "domain.dataService.rustHasSqlProvider",
+          "line": 6,
+          "responsibility_ids": [
+            "workspace",
+            "language",
+            "guidance"
+          ]
+        },
+        {
+          "value": "domain.dataService.rustIsLinuxProvider",
+          "line": 11,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-create/prompt.md.stg",
+      "sha256": "32f15d165b6bffc6993d0527010e5165965f87704c02d5b6cda4ba2f1649743e",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "lifecycle",
+        "checker",
+        "guidance"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "f.id",
+          "line": 24,
+          "responsibility_ids": [
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        },
+        {
+          "value": "f.version",
+          "line": 25,
+          "responsibility_ids": [
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        },
+        {
+          "value": "f.contextRoot",
+          "line": 26,
+          "responsibility_ids": [
+            "root_clock",
+            "lifecycle"
+          ]
+        },
+        {
+          "value": "f.createTime",
+          "line": 27,
+          "responsibility_ids": [
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        },
+        {
+          "value": "f.updateTime",
+          "line": 28,
+          "responsibility_ids": [
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        },
+        {
+          "value": "f.candidateForConst",
+          "line": 29,
+          "responsibility_ids": [
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        },
+        {
+          "value": "entity.domain.rustGraphCompositionAvailable",
+          "line": 46,
+          "responsibility_ids": [
+            "versions",
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-debug/prompt.md.stg",
+      "sha256": "870ca742751f2126134f51933e02f0101d04cf715ddd701f56fd8c394c08b9c2",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "observation",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-delete/prompt.md.stg",
+      "sha256": "807106ecf591ceef8107b68c119441dfab96fcc9f2d97212e333329083b435bf",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "lifecycle",
+        "checker",
+        "guidance"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "f.id",
+          "line": 17,
+          "responsibility_ids": [
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        },
+        {
+          "value": "entity.domain.rustJoinedInheritanceAvailable",
+          "line": 40,
+          "responsibility_ids": [
+            "versions",
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        },
+        {
+          "value": "f.id",
+          "line": 49,
+          "responsibility_ids": [
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-ensure-schema/prompt.md.stg",
+      "sha256": "0db6c6a5e53b986b54f76037703a1caf4fd7bc6cc1dfab1a5eef046bd0b05b7b",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "runtime",
+        "constants",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-expression/prompt.md.stg",
+      "sha256": "4b805e97bd55fdb21e55b0ca10539e051b079791af3808bd830696ef1e3e9bf9",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "expressions",
+        "json",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-i18n/prompt.md.stg",
+      "sha256": "0be12c61d270ec993032e48dcb335d8449b915a02503575a66edb10ac0825b9c",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "presentation",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-list-page/prompt.md.stg",
+      "sha256": "a9f93fd26bbb91bef24cca91c08f52080b600987678643b18da14402b1aac135",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "requests",
+        "statistics",
+        "rollup",
+        "relations",
+        "guidance"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "f.id",
+          "line": 25,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "f.version",
+          "line": 25,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "f.objectProperty",
+          "line": 25,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "f.objectProperty",
+          "line": 26,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "f.candidateForConst",
+          "line": 29,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-query/field.md.stg",
+      "sha256": "ae738053142db2d2cdb9bc325155a8f4c1d0111eb86b07abf7c7a73a1b41bf43",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "requests",
+        "statistics",
+        "rollup",
+        "relations",
+        "guidance"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "field.objectProperty",
+          "line": 9,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.objectProperty",
+          "line": 13,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.id||field.version",
+          "line": 14,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.id",
+          "line": 19,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.version",
+          "line": 21,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.id",
+          "line": 22,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.isBool",
+          "line": 24,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.objectProperty",
+          "line": 27,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.isString",
+          "line": 33,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.isDate",
+          "line": 34,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.objectProperty",
+          "line": 35,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.objectDescriptor.domain.rustLayeredAggregationAvailable",
+          "line": 38,
+          "responsibility_ids": [
+            "versions",
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.objectDescriptor.domain.rustLayeredAggregationAvailable",
+          "line": 39,
+          "responsibility_ids": [
+            "versions",
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.isInteger||field.isLong||field.id",
+          "line": 43,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.isString",
+          "line": 45,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.objectProperty",
+          "line": 48,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.objectDescriptor.domain.rustLayeredAggregationAvailable",
+          "line": 55,
+          "responsibility_ids": [
+            "versions",
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.objectProperty",
+          "line": 55,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.objectProperty",
+          "line": 57,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.objectDescriptor.domain.rustLayeredAggregationAvailable",
+          "line": 67,
+          "responsibility_ids": [
+            "versions",
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.isString",
+          "line": 89,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.isInteger||field.isLong||field.id",
+          "line": 112,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.isString",
+          "line": 120,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.objectProperty",
+          "line": 134,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "field.objectDescriptor.domain.rustLayeredAggregationAvailable",
+          "line": 144,
+          "responsibility_ids": [
+            "versions",
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-query/prompt.md.stg",
+      "sha256": "5970b8549012e769da04525509574f5e6347ee6b1ea80e89fde9521e17a352f6",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "requests",
+        "statistics",
+        "rollup",
+        "relations",
+        "guidance"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "f.id",
+          "line": 20,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "entity.domain.rustJoinedInheritanceAvailable",
+          "line": 45,
+          "responsibility_ids": [
+            "versions",
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "entity.childrenOds",
+          "line": 45,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "entity.allChildrenOds",
+          "line": 59,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        },
+        {
+          "value": "entity.allChildrenOds",
+          "line": 81,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "relations",
+            "guidance"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-runtime-custom/prompt.md.stg",
+      "sha256": "30b45a26618543d99519b40ca9e14fc375339f76a4a1aca831a53b5e6a3ba52f",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "runtime",
+        "checker",
+        "observation",
+        "guidance"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "domain.dataService.rustHasSqlProvider",
+          "line": 117,
+          "responsibility_ids": [
+            "runtime",
+            "checker",
+            "observation",
+            "guidance"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-tool-api/docs/decimal.md",
+      "sha256": "b38eacd6123786f3dd22e3ca41e52f886796f06972d5863a5e74ef2434572e21",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "tool_facade",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-tool-api/docs/http.md",
+      "sha256": "dc100553025709357d85f56311d67a82ffb39e58bf8fbad1bb0e271cd6f36145",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "tool_facade",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-tool-api/docs/id.md",
+      "sha256": "4ec2cbed1f5e74530ec4bada0873ce56e0bfb8f54f0bc66b5528a59e6be78022",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "tool_facade",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-tool-api/docs/json.md",
+      "sha256": "4146df39b01f7d167554af59fc796d61df69a03254a52378fac3af3ddd558591",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "tool_facade",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-tool-api/docs/money.md",
+      "sha256": "241f49005fa7f990e476a739cf1967d1a8ba2fd28d3c50e523fc9d36a9010ac3",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "tool_facade",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-tool-api/docs/text.md",
+      "sha256": "e31687ad7bed820d2efe958bc0351936d51db76c2bf0c1b896ef3860c9d2bb40",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "tool_facade",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-tool-api/docs/time.md",
+      "sha256": "10645018dee1adf7214abc2be56cff23dfde41f6f6311ebbff1ffc7307f25408",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "tool_facade",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-tool-api/prompt.md.stg",
+      "sha256": "0e418eec913d8ef5de369d700b9370b19b75d413e1aacccba3a35f2da1d9fac8",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "tool_facade",
+        "guidance"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "moduleContent",
+          "line": 4,
+          "responsibility_ids": [
+            "tool_facade",
+            "guidance"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-assist-update/prompt.md.stg",
+      "sha256": "6900c8ad1cab0b5ef83b30daa3486a88148786080408d33cdc6a30a717def1b4",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "lifecycle",
+        "checker",
+        "guidance"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "f.id",
+          "line": 22,
+          "responsibility_ids": [
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        },
+        {
+          "value": "f.version",
+          "line": 22,
+          "responsibility_ids": [
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        },
+        {
+          "value": "f.objectProperty",
+          "line": 22,
+          "responsibility_ids": [
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        },
+        {
+          "value": "f.candidateForConst",
+          "line": 22,
+          "responsibility_ids": [
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        },
+        {
+          "value": "f.id",
+          "line": 27,
+          "responsibility_ids": [
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        },
+        {
+          "value": "f.id",
+          "line": 35,
+          "responsibility_ids": [
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        },
+        {
+          "value": "f.version",
+          "line": 35,
+          "responsibility_ids": [
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        },
+        {
+          "value": "f.objectProperty",
+          "line": 35,
+          "responsibility_ids": [
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        },
+        {
+          "value": "f.candidateForConst",
+          "line": 35,
+          "responsibility_ids": [
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        },
+        {
+          "value": "entity.domain.rustGraphCompositionAvailable",
+          "line": 46,
+          "responsibility_ids": [
+            "versions",
+            "lifecycle",
+            "checker",
+            "guidance"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-lib-core/behavior/index.stg",
+      "sha256": "1a7e7a3c34724483526853f31068202b8e9cc16f5e9f763addd3717c0f96c6a7",
+      "scope": "core_template_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "checker",
+        "runtime"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-lib-core/cargo/Cargo.toml.stg",
+      "sha256": "ee876aff47788c3864f0be2af6bfb78ddb2602f8437ad390c1987cd05ca02525",
+      "scope": "core_template_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "packaging",
+        "language",
+        "versions",
+        "external"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "domain.dataService.rustHasDataServiceProvider",
+          "line": 25,
+          "responsibility_ids": [
+            "packaging",
+            "language",
+            "versions",
+            "external"
+          ]
+        },
+        {
+          "value": "domain.dataService.rustHasSqlProvider",
+          "line": 26,
+          "responsibility_ids": [
+            "packaging",
+            "language",
+            "versions",
+            "external"
+          ]
+        },
+        {
+          "value": "domain.dataService.rustNeedsTokioRuntime",
+          "line": 27,
+          "responsibility_ids": [
+            "packaging",
+            "language",
+            "versions",
+            "external"
+          ]
+        },
+        {
+          "value": "domain.supportFullTextSearch",
+          "line": 28,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-lib-core/checker/index.stg",
+      "sha256": "9e956079c2037b508e15daaaae6b4db4939a853c611d0c5257fbd77b9bcb89e6",
+      "scope": "core_template_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "checker",
+        "bounds",
+        "root_clock",
+        "business_ids"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "field.rustHasBoundsCheck",
+          "line": 192,
+          "responsibility_ids": [
+            "bounds"
+          ]
+        },
+        {
+          "value": "field.isString",
+          "line": 192,
+          "responsibility_ids": [
+            "checker",
+            "bounds",
+            "root_clock",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "field.rustHasMinCheck",
+          "line": 195,
+          "responsibility_ids": [
+            "bounds"
+          ]
+        },
+        {
+          "value": "field.rustHasMaxCheck",
+          "line": 198,
+          "responsibility_ids": [
+            "bounds"
+          ]
+        },
+        {
+          "value": "field.rustBoundFloatingPoint",
+          "line": 203,
+          "responsibility_ids": [
+            "bounds"
+          ]
+        },
+        {
+          "value": "field.rustBoundFloat32",
+          "line": 203,
+          "responsibility_ids": [
+            "bounds"
+          ]
+        },
+        {
+          "value": "field.rustHasMinCheck",
+          "line": 204,
+          "responsibility_ids": [
+            "bounds"
+          ]
+        },
+        {
+          "value": "field.rustBoundFloat32",
+          "line": 206,
+          "responsibility_ids": [
+            "bounds"
+          ]
+        },
+        {
+          "value": "field.rustHasMaxCheck",
+          "line": 208,
+          "responsibility_ids": [
+            "bounds"
+          ]
+        },
+        {
+          "value": "field.rustBoundFloat32",
+          "line": 210,
+          "responsibility_ids": [
+            "bounds"
+          ]
+        },
+        {
+          "value": "field.isBusinessId",
+          "line": 226,
+          "responsibility_ids": [
+            "business_ids"
+          ]
+        },
+        {
+          "value": "field.isBusinessId",
+          "line": 241,
+          "responsibility_ids": [
+            "business_ids"
+          ]
+        },
+        {
+          "value": "objectDescriptor.businessIdRootField",
+          "line": 243,
+          "responsibility_ids": [
+            "business_ids"
+          ]
+        },
+        {
+          "value": "field.contextRoot",
+          "line": 288,
+          "responsibility_ids": [
+            "root_clock",
+            "lifecycle"
+          ]
+        },
+        {
+          "value": "field.createFunction",
+          "line": 306,
+          "responsibility_ids": [
+            "root_clock",
+            "lifecycle"
+          ]
+        },
+        {
+          "value": "field.contextCreateFunctionClock",
+          "line": 311,
+          "responsibility_ids": [
+            "root_clock",
+            "lifecycle"
+          ]
+        },
+        {
+          "value": "field.updateFunction",
+          "line": 314,
+          "responsibility_ids": [
+            "root_clock",
+            "lifecycle"
+          ]
+        },
+        {
+          "value": "field.contextUpdateFunctionClock",
+          "line": 319,
+          "responsibility_ids": [
+            "root_clock",
+            "lifecycle"
+          ]
+        },
+        {
+          "value": "field.createFunction",
+          "line": 326,
+          "responsibility_ids": [
+            "root_clock",
+            "lifecycle"
+          ]
+        },
+        {
+          "value": "field.updateFunction",
+          "line": 326,
+          "responsibility_ids": [
+            "root_clock",
+            "lifecycle"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-lib-core/entity/struct.rs.stg",
+      "sha256": "ef00c8626d67556cdce85421e351c01cd8fe750a13ac53d6c598427bee7d5381",
+      "scope": "core_template_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "metadata",
+        "symbols",
+        "scalars",
+        "relations",
+        "inheritance",
+        "lifecycle",
+        "business_ids"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "objectDescriptor.contextRootField",
+          "line": 8,
+          "responsibility_ids": [
+            "root_clock",
+            "lifecycle"
+          ]
+        },
+        {
+          "value": "objectDescriptor.rustHasInteger32",
+          "line": 17,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "domain.rustJoinedInheritanceAvailable",
+          "line": 22,
+          "responsibility_ids": [
+            "versions",
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "objectDescriptor.parentOd",
+          "line": 22,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "domain.rustJoinedInheritanceAvailable",
+          "line": 27,
+          "responsibility_ids": [
+            "versions",
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "objectDescriptor.childrenOds",
+          "line": 27,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "objectDescriptor.xmlPath",
+          "line": 33,
+          "responsibility_ids": [
+            "metadata",
+            "sample_info"
+          ]
+        },
+        {
+          "value": "domain.rustGeneratedSymbolsEnabled",
+          "line": 44,
+          "responsibility_ids": [
+            "symbols",
+            "metadata"
+          ]
+        },
+        {
+          "value": "domain.rustJoinedInheritanceAvailable",
+          "line": 45,
+          "responsibility_ids": [
+            "versions",
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "domain.rustJoinedInheritanceAvailable",
+          "line": 47,
+          "responsibility_ids": [
+            "versions",
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "objectDescriptor.parentOd",
+          "line": 47,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "objectDescriptor.dataService",
+          "line": 51,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "objectDescriptor.audit_value_max_len",
+          "line": 52,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "objectDescriptor.audit_value_max_len",
+          "line": 54,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "domain.rustGeneratedSymbolsEnabled",
+          "line": 72,
+          "responsibility_ids": [
+            "symbols",
+            "metadata"
+          ]
+        },
+        {
+          "value": "domain.rustGeneratedSymbolsEnabled",
+          "line": 82,
+          "responsibility_ids": [
+            "symbols",
+            "metadata"
+          ]
+        },
+        {
+          "value": "domain.rustGeneratedSymbolsEnabled",
+          "line": 153,
+          "responsibility_ids": [
+            "symbols",
+            "metadata"
+          ]
+        },
+        {
+          "value": "entry.field.objectProperty",
+          "line": 154,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "entry.field.objectProperty",
+          "line": 156,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.xmlPath",
+          "line": 240,
+          "responsibility_ids": [
+            "metadata",
+            "sample_info"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.rustFieldAttr",
+          "line": 243,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.contextRoot",
+          "line": 244,
+          "responsibility_ids": [
+            "root_clock",
+            "lifecycle"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.createFunction",
+          "line": 249,
+          "responsibility_ids": [
+            "root_clock",
+            "lifecycle"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.updateFunction",
+          "line": 249,
+          "responsibility_ids": [
+            "root_clock",
+            "lifecycle"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.xmlPath",
+          "line": 253,
+          "responsibility_ids": [
+            "metadata",
+            "sample_info"
+          ]
+        },
+        {
+          "value": "relation.xmlPath",
+          "line": 265,
+          "responsibility_ids": [
+            "metadata",
+            "sample_info"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.isBusinessId",
+          "line": 293,
+          "responsibility_ids": [
+            "business_ids"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.rustTimestamp",
+          "line": 298,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.required",
+          "line": 299,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.required",
+          "line": 301,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.required",
+          "line": 319,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.contextRoot",
+          "line": 371,
+          "responsibility_ids": [
+            "root_clock",
+            "lifecycle"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.constantObjectField",
+          "line": 371,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.required",
+          "line": 383,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.required",
+          "line": 408,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.required",
+          "line": 424,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        },
+        {
+          "value": "!fieldDescriptor.required",
+          "line": 432,
+          "responsibility_ids": [
+            "metadata",
+            "symbols",
+            "scalars",
+            "relations",
+            "inheritance",
+            "lifecycle",
+            "business_ids"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-lib-core/expression/index.stg",
+      "sha256": "118730045a4b9e2ffd68ee820e15d9268a4f4ea5c0e768de9ca3b2daf1b16430",
+      "scope": "core_template_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "expressions",
+        "relations"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-lib-core/lib/index.stg",
+      "sha256": "2eeee0f307d6319b47e50b01f81f744f30673145b1879479d4ac44bedbc1b0ab",
+      "scope": "core_template_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "packaging",
+        "symbols",
+        "metadata"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "domain.rustGeneratedSymbolsEnabled",
+          "line": 14,
+          "responsibility_ids": [
+            "symbols",
+            "metadata"
+          ]
+        },
+        {
+          "value": "domain.rustGeneratedSymbolsEnabled",
+          "line": 33,
+          "responsibility_ids": [
+            "symbols",
+            "metadata"
+          ]
+        },
+        {
+          "value": "!domain.rustGeneratedSymbolsEnabled",
+          "line": 40,
+          "responsibility_ids": [
+            "symbols",
+            "metadata"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-lib-core/request/index.stg",
+      "sha256": "f14ba30e8e207ee63a42b8a2f1a5b1701cade9d7e91f694216e686d1fa9ed4d9",
+      "scope": "core_template_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "requests",
+        "statistics",
+        "rollup",
+        "inheritance",
+        "scalars",
+        "constants"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "domain.rustLayeredAggregationAvailable",
+          "line": 37,
+          "responsibility_ids": [
+            "versions",
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "objectDescriptor.allChildrenOds",
+          "line": 644,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "f.id",
+          "line": 693,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "f.version",
+          "line": 694,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "objectDescriptor.allChildrenOds",
+          "line": 1025,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "objectDescriptor.allChildrenOds",
+          "line": 1051,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "objectDescriptor.rustHasSelectAllRelations",
+          "line": 1361,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "objectDescriptor.rustHasSelectAnyRelations",
+          "line": 1372,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "objectDescriptor.domain.rustLayeredAggregationAvailable",
+          "line": 1390,
+          "responsibility_ids": [
+            "versions",
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "objectDescriptor.domain.rustLayeredAggregationAvailable",
+          "line": 1428,
+          "responsibility_ids": [
+            "versions",
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "!fieldDescriptor.id && !fieldDescriptor.version",
+          "line": 1709,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.isNumber",
+          "line": 1730,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "objectDescriptor.domain.rustLayeredAggregationAvailable",
+          "line": 1749,
+          "responsibility_ids": [
+            "versions",
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.objectDescriptor.domain.rustLayeredAggregationAvailable",
+          "line": 1775,
+          "responsibility_ids": [
+            "versions",
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.isNumber",
+          "line": 1817,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "!fieldDescriptor.id && !fieldDescriptor.version",
+          "line": 1851,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "!fieldDescriptor.isVersion",
+          "line": 1859,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.isBusinessId",
+          "line": 1860,
+          "responsibility_ids": [
+            "business_ids"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.isBool",
+          "line": 1887,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "!fieldDescriptor.isId",
+          "line": 1945,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.isString && !fieldDescriptor.isText && !fieldDescriptor.isPassword",
+          "line": 2010,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "!fieldDescriptor.isId",
+          "line": 2046,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.candidateForConst",
+          "line": 2114,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.candidateForConst",
+          "line": 2127,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.candidateForConst",
+          "line": 2159,
+          "responsibility_ids": [
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "objectDescriptor.domain.rustLayeredAggregationAvailable",
+          "line": 2216,
+          "responsibility_ids": [
+            "versions",
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.objectDescriptor.domain.rustLayeredAggregationAvailable",
+          "line": 2245,
+          "responsibility_ids": [
+            "versions",
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.objectDescriptor.domain.rustLayeredAggregationAvailable",
+          "line": 2278,
+          "responsibility_ids": [
+            "versions",
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.objectDescriptor.domain.rustLayeredAggregationAvailable",
+          "line": 2304,
+          "responsibility_ids": [
+            "versions",
+            "requests",
+            "statistics",
+            "rollup",
+            "inheritance",
+            "scalars",
+            "constants"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-lib-core/request/index.stg.patch",
+      "sha256": "3af439517ab3c4f4b54862ccf6781e5b41eb525540219b7615b3101bdeb0cea1",
+      "scope": "retained_patch_not_template",
+      "disposition": "inert_patch_identity",
+      "responsibility_ids": [
+        "inert_patch"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-lib-core/request/rollup-support.stg",
+      "sha256": "2bf6b34e027372e382747a15949d0f21fe007ddce84954a939b62e3e0defe635",
+      "scope": "core_template_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "rollup",
+        "versions"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "!domain.rustLayeredAggregationAvailable",
+          "line": 6,
+          "responsibility_ids": [
+            "versions",
+            "rollup"
+          ]
+        },
+        {
+          "value": "domain.rustLayeredAggregationAvailable",
+          "line": 78,
+          "responsibility_ids": [
+            "versions",
+            "rollup"
+          ]
+        },
+        {
+          "value": "!domain.rustLayeredAggregationAvailable",
+          "line": 82,
+          "responsibility_ids": [
+            "versions",
+            "rollup"
+          ]
+        },
+        {
+          "value": "domain.rustLayeredAggregationAvailable",
+          "line": 89,
+          "responsibility_ids": [
+            "versions",
+            "rollup"
+          ]
+        },
+        {
+          "value": "!domain.rustLayeredAggregationAvailable",
+          "line": 100,
+          "responsibility_ids": [
+            "versions",
+            "rollup"
+          ]
+        },
+        {
+          "value": "domain.rustLayeredAggregationAvailable",
+          "line": 106,
+          "responsibility_ids": [
+            "versions",
+            "rollup"
+          ]
+        },
+        {
+          "value": "domain.rustLayeredAggregationAvailable",
+          "line": 160,
+          "responsibility_ids": [
+            "versions",
+            "rollup"
+          ]
+        },
+        {
+          "value": "domain.rustLayeredAggregationAvailable",
+          "line": 182,
+          "responsibility_ids": [
+            "versions",
+            "rollup"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-lib-core/runtime/index.stg",
+      "sha256": "c8d5d53b355e70cbd6f3ee2381eef7a480309c8b6654a0044250b8277d6fb5b2",
+      "scope": "core_template_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "runtime",
+        "observation",
+        "json",
+        "presentation",
+        "business_ids",
+        "external"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "domain.dataService.rustHasSqlProvider",
+          "line": 6,
+          "responsibility_ids": [
+            "runtime",
+            "observation",
+            "json",
+            "presentation",
+            "business_ids",
+            "external"
+          ]
+        },
+        {
+          "value": "domain.businessIdFields",
+          "line": 13,
+          "responsibility_ids": [
+            "business_ids"
+          ]
+        },
+        {
+          "value": "domain.dataService.rustSupportsBusinessIdInfrastructure",
+          "line": 13,
+          "responsibility_ids": [
+            "business_ids"
+          ]
+        },
+        {
+          "value": "domain.businessIdFields",
+          "line": 20,
+          "responsibility_ids": [
+            "business_ids"
+          ]
+        },
+        {
+          "value": "domain.dataService.rustSqlNeedsCredentials",
+          "line": 23,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "domain.dataService.rustSqlNeedsCredentials",
+          "line": 29,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "domain.dataService.rustSqlNeedsCredentials",
+          "line": 37,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "domain.dataService.rustSqlSupportsTransactions",
+          "line": 51,
+          "responsibility_ids": [
+            "runtime",
+            "observation",
+            "json",
+            "presentation",
+            "business_ids",
+            "external"
+          ]
+        },
+        {
+          "value": "domain.dataService.rustSqlSupportsTransactions",
+          "line": 63,
+          "responsibility_ids": [
+            "runtime",
+            "observation",
+            "json",
+            "presentation",
+            "business_ids",
+            "external"
+          ]
+        },
+        {
+          "value": "domain.dataService.rustSqlSupportsTransactions",
+          "line": 75,
+          "responsibility_ids": [
+            "runtime",
+            "observation",
+            "json",
+            "presentation",
+            "business_ids",
+            "external"
+          ]
+        },
+        {
+          "value": "domain.dataService.rustSqlSupportsTransactions",
+          "line": 81,
+          "responsibility_ids": [
+            "runtime",
+            "observation",
+            "json",
+            "presentation",
+            "business_ids",
+            "external"
+          ]
+        },
+        {
+          "value": "domain.supportFullTextSearch",
+          "line": 113,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "domain.supportFullTextSearch",
+          "line": 125,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "domain.supportFullTextSearch",
+          "line": 159,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "domain.supportFullTextSearch",
+          "line": 194,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "domain.supportFullTextSearch",
+          "line": 220,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "domain.supportFullTextSearch",
+          "line": 239,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "domain.supportFullTextSearch",
+          "line": 248,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "domain.supportFullTextSearch",
+          "line": 266,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "domain.dataService.rustSqlNeedsCredentials",
+          "line": 306,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "domain.businessIdFields",
+          "line": 312,
+          "responsibility_ids": [
+            "business_ids"
+          ]
+        },
+        {
+          "value": "domain.dataService.rustSupportsBusinessIdInfrastructure",
+          "line": 312,
+          "responsibility_ids": [
+            "business_ids"
+          ]
+        },
+        {
+          "value": "domain.businessIdFields",
+          "line": 336,
+          "responsibility_ids": [
+            "business_ids"
+          ]
+        },
+        {
+          "value": "domain.dataService.rustSqlNeedsCredentials",
+          "line": 364,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "domain.dataService.rustIsLinuxProvider",
+          "line": 373,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "!domain.dataService.rustIsLinuxProvider",
+          "line": 430,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "checkerPresentationJson",
+          "line": 457,
+          "responsibility_ids": [
+            "presentation"
+          ]
+        },
+        {
+          "value": "checkerPresentationJson",
+          "line": 467,
+          "responsibility_ids": [
+            "presentation"
+          ]
+        },
+        {
+          "value": "!domain.dataService.rustIsLinuxProvider",
+          "line": 470,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "checkerPresentationJson",
+          "line": 475,
+          "responsibility_ids": [
+            "presentation"
+          ]
+        },
+        {
+          "value": "!domain.dataService.rustIsLinuxProvider",
+          "line": 479,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "checkerPresentationJson",
+          "line": 485,
+          "responsibility_ids": [
+            "presentation"
+          ]
+        },
+        {
+          "value": "!domain.dataService.rustIsLinuxProvider",
+          "line": 488,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "checkerPresentationJson",
+          "line": 494,
+          "responsibility_ids": [
+            "presentation"
+          ]
+        },
+        {
+          "value": "!domain.dataService.rustIsLinuxProvider",
+          "line": 498,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "field.optional",
+          "line": 523,
+          "responsibility_ids": [
+            "runtime",
+            "observation",
+            "json",
+            "presentation",
+            "business_ids",
+            "external"
+          ]
+        },
+        {
+          "value": "field.id",
+          "line": 527,
+          "responsibility_ids": [
+            "presentation",
+            "scalars"
+          ]
+        },
+        {
+          "value": "field.version",
+          "line": 527,
+          "responsibility_ids": [
+            "presentation",
+            "scalars"
+          ]
+        },
+        {
+          "value": "field.objectProperty",
+          "line": 527,
+          "responsibility_ids": [
+            "presentation",
+            "scalars"
+          ]
+        },
+        {
+          "value": "field.isBusinessId",
+          "line": 527,
+          "responsibility_ids": [
+            "business_ids"
+          ]
+        },
+        {
+          "value": "field.isBoolean",
+          "line": 527,
+          "responsibility_ids": [
+            "presentation",
+            "scalars"
+          ]
+        },
+        {
+          "value": "field.isFloat",
+          "line": 527,
+          "responsibility_ids": [
+            "presentation",
+            "scalars"
+          ]
+        },
+        {
+          "value": "field.isDouble",
+          "line": 527,
+          "responsibility_ids": [
+            "presentation",
+            "scalars"
+          ]
+        },
+        {
+          "value": "field.isDecimal",
+          "line": 527,
+          "responsibility_ids": [
+            "presentation",
+            "scalars"
+          ]
+        },
+        {
+          "value": "field.isMoney",
+          "line": 527,
+          "responsibility_ids": [
+            "presentation",
+            "scalars"
+          ]
+        },
+        {
+          "value": "field.rustTimestamp",
+          "line": 527,
+          "responsibility_ids": [
+            "presentation",
+            "scalars"
+          ]
+        },
+        {
+          "value": "field.isDate",
+          "line": 527,
+          "responsibility_ids": [
+            "presentation",
+            "scalars"
+          ]
+        },
+        {
+          "value": "field.isTime",
+          "line": 527,
+          "responsibility_ids": [
+            "presentation",
+            "scalars"
+          ]
+        },
+        {
+          "value": "field.isJSON",
+          "line": 527,
+          "responsibility_ids": [
+            "presentation",
+            "scalars"
+          ]
+        },
+        {
+          "value": "field.isInteger",
+          "line": 527,
+          "responsibility_ids": [
+            "presentation",
+            "scalars"
+          ]
+        },
+        {
+          "value": "field.isLong",
+          "line": 527,
+          "responsibility_ids": [
+            "presentation",
+            "scalars"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-lib-core/sample_data/index.stg",
+      "sha256": "7e4ad044f2ea9f3960b60cd22afafe5af1a5a0d981d8b12de228e77f779cdc2f",
+      "scope": "core_template_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "samples",
+        "constants",
+        "business_ids",
+        "sample_info"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "!objectDescriptor.constant",
+          "line": 216,
+          "responsibility_ids": [
+            "samples",
+            "constants",
+            "business_ids",
+            "sample_info"
+          ]
+        },
+        {
+          "value": "!objectDescriptor.constant",
+          "line": 222,
+          "responsibility_ids": [
+            "samples",
+            "constants",
+            "business_ids",
+            "sample_info"
+          ]
+        },
+        {
+          "value": "objectDescriptor.reverseRelations",
+          "line": 250,
+          "responsibility_ids": [
+            "samples",
+            "constants",
+            "business_ids",
+            "sample_info"
+          ]
+        },
+        {
+          "value": "objectDescriptor.reverseRelations",
+          "line": 258,
+          "responsibility_ids": [
+            "samples",
+            "constants",
+            "business_ids",
+            "sample_info"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.isBusinessId",
+          "line": 272,
+          "responsibility_ids": [
+            "business_ids"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.isJsonLiteral",
+          "line": 274,
+          "responsibility_ids": [
+            "samples",
+            "constants",
+            "business_ids",
+            "sample_info"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.isString",
+          "line": 276,
+          "responsibility_ids": [
+            "samples",
+            "constants",
+            "business_ids",
+            "sample_info"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.isNumber",
+          "line": 278,
+          "responsibility_ids": [
+            "samples",
+            "constants",
+            "business_ids",
+            "sample_info"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.rustTimestamp",
+          "line": 284,
+          "responsibility_ids": [
+            "samples",
+            "constants",
+            "business_ids",
+            "sample_info"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.optional",
+          "line": 288,
+          "responsibility_ids": [
+            "samples",
+            "constants",
+            "business_ids",
+            "sample_info"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.optional",
+          "line": 288,
+          "responsibility_ids": [
+            "samples",
+            "constants",
+            "business_ids",
+            "sample_info"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.isDate",
+          "line": 290,
+          "responsibility_ids": [
+            "samples",
+            "constants",
+            "business_ids",
+            "sample_info"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.isTime",
+          "line": 296,
+          "responsibility_ids": [
+            "samples",
+            "constants",
+            "business_ids",
+            "sample_info"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.rustBoolean",
+          "line": 302,
+          "responsibility_ids": [
+            "samples",
+            "constants",
+            "business_ids",
+            "sample_info"
+          ]
+        },
+        {
+          "value": "fieldDescriptor.required",
+          "line": 317,
+          "responsibility_ids": [
+            "samples",
+            "constants",
+            "business_ids",
+            "sample_info"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-lib-inference/aggregate-preview.rs.stg",
+      "sha256": "62a54897992fa7833e291b4d550f77c7f36165d4b0ded30769aa3f9a87c629cd",
+      "scope": "separate_inference_target_review_required",
+      "disposition": "separate_target_not_accepted",
+      "responsibility_ids": [
+        "inference"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-lib-inference/confidence-routed-transition.rs.stg",
+      "sha256": "e771333ea5a83142a2b5fc98e6edb7101dcddd9fdcc4f7ebb493209d1d573d24",
+      "scope": "separate_inference_target_review_required",
+      "disposition": "separate_target_not_accepted",
+      "responsibility_ids": [
+        "inference"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-lib-inference/inventory-gated-transition-service.rs.stg",
+      "sha256": "831be153a5d47b96b0f8fe26158867a03ec06985a5a2961a4035e420380985d5",
+      "scope": "separate_inference_target_review_required",
+      "disposition": "separate_target_not_accepted",
+      "responsibility_ids": [
+        "inference"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-lib-inference/inventory-gated-transition.rs.stg",
+      "sha256": "26d227bf0d9ab6c4db74e110be5ed0edb47adcbbd649eb1ff9ce7b7778b8ad34",
+      "scope": "separate_inference_target_review_required",
+      "disposition": "separate_target_not_accepted",
+      "responsibility_ids": [
+        "inference"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-web-axum/AGENTS.md.stg",
+      "sha256": "61b91a6dbb78aef42e46d0b1ffea832e245b4cb687504e1e74d79dc10741b709",
+      "scope": "excluded_web_implementation",
+      "disposition": "excluded_concrete_web",
+      "responsibility_ids": [
+        "external"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-web-axum/Cargo.toml.stg",
+      "sha256": "4c1852562586ab4d02ec33ec0e9d362d4b817edf4676e27388119a60973b8196",
+      "scope": "excluded_web_implementation",
+      "disposition": "excluded_concrete_web",
+      "responsibility_ids": [
+        "external"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "domain.dataService.rustIsLinuxProvider",
+          "line": 20,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-web-axum/Makefile.stg",
+      "sha256": "93297a1436dd8380a15fd98442b6dadb3801eb0e987c381024f7b35bb3633304",
+      "scope": "excluded_web_implementation",
+      "disposition": "excluded_concrete_web",
+      "responsibility_ids": [
+        "external"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-web-axum/README.md.stg",
+      "sha256": "54690521b8ae0dbdefc1c3483abc42416657727fc3c82b16f71910515952b5b1",
+      "scope": "excluded_web_implementation",
+      "disposition": "excluded_concrete_web",
+      "responsibility_ids": [
+        "external"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-web-axum/RUNTIME_CUSTOM_GUIDE.md.stg",
+      "sha256": "dd0f45cb7efad14699c7e8497190731c465a92ac57a6d2b39191f59755df6775",
+      "scope": "excluded_web_implementation",
+      "disposition": "excluded_concrete_web",
+      "responsibility_ids": [
+        "external"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-web-axum/TOOL_API_GUIDE.md.stg",
+      "sha256": "4c5788ead759bd52866ef5b79bf3c8758b8a0e41611d7653ec3576d7fae05799",
+      "scope": "excluded_web_implementation",
+      "disposition": "excluded_concrete_web",
+      "responsibility_ids": [
+        "external"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-web-axum/gitignore.stg",
+      "sha256": "a7161f658149b036a2d3fdd7f9fcb41771cd317956212f79aea8ec595a5be1b5",
+      "scope": "excluded_web_implementation",
+      "disposition": "excluded_concrete_web",
+      "responsibility_ids": [
+        "external"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-web-axum/lib.rs.stg",
+      "sha256": "828fba106e4c476b8ca8fd937496d2e22f1174c34c69ab38dc8e1c62bf528fc8",
+      "scope": "excluded_web_implementation",
+      "disposition": "excluded_concrete_web",
+      "responsibility_ids": [
+        "external"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-web-axum/main.rs.stg",
+      "sha256": "5018ede27bb03cadd1b6f3a63eaedd5f8a7906b10adea2cd53d859c9746aedbd",
+      "scope": "excluded_web_implementation",
+      "disposition": "excluded_concrete_web",
+      "responsibility_ids": [
+        "external"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "domain.dataService.rustIsLinuxProvider",
+          "line": 13,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        },
+        {
+          "value": "domain.dataService.rustHasSqlProvider",
+          "line": 21,
+          "responsibility_ids": [
+            "external"
+          ]
+        },
+        {
+          "value": "domain.dataService.rustIsLinuxProvider",
+          "line": 23,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-web-topcoat/AGENTS.md.stg",
+      "sha256": "64192184dacc7d7ef5c6c8a64323cf7f2a1aa5d3924b9070ab4824b7c7d17245",
+      "scope": "excluded_web_implementation",
+      "disposition": "excluded_concrete_web",
+      "responsibility_ids": [
+        "external"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-web-topcoat/Cargo.toml.stg",
+      "sha256": "fc6fa717fbe502c52747ba712f805f35ba00b88158d6d86d533e62699969c97b",
+      "scope": "excluded_web_implementation",
+      "disposition": "excluded_concrete_web",
+      "responsibility_ids": [
+        "external"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-web-topcoat/Makefile.stg",
+      "sha256": "c3dd1bcb61b7e826f2e67ce64b5f56a320a9d1716beaa4ca16dcc1dd5b6e1bc2",
+      "scope": "excluded_web_implementation",
+      "disposition": "excluded_concrete_web",
+      "responsibility_ids": [
+        "external"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-web-topcoat/README.md.stg",
+      "sha256": "0e49c631e8dd2aefdffb0e17a40bf9a3f69a684ad3682ae48d60114a63211e36",
+      "scope": "excluded_web_implementation",
+      "disposition": "excluded_concrete_web",
+      "responsibility_ids": [
+        "external"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-web-topcoat/RUNTIME_CUSTOM_GUIDE.md.stg",
+      "sha256": "f8fa9e4cce68988fc6b308d54214e6219bbfb05dc1552baa0350fa3e4af900d0",
+      "scope": "excluded_web_implementation",
+      "disposition": "excluded_concrete_web",
+      "responsibility_ids": [
+        "external"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-web-topcoat/TOOL_API_GUIDE.md.stg",
+      "sha256": "406787f36926cb2fa99a66a0bad2b6f129ca825c17eaa9df3a9af6cabb4b7032",
+      "scope": "excluded_web_implementation",
+      "disposition": "excluded_concrete_web",
+      "responsibility_ids": [
+        "external"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-web-topcoat/gitignore.stg",
+      "sha256": "7446e6464539e98619db5217c50086d658518cccf7c967e87924439b3a876198",
+      "scope": "excluded_web_implementation",
+      "disposition": "excluded_concrete_web",
+      "responsibility_ids": [
+        "external"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-web-topcoat/lib.rs.stg",
+      "sha256": "91feaa782de219aa0910ce2c3b85696b96737724764b9e05b69e23a24e272734",
+      "scope": "excluded_web_implementation",
+      "disposition": "excluded_concrete_web",
+      "responsibility_ids": [
+        "external"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "domain.dataService.rustHasDataServiceProvider",
+          "line": 124,
+          "responsibility_ids": [
+            "external"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/rust-web-topcoat/main.rs.stg",
+      "sha256": "56e6cbdf600a2afe034ead7ff0ee7a7a93e2b8bea7e073cff64b79c9a43b5017",
+      "scope": "excluded_web_implementation",
+      "disposition": "excluded_concrete_web",
+      "responsibility_ids": [
+        "external"
+      ],
+      "indexed_conditions": [
+        {
+          "value": "domain.dataService.rustHasSqlProvider",
+          "line": 4,
+          "responsibility_ids": [
+            "external"
+          ]
+        },
+        {
+          "value": "domain.dataService.rustIsLinuxProvider",
+          "line": 6,
+          "responsibility_ids": [
+            "external",
+            "runtime"
+          ]
+        }
+      ],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "generator/src/main/resources/generator/standard-telemetry/rust.md",
+      "sha256": "92d0237012494bc2da441e7046a53cbd3edf0816a0e99f39c0dd03dda21d66f8",
+      "scope": "assist_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "observation",
+        "external",
+        "guidance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/RustEntityGenerator.java",
+      "sha256": "0e6703740ddf9c9537a95479de7efa7ee4c5f2e91a76ae479745fe5f2496190d",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "metadata",
+        "language"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/RustGenerator.java",
+      "sha256": "7c06215337357265ff24d6ec9ab04ddd847646463514734f5c988179054f18ea",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "packaging",
+        "language"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/meta/Attributes.java",
+      "sha256": "e90c98d521b3fe3b95ae68bcd23ff27ff0161ddf768f66019afcb8806df93758",
+      "scope": "shared_model_helper_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "metadata",
+        "language"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/meta/Candidate.java",
+      "sha256": "2dc33a5683ea45b43beb91cf74a3e7a64445b9a2829d771fd448e0fe2c86f7ce",
+      "scope": "shared_model_helper_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "constants"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/meta/DataService.java",
+      "sha256": "3ffedd0443fc09cf51beef14614bbc01d3b8fd182895f4da3ca980d3fb4889a6",
+      "scope": "shared_model_helper_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "runtime",
+        "external"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/meta/Domain.java",
+      "sha256": "96d6aa9b5c1274670890a5781310e733cd8ff5519f0442a23ead61d4aaece066",
+      "scope": "shared_model_helper_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "json",
+        "language",
+        "runtime",
+        "root_clock"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": [
+        {
+          "value": "json_field_naming",
+          "line": 117
+        },
+        {
+          "value": "use_has",
+          "line": 150
+        },
+        {
+          "value": "use_has",
+          "line": 154
+        },
+        {
+          "value": "teaql_repository",
+          "line": 163
+        },
+        {
+          "value": "boxed_relations_cost_threshold",
+          "line": 185
+        },
+        {
+          "value": "target_repository",
+          "line": 197
+        },
+        {
+          "value": "data_service",
+          "line": 474
+        },
+        {
+          "value": "dependency",
+          "line": 498
+        },
+        {
+          "value": "createFunction",
+          "line": 530
+        },
+        {
+          "value": "updateFunction",
+          "line": 539
+        },
+        {
+          "value": "graphqlType",
+          "line": 560
+        }
+      ]
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/meta/EntityDomain.java",
+      "sha256": "aa431f7208377f7400965131cc019804e61478f2ee6ef73d4bb5f5f7c8f7b028",
+      "scope": "shared_model_helper_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "metadata",
+        "samples"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/meta/EntityObjectDescriptor.java",
+      "sha256": "bac4f1ffc348b1fb5896da89f831ac0b3e5c291b41ea4bd7bea23c3de9ffa524",
+      "scope": "shared_model_helper_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "relations",
+        "inheritance"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/meta/FieldDescriptor.java",
+      "sha256": "9d7ee508b6c361a03fbb56fd4ce8214c85bb85a0db1cf0c409ee775c73e9e197",
+      "scope": "shared_model_helper_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "metadata",
+        "scalars",
+        "business_ids",
+        "root_clock"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": [
+        {
+          "value": "contextRoot",
+          "line": 103
+        },
+        {
+          "value": "isString",
+          "line": 208
+        },
+        {
+          "value": "isText",
+          "line": 208
+        },
+        {
+          "value": "isBusinessId",
+          "line": 216
+        },
+        {
+          "value": "profile",
+          "line": 222
+        },
+        {
+          "value": "prefix",
+          "line": 226
+        },
+        {
+          "value": "splitbydate",
+          "line": 239
+        },
+        {
+          "value": "dateFormat",
+          "line": 244
+        },
+        {
+          "value": "reset",
+          "line": 248
+        },
+        {
+          "value": "preserve_digits",
+          "line": 253
+        },
+        {
+          "value": "separator",
+          "line": 258
+        },
+        {
+          "value": "namespace",
+          "line": 262
+        },
+        {
+          "value": "policyVersion",
+          "line": 266
+        },
+        {
+          "value": "isNumber",
+          "line": 412
+        },
+        {
+          "value": "createFunction",
+          "line": 490
+        },
+        {
+          "value": "updateFunction",
+          "line": 491
+        }
+      ]
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/meta/ObjectDescriptor.java",
+      "sha256": "ea2137f633c29d6b53c4b4d643192623404ae2f4e6087f88f97431251d965e66",
+      "scope": "shared_model_helper_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "metadata",
+        "inheritance",
+        "constants"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": [
+        {
+          "value": "isNumber",
+          "line": 674
+        },
+        {
+          "value": "constant",
+          "line": 724
+        },
+        {
+          "value": "_constant",
+          "line": 726
+        },
+        {
+          "value": "data_service",
+          "line": 732
+        }
+      ]
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/meta/ReverseRelation.java",
+      "sha256": "ecf8eb64096bb05b69643b642e971e96a551c66c1fbb4c06b0c38e913385d702",
+      "scope": "shared_model_helper_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "relations"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/meta/Type.java",
+      "sha256": "f26a7d439c7e731ee6f506e7b2ec0990e4abff603fc2feadf15ff56ba17c9b7b",
+      "scope": "shared_model_helper_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "scalars"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/naming/DataServiceNaming.java",
+      "sha256": "516eed865360f49a928af0818aa45c0d5dac8dfbcb04f92d66a727e625e5be05",
+      "scope": "shared_model_helper_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "runtime",
+        "language",
+        "external"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": [
+        {
+          "value": "driverGroupId",
+          "line": 202
+        },
+        {
+          "value": "driverArtifactId",
+          "line": 208
+        },
+        {
+          "value": "driverVersion",
+          "line": 214
+        },
+        {
+          "value": "driverClass",
+          "line": 220
+        }
+      ]
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/naming/DomainNaming.java",
+      "sha256": "9a7b9358c8a45362ebc007ac5f9807dbe8857c51ed787ab556e7fa011ca4e56d",
+      "scope": "shared_model_helper_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "language"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": [
+        {
+          "value": "version",
+          "line": 78
+        },
+        {
+          "value": "jdbcUrl",
+          "line": 119
+        },
+        {
+          "value": "alias",
+          "line": 164
+        }
+      ]
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/naming/FieldDescriptorNaming.java",
+      "sha256": "00cc1b2a36257dfd3fd9ddf5a2f4013dda3c09595275458662a65ba3c36079fb",
+      "scope": "shared_model_helper_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "metadata",
+        "scalars",
+        "constants",
+        "language"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": [
+        {
+          "value": "quoteCharForKeywords",
+          "line": 185
+        },
+        {
+          "value": "max",
+          "line": 203
+        },
+        {
+          "value": "graphqlType",
+          "line": 211
+        },
+        {
+          "value": "optional",
+          "line": 214
+        },
+        {
+          "value": "zh_CN",
+          "line": 218
+        },
+        {
+          "value": "optional",
+          "line": 219
+        },
+        {
+          "value": "candidates",
+          "line": 220
+        },
+        {
+          "value": "sampleValue",
+          "line": 221
+        }
+      ]
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/naming/ObjectDescriptorNaming.java",
+      "sha256": "c05e9a0a751d6c60b497ed8f8de7fd07d22b2f0dd5ba792c8d0c10857e775348",
+      "scope": "shared_model_helper_section_review",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "metadata",
+        "language"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": [
+        {
+          "value": "entityClass",
+          "line": 172
+        },
+        {
+          "value": "sqlRepository",
+          "line": 184
+        }
+      ]
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/naming/RustCandidateNaming.java",
+      "sha256": "2359150bca1a6e4a42736dad385f75f4b4991c17be51df1b78af8725b3aa6e04",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "constants",
+        "expressions"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/naming/RustDomainNaming.java",
+      "sha256": "cb051dff5378920ce901709cc0fd7dbd2c0bcb88d0eaf3c7fe428328563bc943",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "language",
+        "versions",
+        "symbols",
+        "constants",
+        "runtime",
+        "json"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": [
+        {
+          "value": "teaql_rs_generated_symbols",
+          "line": 18
+        },
+        {
+          "value": "optional",
+          "line": 216
+        }
+      ]
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/naming/RustFieldDescriptorNaming.java",
+      "sha256": "f0ad83991962a90b6f993a44a2ea949f3bea79d092fddc5e98cf04b8ef7b9b4c",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "scalars",
+        "bounds",
+        "metadata",
+        "root_clock",
+        "business_ids",
+        "constants",
+        "samples"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": [
+        {
+          "value": "optional",
+          "line": 188
+        },
+        {
+          "value": "optional",
+          "line": 191
+        },
+        {
+          "value": "optional",
+          "line": 199
+        },
+        {
+          "value": "optional",
+          "line": 205
+        },
+        {
+          "value": "isText",
+          "line": 244
+        },
+        {
+          "value": "max",
+          "line": 247
+        },
+        {
+          "value": "isString",
+          "line": 248
+        },
+        {
+          "value": "isText",
+          "line": 248
+        },
+        {
+          "value": "optional",
+          "line": 322
+        },
+        {
+          "value": "optional",
+          "line": 368
+        },
+        {
+          "value": "optional",
+          "line": 447
+        }
+      ]
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/naming/RustObjectDescriptorNaming.java",
+      "sha256": "285d27a505750ec44146e938cbcbdb142160a4a2a51698abba71837747d76685",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "metadata",
+        "symbols",
+        "inheritance",
+        "relations",
+        "constants"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/naming/RustRelationAggregateMethod.java",
+      "sha256": "c5ae5193ca85191c65f71b7d4efb268fd6e7a21f82ed95f804df1b84dc804307",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "statistics"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": []
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/naming/RustReverseRelationNaming.java",
+      "sha256": "9df4c26cad5be97e00b2fdba68e49058af7f79ec85c4f5d65f9c5d03074f3175",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "relations",
+        "statistics"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": [
+        {
+          "value": "isNumber",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/naming/RustTypeNaming.java",
+      "sha256": "e32b405fe42619cc093ae193bd693e6fdb92329d814ae4938b7e2d95a47d8760",
+      "scope": "rust_generator_or_naming_entry_point",
+      "disposition": "in_scope_evidence_route",
+      "responsibility_ids": [
+        "scalars"
+      ],
+      "indexed_conditions": [],
+      "literal_attribute_reads": [
+        {
+          "value": "rustType",
+          "line": 41
+        }
+      ]
+    }
+  ],
+  "additional_direct_helpers": [
+    {
+      "path": "model/src/main/java/com/skynet/codegenerator/naming/ReverseRelationNaming.java",
+      "sha256": "b9c1d5d559b412f3286b16eb5e1c1b7d92a819f83fdf6d3a622350ef270d2890",
+      "section": "oneToOne: lines 147-149; exact relationType=oneToOne attribute",
+      "responsibility_ids": [
+        "relations"
+      ],
+      "actual_current_models": [
+        "tests/migration_8_2_0/models/generated_model_json.xml",
+        "tests/migration_8_2_0/models/request_execution.xml"
+      ]
+    }
+  ],
+  "nonliteral_configuration_review": {
+    "bound_keys": [
+      "min",
+      "max"
+    ],
+    "rust_crate_aliases": [
+      "rust_crate_name",
+      "rust_project_name"
+    ],
+    "rust_workspace_aliases": [
+      "rust_workspace_crate_name",
+      "rust_app_crate_name"
+    ],
+    "rust_generated_path_aliases": [
+      "rust_workspace_generated_lib_path",
+      "rust_generated_lib_path",
+      "rust_lib_path"
+    ],
+    "rust_web_aliases": [
+      "rust_web_axum_crate_name",
+      "rust_web_crate_name",
+      "rust_web_topcoat_crate_name"
+    ],
+    "runtime_abi_key": "teaql_rs_version",
+    "language_only_or_shared_wording_layout": [
+      "use_has",
+      "teaql_repository",
+      "target_repository",
+      "boxed_relations_cost_threshold",
+      "graphqlType",
+      "entityClass",
+      "sqlRepository"
+    ]
+  },
+  "scope_counts": {
+    "assist_section_review": 20,
+    "core_template_section_review": 10,
+    "editable_workspace_and_shared_delivery": 20,
+    "excluded_web_implementation": 18,
+    "retained_patch_not_template": 1,
+    "rust_generator_or_naming_entry_point": 23,
+    "separate_inference_target_review_required": 15,
+    "shared_model_helper_section_review": 14
+  },
+  "indexed_condition_locations": 233,
+  "literal_attribute_read_locations": 66,
+  "semantic_acceptance_claimed": false,
+  "transitive_java_closure_claimed": false,
+  "executed_branch_coverage_claimed": false,
+  "pending_inherited_decisions_unchanged": true,
+  "whole_stage_complete": false,
+  "whole_goal_complete": false,
+  "remaining_work_ids": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7"
+  ]
+}

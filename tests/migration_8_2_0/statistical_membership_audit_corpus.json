@@ -1,0 +1,262 @@
+{
+  "schema": "teaql.cpp.statistical_membership_audit_corpus.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "cases": [
+    {
+      "name": "filter_False_allow",
+      "input": {
+        "location": "filter",
+        "policy": "allow",
+        "statistical": false
+      }
+    },
+    {
+      "name": "filter_False_deny",
+      "input": {
+        "location": "filter",
+        "policy": "deny",
+        "statistical": false
+      }
+    },
+    {
+      "name": "filter_False_restrict",
+      "input": {
+        "location": "filter",
+        "policy": "restrict",
+        "statistical": false
+      }
+    },
+    {
+      "name": "filter_False_rewrite",
+      "input": {
+        "location": "filter",
+        "policy": "rewrite",
+        "statistical": false
+      }
+    },
+    {
+      "name": "filter_True_allow",
+      "input": {
+        "location": "filter",
+        "policy": "allow",
+        "statistical": true
+      }
+    },
+    {
+      "name": "filter_True_deny",
+      "input": {
+        "location": "filter",
+        "policy": "deny",
+        "statistical": true
+      }
+    },
+    {
+      "name": "filter_True_restrict",
+      "input": {
+        "location": "filter",
+        "policy": "restrict",
+        "statistical": true
+      }
+    },
+    {
+      "name": "filter_True_rewrite",
+      "input": {
+        "location": "filter",
+        "policy": "rewrite",
+        "statistical": true
+      }
+    },
+    {
+      "name": "projection_False_allow",
+      "input": {
+        "location": "projection",
+        "policy": "allow",
+        "statistical": false
+      }
+    },
+    {
+      "name": "projection_False_deny",
+      "input": {
+        "location": "projection",
+        "policy": "deny",
+        "statistical": false
+      }
+    },
+    {
+      "name": "projection_False_restrict",
+      "input": {
+        "location": "projection",
+        "policy": "restrict",
+        "statistical": false
+      }
+    },
+    {
+      "name": "projection_False_rewrite",
+      "input": {
+        "location": "projection",
+        "policy": "rewrite",
+        "statistical": false
+      }
+    },
+    {
+      "name": "projection_True_allow",
+      "input": {
+        "location": "projection",
+        "policy": "allow",
+        "statistical": true
+      }
+    },
+    {
+      "name": "projection_True_deny",
+      "input": {
+        "location": "projection",
+        "policy": "deny",
+        "statistical": true
+      }
+    },
+    {
+      "name": "projection_True_restrict",
+      "input": {
+        "location": "projection",
+        "policy": "restrict",
+        "statistical": true
+      }
+    },
+    {
+      "name": "projection_True_rewrite",
+      "input": {
+        "location": "projection",
+        "policy": "rewrite",
+        "statistical": true
+      }
+    },
+    {
+      "name": "order_False_allow",
+      "input": {
+        "location": "order",
+        "policy": "allow",
+        "statistical": false
+      }
+    },
+    {
+      "name": "order_False_deny",
+      "input": {
+        "location": "order",
+        "policy": "deny",
+        "statistical": false
+      }
+    },
+    {
+      "name": "order_False_restrict",
+      "input": {
+        "location": "order",
+        "policy": "restrict",
+        "statistical": false
+      }
+    },
+    {
+      "name": "order_False_rewrite",
+      "input": {
+        "location": "order",
+        "policy": "rewrite",
+        "statistical": false
+      }
+    },
+    {
+      "name": "order_True_allow",
+      "input": {
+        "location": "order",
+        "policy": "allow",
+        "statistical": true
+      }
+    },
+    {
+      "name": "order_True_deny",
+      "input": {
+        "location": "order",
+        "policy": "deny",
+        "statistical": true
+      }
+    },
+    {
+      "name": "order_True_restrict",
+      "input": {
+        "location": "order",
+        "policy": "restrict",
+        "statistical": true
+      }
+    },
+    {
+      "name": "order_True_rewrite",
+      "input": {
+        "location": "order",
+        "policy": "rewrite",
+        "statistical": true
+      }
+    },
+    {
+      "name": "having_False_allow",
+      "input": {
+        "location": "having",
+        "policy": "allow",
+        "statistical": false
+      }
+    },
+    {
+      "name": "having_False_deny",
+      "input": {
+        "location": "having",
+        "policy": "deny",
+        "statistical": false
+      }
+    },
+    {
+      "name": "having_False_restrict",
+      "input": {
+        "location": "having",
+        "policy": "restrict",
+        "statistical": false
+      }
+    },
+    {
+      "name": "having_False_rewrite",
+      "input": {
+        "location": "having",
+        "policy": "rewrite",
+        "statistical": false
+      }
+    },
+    {
+      "name": "having_True_allow",
+      "input": {
+        "location": "having",
+        "policy": "allow",
+        "statistical": true
+      }
+    },
+    {
+      "name": "having_True_deny",
+      "input": {
+        "location": "having",
+        "policy": "deny",
+        "statistical": true
+      }
+    },
+    {
+      "name": "having_True_restrict",
+      "input": {
+        "location": "having",
+        "policy": "restrict",
+        "statistical": true
+      }
+    },
+    {
+      "name": "having_True_rewrite",
+      "input": {
+        "location": "having",
+        "policy": "rewrite",
+        "statistical": true
+      }
+    }
+  ]
+}

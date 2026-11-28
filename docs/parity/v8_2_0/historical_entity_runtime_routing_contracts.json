@@ -1,0 +1,40 @@
+{
+  "schema": "teaql.cpp.historical_entity_runtime_registration.v1",
+  "cpp_commit": "77652acb641c07a42546b4d90240b38bafd92e61",
+  "native": [
+    "entity_runtime_rust_parity",
+    "entity_runtime_model_rust_parity",
+    "dynamic_ledger_rust_parity",
+    "json_graph_views_rust_parity",
+    "loaded_view_move_rust_parity",
+    "entity_runtime_equality_rust_parity",
+    "entity_runtime_dynamic_debug_rust_parity",
+    "parity_entity_runtime_driver_controls"
+  ],
+  "module": [
+    "module_entity_runtime_rust_parity",
+    "module_entity_runtime_model_rust_parity",
+    "module_dynamic_ledger_rust_parity",
+    "module_json_graph_views_rust_parity",
+    "module_loaded_view_move_rust_parity",
+    "module_entity_runtime_equality_rust_parity",
+    "module_entity_runtime_dynamic_debug_rust_parity"
+  ],
+  "profiles": {
+    "native": {
+      "before_inventory": "measurements/migration/2026_11_23_rust_8_2_0/historical_entity_runtime_before_native_complete.json.gz",
+      "before_sha256": "a31fe6a33855525755a182be76a993cda82e52d88d95c626fe83e46e058abfa3",
+      "build_directory": "build_native_current"
+    },
+    "modules_native": {
+      "before_inventory": "measurements/migration/2026_11_23_rust_8_2_0/historical_entity_runtime_before_modules_native_complete.json.gz",
+      "before_sha256": "852043757c30ec45a914e07a6dd2d2a34f441fcf04aa9cab1e2f15730d2e5b31",
+      "build_directory": "build_modules_native"
+    }
+  },
+  "current_shared_units": [
+    "json_graph_views_context_contracts",
+    "loaded_view_move_context_contracts"
+  ],
+  "scope": "Preserve every unrelated registration and both current shared unit binaries; historical original closure is independent of current 8.2.0 acceptance"
+}

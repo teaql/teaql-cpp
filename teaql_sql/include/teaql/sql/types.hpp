@@ -1,6 +1,7 @@
 #pragma once
 #include <teaql/data_service/sql_log.hpp>
 #include <teaql/core/result.hpp>
+#include <teaql/core/mutation_version.hpp>
 #include <teaql/memory/function_ref.hpp>
 #include <exception>
 
@@ -61,12 +62,16 @@ struct SqlCompileError {
         InvalidSchemaShape,
         SchemaIdentifierTooLong,
         InvalidFunctionArguments,
-        InvalidSubQueryOperator
+        InvalidSubQueryOperator,
+        InvalidDeleteVersion,
+        InvalidUpdateVersion,
+        VersionExhausted
     };
     using allocator_type = Allocator;
     Code code;
     String name, reason, identifier;
     std::int64_t version = 0;
+    MutationKind operation = MutationKind::Update;
     DataType data_type = DataType::Text;
     std::size_t actual_bytes = 0, max_bytes = 0;
 
@@ -76,8 +81,8 @@ struct SqlCompileError {
     SqlCompileError(std::allocator_arg_t, Allocator a, const SqlCompileError& other)
         : code(other.code), name(other.name, a.resource()), reason(other.reason, a.resource()),
           identifier(other.identifier, a.resource()), version(other.version),
-          data_type(other.data_type), actual_bytes(other.actual_bytes), max_bytes(other.max_bytes) {
-    }
+          operation(other.operation), data_type(other.data_type), actual_bytes(other.actual_bytes),
+          max_bytes(other.max_bytes) {}
 
     SqlCompileError(std::allocator_arg_t, Allocator a, SqlCompileError&& other)
         : SqlCompileError(detail::move_to(a.resource(), std::move(other))) {}
@@ -94,6 +99,7 @@ struct SqlCompileError {
     }
 
     String to_string(Memory) const;
+    static SqlCompileError from_mutation_version(Memory, const MutationVersionError&);
     bool operator==(const SqlCompileError&) const;
 
     const std::exception* source() const noexcept {

@@ -1,6 +1,7 @@
 #include <teaql/provider_sqlite/dialect.hpp>
 #include <teaql/runtime/context.hpp>
 #include <iostream>
+#include <utility>
 using namespace teaql;
 
 static void check(bool ok, const char* message) {
@@ -16,19 +17,22 @@ static void dialect_contract() {
     const SqlDialect& base = dialect;
     auto& e = global.make<EntityDescriptor>("Entity");
     e.table("order");
-    constexpr std::string_view types[] = {"BOOLEAN",
-                                          "INTEGER",
-                                          "INTEGER",
-                                          "REAL",
-                                          "NUMERIC",
-                                          "VARCHAR(255)",
-                                          "TEXT",
-                                          "JSON",
-                                          "DATE",
-                                          "TIMESTAMP"};
-    for (unsigned i = 0; i < 10; ++i) {
-        PropertyDescriptor p(r, "field", DataType(i));
-        check(base.schema_type_sql(r, p.data_type, p) == types[i],
+    constexpr std::pair<DataType, std::string_view> types[] = {
+        {DataType::Bool, "BOOLEAN"},
+        {DataType::I64, "INTEGER"},
+        {DataType::U64, "INTEGER"},
+        {DataType::F64, "REAL"},
+        {DataType::Decimal,
+         "DECIMAL_TEXT COLLATE TEAQL_DECIMAL CHECK (field IS NULL OR teaql_decimal_valid(field))"},
+        {DataType::Text, "VARCHAR(255)"},
+        {DataType::LargeText, "TEXT"},
+        {DataType::Json, "JSON"},
+        {DataType::Date, "DATE"},
+        {DataType::Timestamp, "TIMESTAMP"},
+        {DataType::Binary, "BLOB"}};
+    for (auto [type, expected] : types) {
+        PropertyDescriptor p(r, "field", type);
+        check(base.schema_type_sql(r, p.data_type, p) == expected,
               "SQLite storage type differs from generic fallback");
     }
     auto& p = e.property("payload", DataType::Json).not_null();
@@ -40,8 +44,10 @@ static void dialect_contract() {
           "SQLite add-column preserves absence of generic DEFAULT");
     PropertyDescriptor decimal(r, "amount", DataType::Decimal);
     decimal.with_numeric_precision(12).with_numeric_scale(3);
-    check(base.column_definition_sql(r, decimal) == "amount NUMERIC(12,3)",
-          "decimal precision delegates to generic shape handling");
+    check(base.column_definition_sql(r, decimal) ==
+              "amount DECIMAL_TEXT(12,3) COLLATE TEAQL_DECIMAL CHECK (amount IS NULL OR "
+              "teaql_decimal_valid(amount))",
+          "decimal precision retains exact SQLite text storage and validation");
     decimal.with_numeric_scale(13);
     bool rejected = false;
     try {

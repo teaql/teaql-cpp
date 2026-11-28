@@ -1,0 +1,63 @@
+{
+  "schema": "teaql.cpp.request_tree_contracts.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "document": "docs/parity/v8_2_0/request_tree_and_statistical_governance.md",
+  "scope": "Immutable Core request headers and selected runtime statistical population admission; complete M1/M3/M5 and migration remain open",
+  "owners": [
+    "teaql_core/include/teaql/core/request_tree.hpp",
+    "teaql_core/src/request_tree.cpp",
+    "teaql_core/include/teaql/core/detail/query_provenance.hpp",
+    "teaql_core/include/teaql/core/query.hpp",
+    "teaql_core/src/query.cpp",
+    "teaql_sql/src/query_plan.cpp",
+    "teaql_runtime/include/teaql/runtime/detail/data_service/entity_service.hpp",
+    "teaql_runtime/include/teaql/runtime/detail/data_service/statistics.hpp",
+    "teaql_runtime/include/teaql/runtime/detail/data_service/entity_query.hpp",
+    "teaql_runtime/include/teaql/runtime/detail/data_service/entity_stream.hpp",
+    "teaql_runtime/include/teaql/runtime/detail/data_service/enhanced_entities.hpp",
+    "teaql_runtime/include/teaql/runtime/detail/data_service/dynamic_entities.hpp"
+  ],
+  "core_contracts": {
+    "operations": "Six kinds, checked native identifiers, framework operations, exact source literal rendering and private Debug shape",
+    "scopes": "Immutable header, parent, local comment and root intent; explicit child/helper validation",
+    "identities": "Identical comments do not collapse invocations; explicit destination copies preserve logical identities",
+    "tree": "Parent-first, deduplicated request graph and source JSON node keys; a single participating request omits the tree",
+    "diagnostics": "Operation/scope Debug omit business payloads; trace-node Debug and raw JSON require privacy projection",
+    "ownership": "Explicit Context registration, checked expiry and independent deep copies without shared ownership",
+    "provenance": "Copy-on-write query provenance preserves navigation origin and root intent independently of local scope comments",
+    "cache_keys": "Remove root and nested request headers before retaining normalized plans in the destination cache lifetime"
+  },
+  "runtime_contracts": {
+    "rows_scopes": "Root and child statistical populations receive distinct immutable scopes before one real SQLite statement",
+    "native_operation": "Retain supplied native aggregate method, relation and alias in ancestry",
+    "denial": "A child Policy denial prevents physical SQL",
+    "rewrite": "Reject Policy target replacement after scoped admission",
+    "introduced_path": "Recursively admit population paths introduced by trusted preparation hooks",
+    "membership": "Prepare filter membership populations with trusted target metadata and their own scope",
+    "stream": "Prepare child populations before opening a physical stream",
+    "incompatible": "Reject incompatible entity-row enhancements on statistical results",
+    "metadata_limits": "Validate target routes and storage keys, and bound the admitted population count and expression depth"
+  },
+  "differential": {
+    "corpus": "tests/migration_8_2_0/request_tree_corpus.json",
+    "matched": 618,
+    "successful_header_inputs": 602,
+    "explicit_input_errors": 16,
+    "scope": "Public Core operations, scope ancestry, identity, trace trees, serialization and query provenance",
+    "original_tests": {
+      "core_request_tree": 4,
+      "sqlite_layered_rollup": 30,
+      "boundary": "The original provider tests cover additional Rust behavior; their success is not C++ qualification of every runtime path"
+    }
+  },
+  "remaining": [
+    "QueryRequest replacement ownership and actual execution versus diagnostic-source provenance for counts, facets, relation helpers and pagination",
+    "Operation metadata in the separate request/domain-selection adapters and generated APIs",
+    "Statistical membership admission in every supported non-filter expression location",
+    "SQL binding capture, request-tree privacy projection and logging/telemetry delivery",
+    "Complete 8.2.0 query Debug/cache-key and navigation provenance qualification",
+    "Exact Decimal/provider kernels, joined inheritance, metadata/ledger allocation, remaining foundations, generation and complete M0-M7 acceptance"
+  ],
+  "whole_stage_complete": false,
+  "whole_goal_complete": false
+}

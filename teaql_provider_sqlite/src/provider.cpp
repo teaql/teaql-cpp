@@ -5,9 +5,12 @@
 #include <teaql/provider_sqlite/dialect.hpp>
 #include <teaql/provider_sqlite/schema.hpp>
 #include <teaql/provider_sqlite/detail/schema.hpp>
+#include <teaql/sql/inheritance.hpp>
 #include <teaql/provider_sqlite/detail/bindings.hpp>
 #include <teaql/provider_sqlite/detail/decoding.hpp>
 #include <teaql/provider_sqlite/detail/dynamic_fields.hpp>
+#include <teaql/provider_sqlite/detail/statistical_functions.hpp>
+#include <teaql/provider_sqlite/detail/decimal_functions.hpp>
 #include <teaql/core/detail/text.hpp>
 #include <sqlite3.h>
 #include <algorithm>
@@ -88,6 +91,8 @@ struct SqliteConnectionState {
     SqliteLease* first = nullptr;
     SqliteLease* last = nullptr;
     bool poisoned = false;
+    bool statistical_functions_registered = false;
+    bool decimal_functions_registered = false;
     // Identity only, never an owning pointer. Native autocommit invalidates the
     // identity so an old consumed handle cannot roll back a later transaction.
     const void* transaction_owner = nullptr;
@@ -164,6 +169,24 @@ struct SqliteConnectionState {
         if (!async_arena(resource).can_lend_to(async_arena(destination))) {
             throw std::invalid_argument(
                 "SQLite work cannot retain a connection from a shorter or unrelated Context");
+        }
+    }
+
+    void ensure_connection_functions(Memory destination) {
+        require_owner();
+        if (!decimal_functions_registered) {
+            const auto code = register_sqlite_decimal_functions(*db);
+            if (code != SQLITE_OK) {
+                throw native_error(destination, db, code);
+            }
+            decimal_functions_registered = true;
+        }
+        if (!statistical_functions_registered) {
+            const auto code = register_sqlite_statistical_functions(*db);
+            if (code != SQLITE_OK) {
+                throw native_error(destination, db, code);
+            }
+            statistical_functions_registered = true;
         }
     }
 
@@ -350,11 +373,22 @@ struct SqliteLease {
             throw MutationExecutorError::lock(resource,
                                               "poisoned lock: another task failed inside");
         }
+        if (owned) {
+            try {
+                connection.ensure_connection_functions(resource);
+            } catch (...) {
+                release();
+                throw;
+            }
+        }
     }
 
     bool acquire(WakeSignal& signal, bool defer_connection_lock = false) {
         connection.require_owner();
         if (owned) {
+            if (!defer_connection_lock) {
+                require_unpoisoned();
+            }
             return true;
         }
         wake = &signal;
@@ -369,6 +403,9 @@ struct SqliteLease {
             unlink();
             connection.active = this;
             owned = true;
+            if (!defer_connection_lock) {
+                require_unpoisoned();
+            }
             return true;
         }
         if (!queued) {
@@ -463,10 +500,13 @@ struct SqliteSchemaCall {
     const SqliteDialect* dialect = nullptr;
     SqliteProviderState* state = nullptr;
     Vector<const EntityDescriptor*> entities;
+    Vector<const EntityDescriptor*> logical_entities;
+    Vector<EntityDescriptor> physical_entities;
     std::optional<SqliteLease> lease;
 
     SqliteSchemaCall(std::allocator_arg_t, Allocator a, const UserContext& context)
-        : resource(a.resource()), context(context), entities(resource) {}
+        : resource(a.resource()), context(context), entities(resource), logical_entities(resource),
+          physical_entities(resource) {}
 
     std::optional<RuntimeSchemaResult> poll(WakeSignal& wake) {
         try {
@@ -481,7 +521,12 @@ struct SqliteSchemaCall {
                     throw MutationExecutorError::bind(
                         resource, "missing typed resource: SqliteMutationExecutor");
                 }
-                entities = context.all_entities();
+                logical_entities = context.all_entities();
+                auto physical = physical_entity_descriptors(resource, logical_entities);
+                physical_entities.swap(physical);
+                for (const auto& entity : physical_entities) {
+                    entities.push_back(&entity);
+                }
                 state = &executor->state_;
                 state->require_borrow(resource);
                 lease.emplace(resource, state->connection);
@@ -490,7 +535,7 @@ struct SqliteSchemaCall {
                 return {};
             }
             ensure_sqlite_physical_schema(
-                resource, *state->connection.db, *dialect, entities, context);
+                resource, *state->connection.db, *dialect, entities, logical_entities, context);
             lease->release();
             state->connection.flush();
             state->count = 0;
@@ -503,6 +548,10 @@ struct SqliteSchemaCall {
         } catch (MutationExecutorError& e) {
             return RuntimeSchemaResult::err(resource,
                                             RuntimeError::schema(resource, e.to_string(resource)));
+        } catch (SqlCompileError& e) {
+            auto error = MutationExecutorError::sql_compile(resource, std::move(e));
+            return RuntimeSchemaResult::err(
+                resource, RuntimeError::schema(resource, error.to_string(resource)));
         } catch (...) {
             if (lease && lease->owned) {
                 state->connection.poisoned = true;

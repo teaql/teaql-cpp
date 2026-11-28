@@ -26,13 +26,22 @@ The first public C++ release is **0.1.0**. Download the source distribution and
 checksums from [GitHub Releases](https://github.com/teaql/teaql-cpp/releases/tag/0.1.0),
 then follow the [release installation guide](docs/releases/0_1_0.md).
 
-The reference design is **Rust 5.0.6**, pinned in
-[upstream.lock.json](upstream.lock.json). Runtime and generator qualification is
-complete for the agreed SQLite/core scope, with
+The published 0.1.0 release follows **Rust 5.0.6**, retained in
+[upstream.lock.json](upstream.lock.json). Its runtime and generator qualification
+is complete for the agreed SQLite/core scope, with
 [documented compatibility exceptions](docs/final_generator_acceptance_5_0_6.md).
 This README describes implemented capabilities and links to their examples and
 scoped verification. The Rust reference version is separate from the C++ release
 version; external integrations are outside the qualified scope.
+
+The qualified development source baseline is **Rust 8.2.0 / Generator 4.3.0**,
+locked by [migration targets](migration_targets.lock.json). The agreed SQLite/core
+M0–M7 migration is complete with seven documented compatibility exceptions; see
+the [acceptance and handoff report](docs/parity/v8_2_0/final_baseline_handoff.md).
+The [migration plan](docs/migration_8_2_0_plan.md) retains the implementation and
+verification history separately from the released checkpoint.
+The working source/package candidate is **0.2.0**; it has not been published.
+Current generated libraries explicitly require that candidate version.
 
 Start with the retained generated Order example below: it runs against SQLite
 and demonstrates typed Q/E, audited graph Save and list, one and stream execution.
@@ -77,6 +86,8 @@ From this checkout in Bash:
 set -e
 python3 scripts/toolchains/setup.py
 source scripts/toolchains/activate.sh
+python3 scripts/evidence_catalog.py verify --catalog docs/parity/v8_2_0/evidence_catalog.json
+python3 scripts/evidence_catalog.py prepare --catalog docs/parity/v8_2_0/evidence_catalog.json --root .
 cmake --preset native
 cmake --build --preset native --target teaql_generated_query_expression
 ./build_native_current/teaql_generated_query_expression
@@ -89,6 +100,12 @@ x86_64. Setup requires Python 3, network access, tar, zstd and system libc
 development headers. It downloads verified tools into `.tools`; check an
 existing installation with `python3 scripts/toolchains/setup.py --check`.
 
+Repository development gates use the retained migration evidence. The catalog
+commands verify its immutable compressed snapshots and restore the exact local
+files before configuration. They preserve an existing modified evidence tree
+and report the mismatch. See the [evidence delivery report](docs/parity/v8_2_0/m7_portable_evidence_plan.md).
+Installed runtime consumers do not need these development snapshots.
+
 The example creates a fresh in-memory SQLite database on every run and prints:
 
 ```text
@@ -98,6 +115,12 @@ generated-order: keyboard
 The retained generated code is checked in. Running it requires no database
 server, generator, Java or Maven. Diagnostic logs default to the executable
 filename plus `.log`.
+
+For the Rust 8.2.0 / Generator 4.3.0 migration candidate, the
+[current generated graph console](examples/graph_save_console/README.md)
+provides a separate editable workspace with smoke and complete governed graph
+tests. It requires the C++ 0.2.0 candidate; the retained examples below keep
+their historical SDKs and evidence.
 
 ## See a business operation execute
 
@@ -352,8 +375,9 @@ the independent development workflow.
 | [Schema and CRUD](examples/sqlite_schema_crud.cpp) | `teaql_sqlite_schema_crud` | Schema setup, audited changes and soft deletion |
 | [Order graph](examples/sqlite_relations_graph.cpp) | `teaql_sqlite_relations_graph` | Order/child Save and selected relationship loading |
 | [Context lifetime](examples/context_lifetime.cpp) | `teaql_context_lifetime` | Allocation scopes, checked references, copies and cleanup |
+| [Current generated graph console](examples/graph_save_console/README.md) | Standalone CMake workspace | Current generated library, editable application and twelve complete governed graph scenarios |
 
-After configuring the native preset, build and test all five examples with:
+After configuring the native preset, build and test its five examples with:
 
 ```bash
 set -e

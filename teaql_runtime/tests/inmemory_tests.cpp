@@ -36,7 +36,9 @@ static void lifetime_and_allocator_contracts() {
         query.projection.emplace_back("payload");
         query.projection.emplace_back("name");
         query.comment_text = String("memory query purpose", r);
-        auto result = InMemoryQueryEngine::execute(r, query, std::span<const CompactRow>(rows));
+        auto response = InMemoryQueryEngine::execute(r, query, std::span<const CompactRow>(rows));
+        check(response.is_ok(), "valid borrowed query succeeds");
+        auto result = std::move(response).value();
         check(result.rows.size() == 5 && rows.size() == 64,
               "borrowed execution keeps inputs and applies ordered pagination");
         auto& metadata = result.metadata;
@@ -64,8 +66,10 @@ static void lifetime_and_allocator_contracts() {
                   resolved.as_list()->get_allocator().resource() == global.memory_resource(),
               "expression resolution propagates an explicit destination allocator");
         resolved_retained = user->make_global<Value>(std::move(resolved));
-        auto direct =
+        auto direct_response =
             InMemoryQueryEngine::execute(global.memory_resource(), query, std::move(rows));
+        check(direct_response.is_ok(), "valid consuming query succeeds");
+        auto direct = std::move(direct_response).value();
         check(direct.rows[0].memory_resource() == global.memory_resource() &&
                   direct.rows[0].shared_columns()->memory_resource() == global.memory_resource(),
               "foreign-domain consuming execution never retains User layout pointers");
@@ -99,7 +103,9 @@ static void stable_order_and_unicode() {
     }
     SelectQuery query(std::allocator_arg, Allocator(r), "Item");
     query.order_by.emplace_back(OrderBy::asc(r, "group"));
-    auto result = InMemoryQueryEngine::execute(r, query, std::move(rows));
+    auto response = InMemoryQueryEngine::execute(r, query, std::move(rows));
+    check(response.is_ok(), "valid stable-order query succeeds");
+    auto result = std::move(response).value();
     for (int group = 0; group < 4; ++group) {
         for (int i = 0; i < 32; ++i) {
             check(result.rows[group * 32 + i].get("position")->try_i64() == group + 4 * i,
@@ -114,7 +120,7 @@ static void stable_order_and_unicode() {
           "LIKE underscore consumes Unicode scalars, not bytes");
     query.slice = Slice{1, std::uint64_t{1} << 32};
     auto paged = InMemoryQueryEngine::execute(r, query, std::span<const CompactRow>(result.rows));
-    check(paged.rows.size() == (sizeof(std::size_t) == 4 ? 1 : 0),
+    check(paged.is_ok() && paged.value().rows.size() == (sizeof(std::size_t) == 4 ? 1 : 0),
           "pagination preserves the source's executing-target usize conversion");
 }
 

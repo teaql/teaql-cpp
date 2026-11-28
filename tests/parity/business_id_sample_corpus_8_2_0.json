@@ -1,0 +1,1432 @@
+{
+  "schema": "teaql.cpp.business_id_sample_cases.v1",
+  "historical_inputs_sha256": {
+    "tests/parity/business_sample_5_0_6_cases.json.gz": "db29f37ce2d27d48cecfffbba6bee7c50889e45c8f3f95886fe1b7828699db4d"
+  },
+  "cases": [
+    {
+      "id": "business_sample_000",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": true,
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_001",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": true,
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_002",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_003",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_004",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": true,
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_005",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": true,
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_006",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": false,
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_007",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": false,
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_008",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_009",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_010",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": false,
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_011",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": false,
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_012",
+      "input": {
+        "module": "plain",
+        "root": "missing",
+        "key": true,
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_013",
+      "input": {
+        "module": "plain",
+        "root": "missing",
+        "key": true,
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_014",
+      "input": {
+        "module": "plain",
+        "root": "missing",
+        "key": true,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_015",
+      "input": {
+        "module": "plain",
+        "root": "missing",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_016",
+      "input": {
+        "module": "plain",
+        "root": "missing",
+        "key": true,
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_017",
+      "input": {
+        "module": "plain",
+        "root": "missing",
+        "key": true,
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_018",
+      "input": {
+        "module": "plain",
+        "root": "missing",
+        "key": false,
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_019",
+      "input": {
+        "module": "plain",
+        "root": "missing",
+        "key": false,
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_020",
+      "input": {
+        "module": "plain",
+        "root": "missing",
+        "key": false,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_021",
+      "input": {
+        "module": "plain",
+        "root": "missing",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_022",
+      "input": {
+        "module": "plain",
+        "root": "missing",
+        "key": false,
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_023",
+      "input": {
+        "module": "plain",
+        "root": "missing",
+        "key": false,
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_024",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": true,
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_025",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": true,
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_026",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_027",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_028",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": true,
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_029",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": true,
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_030",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": false,
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_031",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": false,
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_032",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_033",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_034",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": false,
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_035",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": false,
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_036",
+      "input": {
+        "module": "checker",
+        "root": "missing",
+        "key": true,
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_037",
+      "input": {
+        "module": "checker",
+        "root": "missing",
+        "key": true,
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_038",
+      "input": {
+        "module": "checker",
+        "root": "missing",
+        "key": true,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_039",
+      "input": {
+        "module": "checker",
+        "root": "missing",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_040",
+      "input": {
+        "module": "checker",
+        "root": "missing",
+        "key": true,
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_041",
+      "input": {
+        "module": "checker",
+        "root": "missing",
+        "key": true,
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_042",
+      "input": {
+        "module": "checker",
+        "root": "missing",
+        "key": false,
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_043",
+      "input": {
+        "module": "checker",
+        "root": "missing",
+        "key": false,
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_044",
+      "input": {
+        "module": "checker",
+        "root": "missing",
+        "key": false,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_045",
+      "input": {
+        "module": "checker",
+        "root": "missing",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_046",
+      "input": {
+        "module": "checker",
+        "root": "missing",
+        "key": false,
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_047",
+      "input": {
+        "module": "checker",
+        "root": "missing",
+        "key": false,
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_048",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": true,
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_049",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": true,
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_050",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_051",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_052",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": true,
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_053",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": true,
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_054",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": false,
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_055",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": false,
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_056",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_057",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_058",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": false,
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_059",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": false,
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_060",
+      "input": {
+        "module": "behavior",
+        "root": "missing",
+        "key": true,
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_061",
+      "input": {
+        "module": "behavior",
+        "root": "missing",
+        "key": true,
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_062",
+      "input": {
+        "module": "behavior",
+        "root": "missing",
+        "key": true,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_063",
+      "input": {
+        "module": "behavior",
+        "root": "missing",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_064",
+      "input": {
+        "module": "behavior",
+        "root": "missing",
+        "key": true,
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_065",
+      "input": {
+        "module": "behavior",
+        "root": "missing",
+        "key": true,
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_066",
+      "input": {
+        "module": "behavior",
+        "root": "missing",
+        "key": false,
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_067",
+      "input": {
+        "module": "behavior",
+        "root": "missing",
+        "key": false,
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_068",
+      "input": {
+        "module": "behavior",
+        "root": "missing",
+        "key": false,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_069",
+      "input": {
+        "module": "behavior",
+        "root": "missing",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_070",
+      "input": {
+        "module": "behavior",
+        "root": "missing",
+        "key": false,
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_071",
+      "input": {
+        "module": "behavior",
+        "root": "missing",
+        "key": false,
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_072",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": true,
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_073",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": true,
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_074",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_075",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_076",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": true,
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_077",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": true,
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_078",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": false,
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_079",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": false,
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_080",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_081",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_082",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": false,
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_083",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": false,
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_084",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "key": true,
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_085",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "key": true,
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_086",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "key": true,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_087",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_088",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "key": true,
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_089",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "key": true,
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_090",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "key": false,
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_091",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "key": false,
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_092",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "key": false,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_093",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_094",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "key": false,
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_095",
+      "input": {
+        "module": "combined",
+        "root": "missing",
+        "key": false,
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny"
+      }
+    },
+    {
+      "id": "business_sample_096",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small"
+      }
+    },
+    {
+      "id": "business_sample_097",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small"
+      }
+    },
+    {
+      "id": "business_sample_098",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small"
+      }
+    },
+    {
+      "id": "business_sample_099",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small"
+      }
+    },
+    {
+      "id": "business_sample_100",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small"
+      }
+    },
+    {
+      "id": "business_sample_101",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small"
+      }
+    },
+    {
+      "id": "business_sample_102",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small"
+      }
+    },
+    {
+      "id": "business_sample_103",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small"
+      }
+    },
+    {
+      "id": "business_sample_104",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small"
+      }
+    },
+    {
+      "id": "business_sample_105",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small"
+      }
+    },
+    {
+      "id": "business_sample_106",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small"
+      }
+    },
+    {
+      "id": "business_sample_107",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small"
+      }
+    },
+    {
+      "id": "business_sample_108",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small"
+      }
+    },
+    {
+      "id": "business_sample_109",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small"
+      }
+    },
+    {
+      "id": "business_sample_110",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small"
+      }
+    },
+    {
+      "id": "business_sample_111",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small"
+      }
+    },
+    {
+      "id": "business_sample_112",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": "receipt"
+      }
+    },
+    {
+      "id": "business_sample_113",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": "ticket"
+      }
+    },
+    {
+      "id": "business_sample_114",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": "receipt"
+      }
+    },
+    {
+      "id": "business_sample_115",
+      "input": {
+        "module": "plain",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": "ticket"
+      }
+    },
+    {
+      "id": "business_sample_116",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": "receipt"
+      }
+    },
+    {
+      "id": "business_sample_117",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": "ticket"
+      }
+    },
+    {
+      "id": "business_sample_118",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": "receipt"
+      }
+    },
+    {
+      "id": "business_sample_119",
+      "input": {
+        "module": "checker",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": "ticket"
+      }
+    },
+    {
+      "id": "business_sample_120",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": "receipt"
+      }
+    },
+    {
+      "id": "business_sample_121",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": "ticket"
+      }
+    },
+    {
+      "id": "business_sample_122",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": "receipt"
+      }
+    },
+    {
+      "id": "business_sample_123",
+      "input": {
+        "module": "behavior",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": "ticket"
+      }
+    },
+    {
+      "id": "business_sample_124",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": "receipt"
+      }
+    },
+    {
+      "id": "business_sample_125",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": true,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": "ticket"
+      }
+    },
+    {
+      "id": "business_sample_126",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": "receipt"
+      }
+    },
+    {
+      "id": "business_sample_127",
+      "input": {
+        "module": "combined",
+        "root": "normal",
+        "key": false,
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": "ticket"
+      }
+    }
+  ]
+}

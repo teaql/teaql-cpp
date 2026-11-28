@@ -83,9 +83,8 @@ static void physical_types_and_failures() {
           "duplicate column labels retained");
     check(sqlite3_step(statement.handle) == SQLITE_ROW, "blob row available");
     auto result = detail::decode_sqlite_row(r, *statement.handle, layout);
-    check(!result && result.error().kind() == MutationExecutorError::Kind::UnsupportedColumnType &&
-              result.error().detail() == "BLOB",
-          "BLOB reports explicit unsupported column type");
+    check(result && result.value().get("payload") && result.value().get("payload")->try_binary(),
+          "Rust 8.2.0 BLOB storage decodes as an opaque Binary scalar");
     auto& shorter = user->make_resource<Statement>(connection, "SELECT NULL");
     check(sqlite3_step(shorter.handle) == SQLITE_ROW, "short row available");
     auto mismatch = detail::decode_sqlite_row(r, *shorter.handle, layout);

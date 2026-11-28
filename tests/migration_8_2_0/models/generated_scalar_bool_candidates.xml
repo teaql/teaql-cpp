@@ -1,0 +1,4 @@
+<root name="cpp_scalar_bool_candidates_8_2_0" org="teaql" data_service="sqlite" teaql_rs_version="8.2.0" teaql_rs_generated_symbols="true">
+    <platform name="string()" />
+    <record platform="platform(contextRoot=true)" name="string()" choice="bool(candidates=true,false)" />
+</root>

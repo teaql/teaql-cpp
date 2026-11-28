@@ -1,5 +1,6 @@
 #pragma once
 #include <teaql/runtime/detail/data_service/entity_graph_execution.hpp>
+#include <teaql/runtime/detail/checker_intent.hpp>
 
 namespace teaql::detail {
 template <class E, bool Remove>
@@ -199,7 +200,8 @@ auto EntityDataServiceAccess::graph_update_command(const EntityDataService<E>& s
     }
     Value identity(r, id);
     mark_entity_status(node.values, CheckObjectStatus::Update);
-    auto checked = context(service).check_and_fix_values(node.entity, node.values);
+    auto checked = ContextCheckerAccess::check_storage_values(
+        context(service), node.entity, node.values, ObjectLocation::root(r));
     clear_entity_status(node.values);
     if (!checked) {
         return R::err(r, Error::runtime(r, std::move(checked).error()));

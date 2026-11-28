@@ -1,6 +1,7 @@
 #pragma once
 #include <teaql/core/mutation.hpp>
 #include <teaql/core/query_debug.hpp>
+#include <teaql/core/symbol_debug.hpp>
 
 namespace teaql {
 // Raw mutation model diagnostics, separate from safe audit/log projections.
@@ -41,16 +42,84 @@ void mutation_debug_element(DebugWriter& writer, const Vector<T>& value) {
 
 inline void write_debug(DebugWriter& writer, const MutationValues& value) {
     writer.tuple("MutationValues", [&](auto& out) {
-        out.sequence(
-            value.fields,
-            [](auto& inner, const auto& pair) {
-                inner.text(pair.first);
-                inner.raw(": ");
-                write_debug(inner, pair.second);
-            },
-            "{",
-            "}");
+        const auto map = [](auto& target, const auto& record) {
+            target.sequence(
+                record,
+                [](auto& inner, const auto& pair) {
+                    inner.text(pair.first);
+                    inner.raw(": ");
+                    write_debug(inner, pair.second);
+                },
+                "{",
+                "}");
+        };
+        if (auto* indexed = value.indexed_data()) {
+            out.tuple("Indexed", [&](auto& boxed) {
+                boxed.structure("IndexedValues", [&](auto& fields) {
+                    fields.field("symbols", [&](auto& inner) {
+                        write_debug(inner, *indexed->symbols);
+                    });
+                    fields.field("values", [&](auto& inner) {
+                        inner.sequence(indexed->values, [](auto& pair_writer, const auto& pair) {
+                            pair_writer.sequence(
+                                std::array{0, 1},
+                                [&](auto& element, int position) {
+                                    if (position == 0) {
+                                        write_debug(element, pair.first);
+                                    } else {
+                                        write_debug(element, pair.second);
+                                    }
+                                },
+                                "(",
+                                ")");
+                        });
+                    });
+                    fields.field("extras", [&](auto& inner) {
+                        map(inner, indexed->extras);
+                    });
+                    fields.field("legacy", [&](auto& inner) {
+                        inner.tuple("OnceLock", [&](auto& contents) {
+                            if (indexed->legacy) {
+                                map(contents, *indexed->legacy);
+                            } else {
+                                contents.raw("<uninit>");
+                            }
+                        });
+                    });
+                });
+            });
+        } else {
+            out.tuple("Named", [&](auto& inner) {
+                if (auto* named = value.named_data()) {
+                    map(inner, *named);
+                } else {
+                    inner.raw("{}");
+                }
+            });
+        }
     });
+}
+
+inline void write_debug(DebugWriter& writer, const MutationField& value) {
+    value.scope_.get();
+    if (value.symbols_) {
+        writer.raw("Fixed");
+        writer.sequence(
+            std::array{0, 1},
+            [&](auto& out, int position) {
+                if (position == 0) {
+                    write_debug(out, *value.symbols_);
+                } else {
+                    write_debug(out, value.slot_);
+                }
+            },
+            "(",
+            ")");
+    } else {
+        writer.tuple("Named", [&](auto& out) {
+            out.text(value.name());
+        });
+    }
 }
 
 inline void write_debug(DebugWriter& writer, const GeneratedValues& value) {
@@ -197,6 +266,9 @@ inline void write_debug(DebugWriter& writer, const RecoverCommand& value) {
         });
         fields.field("expected_version", [&](auto& out) {
             detail::mutation_debug_element(out, value.expected_version);
+        });
+        fields.field("values", [&](auto& out) {
+            detail::mutation_debug_element(out, value.values);
         });
         fields.field("trace_chain", [&](auto& out) {
             detail::mutation_debug_element(out, value.trace_chain);

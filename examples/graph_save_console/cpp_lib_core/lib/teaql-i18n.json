@@ -1,0 +1,115 @@
+{
+    "schema": "teaql.i18n/v1",
+    "defaultLocale": "en",
+    "locales": {
+        "de": {
+            "vocabulary": {
+            },
+            "messages": {
+            }
+        },
+        "ko": {
+            "vocabulary": {
+            },
+            "messages": {
+            }
+        },
+        "pt": {
+            "vocabulary": {
+            },
+            "messages": {
+            }
+        },
+        "zh-TW": {
+            "vocabulary": {
+            },
+            "messages": {
+            }
+        },
+        "fil": {
+            "vocabulary": {
+            },
+            "messages": {
+            }
+        },
+        "en": {
+            "vocabulary": {
+                "property.entry.note": "Note",
+                "property.entry.id": "Id",
+                "property.entry.createdBy": "Created By",
+                "property.entry.stamp": "Stamp",
+                "property.document.createdBy": "Created By",
+                "property.tenant.id": "Id",
+                "property.document.version": "Version",
+                "property.entry.version": "Version",
+                "property.entry.quantity": "Quantity",
+                "entity.entry": "Entry",
+                "property.document.id": "Id",
+                "property.document.name": "Name",
+                "property.entry.document": "Document",
+                "property.tenant.name": "Name",
+                "property.tenant.version": "Version",
+                "property.document.tenant": "Tenant",
+                "property.document.stamp": "Stamp",
+                "entity.tenant": "Tenant",
+                "entity.document": "Document"
+            },
+            "messages": {
+            }
+        },
+        "fr": {
+            "vocabulary": {
+            },
+            "messages": {
+            }
+        },
+        "zh-CN": {
+            "vocabulary": {
+            },
+            "messages": {
+            }
+        },
+        "es": {
+            "vocabulary": {
+            },
+            "messages": {
+            }
+        },
+        "ar": {
+            "vocabulary": {
+            },
+            "messages": {
+            }
+        },
+        "vi": {
+            "vocabulary": {
+            },
+            "messages": {
+            }
+        },
+        "th": {
+            "vocabulary": {
+            },
+            "messages": {
+            }
+        },
+        "uk": {
+            "vocabulary": {
+            },
+            "messages": {
+            }
+        },
+        "ja": {
+            "vocabulary": {
+            },
+            "messages": {
+            }
+        },
+        "id": {
+            "vocabulary": {
+            },
+            "messages": {
+            }
+        }
+    }
+}

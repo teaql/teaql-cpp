@@ -210,7 +210,9 @@ static void plan_contracts() {
     state.mark_as_delete(cancelled);
     state.mark_as_new(untouched);
     state.set_comment("");
-    auto ledger = detail::ledger_policy_plan(*user, *graph.planned_root, state);
+    auto ledger_result = detail::ledger_policy_plan(*user, *graph.planned_root, state);
+    check(bool(ledger_result), "Lifecycle versions are admitted before policy review");
+    auto ledger = std::move(ledger_result).value();
     check(ledger.execution_id == "trace-mutation-2" && ledger.operations.size() == 1 &&
               ledger.operations[0].kind == MutationOperationKind::Delete &&
               ledger.operations[0].original_version == 9 &&

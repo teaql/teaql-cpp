@@ -1,0 +1,1433 @@
+{
+  "schema": "teaql.cpp.indexed_symbols_corpus.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "source_sha256": {
+    "teaql-core/src/symbol.rs": "503e8585d22575da797949e8b17403957230de581e9df89629d79bac2a7d3562",
+    "teaql-core/src/mutation.rs": "c86689059cdccb14a0ea9dac8a8e51cc601b3e4ac3f42070907a95e5e902b2fb",
+    "teaql-core/src/entity.rs": "ef00f45dae58917de2553ca89f1abd38c5dd7cdde04a270f9a7ba77637cdc8db",
+    "teaql-core/src/meta.rs": "0e018d117a3caeda8782513abbaf0b07b402d2efa3f975ad3274de6493cd937a",
+    "teaql-runtime/src/entity_runtime.rs": "31bca189d03066922f5c143316c585f2735ea532a97af8f0969f7fa8270e9e4f"
+  },
+  "slots": [
+    0,
+    1,
+    2,
+    3,
+    7,
+    15,
+    31,
+    255,
+    256,
+    4294967295
+  ],
+  "integers": [
+    0,
+    1,
+    17,
+    2147483648,
+    4294967295
+  ],
+  "cases": [
+    {
+      "case": "empty_model",
+      "entities": [],
+      "entity": 0,
+      "fields": [],
+      "relations": [],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name"
+      ]
+    },
+    {
+      "case": "outside_model",
+      "entities": [
+        "School"
+      ],
+      "entity": 1,
+      "fields": [
+        "#invalid"
+      ],
+      "relations": [
+        "b",
+        "a"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "#invalid",
+        "b"
+      ]
+    },
+    {
+      "case": "outside_maximum_id",
+      "entities": [
+        "School"
+      ],
+      "entity": 4294967295,
+      "fields": [],
+      "relations": [],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name"
+      ]
+    },
+    {
+      "case": "empty_layout",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [],
+      "relations": [],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name"
+      ]
+    },
+    {
+      "case": "ordinary",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "id",
+        "name",
+        "version"
+      ],
+      "relations": [
+        "children",
+        "parent"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "version",
+        "children",
+        "parent"
+      ]
+    },
+    {
+      "case": "second_unsorted_model_entity",
+      "entities": [
+        "Zebra",
+        "Alpha"
+      ],
+      "entity": 1,
+      "fields": [
+        "id"
+      ],
+      "relations": [],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name"
+      ]
+    },
+    {
+      "case": "empty_entity_name",
+      "entities": [
+        ""
+      ],
+      "entity": 0,
+      "fields": [
+        "id"
+      ],
+      "relations": [],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name"
+      ]
+    },
+    {
+      "case": "duplicate_model_names",
+      "entities": [
+        "School",
+        "School"
+      ],
+      "entity": 1,
+      "fields": [
+        "id"
+      ],
+      "relations": [],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name"
+      ]
+    },
+    {
+      "case": "unicode",
+      "entities": [
+        "School",
+        "学校"
+      ],
+      "entity": 1,
+      "fields": [
+        "ID",
+        "a",
+        "é",
+        "雪"
+      ],
+      "relations": [
+        "父",
+        "生徒"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "ID",
+        "父",
+        "生徒"
+      ]
+    },
+    {
+      "case": "embedded_model_name",
+      "entities": [
+        "Model\u0000Variant"
+      ],
+      "entity": 0,
+      "fields": [
+        "id"
+      ],
+      "relations": [],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name"
+      ]
+    },
+    {
+      "case": "empty_field",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        ""
+      ],
+      "relations": [],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name"
+      ]
+    },
+    {
+      "case": "dynamic_field_prefix",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "#dynamic",
+        "id"
+      ],
+      "relations": [],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "#dynamic"
+      ]
+    },
+    {
+      "case": "private_field_prefix",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "_private",
+        "id"
+      ],
+      "relations": [],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "_private"
+      ]
+    },
+    {
+      "case": "reversed_fields",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "b",
+        "a"
+      ],
+      "relations": [],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "b"
+      ]
+    },
+    {
+      "case": "duplicate_fields",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "id",
+        "id"
+      ],
+      "relations": [],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name"
+      ]
+    },
+    {
+      "case": "invalid_field_before_order",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "z",
+        "",
+        "a"
+      ],
+      "relations": [
+        "b",
+        "a"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "z",
+        "b"
+      ]
+    },
+    {
+      "case": "invalid_field_prefix_before_order",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "z",
+        "_private",
+        "a"
+      ],
+      "relations": [
+        "b",
+        "a"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "z",
+        "_private",
+        "b"
+      ]
+    },
+    {
+      "case": "field_order_before_relation_order",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "b",
+        "a"
+      ],
+      "relations": [
+        "b",
+        "a"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "b"
+      ]
+    },
+    {
+      "case": "reversed_relations",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "id"
+      ],
+      "relations": [
+        "b",
+        "a"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "b"
+      ]
+    },
+    {
+      "case": "duplicate_relations",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "id"
+      ],
+      "relations": [
+        "children",
+        "children"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "children"
+      ]
+    },
+    {
+      "case": "reserved_relation_names",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "id"
+      ],
+      "relations": [
+        "",
+        "#dynamic",
+        "_view",
+        "pupils"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "#dynamic",
+        "_view",
+        "pupils"
+      ]
+    },
+    {
+      "case": "control_names",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "\u0000",
+        "\t",
+        "\n",
+        "\r",
+        "embedded\u0000name"
+      ],
+      "relations": [
+        "\u0000",
+        "\n"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "\u0000",
+        "\t",
+        "\n",
+        "\r"
+      ]
+    },
+    {
+      "case": "punctuation_names",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "a\"quoted",
+        "b\\slash",
+        "c-d",
+        "d.e",
+        "e_f"
+      ],
+      "relations": [
+        "a:b",
+        "c/d"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "a\"quoted",
+        "b\\slash",
+        "c-d",
+        "d.e",
+        "e_f",
+        "a:b",
+        "c/d"
+      ]
+    },
+    {
+      "case": "case_sensitive",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "ID",
+        "Id",
+        "id"
+      ],
+      "relations": [
+        "Parent",
+        "parent"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "ID",
+        "Id",
+        "Parent",
+        "parent"
+      ]
+    },
+    {
+      "case": "field_relation_same_name",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "id",
+        "name"
+      ],
+      "relations": [
+        "id",
+        "name"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name"
+      ]
+    },
+    {
+      "case": "long_names",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+      ],
+      "relations": [
+        "relation_rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+        "relation_rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+      ]
+    },
+    {
+      "case": "sixteen_fields",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "field_000",
+        "field_001",
+        "field_002",
+        "field_003",
+        "field_004",
+        "field_005",
+        "field_006",
+        "field_007",
+        "field_008",
+        "field_009",
+        "field_010",
+        "field_011",
+        "field_012",
+        "field_013",
+        "field_014",
+        "field_015"
+      ],
+      "relations": [
+        "related"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "field_000",
+        "field_001",
+        "field_002",
+        "field_003",
+        "field_004",
+        "field_005",
+        "field_006",
+        "field_007",
+        "field_008",
+        "field_009",
+        "field_010",
+        "field_011",
+        "field_012",
+        "field_013",
+        "field_014",
+        "field_015",
+        "related"
+      ]
+    },
+    {
+      "case": "two_hundred_fifty_six_fields",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "field_000",
+        "field_001",
+        "field_002",
+        "field_003",
+        "field_004",
+        "field_005",
+        "field_006",
+        "field_007",
+        "field_008",
+        "field_009",
+        "field_010",
+        "field_011",
+        "field_012",
+        "field_013",
+        "field_014",
+        "field_015",
+        "field_016",
+        "field_017",
+        "field_018",
+        "field_019",
+        "field_020",
+        "field_021",
+        "field_022",
+        "field_023",
+        "field_024",
+        "field_025",
+        "field_026",
+        "field_027",
+        "field_028",
+        "field_029",
+        "field_030",
+        "field_031",
+        "field_032",
+        "field_033",
+        "field_034",
+        "field_035",
+        "field_036",
+        "field_037",
+        "field_038",
+        "field_039",
+        "field_040",
+        "field_041",
+        "field_042",
+        "field_043",
+        "field_044",
+        "field_045",
+        "field_046",
+        "field_047",
+        "field_048",
+        "field_049",
+        "field_050",
+        "field_051",
+        "field_052",
+        "field_053",
+        "field_054",
+        "field_055",
+        "field_056",
+        "field_057",
+        "field_058",
+        "field_059",
+        "field_060",
+        "field_061",
+        "field_062",
+        "field_063",
+        "field_064",
+        "field_065",
+        "field_066",
+        "field_067",
+        "field_068",
+        "field_069",
+        "field_070",
+        "field_071",
+        "field_072",
+        "field_073",
+        "field_074",
+        "field_075",
+        "field_076",
+        "field_077",
+        "field_078",
+        "field_079",
+        "field_080",
+        "field_081",
+        "field_082",
+        "field_083",
+        "field_084",
+        "field_085",
+        "field_086",
+        "field_087",
+        "field_088",
+        "field_089",
+        "field_090",
+        "field_091",
+        "field_092",
+        "field_093",
+        "field_094",
+        "field_095",
+        "field_096",
+        "field_097",
+        "field_098",
+        "field_099",
+        "field_100",
+        "field_101",
+        "field_102",
+        "field_103",
+        "field_104",
+        "field_105",
+        "field_106",
+        "field_107",
+        "field_108",
+        "field_109",
+        "field_110",
+        "field_111",
+        "field_112",
+        "field_113",
+        "field_114",
+        "field_115",
+        "field_116",
+        "field_117",
+        "field_118",
+        "field_119",
+        "field_120",
+        "field_121",
+        "field_122",
+        "field_123",
+        "field_124",
+        "field_125",
+        "field_126",
+        "field_127",
+        "field_128",
+        "field_129",
+        "field_130",
+        "field_131",
+        "field_132",
+        "field_133",
+        "field_134",
+        "field_135",
+        "field_136",
+        "field_137",
+        "field_138",
+        "field_139",
+        "field_140",
+        "field_141",
+        "field_142",
+        "field_143",
+        "field_144",
+        "field_145",
+        "field_146",
+        "field_147",
+        "field_148",
+        "field_149",
+        "field_150",
+        "field_151",
+        "field_152",
+        "field_153",
+        "field_154",
+        "field_155",
+        "field_156",
+        "field_157",
+        "field_158",
+        "field_159",
+        "field_160",
+        "field_161",
+        "field_162",
+        "field_163",
+        "field_164",
+        "field_165",
+        "field_166",
+        "field_167",
+        "field_168",
+        "field_169",
+        "field_170",
+        "field_171",
+        "field_172",
+        "field_173",
+        "field_174",
+        "field_175",
+        "field_176",
+        "field_177",
+        "field_178",
+        "field_179",
+        "field_180",
+        "field_181",
+        "field_182",
+        "field_183",
+        "field_184",
+        "field_185",
+        "field_186",
+        "field_187",
+        "field_188",
+        "field_189",
+        "field_190",
+        "field_191",
+        "field_192",
+        "field_193",
+        "field_194",
+        "field_195",
+        "field_196",
+        "field_197",
+        "field_198",
+        "field_199",
+        "field_200",
+        "field_201",
+        "field_202",
+        "field_203",
+        "field_204",
+        "field_205",
+        "field_206",
+        "field_207",
+        "field_208",
+        "field_209",
+        "field_210",
+        "field_211",
+        "field_212",
+        "field_213",
+        "field_214",
+        "field_215",
+        "field_216",
+        "field_217",
+        "field_218",
+        "field_219",
+        "field_220",
+        "field_221",
+        "field_222",
+        "field_223",
+        "field_224",
+        "field_225",
+        "field_226",
+        "field_227",
+        "field_228",
+        "field_229",
+        "field_230",
+        "field_231",
+        "field_232",
+        "field_233",
+        "field_234",
+        "field_235",
+        "field_236",
+        "field_237",
+        "field_238",
+        "field_239",
+        "field_240",
+        "field_241",
+        "field_242",
+        "field_243",
+        "field_244",
+        "field_245",
+        "field_246",
+        "field_247",
+        "field_248",
+        "field_249",
+        "field_250",
+        "field_251",
+        "field_252",
+        "field_253",
+        "field_254",
+        "field_255"
+      ],
+      "relations": [
+        "related"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "field_000",
+        "field_001",
+        "field_002",
+        "field_003",
+        "field_004",
+        "field_005",
+        "field_006",
+        "field_007",
+        "field_008",
+        "field_009",
+        "field_010",
+        "field_011",
+        "field_012",
+        "field_013",
+        "field_014",
+        "field_015",
+        "field_016",
+        "field_017",
+        "field_018",
+        "field_019",
+        "field_020",
+        "field_021",
+        "field_022",
+        "field_023",
+        "field_024",
+        "field_025",
+        "field_026",
+        "field_027",
+        "field_028",
+        "field_029",
+        "field_030",
+        "field_031",
+        "field_032",
+        "field_033",
+        "field_034",
+        "field_035",
+        "field_036",
+        "field_037",
+        "field_038",
+        "field_039",
+        "field_040",
+        "field_041",
+        "field_042",
+        "field_043",
+        "field_044",
+        "field_045",
+        "field_046",
+        "field_047",
+        "field_048",
+        "field_049",
+        "field_050",
+        "field_051",
+        "field_052",
+        "field_053",
+        "field_054",
+        "field_055",
+        "field_056",
+        "field_057",
+        "field_058",
+        "field_059",
+        "field_060",
+        "field_061",
+        "field_062",
+        "field_063",
+        "field_064",
+        "field_065",
+        "field_066",
+        "field_067",
+        "field_068",
+        "field_069",
+        "field_070",
+        "field_071",
+        "field_072",
+        "field_073",
+        "field_074",
+        "field_075",
+        "field_076",
+        "field_077",
+        "field_078",
+        "field_079",
+        "field_080",
+        "field_081",
+        "field_082",
+        "field_083",
+        "field_084",
+        "field_085",
+        "field_086",
+        "field_087",
+        "field_088",
+        "field_089",
+        "field_090",
+        "field_091",
+        "field_092",
+        "field_093",
+        "field_094",
+        "field_095",
+        "field_096",
+        "field_097",
+        "field_098",
+        "field_099",
+        "field_100",
+        "field_101",
+        "field_102",
+        "field_103",
+        "field_104",
+        "field_105",
+        "field_106",
+        "field_107",
+        "field_108",
+        "field_109",
+        "field_110",
+        "field_111",
+        "field_112",
+        "field_113",
+        "field_114",
+        "field_115",
+        "field_116",
+        "field_117",
+        "field_118",
+        "field_119",
+        "field_120",
+        "field_121",
+        "field_122",
+        "field_123",
+        "field_124",
+        "field_125",
+        "field_126",
+        "field_127",
+        "field_128",
+        "field_129",
+        "field_130",
+        "field_131",
+        "field_132",
+        "field_133",
+        "field_134",
+        "field_135",
+        "field_136",
+        "field_137",
+        "field_138",
+        "field_139",
+        "field_140",
+        "field_141",
+        "field_142",
+        "field_143",
+        "field_144",
+        "field_145",
+        "field_146",
+        "field_147",
+        "field_148",
+        "field_149",
+        "field_150",
+        "field_151",
+        "field_152",
+        "field_153",
+        "field_154",
+        "field_155",
+        "field_156",
+        "field_157",
+        "field_158",
+        "field_159",
+        "field_160",
+        "field_161",
+        "field_162",
+        "field_163",
+        "field_164",
+        "field_165",
+        "field_166",
+        "field_167",
+        "field_168",
+        "field_169",
+        "field_170",
+        "field_171",
+        "field_172",
+        "field_173",
+        "field_174",
+        "field_175",
+        "field_176",
+        "field_177",
+        "field_178",
+        "field_179",
+        "field_180",
+        "field_181",
+        "field_182",
+        "field_183",
+        "field_184",
+        "field_185",
+        "field_186",
+        "field_187",
+        "field_188",
+        "field_189",
+        "field_190",
+        "field_191",
+        "field_192",
+        "field_193",
+        "field_194",
+        "field_195",
+        "field_196",
+        "field_197",
+        "field_198",
+        "field_199",
+        "field_200",
+        "field_201",
+        "field_202",
+        "field_203",
+        "field_204",
+        "field_205",
+        "field_206",
+        "field_207",
+        "field_208",
+        "field_209",
+        "field_210",
+        "field_211",
+        "field_212",
+        "field_213",
+        "field_214",
+        "field_215",
+        "field_216",
+        "field_217",
+        "field_218",
+        "field_219",
+        "field_220",
+        "field_221",
+        "field_222",
+        "field_223",
+        "field_224",
+        "field_225",
+        "field_226",
+        "field_227",
+        "field_228",
+        "field_229",
+        "field_230",
+        "field_231",
+        "field_232",
+        "field_233",
+        "field_234",
+        "field_235",
+        "field_236",
+        "field_237",
+        "field_238",
+        "field_239",
+        "field_240",
+        "field_241",
+        "field_242",
+        "field_243",
+        "field_244",
+        "field_245",
+        "field_246",
+        "field_247",
+        "field_248",
+        "field_249",
+        "field_250",
+        "field_251",
+        "field_252",
+        "field_253",
+        "field_254",
+        "field_255",
+        "related"
+      ]
+    },
+    {
+      "case": "unicode_duplicate",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "雪",
+        "雪"
+      ],
+      "relations": [
+        "父",
+        "父"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "父"
+      ]
+    },
+    {
+      "case": "unicode_reverse",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "雪",
+        "é"
+      ],
+      "relations": [
+        "生徒",
+        "父"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "生徒",
+        "父"
+      ]
+    },
+    {
+      "case": "one_field",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [
+        "id"
+      ],
+      "relations": [],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name"
+      ]
+    },
+    {
+      "case": "one_relation",
+      "entities": [
+        "School"
+      ],
+      "entity": 0,
+      "fields": [],
+      "relations": [
+        "parent"
+      ],
+      "queries": [
+        "",
+        "#extra",
+        "_type_",
+        "a",
+        "id",
+        "name",
+        "unknown",
+        "é",
+        "雪",
+        "embedded\u0000name",
+        "parent"
+      ]
+    }
+  ],
+  "scope": "Immutable dictionary identities, exact validation/lookup and complete structural Debug; not indexed MutationValues, ledger binding, descriptor sharing or generated delivery"
+}

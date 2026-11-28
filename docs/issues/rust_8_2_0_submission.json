@@ -1,0 +1,50 @@
+{
+  "schema": "teaql.cpp.upstream_bug_submission.v1",
+  "verified_at_utc": "2026-11-28T09:27:25.581195+00:00",
+  "repository": "https://github.com/teaql/teaql-rs",
+  "runtime": {
+    "version": "8.2.0",
+    "commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51"
+  },
+  "generator": {
+    "version": "4.3.0",
+    "commit": "2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7"
+  },
+  "evidence_scope": "Existing executed locked-reference observations; no new runtime execution or 8.3.0 verification was performed for issue submission.",
+  "issues": [
+    {
+      "number": 348,
+      "title": "[8.2.0] Generated inherited sample data allocates child IDs outside the inheritance-root namespace",
+      "url": "https://github.com/teaql/teaql-rs/issues/348",
+      "state": "OPEN",
+      "createdAt": "2026-11-28T09:27:07Z",
+      "author": "philipgreat",
+      "labels": [
+        "bug",
+        "rust"
+      ],
+      "local_body": "docs/issues/rust_8_2_0_inherited_sample_ids.md",
+      "local_body_bytes": 18613,
+      "local_body_sha256": "40afe2c74d5c352c4533baac612e65ef332738ee39f35a98075fb4b3e0c28fab",
+      "published_body_sha256": "40afe2c74d5c352c4533baac612e65ef332738ee39f35a98075fb4b3e0c28fab",
+      "readback_matches_local_ignoring_final_newline": true
+    },
+    {
+      "number": 349,
+      "title": "[8.2.0] AuditAfterCommit restores committed child fields to the pending ledger through ContextUndo",
+      "url": "https://github.com/teaql/teaql-rs/issues/349",
+      "state": "OPEN",
+      "createdAt": "2026-11-28T09:27:08Z",
+      "author": "philipgreat",
+      "labels": [
+        "bug",
+        "rust"
+      ],
+      "local_body": "docs/issues/rust_8_2_0_committed_audit_context_undo.md",
+      "local_body_bytes": 37003,
+      "local_body_sha256": "5bdc5d009e7460761bb9293da0cc4315ebcac2b66faa8b478cb967d03c4982e8",
+      "published_body_sha256": "5bdc5d009e7460761bb9293da0cc4315ebcac2b66faa8b478cb967d03c4982e8",
+      "readback_matches_local_ignoring_final_newline": true
+    }
+  ]
+}

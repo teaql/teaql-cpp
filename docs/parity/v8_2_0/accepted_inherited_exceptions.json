@@ -1,0 +1,113 @@
+{
+  "schema": "teaql.cpp.m7.accepted_inherited_exceptions.v1",
+  "complete": true,
+  "accepted_at_utc": "2026-11-28T20:14:23.399331+00:00",
+  "authorization": "Explicit user instruction: retain correct C++ behavior for both pending inherited differences.",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "generator_commit": "2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7",
+  "exceptions": [
+    {
+      "id": "GENERATED_INHERITED_SAMPLE_FAMILY_IDS_8_2_0",
+      "decision": "Preserve C++ inheritance-root ID allocation and floor reservation. Retain the default original failure and separately configured original comparison.",
+      "upstream_issue": "https://github.com/teaql/teaql-rs/issues/348",
+      "configured_cases": 132,
+      "configured_calls": 206
+    },
+    {
+      "id": "PREPARED_GRAPH_AUDIT_COMMITTED_STATE_8_2_0",
+      "decision": "Keep committed child intent cleared when AuditAfterCommit propagates; retain undo on genuine pre-commit failures.",
+      "upstream_issue": "https://github.com/teaql/teaql-rs/issues/349",
+      "complete_cases": 28,
+      "exact_cases": 26,
+      "declared_differences": [
+        {
+          "id": "en/audit",
+          "field": "after",
+          "original": {
+            "changes": [
+              {
+                "entity": "PriorityEntry",
+                "id": 101,
+                "originalVersion": null,
+                "values": {
+                  "created_by": "CREATED",
+                  "stamp": "initial"
+                }
+              }
+            ],
+            "empty": false,
+            "present": true
+          },
+          "cpp": {
+            "changes": [],
+            "empty": true,
+            "present": true
+          }
+        },
+        {
+          "id": "fr/audit",
+          "field": "after",
+          "original": {
+            "changes": [
+              {
+                "entity": "PriorityEntry",
+                "id": 101,
+                "originalVersion": null,
+                "values": {
+                  "created_by": "CREATED",
+                  "stamp": "initial"
+                }
+              }
+            ],
+            "empty": false,
+            "present": true
+          },
+          "cpp": {
+            "changes": [],
+            "empty": true,
+            "present": true
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "path": "measurements/migration/2026_11_23_rust_8_2_0/m6_sample_progress_stream_experiment.json",
+      "sha256": "4b8d8f5d932da37eb6d239725925d2bce975f389d132d27f9dbe9918f4961d2b",
+      "bytes": 18565
+    },
+    {
+      "path": "measurements/migration/2026_11_23_rust_8_2_0/m6_generated_sample_progress_original_worker.json",
+      "sha256": "e847533201553541bfe7cca12b9a37b5373559406192fa1d27f54d24c1ad58a3",
+      "bytes": 75550831
+    },
+    {
+      "path": "measurements/migration/2026_11_23_rust_8_2_0/m6_generated_sample_progress_family_ids_original_worker.json",
+      "sha256": "55bef06c9921dae29393271790bb871b842b20f0a24ec74702df73052cae4e0f",
+      "bytes": 304503453
+    },
+    {
+      "path": "measurements/migration/2026_11_23_rust_8_2_0/m6_generated_sample_progress_stream_full_native.json",
+      "sha256": "9f1393ff0c64c5a4fad009db0e47c4f0ed6056e86fd7880ad77ab15dcd293f4e",
+      "bytes": 727328669
+    },
+    {
+      "path": "measurements/migration/2026_11_23_rust_8_2_0/m6_generated_inherited_graph_prepared_original_worker.json",
+      "sha256": "902c1ad9136cbab6343d2353e954cf9cf5cdf5183524a0fc9e072c483f972ac4",
+      "bytes": 15091687
+    },
+    {
+      "path": "measurements/migration/2026_11_23_rust_8_2_0/m6_generated_inherited_graph_prepared_native.json",
+      "sha256": "931946d2955b76039306c6a905af340e0a924f7440b266a2e9aa9834eb3b9502",
+      "bytes": 3297994
+    }
+  ],
+  "evidence_catalog_sha256": "80040f678260ab97221f61222724d4aa09fd395fa9635e734071b0551dde9ec4",
+  "fresh_production_matches_completed_execution": 497,
+  "fresh_acceptance_matches_completed_execution": 716,
+  "fresh_project_inputs_match_completed_execution": 11509,
+  "original_receipts_rewritten": false,
+  "runtime_implementation_changed": false,
+  "new_runtime_execution": false
+}

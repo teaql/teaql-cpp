@@ -1,0 +1,93 @@
+{
+  "schema": "teaql.cpp.inherited_consumer_workflows.v1",
+  "profiles": [
+    "native",
+    "modules",
+    "installed",
+    "installed_modules"
+  ],
+  "models": {
+    "views": {
+      "generation": "m6_remaining_consumers_matching_generation.json",
+      "generated": "m6_remaining_consumers_matching_cpp",
+      "namespace": "cpp_native_metadata"
+    },
+    "inherited": {
+      "generation": "m6_inherited_consumers_generation.json",
+      "generated": "m6_inherited_consumers_cpp",
+      "namespace": "cpp_inherited_graph_8_2_0"
+    }
+  },
+  "workflows": [
+    {
+      "name": "views_identity",
+      "model_family": "views",
+      "source": "tests/parity/generated_views_8_2_0_probe.cpp",
+      "oracle": "m6_generated_views_original_public_worker.json",
+      "oracle_source": "generated_views_8_2_0_original.rs",
+      "oracle_family": "generated_views",
+      "cases": 64
+    },
+    {
+      "name": "views_sqlite",
+      "model_family": "views",
+      "source": "tests/migration_8_2_0/consumers/inherited_views_sqlite.cpp",
+      "oracle": "m6_generated_views_sqlite_outcomes_original_worker.json",
+      "oracle_source": "generated_views_sqlite_8_2_0_original.rs",
+      "oracle_family": "generated_views_sqlite",
+      "cases": 8
+    },
+    {
+      "name": "views_lifetimes",
+      "model_family": "views",
+      "source": "tests/migration_8_2_0/generated_views_workflow.cpp",
+      "expected_stdout": "Generated readonly views, governed persistence and explicit lifetimes passed"
+    },
+    {
+      "name": "graph_raw",
+      "model_family": "inherited",
+      "source": "tests/parity/generated_inherited_graph_8_2_0_probe.cpp",
+      "oracle": "m6_generated_inherited_graph_identifiable_original_worker.json",
+      "oracle_source": "generated_inherited_graph_8_2_0_original.rs",
+      "oracle_family": "generated_inherited_graph",
+      "cases": 28,
+      "input_name": "TEAQL_GENERATED_INHERITED_GRAPH_CASES",
+      "corpus": "tests/parity/generated_inherited_graph_corpus_8_2_0.json"
+    },
+    {
+      "name": "checker",
+      "model_family": "inherited",
+      "source": "tests/parity/generated_inherited_checker_8_2_0_probe.cpp",
+      "oracle": "m6_generated_inherited_checker_original_worker.json",
+      "oracle_source": "generated_inherited_checker_8_2_0_original.rs",
+      "oracle_family": "generated_inherited_checker",
+      "cases": 16,
+      "input_name": "TEAQL_GENERATED_INHERITED_CHECKER_CASES",
+      "corpus": "tests/parity/generated_inherited_checker_corpus_8_2_0.json"
+    },
+    {
+      "name": "projection",
+      "model_family": "inherited",
+      "source": "tests/parity/generated_inherited_projection_8_2_0_probe.cpp",
+      "oracle": "m6_generated_inherited_projection_original_worker.json",
+      "oracle_source": "generated_inherited_projection_8_2_0_original.rs",
+      "oracle_family": "generated_inherited_projection",
+      "cases": 6,
+      "input_name": "TEAQL_GENERATED_INHERITED_PROJECTION_CASES",
+      "corpus": "tests/parity/generated_inherited_projection_corpus_8_2_0.json"
+    },
+    {
+      "name": "scoped_projection",
+      "model_family": "inherited",
+      "source": "tests/parity/generated_inherited_scoped_projection_8_2_0_probe.cpp",
+      "oracle": "m6_generated_inherited_scoped_relation_original_worker.json",
+      "oracle_source": "generated_inherited_scoped_projection_8_2_0_original.rs",
+      "oracle_family": "generated_inherited_scoped_projection",
+      "cases": 2,
+      "input_name": "TEAQL_GENERATED_INHERITED_SCOPED_PROJECTION_CASES",
+      "corpus": "tests/parity/generated_inherited_scoped_projection_corpus_8_2_0.json"
+    }
+  ],
+  "prepared_graph_compatibility_disposition": "pending; all original cases remain unchanged and outside passing delivery claims",
+  "whole_goal_complete": false
+}

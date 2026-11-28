@@ -129,6 +129,9 @@ inline void write_debug(DebugWriter& writer, const RelationSelection& value) {
         fields.field("query_options", [&](auto& out) {
             write_debug(out, value.query_options);
         });
+        fields.field("operation", [&](auto& out) {
+            debug_detail::range_debug_element(out, value.operation);
+        });
     });
 }
 
@@ -165,6 +168,9 @@ inline void write_debug(DebugWriter& writer, const QueryOptions& value) {
             } else {
                 out.raw("None");
             }
+        });
+        fields.field("page_count_operation", [&](auto& out) {
+            debug_detail::range_debug_element(out, value.page_count_operation);
         });
         fields.field("raw_sql", [&](auto& out) {
             if (value.raw_sql) {
@@ -232,6 +238,9 @@ inline void write_debug(DebugWriter& writer, const RelationAggregate& value) {
         fields.field("single_result", [&](auto& out) {
             write_debug(out, value.single_result);
         });
+        fields.field("operation", [&](auto& out) {
+            debug_detail::range_debug_element(out, value.operation);
+        });
     });
 }
 
@@ -249,6 +258,9 @@ inline void write_debug(DebugWriter& writer, const FacetRequest& value) {
         fields.field("include_all_facets", [&](auto& out) {
             write_debug(out, value.include_all_facets);
         });
+        fields.field("operation", [&](auto& out) {
+            debug_detail::range_debug_element(out, value.operation);
+        });
     });
 }
 
@@ -262,6 +274,9 @@ inline void write_debug(DebugWriter& writer, const ObjectGroupBy& value) {
         });
         fields.field("query", [&](auto& out) {
             write_debug(out, value.query);
+        });
+        fields.field("operation", [&](auto& out) {
+            debug_detail::range_debug_element(out, value.operation);
         });
     });
 }

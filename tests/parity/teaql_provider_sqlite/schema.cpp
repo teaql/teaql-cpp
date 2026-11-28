@@ -50,7 +50,7 @@ struct SchemaFixture {
     // kernel as the production provider, retaining the original ordered inputs.
     void ensure(std::span<const EntityDescriptor* const> descriptors) {
         detail::ensure_sqlite_physical_schema(
-            resource, *connection.native_handle(), dialect, descriptors, *user);
+            resource, *connection.native_handle(), dialect, descriptors, descriptors, *user);
         transport.clear_query_caches();
     }
 
@@ -151,14 +151,14 @@ static EntityDescriptor shape_model(Memory owner, bool numeric) {
 static void ensure_schema_accepts_covering_shapes_and_rejects_narrower_sqlite_columns() {
     SchemaFixture f;
     f.exec(
-        "CREATE TABLE shape_fixture (id INTEGER PRIMARY KEY, version INTEGER NOT NULL, name VARCHAR(255), amount NUMERIC(38,10))");
+        "CREATE TABLE shape_fixture (id INTEGER PRIMARY KEY, version INTEGER NOT NULL, name VARCHAR(255), amount DECIMAL_TEXT(38,10) COLLATE TEAQL_DECIMAL CHECK (amount IS NULL OR teaql_decimal_valid(amount)))");
     auto length = shape_model(f.resource, false);
     auto numeric = shape_model(f.resource, true);
     f.one(length);
     f.one(numeric);
     f.exec("DROP TABLE shape_fixture");
     f.exec(
-        "CREATE TABLE shape_fixture (id INTEGER PRIMARY KEY, version INTEGER NOT NULL, name VARCHAR(32), amount NUMERIC(18,2))");
+        "CREATE TABLE shape_fixture (id INTEGER PRIMARY KEY, version INTEGER NOT NULL, name VARCHAR(32), amount DECIMAL_TEXT(18,2) COLLATE TEAQL_DECIMAL CHECK (amount IS NULL OR teaql_decimal_valid(amount)))");
     contains(f.error(length), {"required_max_length=100", "actual_max_length=Some(32)"});
     contains(f.error(numeric),
              {"required_precision=19",
@@ -178,7 +178,7 @@ static void sqlite_schema_ddl_uses_declared_length_and_numeric_shape() {
     try {
         check(
             f.dialect.compile_create_table(f.resource, descriptor) ==
-                "CREATE TABLE IF NOT EXISTS shape_fixture (name VARCHAR(100), amount NUMERIC(19,7))",
+                "CREATE TABLE IF NOT EXISTS shape_fixture (name VARCHAR(100), amount DECIMAL_TEXT(19,7) COLLATE TEAQL_DECIMAL CHECK (amount IS NULL OR teaql_decimal_valid(amount)))",
             "original complete shaped DDL");
     } catch (const SqlCompileError&) {
         throw std::runtime_error("original valid shaped DDL was rejected");

@@ -1,0 +1,81 @@
+{
+  "schema": "teaql.cpp.historical_inmemory_replay.v1",
+  "cpp": {
+    "version": "0.1.0",
+    "tag": "0.1.0",
+    "commit": "77652acb641c07a42546b4d90240b38bafd92e61"
+  },
+  "runtime": {
+    "version": "5.0.6",
+    "reference": ".reference/teaql-rs",
+    "commit": "fe82a18982415f1746df9a2cf7c42f5e9abdc6d3"
+  },
+  "generator": {
+    "reference": ".reference/teaql_code_gen",
+    "commit": "45e1572c4956ca963410d8ea436ead3c8857087a"
+  },
+  "toolchains_lock_sha256": "cb872117610ef3606215c9ac92f40382fd21321aedf731249175b8f4ff53c102",
+  "targets": [
+    "teaql_inmemory_probe",
+    "teaql_inmemory_source_probe",
+    "teaql_original_inmemory_tests",
+    "teaql_inmemory_tests",
+    "teaql_module_inmemory_probe",
+    "teaql_module_inmemory_source_probe",
+    "teaql_module_original_inmemory_tests",
+    "teaql_module_inmemory_tests"
+  ],
+  "selected_tests": [
+    "inmemory_context_contracts",
+    "original_runtime_inmemory_contracts",
+    "inmemory_rust_parity",
+    "inmemory_source_rust_parity",
+    "parity_inmemory_cli_admission",
+    "parity_inmemory_cli_source_contracts",
+    "parity_inmemory_cli_source_controls",
+    "inmemory_cli_source_rust_parity",
+    "module_inmemory_context_contracts",
+    "module_original_runtime_inmemory_contracts",
+    "module_inmemory_rust_parity",
+    "module_inmemory_source_rust_parity",
+    "module_parity_inmemory_cli_source_contracts"
+  ],
+  "scope": "Historical 5.0.6 observations and gates at immutable C++ 0.1.0; never active 8.2.0 runtime acceptance",
+  "profiles": [
+    {
+      "preset": "native",
+      "targets": [
+        "teaql_inmemory_probe",
+        "teaql_inmemory_source_probe",
+        "teaql_original_inmemory_tests",
+        "teaql_inmemory_tests"
+      ],
+      "tests": [
+        "inmemory_context_contracts",
+        "original_runtime_inmemory_contracts",
+        "inmemory_rust_parity",
+        "inmemory_source_rust_parity",
+        "parity_inmemory_cli_admission",
+        "parity_inmemory_cli_source_contracts",
+        "parity_inmemory_cli_source_controls",
+        "inmemory_cli_source_rust_parity"
+      ]
+    },
+    {
+      "preset": "modules_native",
+      "targets": [
+        "teaql_module_inmemory_probe",
+        "teaql_module_inmemory_source_probe",
+        "teaql_module_original_inmemory_tests",
+        "teaql_module_inmemory_tests"
+      ],
+      "tests": [
+        "module_inmemory_context_contracts",
+        "module_original_runtime_inmemory_contracts",
+        "module_inmemory_rust_parity",
+        "module_inmemory_source_rust_parity",
+        "module_parity_inmemory_cli_source_contracts"
+      ]
+    }
+  ]
+}

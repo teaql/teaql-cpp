@@ -14,6 +14,9 @@ struct StreamPoll {
 // State's poll_next returns nullopt when pending, optional(nullopt) at EOF,
 // or optional(optional(item)). Native callbacks use this stream's stable wake
 // signal. Items are separately Context-owned; polling never invalidates them.
+// States may supply noexcept contextual finish/cancel, fail_and_wait(WakeSignal&)
+// and item_delivered(const T&) hooks. Opt-in prioritize_context_close moves the
+// existing registration ahead of children after each nonterminal poll.
 template <class T>
 class AsyncStream final {
 public:
@@ -59,10 +62,18 @@ public:
                     static_cast<Arena*>(resource_)->template make_identified<T>(std::move(**next));
                 item = latest_item_ = &stored.object;
                 latest_slot_ = stored.slot;
+                if (table_->delivered) {
+                    table_->delivered(state_, *item);
+                }
             } else if (next) {
-                table_->finish(state_);
+                table_->finish(state_, wake_);
                 status_ = StreamStatus::Ended;
                 quiescence_.reset();
+            }
+            if (table_->prioritize_context_close && status_ == StreamStatus::Open) {
+                quiescence_.attach(detail::async_arena(resource_), this, [](void* self) noexcept {
+                    static_cast<AsyncStream*>(self)->cancel();
+                });
             }
             polling_ = false;
             return item ? StreamPoll<T>{Kind::Item, item}
@@ -70,7 +81,7 @@ public:
         } catch (...) {
             failure_ = std::current_exception();
             status_ = StreamStatus::Failed;
-            table_->cancel(state_);
+            table_->fail(state_, wake_);
             polling_ = false;
             quiescence_.reset();
             throw;
@@ -113,10 +124,21 @@ public:
         }
         polling_ = true;
         status_ = StreamStatus::Cancelled;
-        table_->cancel(state_);
+        table_->cancel(state_, wake_);
         polling_ = false;
         quiescence_.reset();
         wake_.notify();
+    }
+
+    void cancel_in_context(WakeSignal& parent) noexcept {
+        if (status_ != StreamStatus::Open) {
+            return;
+        }
+        WakeSignal::Forward forwarding;
+        if (&parent != &wake_ && !wake_.forwards_to(parent)) {
+            forwarding.attach(wake_, parent);
+        }
+        cancel();
     }
 
     StreamStatus status() const noexcept {
@@ -134,22 +156,71 @@ public:
 private:
     struct Table {
         std::optional<std::optional<T>> (*poll)(void*, WakeSignal&);
-        void (*finish)(void*) noexcept;
-        void (*cancel)(void*) noexcept;
+        void (*finish)(void*, WakeSignal&) noexcept;
+        void (*cancel)(void*, WakeSignal&) noexcept;
+        void (*fail)(void*, WakeSignal&) noexcept;
+        void (*delivered)(void*, const T&) noexcept;
+        bool prioritize_context_close;
     };
+
+    template <class State>
+    static void cancel_state(void* state, WakeSignal& wake) noexcept {
+        if constexpr (requires(State& value) { value.cancel_and_wait(wake); }) {
+            static_assert(noexcept(std::declval<State&>().cancel_and_wait(wake)));
+            static_cast<State*>(state)->cancel_and_wait(wake);
+        } else {
+            static_assert(noexcept(std::declval<State&>().cancel_and_wait()));
+            static_cast<State*>(state)->cancel_and_wait();
+        }
+    }
+
+    template <class State>
+    static constexpr auto delivered_callback() {
+        using Callback = void (*)(void*, const T&) noexcept;
+        if constexpr (requires(State& value, const T& item) { value.item_delivered(item); }) {
+            static_assert(
+                noexcept(std::declval<State&>().item_delivered(std::declval<const T&>())));
+            return Callback{[](void* state, const T& item) noexcept {
+                static_cast<State*>(state)->item_delivered(item);
+            }};
+        } else {
+            return Callback{nullptr};
+        }
+    }
+
+    template <class State>
+    static constexpr bool prioritized_cleanup() {
+        if constexpr (requires { State::prioritize_context_close; }) {
+            return bool(State::prioritize_context_close);
+        } else {
+            return false;
+        }
+    }
     template <class State>
     static constexpr Table table{
         [](void* state, WakeSignal& wake) -> std::optional<std::optional<T>> {
             return static_cast<State*>(state)->poll_next(wake);
         },
-        [](void* state) noexcept {
-            static_assert(noexcept(std::declval<State&>().finish_and_wait()));
-            static_cast<State*>(state)->finish_and_wait();
+        [](void* state, WakeSignal& wake) noexcept {
+            if constexpr (requires(State& value) { value.finish_and_wait(wake); }) {
+                static_assert(noexcept(std::declval<State&>().finish_and_wait(wake)));
+                static_cast<State*>(state)->finish_and_wait(wake);
+            } else {
+                static_assert(noexcept(std::declval<State&>().finish_and_wait()));
+                static_cast<State*>(state)->finish_and_wait();
+            }
         },
-        [](void* state) noexcept {
-            static_assert(noexcept(std::declval<State&>().cancel_and_wait()));
-            static_cast<State*>(state)->cancel_and_wait();
-        }};
+        cancel_state<State>,
+        [](void* state, WakeSignal& wake) noexcept {
+            if constexpr (requires(State& value) { value.fail_and_wait(wake); }) {
+                static_assert(noexcept(std::declval<State&>().fail_and_wait(wake)));
+                static_cast<State*>(state)->fail_and_wait(wake);
+            } else {
+                cancel_state<State>(state, wake);
+            }
+        },
+        delivered_callback<State>(),
+        prioritized_cleanup<State>()};
     Memory resource_;
     void* state_;
     const Table* table_;

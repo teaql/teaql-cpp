@@ -71,7 +71,7 @@ static Json observe(UserContext& user, const Json& input) {
             auto names = read_names(initial);
             descriptor.mask_fields(names);
         }
-        auto initial_declared = descriptor.audit_mask_fields_declared;
+        const bool initial_declared = descriptor.read().audit_mask_fields_declared;
         auto names = read_names(field(input, "fields"));
         descriptor.mask_fields(names);
         if (std::get<bool>(field(input, "alias").data)) {

@@ -5,6 +5,19 @@
 namespace teaql {
 namespace detail {
 template <Entity T>
+Vector<String> loaded_relation_fields(const T& entity) {
+    auto resource = entity.memory_resource();
+    Vector<String> fields(resource);
+    auto descriptor = T::entity_descriptor(resource);
+    for (const auto& relation : descriptor.relations) {
+        if (entity.is_field_loaded(relation.name)) {
+            fields.emplace_back(relation.name);
+        }
+    }
+    return fields;
+}
+
+template <Entity T>
 RuntimeHookResult
 install_saved_dynamic_fields(Memory r, T& entity, const DynamicFieldValues* fields) {
     if (!fields) {
@@ -27,6 +40,65 @@ install_saved_dynamic_fields(Memory r, T& entity, const DynamicFieldValues* fiel
     return RuntimeHookResult::ok(r, {});
 }
 
+template <Entity T>
+Result<T, RuntimeError> decode_saved_ledger_entity(Memory resource,
+                                                   GraphNode saved,
+                                                   const EntityRuntimeState& root,
+                                                   bool preserve_relations,
+                                                   std::span<const String> relation_fields) {
+    using Output = Result<T, RuntimeError>;
+    std::optional<FieldSet> restored;
+    if (preserve_relations && !relation_fields.empty()) {
+        restored.emplace(resource);
+        for (const auto& [name, value] : saved.values.fields) {
+            restored->emplace(name);
+        }
+        for (const auto& name : relation_fields) {
+            restored->emplace(name);
+        }
+    }
+    CompactRow row(std::allocator_arg, Allocator(resource), saved.values.fields);
+    auto entity = preserve_relations
+                      ? T::from_compact_row_with_context(resource, std::move(row), AnyRef(root))
+                      : T::from_compact_row(resource, std::move(row));
+    if (!entity) {
+        return Output::err(resource,
+                           RuntimeError::graph(resource, entity.error().to_string(resource)));
+    }
+    if (restored) {
+        entity.value().set_checker_loaded_fields(std::move(*restored));
+    }
+    auto installed =
+        install_saved_dynamic_fields(resource, entity.value(), saved.dynamic_fields.get());
+    if (!installed) {
+        return Output::err(resource, std::move(installed).error());
+    }
+    return Output::ok(resource, std::move(entity).value());
+}
+
+template <Entity T>
+Result<T, RuntimeError>
+decode_unchanged_ledger_entity(Memory resource,
+                               GraphNode node,
+                               const EntityRuntimeState& root,
+                               std::optional<LoadedSnapshot::Borrow> original_state,
+                               std::span<const String> relation_fields) {
+    node.values.fields.erase(String("_loaded_fields", resource));
+    if (const auto name = root.loaded_runtime_type(T::ENTITY_NAME)) {
+        node.values.fields.insert_or_assign(String("_type_", resource), Value(resource, *name));
+    }
+    auto entity =
+        decode_saved_ledger_entity<T>(resource, std::move(node), root, true, relation_fields);
+    if (entity && original_state) {
+        auto installed = entity.value().install_loaded_state_snapshot(*original_state);
+        if (!installed) {
+            return Result<T, RuntimeError>::err(
+                resource, RuntimeError::graph(resource, installed.error().to_string(resource)));
+        }
+    }
+    return entity;
+}
+
 Result<GraphNode, RuntimeError>
 graph_node_from_values(const UserContext&, std::string_view, MutationValues);
 RuntimeHookResult preflight_graph(const UserContext&,
@@ -35,7 +107,8 @@ RuntimeHookResult preflight_graph(const UserContext&,
                                   const EntityRuntimeState* root = nullptr);
 RuntimeHookResult
 preflight_pending_dynamic_entities(const UserContext&, const EntityRuntimeState&, const GraphNode&);
-RuntimeHookResult merge_relation_mutations_into_root(const EntityRuntimeState&, const GraphNode&);
+RuntimeHookResult
+merge_relation_mutations_into_root(const UserContext&, const EntityRuntimeState&, const GraphNode&);
 RuntimeHookResult hydrate_ledger_relations(const UserContext&,
                                            const EntityRuntimeState&,
                                            GraphNode&,
@@ -68,6 +141,10 @@ Result<GraphNode, RuntimeError> extract_graph_node_from_entity(const UserContext
     auto dirty = detail::clone_in(r, entity.dirty_fields());
     auto original = detail::clone_in(r, entity.original_values());
     bool fresh = entity.is_new(), removed = entity.is_marked_as_delete();
+    bool recovered = false;
+    if constexpr (requires { entity.is_marked_as_recover(); }) {
+        recovered = entity.is_marked_as_recover();
+    }
     auto comment = detail::clone_in(r, entity.get_comment());
     auto* fields = entity.dynamic_field_values();
     auto dynamic_fields = fields ? detail::make_box<DynamicFieldValues>(r, *fields)
@@ -88,6 +165,9 @@ Result<GraphNode, RuntimeError> extract_graph_node_from_entity(const UserContext
     if (removed) {
         out.operation = GraphOperation::Remove;
         out.relations.clear();
+    }
+    if (recovered) {
+        out.operation = GraphOperation::Recover;
     }
     if (comment) {
         out.set_comment(*comment);

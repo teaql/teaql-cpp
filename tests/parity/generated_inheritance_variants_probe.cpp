@@ -6,7 +6,7 @@
 
 using namespace cpp_inheritance_variants;
 
-static void sql(sqlite3* database, const std::string& command) {
+static void execute_fixture_sql(sqlite3* database, const std::string& command) {
     if (sqlite3_exec(database, command.c_str(), nullptr, nullptr, nullptr) != SQLITE_OK) {
         throw std::runtime_error(sqlite3_errmsg(database));
     }
@@ -157,15 +157,18 @@ static Json run(UserContext& user_context, sqlite3* database, Request request, c
     entity.updateName(text(field(input, "name")))
         .updateActive(false)
         .updateNote(std::optional<String>{});
-    auto table = Model::entity_descriptor(r).table_name;
+    const auto& table_descriptor = Model::entity_descriptor(r);
+    const auto& table = table_descriptor.read().table_name;
     auto fault = text(field(input, "fault"));
     if (fault == "conflict") {
-        sql(database, "UPDATE " + std::string(table) + " SET version=version+1 WHERE id=7");
+        execute_fixture_sql(database,
+                            "UPDATE " + std::string(table) + " SET version=version+1 WHERE id=7");
     }
     if (fault == "trigger") {
-        sql(database,
-            "CREATE TRIGGER fixture_failure BEFORE UPDATE ON " + std::string(table) +
-                " BEGIN SELECT RAISE(ABORT,'fixture write failed'); END;");
+        execute_fixture_sql(database,
+                            "CREATE TRIGGER fixture_failure BEFORE UPDATE ON " +
+                                std::string(table) +
+                                " BEGIN SELECT RAISE(ABORT,'fixture write failed'); END;");
     }
     auto before = database_view(r, database);
     const auto& outcome =
@@ -273,7 +276,8 @@ int main() {
             auto user_context = global.make_user_context();
             auto executor = setup(*user_context);
             auto* database = user_context->get(executor).transport.connection().native_handle();
-            sql(database,
+            execute_fixture_sql(
+                database,
                 "UPDATE tenant_data SET name='root',version=3 WHERE id=1;"
                 "INSERT INTO document_data(id,name,active,note,tenant,created_at,updated_at,version) VALUES(7,'document',1,NULL,1,111,222,3),(8,'deleted document',0,'old',1,111,222,-2),(9,'plain',0,NULL,1,111,222,3);"
                 "INSERT INTO intermediate_record_data(id,name,active,note,tenant,created_at,updated_at,version) VALUES(7,'intermediate',0,'mid',1,111,222,4);"

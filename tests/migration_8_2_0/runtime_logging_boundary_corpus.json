@@ -1,0 +1,3115 @@
+{
+  "schema": "teaql.cpp.runtime_logging_corpus.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "cases": [
+    {
+      "name": "uri/0",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/plain.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/1",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file://$ROOT/double.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/2",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file://localhost$ROOT/local.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/3",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file://%6cocalhost$ROOT/encoded-host.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/4",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file://localHost.$ROOT/trailing-host.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/5",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file://127.0.0.1$ROOT/ip.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/6",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file://[::1]$ROOT/ipv6.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/7",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file://user:pass@localhost$ROOT/user.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/8",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file://localhost:$ROOT/port.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/9",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a/../file.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/10",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a/%2e%2e/file.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/11",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a/.%2e/file.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/12",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a/%2e./file.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/13",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a/%2E%2E/file.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/14",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a/./file.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/15",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a/%2e/file.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/16",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a//../file.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/17",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a/.hidden/file.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/18",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a/%2e%2ehidden/file.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/19",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a%2Fb/file.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/20",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a%2fb/file.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/21",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a%5Cb/file.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/22",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a/%252e%252e/file.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/23",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a%20b.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/24",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a b.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/25",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a%23b.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/26",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a%3fb.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/27",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a%25b.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/28",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a%zzb.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/29",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a%.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/30",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a%2.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/31",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/%E4%B8%9A%E5%8A%A1.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/32",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/业务.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/33",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a\tb.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/34",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a\nb.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/35",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a\rb.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/36",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a\u0001b.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/37",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a.log ",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/38",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a.log\u0001",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/39",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a.log%20",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/40",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a.log?",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/41",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a.log#",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/42",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a.log?x#y",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/43",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/terminal/",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/44",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/terminal/.",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/45",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/terminal/%2e",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/46",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/interior/../terminal/.",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/47",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/back\\slash.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/48",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "file:$ROOT/a/%00/file.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/49",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "nested/./file.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/50",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "nested//file.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/51",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "nested/file.log/",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/52",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "nested/file.log/.",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/53",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "$ROOT/terminal/",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/54",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "$ROOT/terminal/.",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "uri/55",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "$ROOT/.hidden.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/0",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/1",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2023-02-29T01:02:03Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/2",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-30T01:02:03Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/3",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29t01:02:03z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/4",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03+00:00 [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/5",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03-00:00 [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/6",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03−00:00 [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/7",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03+00:01 [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/8",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03-00:01 [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/9",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03.1Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/10",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03.12345678901234567890123456789Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/11",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03.Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/12",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03,1Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/13",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03+0000 [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/14",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03+00 [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/15",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03+0:00 [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/16",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T1:02:03Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/17",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:2:03Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/18",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:3Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/19",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T24:00:00Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/20",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T23:60:00Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/21",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:60Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/22",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T23:59:60.5Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/23",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T23:59:61Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/24",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "0000-01-01T00:00:00Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/25",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "9999-12-31T23:59:59Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/26",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "+10000-01-01T00:00:00Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/27",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "-0001-01-01T00:00:00Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/28",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-2-29T01:02:03Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/29",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-9T01:02:03Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/30",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Zextra [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "rfc3339/31",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29 01:02:03Z [TeaQL][external][INFO] external.event runtime=external\n  Existing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_runtime/0",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][INFO] external.event \n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_runtime/1",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][INFO] external.event runtime=\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_runtime/2",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][INFO] external.event runtime=external\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_runtime/3",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][INFO] external.event runtime=two words\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_runtime/4",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][INFO] external.event runtime=two words\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_runtime/5",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][INFO] external.event runtime=two words\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_runtime/6",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][INFO] external.event runtime=two​words\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_runtime/7",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][INFO] external.event runtime=x\t\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_runtime/8",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][INFO] external.event runtime=x\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_runtime/9",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][INFO] external.event runtime=x\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_runtime/10",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][INFO] external.event runtime=x \n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_runtime/11",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][INFO] external.event runtime=x \n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_shape/0",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][INFO] external.event runtime=external\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_shape/1",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][DEBUG] external.event runtime=external\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_shape/2",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][WARN] external.event runtime=external\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_shape/3",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][ERROR] external.event runtime=external\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_shape/4",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [teaql][external][INFO] external.event runtime=external\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_shape/5",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][INFO] external.event runtime=external\r\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_shape/6",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": " 2024-02-29T01:02:03Z [TeaQL][external][INFO] external.event runtime=external\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_shape/7",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][INFO] external\u0001event runtime=external\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_shape/8",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][INFO] external​event runtime=external\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_shape/9",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][e\\x][INFO] external.event runtime=external\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "header_shape/10",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "2024-02-29T01:02:03Z [TeaQL][external][INFO] external.event runtime=rust\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/0",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/1",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"}\r\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/2",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "﻿{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/3",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "[]\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/4",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "null\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/5",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "true\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/6",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "42\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/7",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "\"string\"\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/8",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"DEBUG\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/9",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\", \"level\": \"WARN\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/10",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\", \"level\": \"DEBUG\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/11",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": " {\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/12",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "\t{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"} \n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/13",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"} trailing\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/14",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": null, \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/15",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": 42, \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/16",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": {}, \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/17",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/18",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": null, \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/19",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": 42, \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/20",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": {}, \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/21",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/22",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": null, \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/23",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": 42, \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/24",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": {}, \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/25",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/26",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": null, \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/27",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": 42, \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/28",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": {}, \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/29",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"\", \"event\": \"external\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/30",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": null, \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/31",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": 42, \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/32",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": {}, \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/33",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"\", \"message\": \"Existing\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/34",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": null}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/35",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": 42}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/36",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": {}}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "json_header/37",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log",
+          "TEAQL_LOG_MAX_FILES": "0",
+          "TEAQL_LOG_MAX_SIZE": "1"
+        }
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log",
+          "content": "{\"timestamp\": \"external\", \"level\": \"INFO\", \"log_name\": \"external\", \"runtime\": \"external\", \"event\": \"external\", \"message\": \"\"}\n"
+        },
+        {
+          "kind": "file",
+          "path": "events.log.9",
+          "content": "Foreign archive retained on presentation failure\n"
+        }
+      ],
+      "process_environment": {}
+    }
+  ]
+}

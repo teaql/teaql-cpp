@@ -66,11 +66,12 @@ static void ownership_and_consumption() {
                       "Long independently retained request comment",
               "Snapshots and copied requests remain independent of later mutations");
         retained = &global.make<request::QueryOptions>(options);
+        auto expected = independent.selection().into_query();
         auto raw = std::move(independent).intoQuery();
-        check(!raw.comment_text && !raw.raw_sql_text && raw.raw_sql_search_criteria.empty() &&
-                  raw.dynamic_properties.empty() && raw.raw_projections.empty() &&
-                  raw.child_enhancements.empty(),
-              "Direct consuming conversion omits independent options and enhancements");
+        check(raw == expected && raw.comment_text && raw.raw_sql_text &&
+                  !raw.raw_sql_search_criteria.empty() && !raw.dynamic_properties.empty() &&
+                  !raw.raw_projections.empty() && !raw.child_enhancements.empty(),
+              "Consuming conversion preserves complete request options and enhancements");
         check(raw.memory_resource() == user_context->memory_resource(),
               "Extracted core query retains its declared allocation scope");
         retained_core = &global.make<SelectQuery>(raw);
@@ -179,9 +180,10 @@ static void marker_ownership_and_execution_boundary() {
                   options.comment->get_allocator().resource() == copy.memory_resource(),
               "Marker copies propagate the explicit destination allocator");
         auto consumed = moved;
+        auto expected = consumed.selection().into_query();
         auto core = std::move(consumed).intoQuery();
-        check(!core.comment_text && core.child_enhancements.empty(),
-              "Marker consumption keeps the source bare-core boundary");
+        check(core == expected && core.comment_text && core.child_enhancements.size() == 1,
+              "Marker consumption preserves complete options and enhancements");
         rejected([&] {
             (void)consumed.query();
         });

@@ -1,10 +1,43 @@
 #include <teaql/core/query.hpp>
 #include <teaql/core/request.hpp>
 #include <teaql/core/detail/text.hpp>
+#include <teaql/core/detail/query_provenance.hpp>
 #include <charconv>
+
+namespace teaql::detail {
+struct QueryProvenance {
+    using allocator_type = Allocator;
+    Memory memory;
+    std::optional<QueryRequestScope> request_scope;
+    std::optional<String> navigation_origin;
+
+    QueryProvenance(std::allocator_arg_t, Allocator a) : memory(a.resource()) {}
+
+    QueryProvenance(std::allocator_arg_t, Allocator a, const QueryProvenance& other)
+        : memory(a.resource()), request_scope(clone_in(a.resource(), other.request_scope)),
+          navigation_origin(clone_in(a.resource(), other.navigation_origin)) {}
+
+    Memory memory_resource() const {
+        return memory;
+    }
+
+    bool operator==(const QueryProvenance& other) const {
+        return request_scope == other.request_scope && navigation_origin == other.navigation_origin;
+    }
+};
+}
 
 namespace teaql {
 namespace {
+template <class... Args>
+detail::ScopedBox<detail::QueryProvenance> provenance_box(Memory memory, Args&&... args) {
+    if (auto* arena = dynamic_cast<Arena*>(memory)) {
+        auto& value = arena->make<detail::QueryProvenance>(std::forward<Args>(args)...);
+        return {&value, detail::ScopedDelete<detail::QueryProvenance>{}};
+    }
+    return detail::make_box<detail::QueryProvenance>(memory, std::forward<Args>(args)...);
+}
+
 template <class T>
 void copy_items(Vector<T>& target, const Vector<T>& source) {
     target.reserve(source.size());
@@ -83,6 +116,24 @@ NamedExpr::NamedExpr(std::allocator_arg_t, Allocator a, std::string_view name, c
 NamedExpr::NamedExpr(std::allocator_arg_t, Allocator a, const NamedExpr& other)
     : NamedExpr(std::allocator_arg, a, other.alias, other.expr) {}
 
+bool NamedExpr::is_aggregate() const {
+    const Expr* expression = &expr;
+    for (std::size_t depth = 0; depth <= 64; ++depth) {
+        if (expression->kind != Expr::Kind::Function) {
+            return false;
+        }
+        if (expression->function_kind == ExprFunction::Identity && expression->args.size() == 1) {
+            expression = &expression->args.front();
+            continue;
+        }
+        return expression->function_kind != ExprFunction::Identity &&
+               expression->function_kind != ExprFunction::Soundex &&
+               expression->function_kind != ExprFunction::Gbk;
+    }
+    // Oversized Identity chains must reach the fallible binder.
+    return true;
+}
+
 OrderBy::OrderBy(std::allocator_arg_t, Allocator a, std::string_view name, SortDirection dir)
     : field(name, a.resource()), direction(dir) {}
 
@@ -144,6 +195,7 @@ RelationLoad::RelationLoad(std::allocator_arg_t,
 
 RelationLoad::RelationLoad(std::allocator_arg_t, Allocator a, const RelationLoad& other)
     : RelationLoad(std::allocator_arg, a, other.name) {
+    operation = detail::clone_in(a.resource(), other.operation);
     if (other.query) {
         query = detail::make_box<SelectQuery>(a.resource(), *other.query);
     }
@@ -161,7 +213,7 @@ RelationLoad& RelationLoad::operator=(RelationLoad&& other) {
 RelationLoad::~RelationLoad() = default;
 
 bool RelationLoad::operator==(const RelationLoad& other) const {
-    return name == other.name && bool(query) == bool(other.query) &&
+    return name == other.name && operation == other.operation && bool(query) == bool(other.query) &&
            (!query || *query == *other.query);
 }
 
@@ -225,6 +277,14 @@ SelectQuery::SelectQuery(std::allocator_arg_t, Allocator a, std::string_view nam
 
 SelectQuery::SelectQuery(std::allocator_arg_t, Allocator a, const SelectQuery& other)
     : SelectQuery(std::allocator_arg, a, other.entity) {
+    if (other.provenance_) {
+        if (a.resource() == other.memory_resource() && !other.provenance_.get_deleter().resource) {
+            provenance_ = detail::ScopedBox<detail::QueryProvenance>(
+                other.provenance_.get(), detail::ScopedDelete<detail::QueryProvenance>{});
+        } else {
+            provenance_ = provenance_box(a.resource(), *other.provenance_);
+        }
+    }
     hard_limit_value = other.hard_limit_value;
     slice = other.slice;
     top_n_probe_parent_threshold_value = other.top_n_probe_parent_threshold_value;
@@ -281,6 +341,10 @@ SelectQuery& SelectQuery::operator=(SelectQuery&& other) {
 SelectQuery::~SelectQuery() = default;
 
 bool SelectQuery::operator==(const SelectQuery& other) const {
+    if (bool(provenance_) != bool(other.provenance_) ||
+        (provenance_ && !(*provenance_ == *other.provenance_))) {
+        return false;
+    }
     if (bool(dynamic_property_definitions) != bool(other.dynamic_property_definitions) ||
         (dynamic_property_definitions &&
          *dynamic_property_definitions != *other.dynamic_property_definitions)) {
@@ -325,6 +389,56 @@ SelectQuery::with_dynamic_property_definitions(const DynamicPropertyDefinitions&
 
 SelectQuery SelectQuery::clone(Memory r) const {
     return SelectQuery(std::allocator_arg, Allocator(r), *this);
+}
+
+const QueryRequestScope* SelectQuery::request_scope() const {
+    return provenance_ && provenance_->request_scope ? &*provenance_->request_scope : nullptr;
+}
+
+SelectQuery& SelectQuery::with_request_scope(const QueryRequestScope& scope) {
+    auto memory = memory_resource();
+    auto replacement = provenance_ ? provenance_box(memory, *provenance_) : provenance_box(memory);
+    replacement->request_scope.emplace(std::allocator_arg, Allocator(memory), scope);
+    String comment(scope.intent().comment(), memory);
+    String purpose(scope.purpose(), memory);
+    comment_text.emplace(std::move(comment));
+    purpose_text.emplace(std::move(purpose));
+    provenance_ = std::move(replacement);
+    return *this;
+}
+
+void SelectQuery::clear_request_scope() {
+    if (!provenance_ || !provenance_->request_scope) {
+        return;
+    }
+    if (!provenance_->navigation_origin) {
+        provenance_.reset();
+        return;
+    }
+    auto replacement = provenance_box(memory_resource(), *provenance_);
+    replacement->request_scope.reset();
+    provenance_ = std::move(replacement);
+}
+
+void detail::QueryProvenanceAccess::mark_navigation_origin(SelectQuery& query,
+                                                           std::string_view relation) {
+    auto memory = query.memory_resource();
+    auto replacement =
+        query.provenance_ ? provenance_box(memory, *query.provenance_) : provenance_box(memory);
+    replacement->navigation_origin.emplace(relation, memory);
+    query.provenance_ = std::move(replacement);
+}
+
+bool detail::QueryProvenanceAccess::has_provenance(const SelectQuery& query) {
+    return bool(query.provenance_);
+}
+
+std::optional<std::string_view>
+detail::QueryProvenanceAccess::navigation_origin(const SelectQuery& query) {
+    if (query.provenance_ && query.provenance_->navigation_origin) {
+        return *query.provenance_->navigation_origin;
+    }
+    return {};
 }
 
 SelectQuery& SelectQuery::projects(std::initializer_list<std::string_view> names) {
@@ -395,9 +509,52 @@ SelectQuery& SelectQuery::group_by(std::string_view field) {
     return *this;
 }
 
+SelectQuery& SelectQuery::group_by_expr(std::string_view alias, const Expr& expression) {
+    group_by(alias);
+    return project_expr(alias, expression);
+}
+
 SelectQuery& SelectQuery::aggregate(const Aggregate& value) {
     aggregates.emplace_back(value);
     return *this;
+}
+
+SelectQuery& SelectQuery::aggregate_expression(const NamedExpr& aggregate) {
+    for (const auto& existing : aggregates) {
+        if (existing.alias == aggregate.alias) {
+            return *this;
+        }
+    }
+    for (const auto& existing : expr_projection) {
+        if (existing.alias == aggregate.alias && existing.is_aggregate()) {
+            return *this;
+        }
+    }
+    expr_projection.emplace_back(aggregate);
+    return *this;
+}
+
+bool SelectQuery::has_aggregate_projection() const {
+    for (const auto& projection : expr_projection) {
+        if (projection.is_aggregate()) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool SelectQuery::has_layered_statistics() const {
+    for (const auto& group : object_group_bys) {
+        if (!group.query.group_by_fields.empty() || !group.query.aggregates.empty() ||
+            group.query.has_aggregate_projection() || !group.query.object_group_bys.empty()) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool SelectQuery::requires_statistical_plan() const {
+    return has_aggregate_projection() || has_layered_statistics();
 }
 
 SelectQuery& SelectQuery::count(std::string_view alias) {
@@ -512,14 +669,6 @@ void SelectQuery::apply_list_limit(std::uint64_t ceiling) {
     if (!slice->limit) {
         slice->limit = ceiling;
     }
-    for (auto& relation : relations) {
-        if (relation.query) {
-            relation.query->apply_list_limit(10'000);
-        }
-    }
-    for (auto& child : child_enhancements) {
-        child.apply_list_limit(10'000);
-    }
 }
 
 SelectQuery SelectQuery::prepare_for_list() const {
@@ -584,7 +733,9 @@ ObjectGroupBy::ObjectGroupBy(std::allocator_arg_t,
       query(std::allocator_arg, a, value) {}
 
 ObjectGroupBy::ObjectGroupBy(std::allocator_arg_t, Allocator a, const ObjectGroupBy& other)
-    : ObjectGroupBy(std::allocator_arg, a, other.property_name, other.storage_field, other.query) {}
+    : ObjectGroupBy(std::allocator_arg, a, other.property_name, other.storage_field, other.query) {
+    operation = detail::clone_in(a.resource(), other.operation);
+}
 
 RelationAggregate::RelationAggregate(std::allocator_arg_t,
                                      Allocator a,
@@ -603,7 +754,9 @@ RelationAggregate::RelationAggregate(std::allocator_arg_t,
                         other.relation_name,
                         other.alias,
                         other.query,
-                        other.single_result) {}
+                        other.single_result) {
+    operation = detail::clone_in(a.resource(), other.operation);
+}
 
 SelectQuery& SelectQuery::filter(const Expr& value) {
     auto copy = value.clone(memory_resource());
@@ -649,6 +802,15 @@ Aggregate Aggregate::count_field(Memory r, std::string_view field, std::string_v
 
 SelectQuery& SelectQuery::count_field(std::string_view field, std::string_view alias) {
     return aggregate(Aggregate::count_field(memory_resource(), field, alias));
+}
+
+Aggregate Aggregate::count_distinct(Memory r, std::string_view field, std::string_view alias) {
+    return Aggregate(
+        std::allocator_arg, Allocator(r), AggregateFunction::CountDistinct, field, alias);
+}
+
+SelectQuery& SelectQuery::count_distinct(std::string_view field, std::string_view alias) {
+    return aggregate(Aggregate::count_distinct(memory_resource(), field, alias));
 }
 
 Aggregate Aggregate::sum(Memory r, std::string_view field, std::string_view alias) {

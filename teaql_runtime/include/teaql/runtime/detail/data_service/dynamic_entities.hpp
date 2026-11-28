@@ -44,6 +44,13 @@ public:
                     return runtime(std::move(prepared).error());
                 }
                 query_ = std::move(prepared).value();
+                const bool layered = query_.requires_statistical_plan();
+                auto statistical = EntityDataServiceAccess::prepare_statistics(
+                    service_, std::move(query_), layered);
+                if (!statistical) {
+                    return runtime(std::move(statistical).error());
+                }
+                query_ = std::move(statistical).value();
                 auto intent = EntityDataServiceAccess::request_intent(service_, query_);
                 if (!intent) {
                     return runtime(std::move(intent).error());

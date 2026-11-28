@@ -1,0 +1,66 @@
+{
+  "schema": "teaql.cpp.object_storage_contracts.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "status": "qualified_function_checkpoint",
+  "plan": "docs/parity/v8_2_0/optional_capabilities_plan.md",
+  "whole_stage_complete": false,
+  "whole_goal_complete": false,
+  "contracts": [
+    {
+      "id": "OS1",
+      "source": "teaql-core/src/object_storage.rs",
+      "responsibility": "Separate key, put options, metadata, content stream, read-URL options, URL and value-free error types. Preserve getters, validation, clone responsibilities and masked Debug.",
+      "qualification": "236-case public original/candidate corpus, unchanged original Core test, native value and ownership checks."
+    },
+    {
+      "id": "OS2",
+      "source": "teaql-runtime/src/object_storage.rs:UserContext",
+      "responsibility": "Trusted Context provider/observer installation. Reject blank comments before missing providers; forward the complete initiating UserContext and original comment.",
+      "qualification": "Public Context/delegation observations and native checked resource/domain/reference tests."
+    },
+    {
+      "id": "OS3",
+      "source": "teaql-runtime/src/object_storage.rs:ObjectStorageProvider",
+      "responsibility": "Preserve put/get/head/delete/read-URL delegation, lazy provider polling and typed failures. The provider owns backend implementation and put-body size enforcement.",
+      "qualification": "Provider results, errors, unpolled/Pending drop, actual byte consumption and original runtime tests.",
+      "cpp_boundary": "delete_object names the Rust delete operation because delete is a C++ keyword."
+    },
+    {
+      "id": "OS4",
+      "source": "teaql-runtime/src/object_storage.rs:Receipt",
+      "responsibility": "Start observation at first operation poll. Sanitize Unicode controls in comment/trace snapshots. Preserve object_storage operation names, value-free error categories, fail-open observers, and cancelled completion on unfinished drop, including provider unwinding.",
+      "qualification": "Safe event differentials plus native lazy scope, throwing provider/observer/telemetry and Context-close checks."
+    },
+    {
+      "id": "OS5",
+      "source": "teaql-runtime/src/object_storage.rs:ObservedStream",
+      "responsibility": "Transfer get's receipt into its returned stream. Count every successful byte, preserve stream errors, reject short/oversized bodies as Io, and close the source before recording completion. Stream polls do not reactivate the acquisition telemetry scope.",
+      "qualification": "Public size/chunk/Pending/drop observations; native receipt transfer, scope activation, source-before-sink and item-publication failure controls."
+    },
+    {
+      "id": "OS6",
+      "source": "teaql-runtime/src/object_storage.rs:ObjectStorage::get_bytes",
+      "responsibility": "Bound reads before consuming oversized metadata and before appending each chunk. Preserve the underlying get receipt, empty content, errors and early cancellation. Keep the 64-bit metadata/put-size domain independent of host size_t.",
+      "qualification": "Public bounded reads and >32-bit metadata plus native explicit allocator and cancellation checks."
+    },
+    {
+      "id": "OS7",
+      "source": "teaql-runtime/src/object_storage.rs:ConsoleObserver",
+      "responsibility": "Default safe stderr events remain independent of LogManager switches. Events omit keys, URLs, bodies, provider responses and custom metadata.",
+      "qualification": "Original no-observer runtime tests and native default-observer capture with logging disabled."
+    },
+    {
+      "id": "OS8",
+      "source": "C++ explicit GlobalContext/UserContext lifetime contract",
+      "responsibility": "Context-owned operation/stream state, allocator propagation, explicit destination value copies and checked non-owning facades. Streams are exclusive consumers and cannot be copied across Contexts. Join native work before releasing host bytes.",
+      "qualification": "Native/ASan/UBSan Context deletion, expired borrows, native worker cleanup, cross-domain rejection and explicit value retention."
+    }
+  ],
+  "delivery_boundaries": [
+    "Only C++20 and existing project packages are used. Core depends on the existing teaql_async byte-stream protocol, which depends only on teaql_memory; no runtime/provider dependency or cycle is introduced.",
+    "Arena-backed value temporaries must be destroyed before Context close. Use managed Context allocation when the Context must own their destruction. Ordinary handles never extend Context lifetime.",
+    "The stream wrapper adopts an existing asynchronous stream's exclusive consumer responsibility. Aliasing the adopted raw stream is outside its ownership contract.",
+    "No storage backend, S3 SDK, HTTP client, scheduler or network exporter is included.",
+    "Named-module exports and installed consumers require separate delivery qualification. This checkpoint cannot establish complete M5 or M0-M7 acceptance."
+  ]
+}

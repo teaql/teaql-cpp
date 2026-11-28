@@ -4,3 +4,6 @@ teaql_core/include/teaql/core/detail/uppercase_tables.hpp
 teaql_provider_sqlite/src/unicode_lower_data.inc
 teaql_core/include/teaql/core/detail/language_case_tables.hpp
 teaql_runtime/include/teaql/runtime/detail/builtin_i18n_data.hpp
+teaql_runtime/include/teaql/runtime/detail/checker_message_data.hpp
+# Keep the formally generated current example library byte-identical to its manifest.
+examples/graph_save_console/cpp_lib_core/lib/*

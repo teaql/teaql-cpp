@@ -1,4 +1,5 @@
 #include <teaql/core/decimal.hpp>
+#include <teaql/core/detail/decimal_parse.hpp>
 #include <algorithm>
 #include <bit>
 #include <charconv>
@@ -372,6 +373,14 @@ Decimal::try_from_i128_with_scale(Memory r, Int128 value, unsigned scale) {
     }
     result->scale_ = static_cast<unsigned char>(scale);
     return Result<Decimal, DecimalError>::ok(r, *result);
+}
+
+namespace detail {
+std::optional<Decimal> parse_decimal_exact(std::string_view text) noexcept {
+    auto code = DecimalError::Code::ErrorString;
+    std::string_view message;
+    return plain(text, message, &code);
+}
 }
 
 std::optional<Decimal> Decimal::parse(std::string_view s) {

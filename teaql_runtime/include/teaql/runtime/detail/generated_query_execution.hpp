@@ -31,8 +31,10 @@ public:
     GeneratedScalarQueryOperation(std::allocator_arg_t,
                                   Allocator a,
                                   Input& input,
-                                  std::string_view entity)
-        : resource_(a.resource()), input_(input), entity_(entity, resource_) {
+                                  std::string_view entity,
+                                  std::string_view alias = request::COUNT_ALIAS)
+        : resource_(a.resource()), input_(input), entity_(entity, resource_),
+          alias_(alias, resource_) {
         if (input.memory_resource() != resource_) {
             throw std::invalid_argument("Generated scalar query must share its execution Context");
         }
@@ -52,7 +54,7 @@ public:
             return Output::ok(resource_, !rows.value().empty());
         } else {
             if (!rows.value().empty()) {
-                if (auto* value = rows.value().front().get(request::COUNT_ALIAS)) {
+                if (auto* value = rows.value().front().get(alias_)) {
                     if (auto count = value->try_u64()) {
                         return Output::ok(resource_, *count);
                     }
@@ -80,28 +82,36 @@ private:
     Memory resource_;
     Input& input_;
     String entity_;
+    String alias_;
     WakeSignal::Forward forwarding_;
 };
 
 template <bool Count, class E>
 auto& execute_generated_scalar_query(const EntityDataService<E>& service,
-                                     const PurposedSelectQuery& source) {
+                                     const PurposedSelectQuery& source,
+                                     const QueryOperation* operation = nullptr) {
     auto r = service.memory_resource();
-    auto query = source.as_query().clone(r);
     if constexpr (Count) {
-        query.projection.clear();
-        query.expr_projection.clear();
-        query.order_by.clear();
-        query.slice.reset();
-        query.count(request::COUNT_ALIAS);
+        auto authorized = clone_in(r, source);
+        auto counted =
+            operation
+                ? clone_in(r, *operation)
+                : QueryOperation::create(r, QueryOperationKind::NamedCount, "executeForCount");
+        auto alias = counted.alias().value_or(request::COUNT_ALIAS);
+        authorized.for_exact_count_with_operation(alias, counted);
+        auto& rows = service.fetch_all(authorized);
+        using State = GeneratedScalarQueryOperation<typename E::Error, Count>;
+        return make_operation<typename State::Output, State>(
+            r, rows, source.as_query().entity, alias);
     } else {
+        auto query = source.as_query().clone(r);
         query.limit(1);
+        query.relations.clear();
+        auto authorized = reauthorize_generated_query(query);
+        auto& rows = service.fetch_all(authorized);
+        using State = GeneratedScalarQueryOperation<typename E::Error, Count>;
+        return make_operation<typename State::Output, State>(r, rows, query.entity);
     }
-    query.relations.clear();
-    auto authorized = reauthorize_generated_query(query);
-    auto& rows = service.fetch_all(authorized);
-    using State = GeneratedScalarQueryOperation<typename E::Error, Count>;
-    return make_operation<typename State::Output, State>(r, rows, query.entity);
 }
 
 template <Entity T, class E>
@@ -117,18 +127,27 @@ public:
                                 const EntityDataService<E>& service,
                                 const PurposedSelectQuery& source,
                                 std::uint64_t offset,
-                                std::uint64_t limit)
+                                std::uint64_t limit,
+                                const request::QueryOptions& options)
         : service_(std::allocator_arg, a, service), source_(std::allocator_arg, a, source),
-          offset_(offset), limit_(limit), list_first_(bool(source.as_query().id_set_pagination)) {}
+          options_(std::allocator_arg, a, options), offset_(offset), limit_(limit),
+          list_first_(bool(source.as_query().id_set_pagination)) {}
 
     std::optional<Output> poll(WakeSignal& wake) {
         auto r = service_.memory_resource();
+        if (!initialized_) {
+            auto requested = source_.take_requested_list_count(options_);
+            if (requested) {
+                requested_count_.emplace(std::move(*requested));
+            }
+            initialized_ = true;
+        }
         for (;;) {
             if (!list_ && (list_first_ || count_)) {
                 auto query = source_.as_query().clone(r);
                 query.page(offset_, limit_);
                 auto authorized = reauthorize_generated_query(query);
-                list_ = &execute_generated_list_query<T>(service_, authorized);
+                list_ = &execute_generated_list_query<T>(service_, authorized, options_);
             }
             if (list_ && !rows_) {
                 forwarding_.attach(list_->wake_signal(), wake);
@@ -142,12 +161,24 @@ public:
                 }
                 rows_.emplace(std::move(result).value());
                 if (list_first_ && rows_->total_count) {
+                    attach_count(*rows_->total_count);
                     return Output::ok(r, std::move(*rows_));
                 }
             }
             if (!count_) {
                 if (!count_operation_) {
-                    count_operation_ = &execute_generated_scalar_query<true>(service_, source_);
+                    if (requested_count_) {
+                        auto& source = service_.fetch_all(requested_count_->second);
+                        using State = GeneratedScalarQueryOperation<typename E::Error, true>;
+                        count_operation_ = &make_operation<typename State::Output, State>(
+                            r, source, source_.as_query().entity, requested_count_->first);
+                    } else {
+                        count_operation_ = &execute_generated_scalar_query<true>(
+                            service_,
+                            source_,
+                            options_.page_count_operation ? &*options_.page_count_operation
+                                                          : nullptr);
+                    }
                 }
                 forwarding_.attach(count_operation_->wake_signal(), wake);
                 if (!count_operation_->poll()) {
@@ -161,7 +192,7 @@ public:
                 count_ = result.value();
             }
             if (rows_) {
-                rows_->total_count = *count_;
+                attach_count(*count_);
                 return Output::ok(r, std::move(*rows_));
             }
         }
@@ -182,10 +213,22 @@ public:
     }
 
 private:
+    void attach_count(std::uint64_t count) {
+        rows_->total_count = count;
+        if (requested_count_) {
+            auto resource = service_.memory_resource();
+            rows_->aggregations.insert_or_assign(String(requested_count_->first, resource),
+                                                 Value(resource, count));
+        }
+    }
+
     EntityDataService<E> service_;
     PurposedSelectQuery source_;
+    request::QueryOptions options_;
     std::uint64_t offset_, limit_;
     bool list_first_;
+    bool initialized_ = false;
+    std::optional<std::pair<String, PurposedSelectQuery>> requested_count_;
     std::optional<std::uint64_t> count_;
     std::optional<SmartList<T>> rows_;
     AsyncOperation<CountResult>* count_operation_ = nullptr;

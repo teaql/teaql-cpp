@@ -2,6 +2,7 @@
 #include <teaql/runtime/detail/commit_audit.hpp>
 #include <teaql/runtime/event.hpp>
 #include <teaql/runtime/log_manager.hpp>
+#include <teaql/runtime/runtime_logging.hpp>
 #include <teaql/runtime/telemetry.hpp>
 #include <chrono>
 
@@ -92,13 +93,20 @@ UserContext::deliver_audit_event(const RawAuditEvent& event) const {
                 r,
                 descriptor ? std::span<const String>(descriptor->audit_mask_fields)
                            : std::span<const String>{},
-                descriptor ? descriptor->audit_value_max_len : std::nullopt);
+                descriptor ? descriptor->read().audit_value_max_len : std::nullopt);
             auto result = custom_event_sink_->on_safe_event(r, *this, safe);
             if (!result) {
                 return R::err(r, std::move(result).error());
             }
         }
-        global_.log_manager().write_audit_log(r, event);
+        auto* descriptor = entity(event.entity);
+        auto safe = event.build_runtime_log_event(
+            r,
+            descriptor ? std::span<const String>(descriptor->audit_mask_fields)
+                       : std::span<const String>{},
+            descriptor ? descriptor->read().audit_value_max_len : std::nullopt);
+        runtime_logger().audit(r, safe);
+        global_.log_manager().write_sensitive_audit_log(r, event);
         return R::ok(r, {});
     };
     auto result = send();

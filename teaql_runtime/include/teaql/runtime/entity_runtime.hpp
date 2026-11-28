@@ -2,6 +2,8 @@
 #include <teaql/runtime/entity_key.hpp>
 #include <teaql/runtime/id_space.hpp>
 #include <teaql/runtime/expression_binding.hpp>
+#include <teaql/runtime/check_result.hpp>
+#include <teaql/core/entity.hpp>
 #include <teaql/core/list.hpp>
 #include <teaql/core/eval.hpp>
 #include <teaql/core/mutation.hpp>
@@ -77,7 +79,47 @@ struct EntityGraphReference {
     }
 };
 struct EntityMutationLedger;
+class LedgerPreflightView;
 struct EntityRuntimeAccess;
+using RelationIdentityCallback =
+    FunctionRef<void(std::string_view, std::uint64_t, std::uint64_t, std::optional<std::size_t>)>;
+using RelationIdentityVisitor = void (*)(const void*, RelationIdentityCallback);
+std::uint64_t entity_runtime_json_view(AnyRef);
+
+template <IdentifiableEntity T>
+void visit_relation_entity(const T& entity,
+                           std::optional<std::size_t> index,
+                           RelationIdentityCallback visitor) {
+    if (!entity.is_field_loaded("id")) {
+        return;
+    }
+    if (auto id = entity.id_value().try_u64()) {
+        std::uint64_t view = 0;
+        if constexpr (requires { entity.runtime_state_any(); }) {
+            auto state = entity.runtime_state_any();
+            if (state) {
+                view = entity_runtime_json_view(*state);
+            }
+        }
+        visitor(T::ENTITY_NAME, *id, view, index);
+    }
+}
+
+template <IdentifiableEntity T>
+void visit_relation_list(const void* payload, RelationIdentityCallback visitor) {
+    const auto& list = *static_cast<const SmartList<T>*>(payload);
+    for (std::size_t index = 0; index < list.data.size(); ++index) {
+        visit_relation_entity(list.data[index], index, visitor);
+    }
+}
+
+template <IdentifiableEntity T>
+void visit_relation_option(const void* payload, RelationIdentityCallback visitor) {
+    const auto& value = *static_cast<const std::optional<T>*>(payload);
+    if (value) {
+        visit_relation_entity(*value, {}, visitor);
+    }
+}
 
 template <class T>
 struct GraphPayload {
@@ -208,11 +250,64 @@ public:
     }
 
 private:
+    friend class EntityRelationValue;
     Memory resource_;
     std::type_index type_;
     void* object_ = nullptr;
     void (*destroy_)(Memory, void*) noexcept = nullptr;
     void* (*clone_)(Memory, const void*) = nullptr;
+};
+
+// Only selected relations carry an identity visitor. Ordinary entity table
+// entries retain their existing payload representation and per-row footprint.
+class EntityRelationValue {
+public:
+    using allocator_type = Allocator;
+
+    template <class T>
+    EntityRelationValue(std::allocator_arg_t,
+                        Allocator allocator,
+                        std::in_place_type_t<T>,
+                        T&& value,
+                        RelationIdentityVisitor visitor)
+        : value_(std::allocator_arg, allocator, std::in_place_type<T>, std::move(value)),
+          identities_(visitor) {}
+
+    EntityRelationValue(std::allocator_arg_t, Allocator allocator, const EntityRelationValue& other)
+        : value_(std::allocator_arg, allocator, other.value_), identities_(other.identities_) {}
+
+    EntityRelationValue(std::allocator_arg_t, Allocator allocator, EntityRelationValue&& other)
+        : EntityRelationValue(move_to(allocator.resource(), std::move(other))) {}
+
+    EntityRelationValue(const EntityRelationValue&) = delete;
+    EntityRelationValue(EntityRelationValue&&) noexcept = default;
+
+    EntityRelationValue& operator=(EntityRelationValue&& other) {
+        return assign_scoped(*this, std::move(other));
+    }
+
+    Memory memory_resource() const noexcept {
+        return value_.memory_resource();
+    }
+
+    template <class T>
+    const T* get() const noexcept {
+        return value_.get<T>();
+    }
+
+    bool has_identity_visitor() const noexcept {
+        return identities_ != nullptr;
+    }
+
+    void visit_identities(RelationIdentityCallback visitor) const {
+        if (identities_ && value_.object_) {
+            identities_(value_.object_, visitor);
+        }
+    }
+
+private:
+    EntityGraphValue value_;
+    RelationIdentityVisitor identities_ = nullptr;
 };
 
 struct EntityRelationKey {
@@ -309,6 +404,23 @@ public:
         install_relation(owner, id, relation, std::move(value));
     }
 
+    template <IdentifiableEntity T>
+    void install_typed_relation_list(std::string_view owner,
+                                     std::uint64_t id,
+                                     std::string_view relation,
+                                     SmartList<T> list) {
+        install_relation_facets(owner, id, relation, list.facets);
+        install_relation(0, owner, id, relation, std::move(list), detail::visit_relation_list<T>);
+    }
+
+    template <IdentifiableEntity T>
+    void install_typed_relation_option(std::string_view owner,
+                                       std::uint64_t id,
+                                       std::string_view relation,
+                                       std::optional<T> value) {
+        install_typed_relation_option(0, owner, id, relation, std::move(value));
+    }
+
     static EntityGraphBuilder for_json_read(Memory r) {
         EntityGraphBuilder result(std::allocator_arg, Allocator(r));
         result.option_entities_ = detail::make_box<RelationOptionEntities>(r);
@@ -321,7 +433,11 @@ public:
                                     std::uint64_t id,
                                     std::string_view relation,
                                     SmartList<T> list) {
-        install_relation(view, owner, id, relation, std::move(list));
+        detail::RelationIdentityVisitor visitor = nullptr;
+        if constexpr (IdentifiableEntity<T>) {
+            visitor = detail::visit_relation_list<T>;
+        }
+        install_relation(view, owner, id, relation, std::move(list), visitor);
     }
 
     template <class T>
@@ -350,7 +466,11 @@ public:
                 }
             }
         }
-        install_relation(view, owner, id, relation, std::move(value));
+        detail::RelationIdentityVisitor visitor = nullptr;
+        if constexpr (IdentifiableEntity<T>) {
+            visitor = detail::visit_relation_option<T>;
+        }
+        install_relation(view, owner, id, relation, std::move(value), visitor);
     }
 
     // Read-result metadata is independent of relation cardinality and mutation state.
@@ -382,7 +502,7 @@ private:
     using EntityTable = std::pmr::unordered_map<std::uint64_t, detail::EntityGraphValue>;
     std::pmr::unordered_map<std::type_index, EntityTable> tables_;
     std::pmr::unordered_map<detail::EntityRelationKey,
-                            detail::EntityGraphValue,
+                            detail::EntityRelationValue,
                             detail::EntityRelationHash>
         relations_;
     using RelationFacetTable = std::pmr::
@@ -420,12 +540,13 @@ private:
                           std::string_view owner,
                           std::uint64_t id,
                           std::string_view relation,
-                          T value) {
+                          T value,
+                          detail::RelationIdentityVisitor identities = nullptr) {
         reserve_read_view(view);
         auto r = memory_resource();
         detail::EntityRelationKey key(std::allocator_arg, Allocator(r), view, owner, id, relation);
-        detail::EntityGraphValue stored(
-            std::allocator_arg, Allocator(r), std::in_place_type<T>, std::move(value));
+        detail::EntityRelationValue stored(
+            std::allocator_arg, Allocator(r), std::in_place_type<T>, std::move(value), identities);
         relations_.insert_or_assign(std::move(key), std::move(stored));
     }
 };
@@ -459,13 +580,16 @@ public:
     const DynamicFieldChanges* dynamic_changes() const noexcept;
 
     void set(const EntityKey&, std::string_view, const Value&);
+    void set_slot(const EntityKey&, const EntitySymbols&, FieldSlot, const Value&);
     const Value* get(const EntityKey&, std::string_view) const;
+    void visit_scoped_keys(FunctionRef<void(const EntityKey&, const EntitySymbols*)>) const;
 
     const Changes& changes() const noexcept {
         return changes_;
     }
 
     void clear_entity(const EntityKey&);
+    void clear_field(const EntityKey&, std::string_view);
 
     FieldSet field_names(const EntityKey&) const;
     bool operator==(const EntityChangeSet&) const;
@@ -473,6 +597,7 @@ public:
 private:
     friend class EntityRuntimeState;
     friend struct detail::EntityRuntimeAccess;
+    friend class detail::LedgerPreflightView;
     friend void write_debug(DebugWriter&, const EntityChangeSet&);
     struct DynamicData;
     Changes changes_;
@@ -539,6 +664,12 @@ public:
         }
     }
 
+    void clear_field(const EntityKey& key, std::string_view field) {
+        for (auto& set : stack_) {
+            set.clear_field(key, field);
+        }
+    }
+
     FieldSet changed_field_names(const EntityKey&) const;
     bool operator==(const ChangeSetStack&) const = default;
 
@@ -554,7 +685,8 @@ struct LedgerCompositionError {
         MissingTargetState,
         MissingSourceState,
         ConflictingOriginalVersion,
-        ConflictingDynamicDefinitions
+        ConflictingDynamicDefinitions,
+        ConflictingSymbolLayout
     };
     Kind kind;
     String entity, id;
@@ -595,6 +727,30 @@ struct LedgerCompositionError {
 };
 
 using LedgerCompositionResult = Result<std::monostate, LedgerCompositionError>;
+
+namespace detail {
+// Immutable loaded row, promoted once and shared only within its Context.
+// The optional materialized map is allocated only on its first value read.
+struct LoadedEntitySnapshot {
+    using allocator_type = Allocator;
+    String entity;
+    CompactRow row;
+    mutable EntitySnapshot* materialized = nullptr;
+
+    LoadedEntitySnapshot(std::allocator_arg_t, Allocator, std::string_view, const CompactRow&);
+    LoadedEntitySnapshot(std::allocator_arg_t, Allocator, std::string_view, CompactRow&&);
+    LoadedEntitySnapshot(std::allocator_arg_t, Allocator, const LoadedEntitySnapshot&);
+    LoadedEntitySnapshot(std::allocator_arg_t, Allocator, LoadedEntitySnapshot&&);
+    LoadedEntitySnapshot(const LoadedEntitySnapshot&) = delete;
+    LoadedEntitySnapshot(LoadedEntitySnapshot&&) noexcept = default;
+
+    Memory memory_resource() const noexcept {
+        return entity.get_allocator().resource();
+    }
+
+    const EntitySnapshot& values() const;
+};
+}
 
 class EntityRuntimeState {
 public:
@@ -637,6 +793,8 @@ public:
     }
 
     bool operator==(const EntityRuntimeState&) const;
+    void set_loaded_runtime_type(const RuntimeSubtypeIdentity&);
+    std::optional<std::string_view> loaded_runtime_type(std::string_view view) const;
     const DynamicFieldValues* loaded_dynamic_fields() const;
     void install_loaded_dynamic_fields(const DynamicFieldValues&);
     bool has_pending_dynamic_mutations() const;
@@ -745,8 +903,11 @@ public:
     void clear_current_change_set() const;
     void clear_committed() const;
     void set(const EntityKey&, std::string_view, const Value&) const;
+    void set_slot(const EntityKey&, const EntitySymbols&, FieldSlot, const Value&) const;
+    std::optional<Value> get_slot(const EntityKey&, const EntitySymbols&, FieldSlot) const;
     std::optional<Value> get(const EntityKey&, std::string_view) const;
     EntityChangeSet current_change_set() const;
+    EntityChangeSet current_change_set(Memory destination) const;
     void set_comment(std::string_view) const;
     std::optional<String> get_comment() const;
     void set_entity_comment(const EntityKey&, std::string_view) const;
@@ -761,8 +922,11 @@ public:
     EntityRuntimeState with_loaded_view_from(const EntityRuntimeState&) &&;
     void mark_as_delete(const EntityKey&) const;
     bool is_marked_as_delete(const EntityKey&) const;
+    void mark_as_recover(const EntityKey&) const;
+    bool is_marked_as_recover(const EntityKey&) const;
     FieldSet changed_field_names(const EntityKey&) const;
     Keys deleted_keys() const;
+    Keys recovered_keys() const;
     Keys new_keys() const;
     std::optional<std::int64_t> get_original_version(const EntityKey&) const;
     TraceChain get_trace_chain(const EntityKey&) const;
@@ -770,37 +934,11 @@ public:
 
 private:
     friend struct detail::EntityRuntimeAccess;
+    friend class detail::LedgerPreflightView;
     friend void write_debug(DebugWriter&, const EntityRuntimeState&);
     friend struct detail::EntityRuntimeClone;
 
-    struct LoadedSnapshot {
-        using allocator_type = Allocator;
-        String entity;
-        CompactRow row;
-
-        LoadedSnapshot(std::allocator_arg_t,
-                       Allocator a,
-                       std::string_view entity,
-                       const CompactRow& row)
-            : entity(entity, a.resource()), row(std::allocator_arg, a, row) {}
-
-        LoadedSnapshot(std::allocator_arg_t, Allocator a, const LoadedSnapshot& other)
-            : LoadedSnapshot(std::allocator_arg, a, other.entity, other.row) {}
-
-        LoadedSnapshot(std::allocator_arg_t, Allocator a, std::string_view entity, CompactRow&& row)
-            : entity(entity, a.resource()), row(std::allocator_arg, a, std::move(row)) {}
-
-        LoadedSnapshot(std::allocator_arg_t, Allocator a, LoadedSnapshot&& other)
-            : entity(std::move(other.entity), a.resource()),
-              row(std::allocator_arg, a, std::move(other.row)) {}
-
-        Memory memory_resource() const noexcept {
-            return entity.get_allocator().resource();
-        }
-
-        LoadedSnapshot(const LoadedSnapshot&) = delete;
-        LoadedSnapshot(LoadedSnapshot&&) noexcept = default;
-    };
+    using LoadedSnapshot = detail::LoadedEntitySnapshot;
 
     Memory resource_;
     mutable detail::EntityLedgerSlot* inner_ = nullptr;
@@ -810,14 +948,24 @@ private:
     mutable std::optional<LoadedSnapshot> loaded_snapshot_;
     mutable std::optional<ArenaBorrow<LoadedSnapshot>> shared_snapshot_;
     std::optional<ArenaBorrow<DynamicFieldValues>> dynamic_fields_;
+    const RuntimeSubtypeIdentity* view_subtype_ = nullptr;
     const LoadedSnapshot* loaded_snapshot() const;
+    const ArenaBorrow<LoadedSnapshot>& shared_loaded_snapshot() const;
     void copy_loaded_view_from(const EntityRuntimeState&);
     std::optional<EntitySnapshot> original_values_for(const EntityKey&) const;
+    const EntitySnapshot* original_values_borrow(const EntityKey&) const;
+    std::optional<MutationValues> native_mutation_values_for(const EntityKey&) const;
+    void discard_restored_field(const EntityKey&, std::string_view) const;
+    bool has_dynamic_mutation_for(const EntityKey&) const;
+    std::pmr::map<EntityKey, ObjectLocation> loaded_object_locations(const EntityKey&,
+                                                                     const Keys&) const;
     detail::EntityLedgerSlot& shared_ledger_slot() const;
     detail::EntityGraphSlot& shared_graph_slot() const;
     detail::EntityMutationLedger& context() const;
+    void check_ledger_write() const;
+    void with_preflight_view(FunctionRef<void(const detail::LedgerPreflightView&)>) const;
     const EntityGraphBuilder* frozen() const;
-    const detail::EntityGraphValue*
+    const detail::EntityRelationValue*
         relation_value(std::string_view, std::uint64_t, std::string_view) const;
     [[noreturn]] void
         relation_type_mismatch(std::string_view, std::uint64_t, std::string_view) const;
@@ -829,8 +977,39 @@ private:
 };
 
 namespace detail {
+// Synchronous internal view. The callback holds the ledger and Context stable;
+// borrowed fields must not escape it, and customer Fix runs after it returns.
+class LedgerPreflightView {
+public:
+    LedgerPreflightView(const LedgerPreflightView&) = delete;
+    LedgerPreflightView& operator=(const LedgerPreflightView&) = delete;
+    const EntityChangeSet& changes() const;
+    EntityRuntimeState::Keys pending_keys() const;
+    const EntitySnapshot* original_values(const EntityKey&) const;
+    std::optional<std::int64_t> original_version(const EntityKey&) const;
+    bool is_deleted(const EntityKey&) const;
+    bool is_new(const EntityKey&) const;
+    bool is_recovered(const EntityKey&) const;
+    std::optional<String> comment(const EntityKey&) const;
+    FieldSet dirty_fields(const EntityKey&) const;
+
+private:
+    friend class ::teaql::EntityRuntimeState;
+
+    LedgerPreflightView(const EntityRuntimeState& state, const EntityChangeSet& changes)
+        : state_(state), changes_(changes) {}
+
+    const EntityRuntimeState& state_;
+    const EntityChangeSet& changes_;
+};
+
 struct EntityRuntimeAccess {
     using TraceScopes = EntityRuntimeState::TraceScopes;
+
+    static void with_preflight_view(const EntityRuntimeState& state,
+                                    FunctionRef<void(const LedgerPreflightView&)> callback) {
+        state.with_preflight_view(callback);
+    }
 
 private:
     template <class Scalar>
@@ -886,6 +1065,21 @@ private:
     }
 
 public:
+    static void discard_restored_field(const EntityRuntimeState& state,
+                                       const EntityKey& key,
+                                       std::string_view field) {
+        state.discard_restored_field(key, field);
+    }
+
+    static std::optional<MutationValues> native_mutation_values_for(const EntityRuntimeState& state,
+                                                                    const EntityKey& key) {
+        return state.native_mutation_values_for(key);
+    }
+
+    static bool has_dynamic_mutation_for(const EntityRuntimeState& state, const EntityKey& key) {
+        return state.has_dynamic_mutation_for(key);
+    }
+
     // Source setters convert native storage independently from the original
     // mutation operand. Failed conversion retains storage; only untyped NULL
     // clears optional storage. JSON converts every Value, including typed NULL.
@@ -1048,6 +1242,18 @@ public:
     static std::optional<EntitySnapshot> original_values_for(const EntityRuntimeState& state,
                                                              const EntityKey& key) {
         return state.original_values_for(key);
+    }
+
+    static const EntitySnapshot* original_values_borrow(const EntityRuntimeState& state,
+                                                        const EntityKey& key) {
+        return state.original_values_borrow(key);
+    }
+
+    static std::pmr::map<EntityKey, ObjectLocation>
+    loaded_object_locations(const EntityRuntimeState& state,
+                            const EntityKey& root,
+                            const EntityRuntimeState::Keys& wanted) {
+        return state.loaded_object_locations(root, wanted);
     }
 
     template <class T>

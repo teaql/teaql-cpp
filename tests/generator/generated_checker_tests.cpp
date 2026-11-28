@@ -73,7 +73,7 @@ static void model_rules_and_evidence() {
           "missing predefined tenant/create fields reject sparse updates after update-clock fix");
 }
 
-static void registration_and_real_save() {
+static void registration_and_real_save(bool explicit_zero = false) {
     GlobalContext global;
     auto user_context = global.make_user_context();
     setup(*user_context);
@@ -86,6 +86,11 @@ static void registration_and_real_save() {
                      .comment("No root or times supplied")
                      .newEntity(*user_context);
     note.updateName("fixed note");
+    if (explicit_zero) {
+        note.root.set(note.entity_key(),
+                      "tenant_id",
+                      Value(user_context->memory_resource(), std::uint64_t(0)));
+    }
     require_value(AuditedSaveExt<Note>::save(std::move(note).audit_as("Create note with fixes"),
                                              *user_context)
                       .wait());
@@ -104,6 +109,7 @@ int main() {
     try {
         model_rules_and_evidence();
         registration_and_real_save();
+        registration_and_real_save(true);
         std::pmr::set_default_resource(prior);
         std::cout << "Generated Checker integration passed\n";
     } catch (const std::exception& error) {

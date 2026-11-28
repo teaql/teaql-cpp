@@ -1,5 +1,7 @@
 #include <teaql/runtime/logging.hpp>
 #include <teaql/core/detail/debug.hpp>
+#include <teaql/core/query_debug.hpp>
+#include <teaql/data_service/sql_log_debug.hpp>
 #include <charconv>
 
 namespace teaql::detail {
@@ -79,43 +81,13 @@ String duration(Memory r, LogDuration duration) {
 
 String debug_sql_log(Memory r, const SqlLogEntry& e) {
     const auto& c = e.log_context;
-    String out(
-        "SqlLogEntry { log_context: SqlLogContext { projection_state: SqlProjectionState(<private>), intent_redactions: ",
-        r);
-    out += c.intent_redactions.debug(r);
-    out += ", execution_outcome: ";
-    constexpr std::string_view outcomes[]{"Success", "Failure", "Cancelled"};
-    if (c.execution_outcome) {
-        out += "Some(";
-        out += outcomes[unsigned(*c.execution_outcome)];
-        out += ')';
-    } else {
-        out += "None";
-    }
-    out += ", database_kind: ";
-    out += optional_text(r, c.database_kind);
-    out += ", parameter_policies: [";
-    constexpr std::string_view policies[]{"Unknown", "Plain", "Masked", "Credential"};
-    for (std::size_t i = 0; i < c.parameter_policies.size(); ++i) {
-        if (i) {
-            out += ", ";
-        }
-        out += policies[unsigned(c.parameter_policies[i])];
-    }
-    out += "], generated_sql: ";
-    out += c.generated_sql ? "true" : "false";
-    out += ", masked_parameters: [";
-    for (std::size_t i = 0; i < c.masked_parameters.size(); ++i) {
-        if (i) {
-            out += ", ";
-        }
-        out += c.masked_parameters[i] ? "true" : "false";
-    }
-    out += "], mode: ";
-    out += optional_text(r, c.mode);
-    out += ", omission_reason: ";
-    out += optional_text(r, c.omission_reason);
-    out += " }, operation: ";
+    String out("SqlLogEntry { log_context: ", r);
+    out += debug_string(r, c);
+    auto append_trace = [&](std::span<const TraceNode> trace) {
+        DebugWriter writer(out, {});
+        writer.sequence(trace, DefaultDebugElement{});
+    };
+    out += ", operation: ";
     constexpr std::string_view operations[]{"Select", "Insert", "Update", "Delete", "Recover"};
     out += operations[unsigned(e.operation)];
     out += ", comment: ";
@@ -149,7 +121,10 @@ String debug_sql_log(Memory r, const SqlLogEntry& e) {
         out += debug_text(r, n.comment);
         out += " }";
     }
-    out += "], sql: ";
+    out += ']';
+    out += ", trace_chain: ";
+    append_trace(e.trace_chain);
+    out += ", sql: ";
     out += debug_text(r, e.sql);
     out += ", params: [";
     for (std::size_t i = 0; i < e.params.size(); ++i) {

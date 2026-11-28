@@ -1,0 +1,145 @@
+{
+  "schema": "teaql.cpp.generated_inherited_graph_cases.v1",
+  "cases": [
+    {
+      "id": "en/mixed",
+      "language": "en",
+      "mode": "mixed"
+    },
+    {
+      "id": "en/repair",
+      "language": "en",
+      "mode": "repair"
+    },
+    {
+      "id": "en/bound",
+      "language": "en",
+      "mode": "bound"
+    },
+    {
+      "id": "en/code_bound",
+      "language": "en",
+      "mode": "code_bound"
+    },
+    {
+      "id": "en/checker",
+      "language": "en",
+      "mode": "checker"
+    },
+    {
+      "id": "en/deny",
+      "language": "en",
+      "mode": "deny"
+    },
+    {
+      "id": "en/stale",
+      "language": "en",
+      "mode": "stale"
+    },
+    {
+      "id": "en/provider",
+      "language": "en",
+      "mode": "provider"
+    },
+    {
+      "id": "en/audit",
+      "language": "en",
+      "mode": "audit"
+    },
+    {
+      "id": "en/noop",
+      "language": "en",
+      "mode": "noop"
+    },
+    {
+      "id": "en/root",
+      "language": "en",
+      "mode": "root"
+    },
+    {
+      "id": "en/delete",
+      "language": "en",
+      "mode": "delete"
+    },
+    {
+      "id": "en/create",
+      "language": "en",
+      "mode": "create"
+    },
+    {
+      "id": "en/family",
+      "language": "en",
+      "mode": "family"
+    },
+    {
+      "id": "fr/mixed",
+      "language": "fr",
+      "mode": "mixed"
+    },
+    {
+      "id": "fr/repair",
+      "language": "fr",
+      "mode": "repair"
+    },
+    {
+      "id": "fr/bound",
+      "language": "fr",
+      "mode": "bound"
+    },
+    {
+      "id": "fr/code_bound",
+      "language": "fr",
+      "mode": "code_bound"
+    },
+    {
+      "id": "fr/checker",
+      "language": "fr",
+      "mode": "checker"
+    },
+    {
+      "id": "fr/deny",
+      "language": "fr",
+      "mode": "deny"
+    },
+    {
+      "id": "fr/stale",
+      "language": "fr",
+      "mode": "stale"
+    },
+    {
+      "id": "fr/provider",
+      "language": "fr",
+      "mode": "provider"
+    },
+    {
+      "id": "fr/audit",
+      "language": "fr",
+      "mode": "audit"
+    },
+    {
+      "id": "fr/noop",
+      "language": "fr",
+      "mode": "noop"
+    },
+    {
+      "id": "fr/root",
+      "language": "fr",
+      "mode": "root"
+    },
+    {
+      "id": "fr/delete",
+      "language": "fr",
+      "mode": "delete"
+    },
+    {
+      "id": "fr/create",
+      "language": "fr",
+      "mode": "create"
+    },
+    {
+      "id": "fr/family",
+      "language": "fr",
+      "mode": "family"
+    }
+  ]
+}

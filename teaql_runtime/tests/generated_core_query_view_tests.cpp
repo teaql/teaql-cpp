@@ -75,13 +75,13 @@ static void ownership_and_consumption() {
                       "Long independently retained request comment",
               "Snapshots and copied requests remain independent of later mutations");
         retained = &global.make<request::QueryOptions>(options);
-        auto before_consume = independent.coreQuery();
+        auto before_consume = independent.selection().into_query();
         auto raw = std::move(independent).intoQuery();
-        check(raw == before_consume, "Consuming and non-consuming core extraction agree");
-        check(!raw.comment_text && !raw.raw_sql_text && raw.raw_sql_search_criteria.empty() &&
-                  raw.dynamic_properties.empty() && raw.raw_projections.empty() &&
-                  raw.child_enhancements.empty(),
-              "Direct consuming conversion omits independent options and enhancements");
+        check(raw == before_consume, "Consuming conversion agrees with complete selection");
+        check(raw.comment_text && raw.raw_sql_text && !raw.raw_sql_search_criteria.empty() &&
+                  !raw.dynamic_properties.empty() && !raw.raw_projections.empty() &&
+                  !raw.child_enhancements.empty(),
+              "Consuming conversion preserves complete request options and enhancements");
         check(raw.memory_resource() == user_context->memory_resource(),
               "Extracted core query retains its declared allocation scope");
         retained_core = &global.make<SelectQuery>(raw);

@@ -61,8 +61,12 @@ static RawAuditEvent raw(Memory owner, const Json& input) {
             return RawAuditEvent::recovered(owner, entity, identifier, *version);
         }
         if (kind == "recovered_old") {
-            return RawAuditEvent::recovered_with_old_values(
-                owner, entity, identifier, *version, old);
+            auto recovered =
+                RawAuditEvent::recovered_with_old_values(owner, entity, identifier, *version, old);
+            if (!recovered) {
+                throw std::runtime_error(std::string(recovered.error().to_string(owner)));
+            }
+            return std::move(recovered).value();
         }
         if (kind == "schema_created") {
             return RawAuditEvent::schema_created(owner, entity, "orders", count);

@@ -1,5 +1,7 @@
 #pragma once
 #include <teaql/runtime/detail/data_service/entity_graph_plan.hpp>
+#include <teaql/runtime/detail/checker_intent.hpp>
+#include <teaql/runtime/detail/mutation_version.hpp>
 #include <bit>
 #include <teaql/runtime/event.hpp>
 
@@ -48,7 +50,8 @@ EntityDataService<E>::prepare_insert_command(const InsertCommand& source) const 
     }
     EntityValues checked(std::allocator_arg, Allocator(r), command.values);
     mark_entity_status(checked, CheckObjectStatus::Create);
-    auto result = context().check_and_fix_values(command.entity, checked);
+    auto result = detail::ContextCheckerAccess::check_storage_values(
+        context(), command.entity, checked, ObjectLocation::root(r));
     clear_entity_status(checked);
     if (!result) {
         return R::err(r, std::move(result).error());
@@ -60,15 +63,6 @@ EntityDataService<E>::prepare_insert_command(const InsertCommand& source) const 
 }
 
 namespace teaql::detail {
-inline std::int64_t mutation_next_version(std::int64_t version) {
-#ifndef NDEBUG
-    if (version == INT64_MAX) {
-        throw std::overflow_error("attempt to add with overflow");
-    }
-#endif
-    return std::bit_cast<std::int64_t>(std::uint64_t(version) + 1);
-}
-
 template <class E, class C>
 class EntityMutationOperation {
     using Error = DataServiceError<typename E::Error>;
@@ -84,7 +78,8 @@ public:
                             bool prepared,
                             std::span<const TraceNode> lineage)
         : service_(std::allocator_arg, a, service), command_(std::allocator_arg, a, command),
-          lineage_(lineage.begin(), lineage.end(), a.resource()), prepared_(prepared) {}
+          lineage_(lineage.begin(), lineage.end(), a.resource()), prepared_(prepared),
+          next_versions_(a.resource()) {}
 
     std::optional<R> poll(WakeSignal& wake) {
         auto r = service_.memory_resource();
@@ -94,6 +89,10 @@ public:
                 if (command_.batch_values.empty()) {
                     return R::ok(r, 0);
                 }
+            }
+            auto initial_version = validate_version();
+            if (!initial_version) {
+                return fail(std::move(initial_version).error());
             }
             if (!prepared_) {
                 if constexpr (std::same_as<C, InsertCommand>) {
@@ -126,6 +125,10 @@ public:
                             return fail(std::move(result).error());
                         }
                     }
+                    auto after_behavior = validate_version();
+                    if (!after_behavior) {
+                        return fail(std::move(after_behavior).error());
+                    }
                     if (auto* policy = ContextEntityAccess::request_policy(context)) {
                         auto result = [&] {
                             if constexpr (std::same_as<C, DeleteCommand>) {
@@ -137,6 +140,10 @@ public:
                         if (!result) {
                             return fail(std::move(result).error());
                         }
+                    }
+                    auto after_policy = validate_version();
+                    if (!after_policy) {
+                        return fail(std::move(after_policy).error());
                     }
                 }
                 if constexpr (std::same_as<C, UpdateCommand>) {
@@ -151,6 +158,22 @@ public:
                     if (complete) {
                         old_.emplace(clone_record(r, command_.old_values->fields));
                     }
+                }
+            }
+            if constexpr (std::same_as<C, UpdateCommand>) {
+                auto successor =
+                    mutation_version::updated(r, command_.entity, command_.expected_version_value);
+                if (!successor) {
+                    return fail(std::move(successor).error());
+                }
+                next_version_ = successor.value();
+            } else if constexpr (std::same_as<C, BatchUpdateCommand>) {
+                for (auto version : command_.batch_expected_versions) {
+                    auto successor = mutation_version::updated(r, command_.entity, version);
+                    if (!successor) {
+                        return fail(std::move(successor).error());
+                    }
+                    next_versions_.emplace_back(successor.value());
                 }
             }
             const auto& base = EntityDataServiceAccess::context_service(service_);
@@ -189,12 +212,8 @@ public:
             for (const auto& [name, v] : command_.values.fields) {
                 fields.emplace_back(name);
             }
-            auto event = updated_event(command_.values,
-                                       command_.id,
-                                       command_.expected_version_value,
-                                       old_,
-                                       fields,
-                                       lineage_);
+            auto event =
+                updated_event(command_.values, command_.id, next_version_, old_, fields, lineage_);
             auto sent = send_event(event);
             if (!sent) {
                 return fail(std::move(sent).error());
@@ -209,10 +228,17 @@ public:
                 return fail(std::move(sent).error());
             }
         } else if constexpr (std::same_as<C, RecoverCommand>) {
-            // Source recover does not attach the command lineage to its event.
-            auto event = RawAuditEvent::recovered_with_old_values(
-                r, command_.entity, command_.id, command_.expected_version, {});
-            auto sent = send_event(event);
+            auto event = RawAuditEvent::recovered_with_changes(r,
+                                                               command_.entity,
+                                                               command_.id,
+                                                               command_.expected_version,
+                                                               {},
+                                                               command_.values.fields);
+            if (!event) {
+                return fail(mutation_version::error(r, command_.entity, event.error()));
+            }
+            event.value().trace_chain = clone_in(r, command_.trace_chain);
+            auto sent = send_event(event.value());
             if (!sent) {
                 return fail(std::move(sent).error());
             }
@@ -234,9 +260,8 @@ public:
                         if (i < command_.batch_old_values.size() && command_.batch_old_values[i]) {
                             old.emplace(clone_record(r, command_.batch_old_values[i]->fields));
                         }
-                        auto version = i < command_.batch_expected_versions.size()
-                                           ? command_.batch_expected_versions[i]
-                                           : std::optional<std::int64_t>{};
+                        auto version = i < next_versions_.size() ? next_versions_[i]
+                                                                 : std::optional<std::int64_t>{};
                         return updated_event(command_.batch_values[i],
                                              command_.batch_ids.at(i),
                                              version,
@@ -269,6 +294,16 @@ public:
 
 private:
     Result<std::monostate, RuntimeError> send_event(RawAuditEvent& event) const {
+        const auto& user_context = EntityDataServiceAccess::context(service_);
+        auto descriptor = user_context.require_entity(event.entity);
+        if (descriptor) {
+            event.map_field_names([&](std::string_view field) {
+                auto canonical = detail::canonical_field_from_storage(
+                    event.memory_resource(), descriptor.value().get(), field);
+                return canonical ? std::move(canonical).value()
+                                 : String(field, event.memory_resource());
+            });
+        }
         event.with_diagnostic_redactions(
             EntityDataServiceAccess::context_service(service_).mutation_privacy());
         return EntityDataServiceAccess::context(service_).send_event(event);
@@ -284,8 +319,7 @@ private:
         Record values(input.fields, r);
         values.insert_or_assign(String("id", r), Value(r, id));
         if (version) {
-            values.insert_or_assign(String("version", r),
-                                    Value(r, mutation_next_version(*version)));
+            values.insert_or_assign(String("version", r), Value(r, *version));
         }
         Record current = old ? clone_record(r, *old) : Record(r);
         for (const auto& [name, v] : values) {
@@ -303,11 +337,39 @@ private:
         return R::err(r, Error::runtime(r, std::move(error)));
     }
 
+    RuntimeHookResult validate_version() const {
+        auto r = service_.memory_resource();
+        if constexpr (std::same_as<C, UpdateCommand>) {
+            auto result =
+                mutation_version::updated(r, command_.entity, command_.expected_version_value);
+            if (!result) {
+                return RuntimeHookResult::err(r, std::move(result).error());
+            }
+        } else if constexpr (std::same_as<C, DeleteCommand>) {
+            if (command_.soft_delete) {
+                auto result =
+                    mutation_version::deleted(r, command_.entity, command_.expected_version_value);
+                if (!result) {
+                    return RuntimeHookResult::err(r, std::move(result).error());
+                }
+            }
+        } else if constexpr (std::same_as<C, RecoverCommand>) {
+            auto result =
+                mutation_version::recovered(r, command_.entity, command_.expected_version);
+            if (!result) {
+                return RuntimeHookResult::err(r, std::move(result).error());
+            }
+        }
+        return RuntimeHookResult::ok(r, {});
+    }
+
     EntityDataService<E> service_;
     C command_;
     TraceChain lineage_;
     std::optional<Record> old_;
     bool prepared_;
+    std::optional<std::int64_t> next_version_;
+    Vector<std::optional<std::int64_t>> next_versions_;
     AsyncOperation<R>* child_ = nullptr;
     WakeSignal::Forward forwarding_;
 };
@@ -329,7 +391,12 @@ TEAQL_ENTITY_MUTATION_ENTRY(delete_internal,
                             command.trace_chain.empty()
                                 ? trace(service)
                                 : std::span<const TraceNode>(command.trace_chain))
-TEAQL_ENTITY_MUTATION_ENTRY(recover_internal, RecoverCommand, false, trace(service))
+TEAQL_ENTITY_MUTATION_ENTRY(recover_internal,
+                            RecoverCommand,
+                            false,
+                            command.trace_chain.empty()
+                                ? trace(service)
+                                : std::span<const TraceNode>(command.trace_chain))
 TEAQL_ENTITY_MUTATION_ENTRY(execute_prepared_batch_insert,
                             BatchInsertCommand,
                             true,

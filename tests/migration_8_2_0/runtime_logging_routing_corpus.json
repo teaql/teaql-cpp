@@ -1,0 +1,906 @@
+{
+  "schema": "teaql.cpp.runtime_logging_routing_corpus.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "cases": [
+    {
+      "name": "sql/json/success",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/json/failure",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "failure",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/json/cancelled",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "cancelled",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/json/unknown",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "unknown",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/human/success",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "human",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/human/failure",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "human",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "failure",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/human/cancelled",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "human",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "cancelled",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/human/unknown",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "human",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "unknown",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/switches/0000",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false,
+        "ancestry": false,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/switches/0001",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/switches/0010",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": false,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/switches/0011",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/switches/0100",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false,
+        "ancestry": false,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/switches/0101",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/switches/0110",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true,
+        "ancestry": false,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/switches/0111",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/switches/1000",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false,
+        "ancestry": false,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/switches/1001",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/switches/1010",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": false,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/switches/1011",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/switches/1100",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false,
+        "ancestry": false,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/switches/1101",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/switches/1110",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true,
+        "ancestry": false,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/switches/1111",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/operation/0",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/operation/1",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 1,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/operation/2",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 2,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/operation/3",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 3,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/operation/4",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 4,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/operation/5",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 5,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/operation/6",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 6,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/no_lineage/0",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": false,
+        "lineage": false,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/no_lineage/1",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": false,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/output_failure/json",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "json",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": true,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "sql/output_failure/human",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "sql",
+        "format": "human",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": true,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "audit/json/00",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "audit",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "audit/json/01",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "audit",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": true
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "audit/json/10",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "audit",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": true,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "audit/json/11",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "audit",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": true,
+        "reject": true
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "audit/human/00",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "audit",
+        "format": "human",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "audit/human/01",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "audit",
+        "format": "human",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": false,
+        "reject": true
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "audit/human/10",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "audit",
+        "format": "human",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": true,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "audit/human/11",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "audit",
+        "format": "human",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": false,
+        "debug": true,
+        "reject": true
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "audit/output_failure/json",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "audit",
+        "format": "json",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": true,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "audit/output_failure/human",
+      "input": {
+        "working_directory": "$ROOT",
+        "mode": "audit",
+        "format": "human",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true,
+        "ancestry": true,
+        "lineage": true,
+        "outcome": "success",
+        "operation": 0,
+        "failure": true,
+        "debug": false,
+        "reject": false
+      },
+      "setup": [],
+      "process_environment": {}
+    }
+  ]
+}

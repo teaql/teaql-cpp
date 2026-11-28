@@ -232,20 +232,19 @@ static Json resource_case(GlobalContext& global, const Json& input) {
                         !fixture.old_control.wake,
                     "Expired dependency failure cancels its work and removes its wake target");
             }
-            const bool must_reject =
-                profile == "provider_dead" || profile == "registry_dead" || profile == "store_dead";
+            const bool must_reject = profile == "provider_dead" || profile == "store_dead";
             check_resource(rejected == must_reject,
                            "Only actually destroyed pending dependencies should reject");
             output.emplace("expired_rejected", Json(r, rejected));
             if (profile == "executor") {
                 check_resource(
-                    fixture.next_control.events.size() == (gate == "facet" ? 0 : 1),
-                    "A started stage keeps its executor; the next facet resolves the replacement");
+                    fixture.next_control.events.empty(),
+                    "The request-local service keeps its selected executor through facet execution");
             }
             if (profile == "registry") {
                 check_resource(
-                    fixture.next_registry_calls.calls.size() == (gate == "facet" ? 0 : 1),
-                    "A completed lookup needs no registry borrow; the next facet resolves the replacement");
+                    fixture.next_registry_calls.calls.empty(),
+                    "The selected service needs no further registry lookup for its facets");
             }
             if (profile == "store") {
                 check_resource(fixture.old_store_calls.puts == 1 &&

@@ -1,0 +1,29 @@
+{
+  "schema": "teaql.telemetry_activation.contracts.8.2.0.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "reference": "teaql-runtime/src/telemetry.rs",
+  "production_owners": [
+    "teaql_runtime/include/teaql/runtime/telemetry.hpp",
+    "teaql_runtime/src/telemetry.cpp"
+  ],
+  "original": "tests/migration_8_2_0/original_telemetry_activation.rs",
+  "candidate": "tests/migration_8_2_0/telemetry_activation_probe.cpp",
+  "gate": "tests/migration_8_2_0/verify_telemetry_activation.py",
+  "public_input_combinations": 84,
+  "exact_matches": 84,
+  "initial_matches": 57,
+  "original_unit_tests": 4,
+  "native_tests_passed": 79,
+  "sanitize_tests_passed": 79,
+  "rebuilt_binaries_per_profile": 23,
+  "corrupt_receipts_per_validation_mode": 19,
+  "imported_validation_controls": true,
+  "cli_rejection_before_candidate_execution": true,
+  "typed_boolean_integer_comparison_controls": true,
+  "distinct_operation_and_propagation_contracts_preserved": true,
+  "business_exception_does_not_poison_operation_scope": true,
+  "duplicate_operation_callbacks_suppressed": true,
+  "whole_telemetry_module_complete": false,
+  "whole_stage_complete": false,
+  "whole_goal_complete": false
+}

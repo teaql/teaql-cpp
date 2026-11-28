@@ -2,6 +2,7 @@
 #include <teaql/runtime/detail/data_service/declarations.hpp>
 #include <teaql/runtime/detail/data_service/base_query.hpp>
 #include <teaql/runtime/telemetry.hpp>
+#include <teaql/data_service/statement_telemetry.hpp>
 
 namespace teaql::detail {
 // The independent observe adapter also serves the later mutation entry points.
@@ -59,8 +60,15 @@ public:
                 operation.attribute("teaql.provider.kind", kind)
                     .attribute("teaql.provider.operation", std::string_view(family_));
                 provider_scope_ = &context.start_runtime_operation(operation);
+                statement_factory_ = context.sql_statement_factory();
             }
-            auto result = provider_scope_->poll_with_context(work);
+            auto result = provider_scope_->poll_with_context([&]() -> std::optional<R> {
+                std::optional<SqlStatementTelemetryActivation> statement_activation;
+                if (statement_factory_) {
+                    statement_activation.emplace(wake, *statement_factory_);
+                }
+                return work();
+            });
             if (result) {
                 complete(*provider_scope_, bool(*result), r);
             }
@@ -84,6 +92,15 @@ public:
             work_->cancel();
             work_ = nullptr;
         }
+        close_scopes();
+    }
+
+    void cancel_and_wait(WakeSignal& wake) noexcept {
+        if (work_) {
+            work_->cancel_in_context(wake);
+            work_ = nullptr;
+        }
+        forwarding_.reset();
         close_scopes();
     }
 
@@ -114,6 +131,7 @@ private:
     WakeSignal::Forward forwarding_;
     FailOpenRuntimeTelemetryScope* scope_ = nullptr;
     FailOpenRuntimeTelemetryScope* provider_scope_ = nullptr;
+    const SqlStatementTelemetry* statement_factory_ = nullptr;
     bool started_ = false;
 };
 

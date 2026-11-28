@@ -27,7 +27,7 @@ template <class E>
 class RecursiveGraphWriteOperation {
     using Error = DataServiceError<typename E::Error>;
     using R = Result<GraphNode, Error>;
-    enum class Phase { Start, Exists, Delegate, Remove, Delete, One, Write, Read, Many };
+    enum class Phase { Start, Exists, Delegate, Remove, Delete, Recover, One, Write, Read, Many };
 
 public:
     using allocator_type = Allocator;
@@ -47,7 +47,8 @@ public:
         const auto& context = EntityDataServiceAccess::context(service_);
         for (;;) {
             if (phase_ == Phase::Start) {
-                if (insert_ && node_.operation == GraphOperation::Remove) {
+                if (insert_ && (node_.operation == GraphOperation::Remove ||
+                                node_.operation == GraphOperation::Recover)) {
                     String message("create graph cannot remove node ", r);
                     message += node_.entity;
                     return fail(message);
@@ -70,6 +71,36 @@ public:
                     removal_ =
                         &EntityDataServiceAccess::validate_remove_node(service_, node_, active_);
                     phase_ = Phase::Remove;
+                    continue;
+                }
+                if (node_.operation == GraphOperation::Recover) {
+                    const auto* id = graph_field(node_, "id");
+                    if (!id) {
+                        return fail("recover node missing identity");
+                    }
+                    const auto* loaded = graph_field(node_, "version");
+                    auto version = loaded ? loaded->try_i64() : std::optional<std::int64_t>{};
+                    if (!version) {
+                        return fail("recover node missing original version");
+                    }
+                    auto successor = mutation_version::recovered(r, node_.entity, *version);
+                    if (!successor) {
+                        return runtime_failure(std::move(successor).error());
+                    }
+                    recovered_version_ = successor.value();
+                    RecoverCommand command(
+                        std::allocator_arg, Allocator(r), node_.entity, *id, *version);
+                    if (node_.dirty_fields) {
+                        for (const auto& field : *node_.dirty_fields) {
+                            if (const auto* value = graph_field(node_, field)) {
+                                command.value(field, *value);
+                            }
+                        }
+                    }
+                    command.trace_chain = clone_in(r, active_);
+                    auto scoped = EntityDataServiceAccess::scoped(service_, node_.entity);
+                    mutation_ = &EntityDataServiceAccess::recover_internal(scoped, command);
+                    phase_ = Phase::Recover;
                     continue;
                 }
                 auto descriptor = context.require_entity(node_.entity);
@@ -108,6 +139,18 @@ public:
                     return {};
                 }
                 return copy_or_take_completed(*graph_, *result);
+            }
+            if (phase_ == Phase::Recover) {
+                forwarding_.attach(mutation_->wake_signal(), wake);
+                auto* result = mutation_->poll();
+                if (!result) {
+                    return {};
+                }
+                if (!*result) {
+                    return R::err(r, copy_or_take_error(*mutation_, *result));
+                }
+                node_.value("version", *recovered_version_);
+                return R::ok(r, std::move(node_));
             }
             if (phase_ == Phase::Remove) {
                 forwarding_.attach(removal_->wake_signal(), wake);
@@ -350,9 +393,12 @@ public:
                     }
                     if (auto* version = descriptor_->get().version_property();
                         version && update_command_->expected_version_value) {
-                        node_.value(
-                            version->name,
-                            mutation_next_version(*update_command_->expected_version_value));
+                        auto next = mutation_version::updated(
+                            r, node_.entity, update_command_->expected_version_value);
+                        if (!next) {
+                            return R::err(r, Error::runtime(r, std::move(next).error()));
+                        }
+                        node_.value(version->name, *next.value());
                     }
                 }
                 auto* property = descriptor_->get().id_property();
@@ -439,6 +485,7 @@ private:
     Vector<RecursiveGraphRelation*> one_, many_;
     std::size_t relation_ = 0;
     Phase phase_ = Phase::Start;
+    std::optional<std::int64_t> recovered_version_;
     std::optional<InsertCommand> insert_command_;
     std::optional<UpdateCommand> update_command_;
     AsyncOperation<R>* graph_ = nullptr;

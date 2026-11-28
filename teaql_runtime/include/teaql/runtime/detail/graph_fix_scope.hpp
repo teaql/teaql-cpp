@@ -1,5 +1,6 @@
 #pragma once
 #include <teaql/runtime/context.hpp>
+#include <functional>
 
 namespace teaql::detail {
 struct GraphFixState {
@@ -40,7 +41,8 @@ public:
     static GraphFixState* current(const UserContext& context) {
         context.memory_.check_thread();
         context.ensure_open();
-        return context.global_.active_graph_fix_;
+        auto* state = context.global_.active_graph_fix_;
+        return state && state->memory_resource() == context.memory_resource() ? state : nullptr;
     }
 
 private:
@@ -60,6 +62,37 @@ struct ContextFixAccess {
         return context.validate_required_create_payload(entity, values, location);
     }
 };
+
+inline Timestamp capture_fix_time(const UserContext& user_context) {
+    const auto time = user_context.business_time();
+    return Timestamp(time.timestamp() * 1000 + time.timestamp_subsec_nanos() / 1'000'000);
+}
+
+// One synchronous checker invocation owns a collector unless its Context
+// already owns the enclosing graph/standalone snapshot. Values use its arena;
+// the activation itself needs no additional registered-object allocation.
+template <class F>
+std::invoke_result_t<F> with_fix_time(const UserContext& user_context, F&& operation) {
+    if (GraphFixActivation::current(user_context)) {
+        return std::invoke(std::forward<F>(operation));
+    }
+    CheckerCallScope call(resource_arena(user_context.memory_resource()));
+    GraphFixState state(std::allocator_arg,
+                        Allocator(user_context.memory_resource()),
+                        capture_fix_time(user_context));
+    auto invoke = [&]() -> std::invoke_result_t<F> {
+        GraphFixActivation active(user_context, state);
+        return std::invoke(std::forward<F>(operation));
+    };
+    if constexpr (std::is_void_v<std::invoke_result_t<F>>) {
+        invoke();
+        ContextFixAccess::replace_last(user_context, state.evidence);
+    } else {
+        decltype(auto) result = invoke();
+        ContextFixAccess::replace_last(user_context, state.evidence);
+        return result;
+    }
+}
 
 template <class T>
 class GraphFixedOperation {
@@ -81,8 +114,9 @@ public:
         if (!state_) {
             // Source async save samples time when first polled, not at construction.
             // Each scoped save owns a new collector, including nested public
-            // saves on the same Context. Plain generic saves add no wrapper.
-            state_ = &context_.make<GraphFixState>(fixed_time_ ? *fixed_time_ : Timestamp::now());
+            // saves on the same Context and plain generic saves in 8.2.0.
+            state_ = &context_.make<GraphFixState>(fixed_time_ ? *fixed_time_
+                                                               : capture_fix_time(context_));
         }
         const T* result;
         {

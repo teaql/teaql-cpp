@@ -89,6 +89,18 @@ struct Model : EntityDefaults<Model> {
         return removed;
     }
 
+    bool is_marked_as_recover() const {
+        if (!runtime) {
+            return false;
+        }
+        auto id = values.fields.find(std::string_view("id"));
+        if (id == values.fields.end()) {
+            return false;
+        }
+        EntityKey key(std::allocator_arg, Allocator(memory_resource()), ENTITY_NAME, id->second);
+        return runtime->is_marked_as_recover(key);
+    }
+
     void on_loaded(AnyRef source) {
         if (auto* root = source.get<EntityRuntimeState>()) {
             runtime.emplace(std::allocator_arg, Allocator(memory_resource()), *root);

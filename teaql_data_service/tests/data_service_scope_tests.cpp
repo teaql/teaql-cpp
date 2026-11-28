@@ -44,7 +44,7 @@ static void retained_model_diagnostics() {
         retained = user->make_global<ExecutionMetadata>(metadata);
         expected = user->make_global<String>(diagnostic);
         auto& query = user->make<SelectQuery>("Edge");
-        query.comment("query comment remains distinct");
+        query.comment("unbound template comment");
         auto intent = QueryIntent::create(owner, "request comment", "request purpose");
         auto& request = user->make<QueryRequest>(query, intent.value(), true, false);
         request.trace_chain.emplace_back("Edge", "trace comment");
@@ -66,8 +66,8 @@ static void retained_model_diagnostics() {
     data_service::write_debug(writer, request);
     check(formatted == next->get(next->rebind_global(query_expected)) &&
               request.comment() == "request comment" &&
-              request.query.comment_text == "query comment remains distinct",
-          "qualified data-service facade retains request/query/trace responsibilities");
+              request.query.comment_text == "request comment",
+          "8.2.0 request binding retains trusted intent and separate diagnostic trace state");
 }
 
 int main() {

@@ -1,0 +1,38 @@
+{
+  "schema": "teaql.runtime_operation_observation.contracts.8.2.0.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "reference_sources": [
+    "teaql-runtime/src/runtime_logging.rs",
+    "teaql-runtime/src/telemetry_mutation.rs",
+    "teaql-runtime/src/telemetry_sql.rs",
+    "teaql-runtime/src/entity_save.rs",
+    "teaql-runtime/src/data_service/resolved.rs"
+  ],
+  "production_owners": [
+    "teaql_runtime/include/teaql/runtime/operation_observation.hpp",
+    "teaql_runtime/src/runtime_logging_local.cpp",
+    "teaql_runtime/include/teaql/runtime/detail/data_service/diagnostic_query.hpp",
+    "teaql_runtime/include/teaql/runtime/detail/data_service/audited_auto_save.hpp",
+    "teaql_runtime/include/teaql/runtime/detail/data_service/audited_save.hpp"
+  ],
+  "runtime_error_variants": 17,
+  "data_service_error_roles": [
+    "Runtime",
+    "Entity",
+    "Executor"
+  ],
+  "native_typed_failed_result_cases": 72,
+  "native_request_contracts": 11,
+  "native_tests_passed": 193,
+  "sanitize_tests_passed": 99,
+  "native_rebuilt_binaries": 43,
+  "sanitize_rebuilt_binaries": 30,
+  "original_unit_tests": 9,
+  "corrupt_log_controls": 6,
+  "direct_and_imported_controls": true,
+  "ordinary_and_optimized_python": true,
+  "shared_original_candidate_request_corpus_qualified": false,
+  "whole_telemetry_module_complete": false,
+  "whole_stage_complete": false,
+  "whole_goal_complete": false
+}

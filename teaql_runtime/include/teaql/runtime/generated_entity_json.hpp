@@ -25,15 +25,25 @@ public:
     void field(std::string_view name, Encode&& encode, bool loaded, bool identity) {
         if (loaded && (expand_ || identity)) {
             values_.insert_or_assign(String(name, resource_),
-                                     std::invoke(encode).to_json_value(resource_));
+                                     Value(resource_, std::invoke(encode)));
         }
     }
 
     void dynamic(const Record& values) {
-        if (expand_) {
-            for (const auto& [name, value] : values) {
-                values_.insert_or_assign(String(name, resource_), value.to_json_value(resource_));
+        if (!expand_) {
+            return;
+        }
+        for (const auto& [name, value] : values) {
+            String spelling(name, resource_);
+            if (traversal_.is_strict_wire() && !name.starts_with('_') && !name.starts_with('#')) {
+                spelling.insert(spelling.begin(), '_');
+                if (values.contains(spelling) || reserved_alias(spelling)) {
+                    traversal_.reject_dynamic_property_collision();
+                    valid_ = false;
+                    return;
+                }
             }
+            values_.insert_or_assign(std::move(spelling), Value(resource_, value));
         }
     }
 
@@ -58,7 +68,7 @@ public:
         if (target) {
             child(name, *target);
         } else if (std::holds_alternative<std::monostate>(local.data)) {
-            values_.insert_or_assign(String(name, resource_), Json(resource_));
+            values_.insert_or_assign(String(name, resource_), Value(resource_));
         }
     }
 
@@ -69,7 +79,7 @@ public:
                 if (*edge) {
                     child(name, **edge);
                 } else {
-                    values_.insert_or_assign(String(name, resource_), Json(resource_));
+                    values_.insert_or_assign(String(name, resource_), Value(resource_));
                 }
             }
         }
@@ -86,7 +96,7 @@ public:
         }
         reverse_one<T>(name, loaded);
         if (loaded && valid_ && !root_.resolve_relation_option<T>(entity_, id_, name)) {
-            values_.insert_or_assign(String(name, resource_), Json(resource_));
+            values_.insert_or_assign(String(name, resource_), Value(resource_));
         }
     }
 
@@ -111,51 +121,88 @@ public:
         reverse_many<T>(name, loaded);
     }
 
-    std::optional<Json> finish(const DynamicFieldValues* fields) {
-        if (!valid_) {
+    std::optional<Record> finish_values(const DynamicFieldValues* fields) {
+        if (!valid_ || traversal_.failure()) {
             return std::nullopt;
         }
-        for (std::string_view name :
-             {"_comment", "_dirty_fields", "_original_values", "_is_new", "_is_deleted"}) {
+        for (std::string_view name : {"_comment",
+                                      "_dirty_fields",
+                                      "_original_values",
+                                      "_is_new",
+                                      "_is_deleted",
+                                      "_is_recovered"}) {
             auto found = values_.find(name);
             if (found != values_.end()) {
                 values_.erase(found);
+            }
+        }
+        if (expand_) {
+            if (const auto name = root_.loaded_runtime_type(entity_)) {
+                values_.insert_or_assign(String("_type_", resource_), Value(resource_, *name));
             }
         }
         if (expand_ && fields) {
             for (const auto& [code, value] : fields->values()) {
                 String name("#", resource_);
                 name += code;
-                values_.insert_or_assign(std::move(name), value.to_json_value(resource_));
+                values_.insert_or_assign(std::move(name), Value(resource_, value));
             }
         }
-        return Json(resource_, values_);
+        return std::move(values_);
+    }
+
+    std::optional<Json> finish(const DynamicFieldValues* fields) {
+        auto values = finish_values(fields);
+        if (!values) {
+            return std::nullopt;
+        }
+        return record_to_json_value(resource_, *values);
     }
 
 private:
-    template <Entity T>
-    void children(std::string_view name, const SmartList<T>& list) {
-        Json::Array values(resource_);
-        values.reserve(list.data.size());
-        for (const auto& item : list.data) {
-            auto json = item.borrowed_json(resource_, traversal_);
-            if (!json) {
-                valid_ = false;
-                return;
-            }
-            values.emplace_back(std::move(*json));
-        }
-        values_.insert_or_assign(String(name, resource_), Json(resource_, values));
+    static bool reserved_alias(std::string_view name) {
+        return name == "_comment" || name == "_dirty_fields" || name == "_original_values" ||
+               name == "_is_new" || name == "_is_deleted";
     }
 
     template <Entity T>
-    void child(std::string_view name, const T& value) {
-        auto json = value.borrowed_json(resource_, traversal_);
-        if (!json) {
+    std::optional<Value> child_value(const T& entity) {
+        if constexpr (requires { entity.borrowed_json_values(resource_, traversal_); }) {
+            if (auto record = entity.borrowed_json_values(resource_, traversal_)) {
+                return Value(resource_, std::move(*record));
+            }
+        }
+        if (!traversal_.is_strict_wire()) {
+            if (auto json = entity.borrowed_json(resource_, traversal_)) {
+                return Value(resource_, std::move(*json));
+            }
+        }
+        return std::nullopt;
+    }
+
+    template <Entity T>
+    void children(std::string_view name, const SmartList<T>& list) {
+        Value::List values(resource_);
+        values.reserve(list.data.size());
+        for (const auto& item : list.data) {
+            auto value = child_value(item);
+            if (!value) {
+                valid_ = false;
+                return;
+            }
+            values.emplace_back(std::move(*value));
+        }
+        values_.insert_or_assign(String(name, resource_), Value(resource_, std::move(values)));
+    }
+
+    template <Entity T>
+    void child(std::string_view name, const T& entity) {
+        auto value = child_value(entity);
+        if (!value) {
             valid_ = false;
             return;
         }
-        values_.insert_or_assign(String(name, resource_), std::move(*json));
+        values_.insert_or_assign(String(name, resource_), std::move(*value));
     }
 
     Memory resource_;
@@ -165,6 +212,6 @@ private:
     std::uint64_t id_;
     bool expand_;
     bool valid_ = true;
-    Json::Object values_;
+    Record values_;
 };
 }

@@ -62,6 +62,11 @@ public:
     virtual ~SqlDialect() = default;
     virtual DatabaseKind kind() const = 0;
     virtual String quote_ident(Memory, std::string_view) const = 0;
+
+    virtual String quote_result_alias(Memory memory, std::string_view alias) const {
+        return quote_ident(memory, alias);
+    }
+
     virtual String placeholder(Memory, std::size_t index) const = 0;
 
     virtual bool large_in_uses_array_param() const {
@@ -130,8 +135,21 @@ public:
     virtual String
     aggregate_projection(Memory, const EntityDescriptor&, const SelectQuery&, SqlBindings&) const;
     virtual String aggregate_call_sql(Memory, AggregateFunction, std::string_view field) const;
+    virtual String aggregate_call_sql_for(Memory,
+                                          const EntityDescriptor&,
+                                          const Aggregate&,
+                                          std::string_view field) const;
+    virtual void
+    validate_aggregate_field_type(Memory, const EntityDescriptor&, const Aggregate&) const;
+    virtual String compile_statistical_operand(
+        Memory, const EntityDescriptor&, const Expr&, DataType, SqlBindings&) const;
     virtual std::string_view aggregate_function_sql(AggregateFunction) const;
     virtual String compile_expr(Memory, const EntityDescriptor&, const Expr&, SqlBindings&) const;
+    virtual String comparison_operand_sql(Memory,
+                                          const EntityDescriptor&,
+                                          const Expr&,
+                                          std::span<const Expr* const> peers,
+                                          String) const;
     virtual String compile_function(
         Memory, const EntityDescriptor&, ExprFunction, std::span<const Expr>, SqlBindings&) const;
     virtual String compile_single_arg_function(Memory,
@@ -143,6 +161,16 @@ public:
                                         const EntityDescriptor&,
                                         std::span<const Expr>,
                                         SqlBindings&) const;
+    virtual String compile_bitwise_function(Memory,
+                                            const EntityDescriptor&,
+                                            std::string_view function,
+                                            std::span<const Expr>,
+                                            SqlBindings&) const;
+    virtual String bitwise_parameter_sql(Memory, std::string_view) const;
+    virtual String compile_gbk_text_operand(Memory,
+                                            const EntityDescriptor&,
+                                            std::span<const Expr>,
+                                            SqlBindings&) const;
     virtual String compile_subquery(Memory,
                                     const EntityDescriptor&,
                                     const Expr& left,

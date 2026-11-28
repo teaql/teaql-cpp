@@ -5,7 +5,7 @@
 
 using namespace cpp_candidates;
 
-static void sql(sqlite3* database, const std::string& statement) {
+static void execute_fixture_sql(sqlite3* database, const std::string& statement) {
     if (sqlite3_exec(database, statement.c_str(), nullptr, nullptr, nullptr) != SQLITE_OK) {
         throw std::runtime_error(sqlite3_errmsg(database));
     }
@@ -81,24 +81,29 @@ static Json observe(UserContext& user_context, const Json& input) {
             definition.erase(position, 9);
         }
     }
-    sql(database, definition);
+    execute_fixture_sql(database, definition);
     if (state != "empty") {
-        sql(database,
+        execute_fixture_sql(
+            database,
             "INSERT INTO platform_data VALUES(1,'existing root',7);INSERT INTO order_status_data VALUES(11,'Draft order','DRAFT',1,3),(22,'In progress order','IN_PROGRESS',1,4),(2104194,'Completed order','DONE',1,5);");
     }
     if (state == "corrupt") {
-        sql(database, "UPDATE order_status_data SET name='stale',code='OLD' WHERE id=11;");
+        execute_fixture_sql(database,
+                            "UPDATE order_status_data SET name='stale',code='OLD' WHERE id=11;");
     } else if (state == "missing") {
-        sql(database, "DELETE FROM order_status_data WHERE id=22;");
+        execute_fixture_sql(database, "DELETE FROM order_status_data WHERE id=22;");
     } else if (state == "deleted") {
-        sql(database, "UPDATE order_status_data SET version=-3 WHERE id=11;");
+        execute_fixture_sql(database, "UPDATE order_status_data SET version=-3 WHERE id=11;");
     } else if (state == "foreign_root") {
-        sql(database,
+        execute_fixture_sql(
+            database,
             "INSERT INTO platform_data VALUES(2,'other',3);UPDATE order_status_data SET platform=2 WHERE id=11;");
     } else if (state == "extra") {
-        sql(database, "INSERT INTO order_status_data VALUES(999,'Custom','CUSTOM',1,8);");
+        execute_fixture_sql(database,
+                            "INSERT INTO order_status_data VALUES(999,'Custom','CUSTOM',1,8);");
     } else if (state == "null_fields") {
-        sql(database, "UPDATE order_status_data SET name=NULL,code=NULL WHERE id=11;");
+        execute_fixture_sql(database,
+                            "UPDATE order_status_data SET name=NULL,code=NULL WHERE id=11;");
     } else if (state == "root_mismatch") {
         user_context.with_active_root("Platform", std::uint64_t{42});
     }
@@ -125,7 +130,8 @@ static Json observe(UserContext& user_context, const Json& input) {
                    : fault == "secondary" ? "UNIQUE constraint failed: order_status_data.code"
                                           : "fixture bootstrap write failed";
     if (counter.failures) {
-        sql(database,
+        execute_fixture_sql(
+            database,
             "CREATE TRIGGER insert_failure BEFORE INSERT ON order_status_data WHEN NEW.id=11 AND bootstrap_failure()!=0 BEGIN SELECT RAISE(ABORT,'" +
                 std::string(message) +
                 "'); END;CREATE TRIGGER update_failure BEFORE UPDATE ON order_status_data WHEN NEW.id=11 AND bootstrap_failure()!=0 BEGIN SELECT RAISE(ABORT,'" +

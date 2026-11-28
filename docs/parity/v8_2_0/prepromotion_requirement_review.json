@@ -1,0 +1,137 @@
+{
+  "schema": "teaql.cpp.m7.prepromotion_requirement_review.v1",
+  "complete": true,
+  "verified_at_utc": "2026-11-28T10:16:17.971965+00:00",
+  "scope": "Requirement/receipt review only. Recorded checkpoint executions retain their original epochs; no fresh runtime execution or semantic exception acceptance.",
+  "requirement_documents": [
+    {
+      "path": "docs/parity/v8_2_0/m0_source_responsibility_review.md",
+      "sha256": "5a56e84174dfbf94c5baa5dce4ba03937dc4cc72a5a6664a968c4fc935ad0cc2"
+    },
+    {
+      "path": "docs/parity/v8_2_0/m1_exit_audit.md",
+      "sha256": "e66d264f1b1524fa5348d1293a81673ab7f506ea3b314a0150a652f1a3ffec69"
+    },
+    {
+      "path": "docs/parity/v8_2_0/m2_exit_audit.md",
+      "sha256": "efb38882a05121abf9368cb5071d587b0e188f25894fd3bdccba698485e84a0e"
+    },
+    {
+      "path": "docs/parity/v8_2_0/m3_exit_audit.md",
+      "sha256": "4161d00e678c78c8b8ad47ffcb0a3b0c75fd72eb8e4c6f451054d131c65ba94a"
+    },
+    {
+      "path": "docs/parity/v8_2_0/m4_exit_audit.md",
+      "sha256": "d115b776481971f14e2928ddc70ab1a6442449f010ec0450a780da49ef36c714"
+    },
+    {
+      "path": "docs/parity/v8_2_0/m5_exit_audit.md",
+      "sha256": "96afbe09d19a405d1480bbc6b1222896411e4024ef4715a23c1fd17c20792e0b"
+    },
+    {
+      "path": "docs/parity/v8_2_0/m5_checker_message_exit_audit.md",
+      "sha256": "0a6348f2d5864635beb48241c14f886513cfba6219728b7a36f9ed45bbcea47b"
+    },
+    {
+      "path": "docs/parity/v8_2_0/m6_exit_reconciliation.md",
+      "sha256": "96598bc78fff6ac15dd3d008ead9169d52daa8770d4c66ab593df4c512cff60d"
+    },
+    {
+      "path": "docs/parity/v8_2_0/m7_examples_compatibility_review.md",
+      "sha256": "142355722310ff14fe0de2432020a5bab954a4d8652d8caf54ec004ef5cb089b"
+    },
+    {
+      "path": "docs/parity/v8_2_0/m7_test_execution_plan.md",
+      "sha256": "8d8153e3e84355eb0321c4239e0e2a2472a36eaf5a7cedb16aa90d3ed3edf4d3"
+    },
+    {
+      "path": "docs/parity/v8_2_0/m7_portable_evidence_plan.md",
+      "sha256": "9bc7cd37c2882ed0c199ced81968137ed34d9e98f3f5687d6583b5c302f4e3bc"
+    },
+    {
+      "path": "docs/parity/v8_2_0/prepromotion_requirement_review.md",
+      "sha256": "f6b5d58961950907c420ef7870f545c72c820850724ab2504636c9560bb85f05"
+    }
+  ],
+  "selected_execution_receipts": [
+    {
+      "path": "measurements/migration/2026_11_23_rust_8_2_0/m0_exit_review.json",
+      "bytes": 2495,
+      "sha256": "e7e9b4eba01ecca6c48144b6ac2def5aefa8ab9e454998df5dd1576d13b3aa0f",
+      "matches_frozen_catalog": true
+    },
+    {
+      "path": "measurements/migration/2026_11_23_rust_8_2_0/m2_exit_native.json",
+      "bytes": 8598,
+      "sha256": "fe8042c5de241ef0524c18779daf360931cb631f0b15423441106b0752a61a59",
+      "matches_frozen_catalog": true
+    },
+    {
+      "path": "measurements/migration/2026_11_23_rust_8_2_0/m3_exit_audit.json",
+      "bytes": 64800,
+      "sha256": "d5cfefb5ea9d545300bf474886e4a23df0da4d275b7480cb349b0cb78e98f314",
+      "matches_frozen_catalog": true
+    },
+    {
+      "path": "measurements/migration/2026_11_23_rust_8_2_0/m4_exit_checkpoint.json",
+      "bytes": 17010,
+      "sha256": "1c1394c5d1b930ef8831d70e68e2ad521de112f88350ad41e0c8e43fa7d7a39e",
+      "matches_frozen_catalog": true
+    },
+    {
+      "path": "measurements/migration/2026_11_23_rust_8_2_0/m5_exit_audit.json",
+      "bytes": 66350,
+      "sha256": "cc74ae14b1315322857608cd8b9cf94925628555dc927c398b6686fcc205046b",
+      "matches_frozen_catalog": true
+    },
+    {
+      "path": "measurements/migration/2026_11_23_rust_8_2_0/m5_checker_message_exit_audit.json",
+      "bytes": 63835,
+      "sha256": "cde843eee80c9eaf13ca0eab3d814b7d11d02a563dd4c046ba9aed324e321c99",
+      "matches_frozen_catalog": true
+    },
+    {
+      "path": "measurements/migration/2026_11_23_rust_8_2_0/m6_domain_workspace_checkpoint.json",
+      "bytes": 494678,
+      "sha256": "c064ee5e37532034513c2b868ebcba209deb84b302d5ab2d40a21a988fce6da0",
+      "matches_frozen_catalog": true
+    },
+    {
+      "path": "measurements/migration/2026_11_23_rust_8_2_0/m7_examples_compatibility_checkpoint.json",
+      "bytes": 404772,
+      "sha256": "25eb69961b1eeecc527c403eb766911245d1e45bc7f122a3fa4d28df31bba3dd",
+      "matches_frozen_catalog": true
+    },
+    {
+      "path": "measurements/migration/2026_11_23_rust_8_2_0/m7_d5_integration_exit.json",
+      "bytes": 2431,
+      "sha256": "b2cd0df944eca63541aa3020fb3ba29d4016a29c75f651a7cdcfdf1ff71c27b0",
+      "matches_frozen_catalog": true
+    },
+    {
+      "path": "measurements/migration/2026_11_23_rust_8_2_0/m7_complete_native_standard_environment.json",
+      "bytes": 4174822,
+      "sha256": "d23f1857ca9791fc7bf435c9c120ddbc4209759044ab6648675b4c06c020be16",
+      "matches_frozen_catalog": true
+    },
+    {
+      "path": "measurements/migration/2026_11_23_rust_8_2_0/m7_complete_modules_responsibility_result.json",
+      "bytes": 2533,
+      "sha256": "42778f5f5dad9d0d3ab57ca12a3138eb99c1a07056a4ae25428685f5b129f6d5",
+      "matches_frozen_catalog": true
+    }
+  ],
+  "evidence_catalog_sha256": "80040f678260ab97221f61222724d4aa09fd395fa9635e734071b0551dde9ec4",
+  "modules_build_jobs": 1,
+  "generator_capability_rows_synchronized": 16,
+  "generator_ledger_sha256": "fc771dc09337c00dcf5a0cbe966734620e269e7430dd9ae790b79eb270846296",
+  "prior_current_worktree_readiness_sha256": "cfdbfe4a9a5be00adafe4d6888960d3c83c16497e95b1700a3207a0e28cc3f48",
+  "pending_dispositions": [
+    "D1",
+    "D2"
+  ],
+  "baseline_promotion_applied": false,
+  "m6_complete": false,
+  "m7_complete": false,
+  "whole_goal_complete": false
+}

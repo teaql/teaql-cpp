@@ -18,7 +18,8 @@
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
         "TEAQL_ENABLE_MODULES": "OFF",
         "SQLite3_INCLUDE_DIR": "${sourceDir}/.tools/toolchains/sqlite-3.53.2/include",
-        "SQLite3_LIBRARY": "${sourceDir}/.tools/toolchains/sqlite-3.53.2/lib_native/libsqlite3.a"
+        "SQLite3_LIBRARY": "${sourceDir}/.tools/toolchains/sqlite-3.53.2/lib_native/libsqlite3.a",
+        "TEAQL_HISTORICAL_QUERY_ROUTING": "ON"
       }
     },
     {
@@ -27,7 +28,8 @@
       "binaryDir": "${sourceDir}/build_sanitize_current",
       "cacheVariables": {
         "CMAKE_CXX_FLAGS": "--gcc-install-dir=${sourceDir}/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0 -fsanitize=address,undefined -fno-omit-frame-pointer",
-        "CMAKE_EXE_LINKER_FLAGS": "-Wl,-rpath,${sourceDir}/.tools/toolchains/gcc-16.2.0/lib -fsanitize=address,undefined"
+        "CMAKE_EXE_LINKER_FLAGS": "-Wl,-rpath,${sourceDir}/.tools/toolchains/gcc-16.2.0/lib -fsanitize=address,undefined",
+        "TEAQL_HISTORICAL_QUERY_ROUTING": "OFF"
       }
     },
     {
@@ -83,7 +85,7 @@
     {
       "name": "modules_native",
       "configurePreset": "modules_native",
-      "jobs": 8,
+      "jobs": 1,
       "targets": [
         "teaql_module_contracts",
         "teaql_module_generated_bootstrap_model_tests",
@@ -719,7 +721,50 @@
         "teaql_module_ledger_plan_tests",
         "teaql_module_graph_save_adapter_tests",
         "teaql_module_recursive_graph_write_tests",
-        "teaql_module_narrow_integer_codec_probe"
+        "teaql_module_narrow_integer_codec_probe",
+        "teaql_module_optional_http_capability_8_2_0_probe",
+        "teaql_module_optional_object_storage_8_2_0_probe",
+        "teaql_module_inherited_graph_differential_8_2_0_probe",
+        "teaql_module_joined_inheritance_8_2_0_probe",
+        "teaql_module_joined_mutation_8_2_0_probe",
+        "teaql_module_joined_mutation_async_8_2_0_tests",
+        "teaql_module_runtime_subtype_8_2_0_probe",
+        "teaql_module_sqlite_decimal_integration_8_2_0_probe",
+        "teaql_pending_dynamic_sqlite_8_2_0_mixed_tests",
+        "teaql_module_shared_observation_8_2_0_probe",
+        "teaql_checker_mutation_8_2_0_module_lookup",
+        "teaql_context_fix_8_2_0_module_lookup",
+        "teaql_entity_json_8_2_0_module_lookup",
+        "teaql_finalized_consumers_8_2_0_mixed_consumer",
+        "teaql_finalized_consumers_8_2_0_module_probe",
+        "teaql_finalized_consumers_8_2_0_module_tests",
+        "teaql_graph_recovery_8_2_0_module_lookup",
+        "teaql_indexed_ledger_8_2_0_mixed_consumer",
+        "teaql_indexed_ledger_8_2_0_module_probe",
+        "teaql_indexed_ledger_8_2_0_module_tests",
+        "teaql_indexed_mutation_values_8_2_0_mixed_consumer",
+        "teaql_indexed_mutation_values_8_2_0_module_probe",
+        "teaql_indexed_mutation_values_8_2_0_module_tests",
+        "teaql_indexed_symbols_8_2_0_mixed_consumer",
+        "teaql_indexed_symbols_8_2_0_module_probe",
+        "teaql_indexed_symbols_8_2_0_module_tests",
+        "teaql_inmemory_8_2_0_module_lookup",
+        "teaql_ledger_snapshot_8_2_0_module_lookup",
+        "teaql_model_json_8_2_0_module_lookup",
+        "teaql_mutation_version_8_2_0_module_lookup",
+        "teaql_query_provenance_lifetime_8_2_0_module_tests",
+        "teaql_query_request_8_2_0_module_lookup",
+        "teaql_recovery_command_8_2_0_module_lookup",
+        "teaql_request_tree_8_2_0_module_lookup",
+        "teaql_rollup_navigation_lifetime_8_2_0_module_tests",
+        "teaql_runtime_helper_8_2_0_module_lookup",
+        "teaql_runtime_version_8_2_0_module_lookup",
+        "teaql_shared_descriptors_8_2_0_mixed_consumer",
+        "teaql_shared_descriptors_8_2_0_module_probe",
+        "teaql_shared_descriptors_8_2_0_module_tests",
+        "teaql_statistical_execution_8_2_0_module_lookup",
+        "teaql_statistical_plan_8_2_0_module_lookup",
+        "teaql_statistical_sql_8_2_0_module_lookup"
       ]
     },
     {
@@ -772,7 +817,7 @@
       },
       "filter": {
         "include": {
-          "name": "^module_"
+          "name": "^module_|^migration_8_2_0_.*_module_lookup$"
         }
       },
       "execution": {

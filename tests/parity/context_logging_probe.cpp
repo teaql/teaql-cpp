@@ -1,3 +1,4 @@
+#include "../support/runtime_logging_fixture.hpp"
 #include <teaql/runtime/context.hpp>
 #include <teaql/core/detail/model_json.hpp>
 #include "fixture_value.hpp"
@@ -106,9 +107,10 @@ int main() {
     setenv("TEAQL_LOG_ENDPOINT", "off", 1);
     unsetenv("TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS");
     GlobalContext global;
+    test::RuntimeLoggingFixture logging_fixture(global);
     std::string line;
     while (std::getline(std::cin, line)) {
-        auto user = global.make_user_context();
+        auto user = logging_fixture.make_user_context();
         auto r = user->memory_resource();
         auto input = Json::parse(r, line);
         auto& buffer = user->make<UnifiedLogBuffer>();

@@ -139,8 +139,9 @@ static void relation_and_unrepresented_checks(bool deny) {
               "external Fix enters original ledger");
     }
     auto plan = detail::ledger_policy_plan(*user_context, node, root);
-    check(plan.operations.size() == 2 && plan.operations[0].changed_values.contains("#score") &&
-              plan.operations[1].changed_values.contains("#score"),
+    check(plan && plan.value().operations.size() == 2 &&
+              plan.value().operations[0].changed_values.contains("#score") &&
+              plan.value().operations[1].changed_values.contains("#score"),
           "policy includes every dynamic-only key and operation operand");
 }
 
@@ -251,10 +252,136 @@ static void pending_status_rechecks() {
     }
 }
 
-int main() {
+namespace {
+inline constexpr auto& pending_model = ModelSymbols::literal<struct PendingGeneration, "Extra">();
+inline constexpr auto& pending_symbols =
+    EntitySymbols::literal<struct PendingDefinition,
+                           pending_model,
+                           EntityTypeId{0},
+                           SymbolNames<"id", "name", "parent", "parent_id", "version">>();
+
+struct PendingType : TeaqlEntityDefaults<PendingType> {
+    static constexpr std::string_view ENTITY_NAME = "Extra";
+
+    static constexpr const EntitySymbols* symbols() {
+        return &pending_symbols;
+    }
+};
+
+void pending_relation_mapping() {
+    GlobalContext global;
+    for (bool indexed : {false, true}) {
+        for (std::string_view action : {"changed",
+                                        "null",
+                                        "native",
+                                        "dynamic_only",
+                                        "reject",
+                                        "duplicate",
+                                        "unknown",
+                                        "reverse"}) {
+            auto user_context = global.make_user_context();
+            auto r = user_context->memory_resource();
+            auto& metadata = user_context->make<InMemoryMetadataStore>();
+            EntityDescriptor descriptor(std::allocator_arg, Allocator(r), "Extra");
+            if (indexed) {
+                descriptor.with_symbols(pending_symbols);
+            }
+            descriptor.property("id", DataType::U64).id();
+            descriptor.property("version", DataType::I64).version();
+            descriptor.property("name", DataType::Text);
+            descriptor.property("parent_id", DataType::U64).column("Legacy Parent ID");
+            auto& relation = descriptor.relation("parent", "Parent");
+            relation.local_key = action == "reverse" ? "id" : "parent_id";
+            relation.foreign_key = "id";
+            relation.many = action == "reverse";
+            metadata.register_entity(std::move(descriptor));
+            user_context->set_metadata(*user_context, metadata);
+            auto& registry = user_context->make<InMemoryCheckerRegistry>();
+            auto& checker = user_context->make_resource<ObservingChecker>("Extra");
+            checker.fix = action != "reject";
+            checker.deny = action == "reject";
+            registry.register_checker(*user_context, checker);
+            user_context->set_checker_registry(*user_context, registry);
+            auto& root = changed(*user_context, "Extra", 20, Value(r, std::uint64_t{1}));
+            auto key =
+                indexed
+                    ? EntityKey::for_type<PendingType>(r, std::uint64_t{20})
+                    : EntityKey(
+                          std::allocator_arg, Allocator(r), "Extra", Value(r, std::uint64_t{20}));
+            if (action != "dynamic_only") {
+                auto field = action == "native"    ? "parent_id"
+                             : action == "unknown" ? "missing"
+                                                   : "parent";
+                root.set(key, field, action == "null" ? Value(r) : Value(r, std::uint64_t{2}));
+            }
+            if (action == "duplicate") {
+                root.set(key, "parent_id", Value(r, std::uint64_t{3}));
+            }
+            GraphNode node(std::allocator_arg, Allocator(r), "Container");
+            const auto before = root.current_change_set(r);
+            auto result = detail::preflight_pending_dynamic_entities(*user_context, root, node);
+            const bool invalid =
+                action == "duplicate" || action == "unknown" || action == "reverse";
+            if (invalid) {
+                check(!result && result.error().kind() == RuntimeError::Kind::Graph &&
+                          checker.paths.empty() && before == root.current_change_set(r),
+                      "Invalid pending relation mappings reject before Checker without edits");
+                continue;
+            }
+            if (!result && action != "reject") {
+                throw std::runtime_error(std::string("Pending relation mapping failed: ") +
+                                         std::string(result.error().to_string(r)));
+            }
+            check(bool(result) == (action != "reject") && checker.inputs.size() == 1,
+                  "Pending canonical relation edits reach exactly one Checker");
+            const auto& input = checker.inputs.front();
+            check(input.contains("parent") && !input.contains("parent_id") &&
+                      !input.contains("Legacy Parent ID"),
+                  "Checker sees canonical relation names, separate from storage and SQL names");
+            const auto& parent = input.at(String("parent", r));
+            check(action == "null" ? std::holds_alternative<std::monostate>(parent.data)
+                                   : parent.try_u64() == (action == "dynamic_only" ? 1u : 2u),
+                  "Pending assignments replace authoritative storage values, retaining NULL");
+            for (auto hint : {"_loaded_fields", "_dirty_fields"}) {
+                const auto* fields = input.at(String(hint, r)).as_list();
+                check(fields != nullptr, "Checker receives explicit presence and intent hints");
+                bool saw_parent = false;
+                for (const auto& value : *fields) {
+                    check(value.try_text() != "parent_id" && value.try_text() != "Legacy Parent ID",
+                          "Checker hints use the same canonical namespace as values");
+                    saw_parent = saw_parent || value.try_text() == "parent";
+                }
+                check(saw_parent ==
+                          (std::string_view(hint) == "_loaded_fields" || action != "dynamic_only"),
+                      "Sparse intent does not invent a scalar edit for dynamic-only changes");
+            }
+            if (action == "reject") {
+                check(result.error().kind() == RuntimeError::Kind::Check &&
+                          !root.get(key, "name") && before == root.current_change_set(r),
+                      "Denied Checker preserves pending scalar and dynamic intent");
+            } else {
+                check(root.get(key, "name") && root.get(key, "name")->try_text() == "fixed",
+                      "Canonical Fix merges back into the original pending ledger");
+            }
+            if (indexed && action != "dynamic_only") {
+                const auto after = root.current_change_set(r);
+                check(after.changes().at(key).symbols() == &pending_symbols,
+                      "Native reconstruction retains the ledger dictionary identity");
+            }
+        }
+    }
+}
+}
+
+int main(int argc, char** argv) {
+    if (argc == 2 && std::string_view(argv[1]) == "relation_mapping") {
+        pending_relation_mapping();
+        return 0;
+    }
     pending_status_rechecks();
     relation_and_unrepresented_checks(false);
     relation_and_unrepresented_checks(true);
     deleted_keys_and_null_relations();
+    pending_relation_mapping();
     std::cout << "Pending dynamic preflight contracts passed\n";
 }

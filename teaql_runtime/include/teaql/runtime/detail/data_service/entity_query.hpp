@@ -1,5 +1,6 @@
 #pragma once
 #include <teaql/runtime/detail/data_service/entity_service.hpp>
+#include <teaql/runtime/detail/data_service/statistics.hpp>
 #include <teaql/runtime/detail/data_service/diagnostic_query.hpp>
 #include <teaql/runtime/detail/data_service/relation_enhancement.hpp>
 #include <teaql/runtime/detail/context/pagination.hpp>
@@ -124,6 +125,7 @@ private:
                 operation.attribute("teaql.provider.kind", kind)
                     .attribute("teaql.provider.operation", "query");
                 provider_scope_ = &cs.metadata.context().start_runtime_operation(operation);
+                statement_factory_ = cs.metadata.context().sql_statement_factory();
             }
         }
         auto request_work = [&]() -> const Q* {
@@ -158,8 +160,14 @@ private:
             forwarding_.attach(child_->wake_signal(), wake);
             return child_->poll();
         };
-        const auto* result =
-            provider_scope_ ? provider_scope_->poll_with_context(request_work) : request_work();
+        const auto* result = provider_scope_ ? provider_scope_->poll_with_context([&] {
+            std::optional<SqlStatementTelemetryActivation> statement_activation;
+            if (statement_factory_) {
+                statement_activation.emplace(wake, *statement_factory_);
+            }
+            return request_work();
+        })
+                                             : request_work();
         if (!result) {
             return {};
         }
@@ -218,6 +226,7 @@ private:
     AsyncOperation<Result<QueryResult, typename E::Error>>* child_ = nullptr;
     FailOpenRuntimeTelemetryScope* cache_scope_ = nullptr;
     FailOpenRuntimeTelemetryScope* provider_scope_ = nullptr;
+    const SqlStatementTelemetry* statement_factory_ = nullptr;
     WakeSignal::Forward forwarding_;
     std::string_view cache_outcome_;
     bool started_ = false;
@@ -247,7 +256,7 @@ public:
           fetch_(std::allocator_arg,
                  a,
                  [](const EntityDataService<E>& repo, SelectQuery query) -> AsyncOperation<R>& {
-                     return EntityDataServiceAccess::fetch_all(repo, query);
+                     return EntityDataServiceAccess::fetch_compact_all(repo, query);
                  }),
           aggregate_entry_(aggregate_entry), prepared_(prepared), compact_entry_(compact_entry) {}
 
@@ -270,6 +279,26 @@ public:
                     }
                     query_ = std::move(prepared).value();
                 }
+                statistical_ = query_.requires_statistical_plan();
+                if (statistical_ &&
+                    (!aggregates_.empty() || !query_.relation_aggregates.empty() ||
+                     !query_.relations.empty() || !query_.child_enhancements.empty() ||
+                     query_.continuous_page_fetch)) {
+                    return R::err(
+                        r,
+                        DataServiceError<typename E::Error>::runtime(
+                            r,
+                            RuntimeError::graph(
+                                r, "layered statistics cannot use entity-row enhancements")));
+                }
+                auto statistical = EntityDataServiceAccess::prepare_statistics(
+                    service_, query_.clone(r), statistical_);
+                if (!statistical) {
+                    return R::err(r,
+                                  DataServiceError<typename E::Error>::runtime(
+                                      r, std::move(statistical).error()));
+                }
+                query_ = std::move(statistical).value();
                 const bool enhances =
                     prepared_ || aggregate_entry_ || compact_entry_ ||
                     query_.continuous_page_fetch || !query_.object_group_bys.empty() ||
@@ -302,7 +331,14 @@ public:
                 }
                 EntityDataServiceAccess::bind_query_intent(service_, intent.value());
                 try {
-                    query_ = query_.prepare_for_list();
+                    const auto* scope = query_.request_scope();
+                    // Ordinary fetch_all still materializes an outer result when
+                    // its derived request retains parent provenance. Prepared
+                    // nested populations keep their existing business slice.
+                    const bool outer_fetch = !prepared_ && !aggregate_entry_;
+                    if (!compact_entry_ && (outer_fetch || !scope || !scope->parent_request())) {
+                        query_ = query_.prepare_for_list();
+                    }
                 } catch (const std::invalid_argument& error) {
                     return R::err(r,
                                   DataServiceError<typename E::Error>::runtime(
@@ -371,7 +407,8 @@ public:
                     }
                     aggregate_keys_ = std::move(keys).value();
                 }
-                phase_ = query_.continuous_page_fetch || !query_.object_group_bys.empty() ||
+                phase_ = statistical_ ? Phase::Done
+                         : query_.continuous_page_fetch || !query_.object_group_bys.empty() ||
                                  !query_.child_enhancements.empty() || !query_.relations.empty()
                              ? Phase::Groups
                          : aggregate_entry_ ? Phase::Aggregates
@@ -533,7 +570,7 @@ private:
                 source.child_enhancements.emplace_back(aggregate.query);
             }
         }
-        auto scoped = EntityDataServiceAccess::query_scoped(service_, source);
+        auto scoped = EntityDataServiceAccess::query_scoped(service_, query_, source);
         if (!scoped) {
             return std::move(scoped).error();
         }
@@ -661,6 +698,7 @@ private:
     SortDirection direction_ = SortDirection::Asc;
     bool cursor_enabled_ = false, optimized_ = false;
     bool aggregate_entry_ = false;
+    bool statistical_ = false;
     bool prepared_ = false;
     bool compact_entry_ = false;
 };
@@ -700,9 +738,29 @@ public:
                                       r, std::move(prepared).error()));
                 }
                 query_ = std::move(prepared).value();
-                auto& rows = make_operation<RelationRowsResult<E>, PreparedEntityQueryOperation<E>>(
-                    r, service_, query_, true, true);
-                child_ = &make_operation<R, EntityRowListOperation<E>>(r, rows);
+                const bool enhances =
+                    !query_.object_group_bys.empty() || !query_.child_enhancements.empty() ||
+                    !query_.relations.empty() || !query_.relation_aggregates.empty() ||
+                    bool(query_.continuous_page_fetch);
+                if (enhances) {
+                    auto& rows = make_operation<RelationRowsResult<E>, EntityRowsOperation<E>>(
+                        r, service_, query_, std::span<const RelationAggregate>{}, false, true);
+                    child_ = &make_operation<R, EntityRowListOperation<E>>(r, rows);
+                } else {
+                    const bool layered = query_.requires_statistical_plan();
+                    auto statistical = EntityDataServiceAccess::prepare_statistics(
+                        service_, std::move(query_), layered);
+                    if (!statistical) {
+                        return R::err(r,
+                                      DataServiceError<typename E::Error>::runtime(
+                                          r, std::move(statistical).error()));
+                    }
+                    query_ = std::move(statistical).value();
+                    auto& rows =
+                        make_operation<RelationRowsResult<E>, PreparedEntityQueryOperation<E>>(
+                            r, service_, query_, true, true);
+                    child_ = &make_operation<R, EntityRowListOperation<E>>(r, rows);
+                }
             }
         }
         forwarding_.attach(child_->wake_signal(), wake);

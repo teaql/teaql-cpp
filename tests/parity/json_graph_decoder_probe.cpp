@@ -41,7 +41,7 @@ static Json execute(UserContext& user_context, const Json& input) {
     auto descriptor = json_decoder_fixture::descriptor(r);
     switch (integer(field(input, "metadata"))) {
     case 1: {
-        decltype(descriptor.properties) reversed(r);
+        Vector<PropertyDescriptor> reversed(r);
         for (auto it = descriptor.properties.rbegin(); it != descriptor.properties.rend(); ++it) {
             reversed.emplace_back(*it);
         }
@@ -75,7 +75,7 @@ static Json execute(UserContext& user_context, const Json& input) {
         descriptor.relations.pop_back();
         break;
     case 10: {
-        decltype(descriptor.relations) reversed(r);
+        Vector<RelationDescriptor> reversed(r);
         for (auto it = descriptor.relations.rbegin(); it != descriptor.relations.rend(); ++it) {
             reversed.emplace_back(*it);
         }

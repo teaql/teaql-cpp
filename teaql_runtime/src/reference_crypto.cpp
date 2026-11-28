@@ -1,4 +1,5 @@
 #include <teaql/runtime/detail/reference_crypto.hpp>
+#include <teaql/runtime/detail/secure_random.hpp>
 #include <cerrno>
 #include <limits>
 #include <system_error>
@@ -11,8 +12,7 @@
 #endif
 
 namespace teaql::detail {
-CryptoNonce reference_nonce() {
-    CryptoNonce result{};
+void fill_secure_random(std::span<std::uint8_t> result) {
 #if defined(__linux__)
     std::size_t offset = 0;
     while (offset < result.size()) {
@@ -29,7 +29,7 @@ CryptoNonce reference_nonce() {
         }
     }
     if (offset == result.size()) {
-        return result;
+        return;
     }
 
     struct Descriptor {
@@ -65,6 +65,11 @@ CryptoNonce reference_nonce() {
         byte = static_cast<std::uint8_t>(source());
     }
 #endif
+}
+
+CryptoNonce reference_nonce() {
+    CryptoNonce result{};
+    fill_secure_random(result);
     return result;
 }
 

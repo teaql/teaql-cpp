@@ -1,4 +1,5 @@
 #pragma once
+#include <teaql/core/mutation_version.hpp>
 #include <teaql/core/trace.hpp>
 #include <teaql/runtime/mutation_governance.hpp>
 #include <teaql/runtime/error.hpp>
@@ -182,6 +183,72 @@ struct RawAuditEvent {
     std::optional<BootstrapAuditIdentity> bootstrap_audit;
     std::optional<MutationGovernanceSnapshot> mutation_governance;
 
+    template <class Resolve>
+    void map_field_names(Resolve&& resolve) {
+        auto memory = memory_resource();
+        std::pmr::map<String, String, std::less<>> names(memory);
+        auto capture = [&](std::string_view field) {
+            if (!names.contains(field)) {
+                names.emplace(String(field, memory), String(resolve(field), memory));
+            }
+        };
+        for (const auto& [field, value] : values) {
+            capture(field);
+        }
+        for (const auto* snapshot : {&old_values, &new_values}) {
+            if (*snapshot) {
+                for (const auto& [field, value] : **snapshot) {
+                    capture(field);
+                }
+            }
+        }
+        for (const auto& field : updated_fields) {
+            capture(field);
+        }
+        for (const auto& change : changes) {
+            capture(change.field);
+        }
+        std::pmr::map<String, std::size_t, std::less<>> counts(memory);
+        bool retained_alias;
+        do {
+            for (auto& [target, count] : counts) {
+                count = 0;
+            }
+            for (const auto& [field, target] : names) {
+                ++counts[String(target, memory)];
+            }
+            retained_alias = false;
+            for (auto& [field, target] : names) {
+                // Retention can expose another collision farther up an alias
+                // chain. Resolve those too before moving any event values.
+                if (counts.at(target) > 1 && target != field) {
+                    target = String(field, memory);
+                    retained_alias = true;
+                }
+            }
+        } while (retained_alias);
+        auto rename = [&](Record& fields) {
+            Record mapped(memory);
+            for (const auto& [field, value] : fields) {
+                mapped.emplace(String(names.at(field), memory), Value(memory, value));
+            }
+            fields.swap(mapped);
+        };
+        rename(values);
+        if (old_values) {
+            rename(*old_values);
+        }
+        if (new_values) {
+            rename(*new_values);
+        }
+        for (auto& field : updated_fields) {
+            field = String(names.at(field), memory);
+        }
+        for (auto& change : changes) {
+            change.field = String(names.at(change.field), memory);
+        }
+    }
+
     RawAuditEvent(std::allocator_arg_t,
                   Allocator a,
                   RawAuditEventKind kind,
@@ -248,8 +315,15 @@ struct RawAuditEvent {
                                                  std::optional<std::int64_t>,
                                                  const std::optional<Record>&);
     static RawAuditEvent recovered(Memory, std::string_view, const Value&, std::int64_t);
-    static RawAuditEvent recovered_with_old_values(
+    static Result<RawAuditEvent, MutationVersionError> recovered_with_old_values(
         Memory, std::string_view, const Value&, std::int64_t, const std::optional<Record>&);
+    static Result<RawAuditEvent, MutationVersionError>
+    recovered_with_changes(Memory,
+                           std::string_view,
+                           const Value&,
+                           std::int64_t,
+                           const std::optional<Record>&,
+                           const Record&);
     static RawAuditEvent schema_created(Memory, std::string_view, std::string_view, std::size_t);
     static RawAuditEvent schema_verified(Memory, std::string_view, std::string_view, std::size_t);
     static RawAuditEvent field_added(Memory, std::string_view, std::string_view, std::string_view);
@@ -257,8 +331,14 @@ struct RawAuditEvent {
         data_seeded(Memory, std::string_view, std::string_view, std::size_t, std::size_t);
     SafeAuditEvent
         build_safe_event(Memory, std::span<const String>, std::optional<std::size_t>) const;
+    SafeAuditEvent
+        build_runtime_log_event(Memory, std::span<const String>, std::optional<std::size_t>) const;
 
 private:
+    SafeAuditEvent build_safe_event_inner(Memory,
+                                          std::span<const String>,
+                                          std::optional<std::size_t>,
+                                          bool allow_plaintext) const;
     std::optional<SqlIntentRedactions> diagnostic_redactions_;
 };
 

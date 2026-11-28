@@ -1,5 +1,9 @@
 #include <teaql/runtime/entity_save.hpp>
+#include <teaql/runtime/detail/context_roots.hpp>
+#include <teaql/runtime/detail/checker_intent.hpp>
+#include <teaql/runtime/detail/ledger_keys.hpp>
 #include <teaql/core/detail/debug.hpp>
+#include <teaql/runtime/detail/checker_rendering.hpp>
 
 namespace teaql::detail {
 RuntimeHookResult capture_ledger_trace_scopes(const EntityRuntimeState& root,
@@ -79,6 +83,9 @@ RuntimeHookResult capture_ledger_trace_scopes(const EntityRuntimeState& root,
         }
     }
     auto keys = root.deleted_keys();
+    for (const auto& key : root.recovered_keys()) {
+        keys.emplace(clone_in(r, key));
+    }
     for (const auto& key : root.new_keys()) {
         keys.emplace(clone_in(r, key));
     }
@@ -127,7 +134,15 @@ graph_node_from_values(const UserContext& context, std::string_view entity, Muta
         return Output::err(r, std::move(descriptor).error());
     }
     GraphNode node(std::allocator_arg, Allocator(r), entity);
-    for (const auto& [field, value] : values.fields) {
+    const auto* symbols = values.symbols() ? values.symbols() : descriptor.value().get().symbols;
+    if (symbols) {
+        node.values =
+            EntityValues(std::allocator_arg,
+                         Allocator(r),
+                         MutationValues::indexed_with_capacity(r, *symbols, values.len()));
+    }
+    for (auto& [field_id, value] : std::move(values).into_fields()) {
+        const auto field = field_id.name();
         if (field == "_comment") {
             if (auto* text = std::get_if<String>(&value.data)) {
                 node.set_comment(*text);
@@ -152,16 +167,17 @@ graph_node_from_values(const UserContext& context, std::string_view entity, Muta
             }
             continue;
         }
-        if (field == "_is_new" || field == "_is_deleted") {
+        if (field == "_is_new" || field == "_is_deleted" || field == "_is_recovered") {
             if (auto* flag = std::get_if<bool>(&value.data); flag && *flag) {
-                node.operation =
-                    field == "_is_new" ? GraphOperation::Create : GraphOperation::Remove;
+                node.operation = field == "_is_new"         ? GraphOperation::Create
+                                 : field == "_is_recovered" ? GraphOperation::Recover
+                                                            : GraphOperation::Remove;
             }
             continue;
         }
         const auto* relation = descriptor.value().get().relation_by_name(field);
         if (!relation) {
-            node.values.fields.emplace(String(field, r), Value(r, value));
+            node.values.insert_field(std::move(field_id), Value(r, std::move(value)));
             continue;
         }
         auto invalid = [&](std::string_view expected, const Value& value) {
@@ -208,12 +224,21 @@ graph_node_from_values(const UserContext& context, std::string_view entity, Muta
     return Output::ok(r, std::move(node));
 }
 
-RuntimeHookResult preflight_graph(const UserContext& context,
-                                  GraphNode& node,
-                                  const ObjectLocation& location,
-                                  const EntityRuntimeState* root) {
+static RuntimeHookResult preflight_graph_inner(const UserContext& context,
+                                               GraphNode& node,
+                                               const ObjectLocation& requested_location,
+                                               const EntityRuntimeState* root,
+                                               const LedgerObjectLocations& selected) {
     auto r = context.memory_resource();
     auto nr = node.memory_resource();
+    const ObjectLocation* current_location = &requested_location;
+    if (const auto* id = node.id()) {
+        EntityKey key(std::allocator_arg, Allocator(r), node.entity, *id);
+        if (auto found = selected.find(key); found != selected.end()) {
+            current_location = &found->second;
+        }
+    }
+    const auto& location = *current_location;
     if (node.operation != GraphOperation::Remove && node.operation != GraphOperation::Reference) {
         auto before = clone_in(nr, node.values);
         mark_entity_status(node.values,
@@ -226,7 +251,21 @@ RuntimeHookResult preflight_graph(const UserContext& context,
             }
             node.values.fields.insert_or_assign(String("_dirty_fields", nr), Value(nr, fields));
         }
-        auto result = context.check_and_fix_values_at(node.entity, node.values, location);
+        bool dynamic_changed = false;
+        if (root) {
+            if (const auto* id = node.id()) {
+                EntityKey key(std::allocator_arg, Allocator(nr), node.entity, *id);
+                dynamic_changed = EntityRuntimeAccess::has_dynamic_mutation_for(*root, key);
+            }
+        }
+        auto result = ContextCheckerAccess::check_storage_mutation(
+            context,
+            node.entity,
+            node.values,
+            location,
+            CheckMutationState{node.original_values ? &*node.original_values : nullptr,
+                               node.dirty_fields ? &*node.dirty_fields : nullptr,
+                               dynamic_changed});
         clear_entity_status(node.values);
         if (auto field = node.values.fields.find("_dirty_fields");
             field != node.values.fields.end()) {
@@ -241,7 +280,22 @@ RuntimeHookResult preflight_graph(const UserContext& context,
                 for (const auto& [field, value] : node.values.fields) {
                     auto old = before.fields.find(field);
                     if (old == before.fields.end() || old->second != value) {
-                        root->set(key, field, value);
+                        auto descriptor = context.require_entity(node.entity);
+                        if (!descriptor) {
+                            return RuntimeHookResult::err(nr, std::move(descriptor).error());
+                        }
+                        auto canonical =
+                            canonical_field_from_storage(nr, descriptor.value().get(), field);
+                        if (!canonical) {
+                            return RuntimeHookResult::err(nr, std::move(canonical).error());
+                        }
+                        // Retain an existing legacy setter's native spelling
+                        // rather than introducing a second alias for its edit.
+                        auto name = std::string_view(canonical.value());
+                        if (name != field && root->get(key, field)) {
+                            name = field;
+                        }
+                        root->set(key, name, value);
                     }
                 }
             }
@@ -251,13 +305,46 @@ RuntimeHookResult preflight_graph(const UserContext& context,
         for (std::size_t index = 0; index < children.size(); ++index) {
             auto path = clone_in(r, location);
             path.member(name).element(index);
-            auto result = preflight_graph(context, children[index], path, root);
+            auto result = preflight_graph_inner(context, children[index], path, root, selected);
             if (!result) {
                 return result;
             }
         }
     }
     return RuntimeHookResult::ok(r, {});
+}
+
+RuntimeHookResult preflight_graph(const UserContext& context,
+                                  GraphNode& node,
+                                  const ObjectLocation& location,
+                                  const EntityRuntimeState* root) {
+    checker_messages::detail::OriginActivation origin(context, node.entity);
+    auto admitted = validate_context_roots(context, node, location, root);
+    if (!admitted) {
+        return admitted;
+    }
+    auto r = context.memory_resource();
+    LedgerObjectLocations selected(r);
+    if (root && node.id()) {
+        EntityRuntimeState::Keys wanted(r);
+        for (const auto& [key, path] : ledger_object_locations(r, node)) {
+            wanted.emplace(key);
+        }
+        EntityKey origin_key(std::allocator_arg, Allocator(r), node.entity, *node.id());
+        auto loaded = EntityRuntimeAccess::loaded_object_locations(*root, origin_key, wanted);
+        for (const auto& [key, path] : loaded) {
+            auto resolved = clone_in(r, location);
+            for (const auto& segment : path.segments()) {
+                if (const auto* name = std::get_if<String>(&segment.data)) {
+                    resolved.member(*name);
+                } else {
+                    resolved.element(std::get<std::size_t>(segment.data));
+                }
+            }
+            selected.emplace(key, std::move(resolved));
+        }
+    }
+    return preflight_graph_inner(context, node, location, root, selected);
 }
 
 RuntimeHookResult preflight_pending_dynamic_entities(const UserContext& context,
@@ -279,21 +366,36 @@ RuntimeHookResult preflight_pending_dynamic_entities(const UserContext& context,
         if (pending.original_values) {
             pending.values.fields = clone_record(r, pending.original_values->fields);
         }
+        auto descriptor = context.require_entity(key.entity);
+        if (!descriptor) {
+            return RuntimeHookResult::err(r, std::move(descriptor).error());
+        }
         if (auto values = changes.changes().find(key); values != changes.changes().end()) {
-            for (const auto& [field, value] : values->second.fields) {
-                pending.values.fields.insert_or_assign(String(field, r), Value(r, value));
+            auto storage = storage_values_from_ledger(r, descriptor.value().get(), values->second);
+            if (!storage) {
+                return RuntimeHookResult::err(r, std::move(storage).error());
+            }
+            for (const auto& [field, value] : storage.value().named_entries()) {
+                pending.values.insert_named(field, Value(r, value));
             }
         }
-        pending.values.fields.insert_or_assign(String("id", r), Value(r, key.id));
+        pending.values.insert_named("id", Value(r, key.id));
         Value::List loaded(r);
-        for (const auto& [field, value] : pending.values.fields) {
+        for (const auto& [field, value] : pending.values.named_entries()) {
             if (!field.starts_with('_')) {
                 loaded.emplace_back(field);
             }
         }
-        pending.values.fields.insert_or_assign(String("_loaded_fields", r), Value(r, loaded));
-        pending.dirty_fields.emplace(root.changed_field_names(key), r);
-        pending.operation = root.is_new(key) ? GraphOperation::Create : GraphOperation::Upsert;
+        pending.values.insert_named("_loaded_fields", Value(r, loaded));
+        auto dirty =
+            storage_fields_from_ledger(r, descriptor.value().get(), root.changed_field_names(key));
+        if (!dirty) {
+            return RuntimeHookResult::err(r, std::move(dirty).error());
+        }
+        pending.dirty_fields.emplace(std::move(dirty).value());
+        pending.operation = root.is_marked_as_recover(key) ? GraphOperation::Recover
+                            : root.is_new(key)             ? GraphOperation::Create
+                                                           : GraphOperation::Upsert;
         auto result = preflight_graph(context, pending, ObjectLocation::root(r), &root);
         if (!result) {
             return result;
@@ -302,7 +404,38 @@ RuntimeHookResult preflight_pending_dynamic_entities(const UserContext& context,
     return RuntimeHookResult::ok(r, {});
 }
 
-RuntimeHookResult merge_relation_mutations_into_root(const EntityRuntimeState& root,
+static RuntimeHookResult merge_graph_value(const EntityRuntimeState& root,
+                                           const EntityKey& key,
+                                           const EntityDescriptor& descriptor,
+                                           std::string_view field,
+                                           const Value& value) {
+    auto r = root.memory_resource();
+    auto canonical = canonical_field_from_storage(r, descriptor, field);
+    if (!canonical) {
+        return RuntimeHookResult::err(r, std::move(canonical).error());
+    }
+    if (canonical.value() != field) {
+        if (auto previous = root.get(key, field)) {
+            if (*previous == value) {
+                return RuntimeHookResult::ok(r, {});
+            }
+            String message("conflicting relation ledger aliases ", r);
+            message += descriptor.name;
+            message += '.';
+            message += field;
+            message += " and ";
+            message += descriptor.name;
+            message += '.';
+            message += canonical.value();
+            return RuntimeHookResult::err(r, RuntimeError::graph(r, message));
+        }
+    }
+    root.set(key, canonical.value(), value);
+    return RuntimeHookResult::ok(r, {});
+}
+
+RuntimeHookResult merge_relation_mutations_into_root(const UserContext& context,
+                                                     const EntityRuntimeState& root,
                                                      const GraphNode& node) {
     auto r = root.memory_resource();
     for (const auto& [name, children] : node.relations) {
@@ -315,16 +448,39 @@ RuntimeHookResult merge_relation_mutations_into_root(const EntityRuntimeState& r
                 return RuntimeHookResult::err(r, RuntimeError::graph(r, message));
             }
             EntityKey key(std::allocator_arg, Allocator(r), child.entity, *id);
+            auto descriptor = context.require_entity(child.entity);
+            if (!descriptor) {
+                return RuntimeHookResult::err(r, std::move(descriptor).error());
+            }
             if (child.operation == GraphOperation::Create) {
                 root.mark_as_new(key);
-                for (const auto& [field, value] : child.values.fields) {
-                    root.set(key, field, value);
+                auto admitted = canonical_values_from_storage(
+                    r, descriptor.value().get(), child.values.mutation_values());
+                if (!admitted) {
+                    return RuntimeHookResult::err(r, std::move(admitted).error());
                 }
-            } else if (child.operation == GraphOperation::Upsert && child.dirty_fields) {
-                for (const auto& field : *child.dirty_fields) {
-                    if (auto value = child.values.fields.find(field);
-                        value != child.values.fields.end()) {
-                        root.set(key, field, value->second);
+                for (const auto& [field, value] : child.values.fields) {
+                    auto merged =
+                        merge_graph_value(root, key, descriptor.value().get(), field, value);
+                    if (!merged) {
+                        return merged;
+                    }
+                }
+            } else if (child.operation == GraphOperation::Upsert ||
+                       child.operation == GraphOperation::Recover) {
+                if (child.operation == GraphOperation::Recover) {
+                    root.mark_as_recover(key);
+                }
+                if (child.dirty_fields) {
+                    for (const auto& field : *child.dirty_fields) {
+                        if (auto value = child.values.fields.find(field);
+                            value != child.values.fields.end()) {
+                            auto merged = merge_graph_value(
+                                root, key, descriptor.value().get(), field, value->second);
+                            if (!merged) {
+                                return merged;
+                            }
+                        }
                     }
                 }
             } else if (child.operation == GraphOperation::Remove) {
@@ -338,7 +494,7 @@ RuntimeHookResult merge_relation_mutations_into_root(const EntityRuntimeState& r
                     }
                 }
             }
-            auto result = merge_relation_mutations_into_root(root, child);
+            auto result = merge_relation_mutations_into_root(context, root, child);
             if (!result) {
                 return result;
             }
@@ -347,22 +503,23 @@ RuntimeHookResult merge_relation_mutations_into_root(const EntityRuntimeState& r
     return RuntimeHookResult::ok(r, {});
 }
 
-RuntimeHookResult hydrate_ledger_relations(const UserContext& context,
-                                           const EntityRuntimeState& root,
-                                           GraphNode& node,
-                                           EntityRuntimeState::Keys& visited) {
+static RuntimeHookResult hydrate_ledger_relations_borrowed(const UserContext& context,
+                                                           const LedgerPreflightView& view,
+                                                           GraphNode& node,
+                                                           EntityRuntimeState::Keys& visited) {
     auto r = context.memory_resource();
     auto nr = node.memory_resource();
     auto descriptor = context.require_entity(node.entity);
     if (!descriptor) {
         return RuntimeHookResult::err(r, std::move(descriptor).error());
     }
+    const auto& changes = view.changes();
     for (const auto& relation : descriptor.value().get().relations) {
-        auto local = node.values.fields.find(relation.local_key);
-        if (local == node.values.fields.end()) {
+        const auto* local = node.values.get(relation.local_key);
+        if (!local) {
             continue;
         }
-        auto local_value = Value(nr, local->second);
+        auto local_value = Value(nr, *local);
         auto& existing = node.relations.try_emplace(String(relation.name, nr)).first->second;
         EntityRuntimeState::Keys existing_keys(nr);
         for (const auto& child : existing) {
@@ -371,43 +528,38 @@ RuntimeHookResult hydrate_ledger_relations(const UserContext& context,
             }
         }
         Vector<GraphNode> discovered(nr);
-        auto changes = root.current_change_set();
-        EntityRuntimeState::Keys pending(r);
-        for (const auto& [key, fields] : changes.changes()) {
-            pending.emplace(key);
-        }
-        if (const auto* dynamic = changes.dynamic_changes()) {
-            for (const auto& [key, fields] : *dynamic) {
-                pending.emplace(key);
-            }
-        }
-        for (const auto& key : root.deleted_keys()) {
-            pending.emplace(key);
-        }
-        for (const auto& key : root.new_keys()) {
-            pending.emplace(key);
-        }
+        const auto pending = view.pending_keys();
         for (const auto& key : pending) {
             if (key.entity != relation.target_entity || existing_keys.contains(key)) {
                 continue;
             }
-            auto original = EntityRuntimeAccess::original_values_for(root, key);
-            EntityValues values(std::allocator_arg, Allocator(nr));
-            if (original) {
-                values.fields = clone_record(nr, original->fields);
+            const auto* original = view.original_values(key);
+            auto target = context.require_entity_key(key);
+            if (!target) {
+                return RuntimeHookResult::err(r, std::move(target).error());
             }
-            if (auto fields = changes.changes().find(key); fields != changes.changes().end()) {
-                for (const auto& [name, value] : fields->second.fields) {
-                    values.fields.insert_or_assign(String(name, nr), Value(nr, value));
+            EntityValues values(std::allocator_arg, Allocator(nr));
+            if (const auto* symbols = target.value().get().read().symbols) {
+                values.bind_symbols(*symbols);
+            }
+            if (original) {
+                for (const auto& [field, value] : original->fields) {
+                    values.insert_named(field, Value(nr, value));
                 }
             }
-            auto foreign = values.fields.find(relation.foreign_key);
-            const Value* foreign_value = relation.foreign_key == "id"     ? &key.id
-                                         : foreign != values.fields.end() ? &foreign->second
-                                                                          : nullptr;
-            if (std::holds_alternative<std::monostate>(local_value.data) || !foreign_value ||
-                EntityKey(
-                    std::allocator_arg, Allocator(nr), relation.target_entity, *foreign_value) !=
+            if (auto fields = changes.changes().find(key); fields != changes.changes().end()) {
+                auto storage = storage_values_from_ledger(nr, target.value().get(), fields->second);
+                if (!storage) {
+                    return RuntimeHookResult::err(r, std::move(storage).error());
+                }
+                for (const auto& [field, value] : storage.value().named_entries()) {
+                    values.insert_named(field, Value(nr, value));
+                }
+            }
+            const Value* foreign =
+                relation.foreign_key == "id" ? &key.id : values.get(relation.foreign_key);
+            if (std::holds_alternative<std::monostate>(local_value.data) || !foreign ||
+                EntityKey(std::allocator_arg, Allocator(nr), relation.target_entity, *foreign) !=
                     EntityKey(
                         std::allocator_arg, Allocator(nr), relation.target_entity, local_value) ||
                 !visited.emplace(key).second) {
@@ -415,16 +567,26 @@ RuntimeHookResult hydrate_ledger_relations(const UserContext& context,
             }
             GraphNode child(std::allocator_arg, Allocator(nr), key.entity);
             child.values = std::move(values);
-            child.values.fields.try_emplace(String("id", nr), key.id);
-            child.operation = root.deleted_keys().contains(key) ? GraphOperation::Remove
-                              : root.new_keys().contains(key) || !root.get_original_version(key)
+            if (!child.values.contains_key("id")) {
+                child.values.insert_named("id", Value(nr, key.id));
+            }
+            child.operation = view.is_deleted(key)     ? GraphOperation::Remove
+                              : view.is_recovered(key) ? GraphOperation::Recover
+                              : view.is_new(key) || !view.original_version(key)
                                   ? GraphOperation::Create
                                   : GraphOperation::Upsert;
-            child.comment = clone_in(nr, root.get_entity_comment(key));
-            child.original_values = clone_in(nr, original);
-            child.dirty_fields.emplace(root.changed_field_names(key), nr);
+            child.comment = clone_in(nr, view.comment(key));
+            if (original) {
+                child.original_values.emplace(std::allocator_arg, Allocator(nr), *original);
+            }
+            auto fields =
+                storage_fields_from_ledger(nr, target.value().get(), view.dirty_fields(key));
+            if (!fields) {
+                return RuntimeHookResult::err(r, std::move(fields).error());
+            }
+            child.dirty_fields.emplace(std::move(fields).value());
             if (child.operation != GraphOperation::Remove) {
-                auto result = hydrate_ledger_relations(context, root, child, visited);
+                auto result = hydrate_ledger_relations_borrowed(context, view, child, visited);
                 if (!result) {
                     return result;
                 }
@@ -436,6 +598,18 @@ RuntimeHookResult hydrate_ledger_relations(const UserContext& context,
         }
     }
     return RuntimeHookResult::ok(r, {});
+}
+
+RuntimeHookResult hydrate_ledger_relations(const UserContext& context,
+                                           const EntityRuntimeState& root,
+                                           GraphNode& node,
+                                           EntityRuntimeState::Keys& visited) {
+    std::optional<RuntimeHookResult> result;
+    auto hydrate = [&](const LedgerPreflightView& view) {
+        result.emplace(hydrate_ledger_relations_borrowed(context, view, node, visited));
+    };
+    EntityRuntimeAccess::with_preflight_view(root, hydrate);
+    return std::move(*result);
 }
 
 LedgerObjectLocations ledger_object_locations(Memory r, const GraphNode& node) {
@@ -471,7 +645,8 @@ RuntimeHookResult reject_cancelled_new_root(const EntityRuntimeState& root, cons
 bool can_preserve_loaded_relations(const EntityRuntimeState& root,
                                    const EntityKey& key,
                                    const EntityDescriptor& descriptor) {
-    if (!root.new_keys().empty() || !root.deleted_keys().empty()) {
+    if (!root.new_keys().empty() || !root.deleted_keys().empty() ||
+        !root.recovered_keys().empty()) {
         return false;
     }
     auto changes = root.current_change_set();

@@ -66,6 +66,10 @@ class EntityLifetimeAnchor {
 public:
     explicit EntityLifetimeAnchor(Memory resource) : scope_(resource) {}
 
+    void check() const {
+        (void)scope_.get();
+    }
+
     EntityLifetimeAnchor(const EntityLifetimeAnchor&) = delete;
 
     EntityLifetimeAnchor(EntityLifetimeAnchor&& other) noexcept

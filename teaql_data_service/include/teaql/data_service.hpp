@@ -1,4 +1,5 @@
 #pragma once
+#include <teaql/data_service/statement_telemetry.hpp>
 #include <teaql/data_service/executor.hpp>
 #include <teaql/data_service/model_debug.hpp>
 
@@ -23,6 +24,7 @@ using ::teaql::MutationRequest;
 using ::teaql::MutationResult;
 using ::teaql::QueryExecutor;
 using ::teaql::QueryRequest;
+using ::teaql::QueryScopeOwnerMismatch;
 using ::teaql::QueryResult;
 using ::teaql::QueryStream;
 using ::teaql::SchemaExecutor;

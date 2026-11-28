@@ -1,5 +1,5 @@
 #pragma once
-#include <teaql/core/value.hpp>
+#include <teaql/core/mutation_values.hpp>
 #include <teaql/core/trace.hpp>
 #include <teaql/memory/clone.hpp>
 #include <ranges>
@@ -22,70 +22,6 @@ inline Record consume_record(Memory destination, Record& source) {
 }
 
 // Distinct input, provider-output and persisted-snapshot types, as in Rust mutation.rs.
-struct MutationValues {
-    using allocator_type = Allocator;
-    Record fields;
-
-    explicit MutationValues(Memory r) : fields(r) {}
-
-    MutationValues(Memory r, const Record& values) : fields(clone_record(r, values)) {}
-
-    MutationValues(Memory r, Record&& values) : fields(detail::consume_record(r, values)) {}
-
-    MutationValues(Memory r, const MutationValues& other) : fields(clone_record(r, other.fields)) {}
-
-    MutationValues(std::allocator_arg_t, Allocator a) : MutationValues(a.resource()) {}
-
-    MutationValues(std::allocator_arg_t, Allocator a, const Record& values)
-        : MutationValues(a.resource(), values) {}
-
-    MutationValues(std::allocator_arg_t, Allocator a, Record&& values)
-        : MutationValues(a.resource(), std::move(values)) {}
-
-    MutationValues(std::allocator_arg_t, Allocator a, const MutationValues& other)
-        : MutationValues(a.resource(), other) {}
-
-    MutationValues(std::allocator_arg_t, Allocator a, MutationValues&& other)
-        : MutationValues(detail::move_to(a.resource(), std::move(other))) {}
-
-    Memory memory_resource() const {
-        return fields.get_allocator().resource();
-    }
-
-    MutationValues& operator=(MutationValues&& other) {
-        return detail::assign_scoped(*this, std::move(other));
-    }
-
-    MutationValues(const MutationValues&) = delete;
-    MutationValues(MutationValues&&) noexcept = default;
-
-    bool operator==(const MutationValues&) const = default;
-
-    auto begin() noexcept {
-        return fields.begin();
-    }
-
-    auto end() noexcept {
-        return fields.end();
-    }
-
-    auto begin() const noexcept {
-        return fields.begin();
-    }
-
-    auto end() const noexcept {
-        return fields.end();
-    }
-
-    Record copy_map(Memory destination) const {
-        return clone_record(destination, fields);
-    }
-
-    Record into_map(Memory destination) && {
-        return detail::consume_record(destination, fields);
-    }
-};
-
 struct EntitySnapshot {
     using allocator_type = Allocator;
     Record fields;
@@ -214,8 +150,7 @@ struct InsertCommand {
 
     template <class T>
     InsertCommand& value(std::string_view field, T&& v) {
-        values.fields.insert_or_assign(String(field, memory_resource()),
-                                       Value(memory_resource(), std::forward<T>(v)));
+        values.insert_named(field, Value(memory_resource(), std::forward<T>(v)));
         return *this;
     }
 
@@ -262,8 +197,7 @@ struct UpdateCommand {
 
     template <class T>
     UpdateCommand& value(std::string_view field, T&& v) {
-        values.fields.insert_or_assign(String(field, memory_resource()),
-                                       Value(memory_resource(), std::forward<T>(v)));
+        values.insert_named(field, Value(memory_resource(), std::forward<T>(v)));
         return *this;
     }
 
@@ -332,17 +266,19 @@ struct RecoverCommand {
     String entity;
     Value id;
     std::int64_t expected_version;
+    MutationValues values;
     TraceChain trace_chain;
 
     template <class T>
     RecoverCommand(
         std::allocator_arg_t, Allocator a, std::string_view name, T&& key, std::int64_t version)
         : entity(name, a.resource()), id(a.resource(), std::forward<T>(key)),
-          expected_version(version), trace_chain(a.resource()) {}
+          expected_version(version), values(std::allocator_arg, a), trace_chain(a.resource()) {}
 
     RecoverCommand(std::allocator_arg_t, Allocator a, const RecoverCommand& other)
         : entity(other.entity, a.resource()), id(a.resource(), other.id),
-          expected_version(other.expected_version), trace_chain(other.trace_chain, a.resource()) {}
+          expected_version(other.expected_version), values(std::allocator_arg, a, other.values),
+          trace_chain(other.trace_chain, a.resource()) {}
 
     RecoverCommand(std::allocator_arg_t, Allocator a, RecoverCommand&& other)
         : RecoverCommand(detail::move_to(a.resource(), std::move(other))) {}
@@ -357,6 +293,12 @@ struct RecoverCommand {
 
     Memory memory_resource() const {
         return entity.get_allocator().resource();
+    }
+
+    template <class T>
+    RecoverCommand& value(std::string_view field, T&& value) {
+        values.insert_named(field, Value(memory_resource(), std::forward<T>(value)));
+        return *this;
     }
 
     RecoverCommand& audit_as(std::string_view reason) {

@@ -1,0 +1,4936 @@
+{
+  "schema": "teaql.cpp.historical_logging_registration.v1",
+  "historical_cpp_commit": "77652acb641c07a42546b4d90240b38bafd92e61",
+  "native": [
+    "log_manager_contracts",
+    "log_formatter_contracts",
+    "log_manager_rust_parity",
+    "log_formatter_rust_parity",
+    "audit_event_rust_parity",
+    "parity_logging_cli_source_controls",
+    "logging_cli_source_rust_parity",
+    "parity_profile_public_cli_source_controls",
+    "parity_profile_case_admission"
+  ],
+  "module": [
+    "module_log_manager_contracts",
+    "module_log_formatter_contracts",
+    "module_log_manager_rust_parity",
+    "module_log_formatter_rust_parity",
+    "module_audit_event_rust_parity"
+  ],
+  "obsolete_current_bridge_tests": [
+    "migration_8_2_0_runtime_logging_legacy_manager_ordinary",
+    "migration_8_2_0_runtime_logging_legacy_manager_optimized"
+  ],
+  "profiles": {
+    "native": {
+      "before_registry_sha256": "a51f2fcd4113686f8394fd5a3448eb0784931bc8365a10aa9aec4acd6a1c2792",
+      "protected_rows": {
+        "decimal_pointer_scope_rust_parity": {
+          "name": "decimal_pointer_scope_rust_parity",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/parity/compare_decimal_pointer_scope.py",
+            "--cpp",
+            "@BUILD@/teaql_decimal_probe",
+            "--cpp-emulator="
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "parity_profile_public_cli_source_contracts"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "profile_public_cli_source"
+              ]
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "entity_query_boundary_rust_parity": {
+          "name": "entity_query_boundary_rust_parity",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/parity/compare_entity_query_boundaries.py",
+            "--cpp",
+            "@BUILD@/teaql_entity_query_probe",
+            "--profile=debug",
+            "--cpp-emulator="
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "parity_profile_public_cli_source_contracts"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "profile_public_cli_source"
+              ]
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_legacy_bootstrap_optimized": {
+          "name": "migration_8_2_0_runtime_logging_legacy_bootstrap_optimized",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/runtime_logging_legacy_bootstrap_controls.py",
+            "--controls"
+          ],
+          "properties": [
+            {
+              "name": "FIXTURES_SETUP",
+              "value": [
+                "logging_context_bootstrap"
+              ]
+            },
+            {
+              "name": "LABELS",
+              "value": [
+                "historical_source",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_legacy_bootstrap_ordinary": {
+          "name": "migration_8_2_0_runtime_logging_legacy_bootstrap_ordinary",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/runtime_logging_legacy_bootstrap_controls.py",
+            "--controls"
+          ],
+          "properties": [
+            {
+              "name": "FIXTURES_SETUP",
+              "value": [
+                "logging_context_bootstrap"
+              ]
+            },
+            {
+              "name": "LABELS",
+              "value": [
+                "historical_source",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "parity_custom_comparison_binding_join": {
+          "name": "parity_custom_comparison_binding_join",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/scripts/verify_custom_comparison_bindings_5_0_6.py",
+            "--build-dir",
+            "@BUILD@"
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "parity_business_id_lookup_cli_source_contracts",
+                "parity_clock_cli_source_contracts",
+                "parity_composed_graph_cli_source_contracts",
+                "parity_configuration_cli_recipes",
+                "parity_configuration_cli_source_contracts",
+                "parity_custom_program_source_contracts",
+                "parity_custom_public_cli_source_contracts",
+                "parity_derived_query_cli_source_contracts",
+                "parity_dynamic_json_cli_source_contracts",
+                "parity_entity_constructor_cli_source_contracts",
+                "parity_eval_indexed_cli_source_contracts",
+                "parity_execution_model_cli_source_contracts",
+                "parity_expression_business_ids_cli_source_contracts",
+                "parity_expression_cli_source_contracts",
+                "parity_generated_business_ids_cli_source_contracts",
+                "parity_generated_member_alias_cli_source_contracts",
+                "parity_helper_cli_source_contracts",
+                "parity_inherited_business_cli_source_contracts",
+                "parity_inherited_checker_cli_source_contracts",
+                "parity_inmemory_cli_source_contracts",
+                "parity_json_graph_limits_cli_source_contracts",
+                "parity_lifecycle_cli_source_contracts",
+                "parity_logging_cli_source_contracts",
+                "parity_profile_public_cli_source_contracts",
+                "parity_protected_behavior_cli_source_contracts",
+                "parity_query_cli_source_contracts",
+                "parity_query_input_cli_source_contracts",
+                "parity_query_keys_cli_source_contracts",
+                "parity_query_surface_cli_source_contracts",
+                "parity_relation_analysis_cli_source_contracts",
+                "parity_runtime_error_cli_source_contracts",
+                "parity_runtime_examples_cli_source_contracts",
+                "parity_sqlite_raw_debug_cli_source_contracts",
+                "parity_sqlite_transaction_cli_source_contracts",
+                "parity_state_source_cli_source_contracts",
+                "parity_stream_shapes_cli_source_contracts"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "business_id_lookup_cli",
+                "clock_cli_source",
+                "composed_graph_cli",
+                "configuration_cli_recipes",
+                "configuration_cli_source",
+                "custom_program_source",
+                "custom_public_cli_source",
+                "derived_query_cli",
+                "dynamic_json_cli_source",
+                "entity_constructor_cli",
+                "eval_indexed_cli",
+                "execution_model_cli",
+                "expression_business_ids_cli",
+                "expression_cli_source",
+                "generated_business_ids_cli",
+                "generated_member_alias_cli",
+                "helper_cli_source",
+                "inherited_business_cli",
+                "inherited_checker_cli",
+                "inmemory_cli_source",
+                "json_graph_limits_cli",
+                "lifecycle_cli_source",
+                "logging_cli",
+                "profile_public_cli_source",
+                "protected_behavior_cli",
+                "query_cli_source",
+                "query_input_cli_source",
+                "query_keys_cli",
+                "query_surface_cli_source",
+                "relation_analysis_cli",
+                "runtime_error_cli_source",
+                "runtime_examples_cli",
+                "sqlite_raw_debug_cli",
+                "sqlite_transaction_cli",
+                "state_source_cli",
+                "stream_shapes_cli"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "parity_logging_cli_source_contracts": {
+          "name": "parity_logging_cli_source_contracts",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/scripts/logging_cli_source_binding_5_0_6.py",
+            "--verify-only",
+            "--ctest-build-dir",
+            "@BUILD@"
+          ],
+          "properties": [
+            {
+              "name": "FIXTURES_SETUP",
+              "value": [
+                "logging_cli"
+              ]
+            },
+            {
+              "name": "RUN_SERIAL",
+              "value": true
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "parity_paired_source_binding_join": {
+          "name": "parity_paired_source_binding_join",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/scripts/verify_paired_source_bindings_5_0_6.py",
+            "--build-dir",
+            "@BUILD@"
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "parity_business_id_lookup_cli_source_contracts",
+                "parity_clock_cli_source_contracts",
+                "parity_composed_graph_cli_source_contracts",
+                "parity_configuration_cli_recipes",
+                "parity_configuration_cli_source_contracts",
+                "parity_custom_program_source_contracts",
+                "parity_custom_public_cli_source_contracts",
+                "parity_derived_query_cli_source_contracts",
+                "parity_dynamic_json_cli_source_contracts",
+                "parity_entity_constructor_cli_source_contracts",
+                "parity_eval_indexed_cli_source_contracts",
+                "parity_execution_model_cli_source_contracts",
+                "parity_expression_business_ids_cli_source_contracts",
+                "parity_expression_cli_source_contracts",
+                "parity_generated_business_ids_cli_source_contracts",
+                "parity_generated_member_alias_cli_source_contracts",
+                "parity_helper_cli_source_contracts",
+                "parity_inherited_business_cli_source_contracts",
+                "parity_inherited_checker_cli_source_contracts",
+                "parity_inmemory_cli_source_contracts",
+                "parity_json_graph_limits_cli_source_contracts",
+                "parity_lifecycle_cli_source_contracts",
+                "parity_logging_cli_source_contracts",
+                "parity_profile_public_cli_source_contracts",
+                "parity_protected_behavior_cli_source_contracts",
+                "parity_query_cli_source_contracts",
+                "parity_query_input_cli_source_contracts",
+                "parity_query_keys_cli_source_contracts",
+                "parity_query_surface_cli_source_contracts",
+                "parity_relation_analysis_cli_source_contracts",
+                "parity_runtime_error_cli_source_contracts",
+                "parity_runtime_examples_cli_source_contracts",
+                "parity_sqlite_raw_debug_cli_source_contracts",
+                "parity_sqlite_transaction_cli_source_contracts",
+                "parity_state_source_cli_source_contracts",
+                "parity_stream_shapes_cli_source_contracts"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "business_id_lookup_cli",
+                "clock_cli_source",
+                "composed_graph_cli",
+                "configuration_cli_recipes",
+                "configuration_cli_source",
+                "custom_program_source",
+                "custom_public_cli_source",
+                "derived_query_cli",
+                "dynamic_json_cli_source",
+                "entity_constructor_cli",
+                "eval_indexed_cli",
+                "execution_model_cli",
+                "expression_business_ids_cli",
+                "expression_cli_source",
+                "generated_business_ids_cli",
+                "generated_member_alias_cli",
+                "helper_cli_source",
+                "inherited_business_cli",
+                "inherited_checker_cli",
+                "inmemory_cli_source",
+                "json_graph_limits_cli",
+                "lifecycle_cli_source",
+                "logging_cli",
+                "profile_public_cli_source",
+                "protected_behavior_cli",
+                "query_cli_source",
+                "query_input_cli_source",
+                "query_keys_cli",
+                "query_surface_cli_source",
+                "relation_analysis_cli",
+                "runtime_error_cli_source",
+                "runtime_examples_cli",
+                "sqlite_raw_debug_cli",
+                "sqlite_transaction_cli",
+                "state_source_cli",
+                "stream_shapes_cli"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "parity_profile_public_cli_source_contracts": {
+          "name": "parity_profile_public_cli_source_contracts",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/scripts/profile_public_cli_source_provenance_5_0_6.py",
+            "--verify-only"
+          ],
+          "properties": [
+            {
+              "name": "FIXTURES_SETUP",
+              "value": [
+                "profile_public_cli_source"
+              ]
+            },
+            {
+              "name": "RUN_SERIAL",
+              "value": true
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "profile_public_cli_source_rust_parity": {
+          "name": "profile_public_cli_source_rust_parity",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/scripts/profile_public_cli_source_provenance_5_0_6.py",
+            "--cpp-build-dir",
+            "@BUILD@"
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "parity_profile_public_cli_source_contracts"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "profile_public_cli_source"
+              ]
+            },
+            {
+              "name": "RUN_SERIAL",
+              "value": true
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 240.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "runtime_id_model_rust_parity": {
+          "name": "runtime_id_model_rust_parity",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/parity/compare_runtime_id_models.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_id_model_probe",
+            "--profile=debug",
+            "--cpp-emulator="
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "parity_profile_public_cli_source_contracts"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "profile_public_cli_source"
+              ]
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "sqlite_decoding_rust_parity": {
+          "name": "sqlite_decoding_rust_parity",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/parity/compare_sqlite_decoding.py",
+            "--cpp",
+            "@BUILD@/teaql_sqlite_decoding_checked_probe",
+            "--cpp-emulator="
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "parity_profile_public_cli_source_contracts"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "profile_public_cli_source"
+              ]
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        }
+      },
+      "fixture_consumers": {
+        "logging_cli": [
+          "audit_event_rust_parity",
+          "log_manager_rust_parity",
+          "logging_cli_source_rust_parity",
+          "parity_custom_comparison_binding_join",
+          "parity_logging_cli_source_controls",
+          "parity_paired_source_binding_join"
+        ],
+        "profile_public_cli_source": [
+          "decimal_pointer_scope_rust_parity",
+          "entity_query_boundary_rust_parity",
+          "log_formatter_rust_parity",
+          "parity_custom_comparison_binding_join",
+          "parity_paired_source_binding_join",
+          "profile_public_cli_source_rust_parity",
+          "runtime_id_model_rust_parity",
+          "sqlite_decoding_rust_parity"
+        ],
+        "logging_context_bootstrap": [
+          "log_manager_rust_parity",
+          "migration_8_2_0_runtime_logging_legacy_manager_optimized",
+          "migration_8_2_0_runtime_logging_legacy_manager_ordinary"
+        ]
+      },
+      "current_rows": {
+        "migration_8_2_0_human_sql_formatter_optimized_controls": {
+          "name": "migration_8_2_0_human_sql_formatter_optimized_controls",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/human_sql_formatter_controls.py",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/human_sql_formatter_original/observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "formatter",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 90.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_human_sql_formatter_optimized_differential": {
+          "name": "migration_8_2_0_human_sql_formatter_optimized_differential",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/compare_human_sql_formatter.py",
+            "--cpp",
+            "@BUILD@/teaql_human_sql_formatter_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/human_sql_formatter_original/observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "formatter",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 90.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_human_sql_formatter_ordinary_controls": {
+          "name": "migration_8_2_0_human_sql_formatter_ordinary_controls",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/human_sql_formatter_controls.py",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/human_sql_formatter_original/observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "formatter",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 90.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_human_sql_formatter_ordinary_differential": {
+          "name": "migration_8_2_0_human_sql_formatter_ordinary_differential",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/compare_human_sql_formatter.py",
+            "--cpp",
+            "@BUILD@/teaql_human_sql_formatter_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/human_sql_formatter_original/observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "formatter",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 90.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_dead_resource": {
+          "name": "migration_8_2_0_log_manager_lifecycle_dead_resource",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "dead_resource"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_domains": {
+          "name": "migration_8_2_0_log_manager_lifecycle_domains",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "domains"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_file_failure": {
+          "name": "migration_8_2_0_log_manager_lifecycle_file_failure",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "file_failure"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_global_cold": {
+          "name": "migration_8_2_0_log_manager_lifecycle_global_cold",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "global_cold"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_optimized_controls": {
+          "name": "migration_8_2_0_log_manager_lifecycle_optimized_controls",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/log_manager_lifecycle_controls.py"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "controls",
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_ordinary_controls": {
+          "name": "migration_8_2_0_log_manager_lifecycle_ordinary_controls",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/log_manager_lifecycle_controls.py"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "controls",
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_quiescence": {
+          "name": "migration_8_2_0_log_manager_lifecycle_quiescence",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "quiescence"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_reentrant_audit": {
+          "name": "migration_8_2_0_log_manager_lifecycle_reentrant_audit",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "reentrant_audit"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_reentrant_field": {
+          "name": "migration_8_2_0_log_manager_lifecycle_reentrant_field",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "reentrant_field"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_reentrant_global": {
+          "name": "migration_8_2_0_log_manager_lifecycle_reentrant_global",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "reentrant_global"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_reentrant_sensitive_audit": {
+          "name": "migration_8_2_0_log_manager_lifecycle_reentrant_sensitive_audit",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "reentrant_sensitive_audit"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_reentrant_sensitive_sql": {
+          "name": "migration_8_2_0_log_manager_lifecycle_reentrant_sensitive_sql",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "reentrant_sensitive_sql"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_reentrant_sql": {
+          "name": "migration_8_2_0_log_manager_lifecycle_reentrant_sql",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "reentrant_sql"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_reentrant_warning": {
+          "name": "migration_8_2_0_log_manager_lifecycle_reentrant_warning",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "reentrant_warning"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_scope_rejection": {
+          "name": "migration_8_2_0_log_manager_lifecycle_scope_rejection",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "scope_rejection"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_threads": {
+          "name": "migration_8_2_0_log_manager_lifecycle_threads",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "threads"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_warning": {
+          "name": "migration_8_2_0_log_manager_lifecycle_warning",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "warning"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_warning_failure": {
+          "name": "migration_8_2_0_log_manager_lifecycle_warning_failure",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "warning_failure"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_cache_growth": {
+          "name": "migration_8_2_0_runtime_logging_context_cache_growth",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_context_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_context_8_2_0_tests",
+            "--contract",
+            "cache_growth"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_cache_poison": {
+          "name": "migration_8_2_0_runtime_logging_context_cache_poison",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_context_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_context_8_2_0_tests",
+            "--contract",
+            "cache_poison"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_defaults": {
+          "name": "migration_8_2_0_runtime_logging_context_defaults",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_context_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_context_8_2_0_tests",
+            "--contract",
+            "defaults"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_failure": {
+          "name": "migration_8_2_0_runtime_logging_context_failure",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_context_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_context_8_2_0_tests",
+            "--contract",
+            "failure"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_injected": {
+          "name": "migration_8_2_0_runtime_logging_context_injected",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_context_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_context_8_2_0_tests",
+            "--contract",
+            "injected"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_keys": {
+          "name": "migration_8_2_0_runtime_logging_context_keys",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_context_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_context_8_2_0_tests",
+            "--contract",
+            "keys"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_optimized_controls": {
+          "name": "migration_8_2_0_runtime_logging_context_optimized_controls",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/runtime_logging_context_controls.py",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/runtime_logging_context_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_optimized_differential": {
+          "name": "migration_8_2_0_runtime_logging_context_optimized_differential",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/compare_runtime_logging_context.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_context_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/runtime_logging_context_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_ordinary_controls": {
+          "name": "migration_8_2_0_runtime_logging_context_ordinary_controls",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/runtime_logging_context_controls.py",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/runtime_logging_context_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_ordinary_differential": {
+          "name": "migration_8_2_0_runtime_logging_context_ordinary_differential",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/compare_runtime_logging_context.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_context_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/runtime_logging_context_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_scoped": {
+          "name": "migration_8_2_0_runtime_logging_context_scoped",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_context_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_context_8_2_0_tests",
+            "--contract",
+            "scoped"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_audit": {
+          "name": "migration_8_2_0_runtime_logging_routing_audit",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_routing_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_routing_8_2_0_tests",
+            "--contract",
+            "audit"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_copies": {
+          "name": "migration_8_2_0_runtime_logging_routing_copies",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_routing_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_routing_8_2_0_tests",
+            "--contract",
+            "copies"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_diagnostic_close": {
+          "name": "migration_8_2_0_runtime_logging_routing_diagnostic_close",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_routing_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_routing_8_2_0_tests",
+            "--contract",
+            "diagnostic_close"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_diagnostics": {
+          "name": "migration_8_2_0_runtime_logging_routing_diagnostics",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_routing_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_routing_8_2_0_tests",
+            "--contract",
+            "diagnostics"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_failure": {
+          "name": "migration_8_2_0_runtime_logging_routing_failure",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_routing_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_routing_8_2_0_tests",
+            "--contract",
+            "failure"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_local_scope": {
+          "name": "migration_8_2_0_runtime_logging_routing_local_scope",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_routing_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_routing_8_2_0_tests",
+            "--contract",
+            "local_scope"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_optimized_controls": {
+          "name": "migration_8_2_0_runtime_logging_routing_optimized_controls",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/runtime_logging_routing_controls.py",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/runtime_logging_routing_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_optimized_differential": {
+          "name": "migration_8_2_0_runtime_logging_routing_optimized_differential",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/compare_runtime_logging_routing.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_routing_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/runtime_logging_routing_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_ordinary_controls": {
+          "name": "migration_8_2_0_runtime_logging_routing_ordinary_controls",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/runtime_logging_routing_controls.py",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/runtime_logging_routing_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_ordinary_differential": {
+          "name": "migration_8_2_0_runtime_logging_routing_ordinary_differential",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/compare_runtime_logging_routing.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_routing_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/runtime_logging_routing_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_sql": {
+          "name": "migration_8_2_0_runtime_logging_routing_sql",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_routing_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_routing_8_2_0_tests",
+            "--contract",
+            "sql"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_sql_diagnostic_privacy_optimized_controls": {
+          "name": "migration_8_2_0_sql_diagnostic_privacy_optimized_controls",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/sql_diagnostic_privacy_controls.py"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "migration_8_2_0",
+                "privacy",
+                "sql",
+                "telemetry"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_sql_diagnostic_privacy_optimized_differential": {
+          "name": "migration_8_2_0_sql_diagnostic_privacy_optimized_differential",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/compare_sql_diagnostic_privacy.py",
+            "--cpp",
+            "@BUILD@/teaql_sql_diagnostic_privacy_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/sql_diagnostic_privacy_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "migration_8_2_0",
+                "privacy",
+                "sql",
+                "telemetry"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_sql_diagnostic_privacy_ordinary_controls": {
+          "name": "migration_8_2_0_sql_diagnostic_privacy_ordinary_controls",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/sql_diagnostic_privacy_controls.py"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "migration_8_2_0",
+                "privacy",
+                "sql",
+                "telemetry"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_sql_diagnostic_privacy_ordinary_differential": {
+          "name": "migration_8_2_0_sql_diagnostic_privacy_ordinary_differential",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/compare_sql_diagnostic_privacy.py",
+            "--cpp",
+            "@BUILD@/teaql_sql_diagnostic_privacy_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/sql_diagnostic_privacy_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "migration_8_2_0",
+                "privacy",
+                "sql",
+                "telemetry"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_standalone_logging_optimized_controls": {
+          "name": "migration_8_2_0_standalone_logging_optimized_controls",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/standalone_logging_controls.py",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/standalone_logging_original/original_observations.json",
+            "--original-test-log",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/standalone_logging_original/original_1.log"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "runtime",
+                "standalone"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_standalone_logging_optimized_differential": {
+          "name": "migration_8_2_0_standalone_logging_optimized_differential",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/compare_standalone_logging.py",
+            "--cpp",
+            "@BUILD@/teaql_standalone_logging_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/standalone_logging_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "runtime",
+                "standalone"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_standalone_logging_ordinary_controls": {
+          "name": "migration_8_2_0_standalone_logging_ordinary_controls",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/standalone_logging_controls.py",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/standalone_logging_original/original_observations.json",
+            "--original-test-log",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/standalone_logging_original/original_1.log"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "runtime",
+                "standalone"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_standalone_logging_ordinary_differential": {
+          "name": "migration_8_2_0_standalone_logging_ordinary_differential",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/compare_standalone_logging.py",
+            "--cpp",
+            "@BUILD@/teaql_standalone_logging_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/standalone_logging_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "runtime",
+                "standalone"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        }
+      }
+    },
+    "modules_native": {
+      "before_registry_sha256": "14c2471b9b5fcede262da2f11a5a104f7d88bf89410b38b966aefdea5c75fa06",
+      "protected_rows": {
+        "decimal_pointer_scope_rust_parity": {
+          "name": "decimal_pointer_scope_rust_parity",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/parity/compare_decimal_pointer_scope.py",
+            "--cpp",
+            "@BUILD@/teaql_decimal_probe",
+            "--cpp-emulator="
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "parity_profile_public_cli_source_contracts"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "profile_public_cli_source"
+              ]
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "entity_query_boundary_rust_parity": {
+          "name": "entity_query_boundary_rust_parity",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/parity/compare_entity_query_boundaries.py",
+            "--cpp",
+            "@BUILD@/teaql_entity_query_probe",
+            "--profile=debug",
+            "--cpp-emulator="
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "parity_profile_public_cli_source_contracts"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "profile_public_cli_source"
+              ]
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_legacy_bootstrap_optimized": {
+          "name": "migration_8_2_0_runtime_logging_legacy_bootstrap_optimized",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/runtime_logging_legacy_bootstrap_controls.py",
+            "--controls"
+          ],
+          "properties": [
+            {
+              "name": "FIXTURES_SETUP",
+              "value": [
+                "logging_context_bootstrap"
+              ]
+            },
+            {
+              "name": "LABELS",
+              "value": [
+                "historical_source",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_legacy_bootstrap_ordinary": {
+          "name": "migration_8_2_0_runtime_logging_legacy_bootstrap_ordinary",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/runtime_logging_legacy_bootstrap_controls.py",
+            "--controls"
+          ],
+          "properties": [
+            {
+              "name": "FIXTURES_SETUP",
+              "value": [
+                "logging_context_bootstrap"
+              ]
+            },
+            {
+              "name": "LABELS",
+              "value": [
+                "historical_source",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "module_decimal_pointer_scope_rust_parity": {
+          "name": "module_decimal_pointer_scope_rust_parity",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/parity/compare_decimal_pointer_scope.py",
+            "--cpp",
+            "@BUILD@/modules/teaql_module_decimal_probe"
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "module_parity_profile_public_cli_source_contracts",
+                "module_source_contract_bindings"
+              ]
+            },
+            {
+              "name": "ENVIRONMENT",
+              "value": [
+                "TEAQL_LOG_ENDPOINT=off"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "module_profile_public_cli_source",
+                "module_source_contract_bindings"
+              ]
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@/modules"
+            }
+          ]
+        },
+        "module_entity_query_boundary_rust_parity": {
+          "name": "module_entity_query_boundary_rust_parity",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/parity/compare_entity_query_boundaries.py",
+            "--cpp",
+            "@BUILD@/modules/teaql_module_entity_query_probe",
+            "--profile=debug"
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "module_parity_profile_public_cli_source_contracts",
+                "module_source_contract_bindings"
+              ]
+            },
+            {
+              "name": "ENVIRONMENT",
+              "value": [
+                "TEAQL_LOG_ENDPOINT=off"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "module_profile_public_cli_source",
+                "module_source_contract_bindings"
+              ]
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@/modules"
+            }
+          ]
+        },
+        "module_parity_logging_cli_source_contracts": {
+          "name": "module_parity_logging_cli_source_contracts",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/scripts/logging_cli_source_binding_5_0_6.py",
+            "--verify-only"
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "module_source_contract_bindings"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "module_source_contract_bindings"
+              ]
+            },
+            {
+              "name": "FIXTURES_SETUP",
+              "value": [
+                "module_logging_cli"
+              ]
+            },
+            {
+              "name": "RUN_SERIAL",
+              "value": true
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@/modules"
+            }
+          ]
+        },
+        "module_parity_profile_public_cli_source_contracts": {
+          "name": "module_parity_profile_public_cli_source_contracts",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/scripts/profile_public_cli_source_provenance_5_0_6.py",
+            "--verify-only"
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "module_source_contract_bindings"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "module_source_contract_bindings"
+              ]
+            },
+            {
+              "name": "FIXTURES_SETUP",
+              "value": [
+                "module_profile_public_cli_source"
+              ]
+            },
+            {
+              "name": "RUN_SERIAL",
+              "value": true
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@/modules"
+            }
+          ]
+        },
+        "module_runtime_id_model_rust_parity": {
+          "name": "module_runtime_id_model_rust_parity",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/parity/compare_runtime_id_models.py",
+            "--cpp",
+            "@BUILD@/modules/teaql_module_runtime_id_model_probe",
+            "--profile=debug"
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "module_parity_profile_public_cli_source_contracts",
+                "module_source_contract_bindings"
+              ]
+            },
+            {
+              "name": "ENVIRONMENT",
+              "value": [
+                "TEAQL_LOG_ENDPOINT=off"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "module_profile_public_cli_source",
+                "module_source_contract_bindings"
+              ]
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@/modules"
+            }
+          ]
+        },
+        "module_source_contract_bindings": {
+          "name": "module_source_contract_bindings",
+          "command": [
+            "@PYTHON@",
+            "-B",
+            "@SOURCE@/scripts/module_source_contracts.py",
+            "verify",
+            "--build-dir",
+            "@BUILD@",
+            "--python",
+            "@PYTHON@",
+            "--assert-profile",
+            "debug",
+            "--pointer-bytes",
+            "8"
+          ],
+          "properties": [
+            {
+              "name": "FIXTURES_SETUP",
+              "value": [
+                "module_source_contract_bindings"
+              ]
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@/modules"
+            }
+          ]
+        },
+        "module_sqlite_decoding_rust_parity": {
+          "name": "module_sqlite_decoding_rust_parity",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/parity/compare_sqlite_decoding.py",
+            "--cpp",
+            "@BUILD@/modules/teaql_module_sqlite_decoding_checked_probe"
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "module_parity_profile_public_cli_source_contracts",
+                "module_source_contract_bindings"
+              ]
+            },
+            {
+              "name": "ENVIRONMENT",
+              "value": [
+                "TEAQL_LOG_ENDPOINT=off"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "module_profile_public_cli_source",
+                "module_source_contract_bindings"
+              ]
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@/modules"
+            }
+          ]
+        },
+        "parity_custom_comparison_binding_join": {
+          "name": "parity_custom_comparison_binding_join",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/scripts/verify_custom_comparison_bindings_5_0_6.py",
+            "--build-dir",
+            "@BUILD@"
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "parity_business_id_lookup_cli_source_contracts",
+                "parity_clock_cli_source_contracts",
+                "parity_composed_graph_cli_source_contracts",
+                "parity_configuration_cli_recipes",
+                "parity_configuration_cli_source_contracts",
+                "parity_custom_program_source_contracts",
+                "parity_custom_public_cli_source_contracts",
+                "parity_derived_query_cli_source_contracts",
+                "parity_dynamic_json_cli_source_contracts",
+                "parity_entity_constructor_cli_source_contracts",
+                "parity_eval_indexed_cli_source_contracts",
+                "parity_execution_model_cli_source_contracts",
+                "parity_expression_business_ids_cli_source_contracts",
+                "parity_expression_cli_source_contracts",
+                "parity_generated_business_ids_cli_source_contracts",
+                "parity_generated_member_alias_cli_source_contracts",
+                "parity_helper_cli_source_contracts",
+                "parity_inherited_business_cli_source_contracts",
+                "parity_inherited_checker_cli_source_contracts",
+                "parity_inmemory_cli_source_contracts",
+                "parity_json_graph_limits_cli_source_contracts",
+                "parity_lifecycle_cli_source_contracts",
+                "parity_logging_cli_source_contracts",
+                "parity_profile_public_cli_source_contracts",
+                "parity_protected_behavior_cli_source_contracts",
+                "parity_query_cli_source_contracts",
+                "parity_query_input_cli_source_contracts",
+                "parity_query_keys_cli_source_contracts",
+                "parity_query_surface_cli_source_contracts",
+                "parity_relation_analysis_cli_source_contracts",
+                "parity_runtime_error_cli_source_contracts",
+                "parity_runtime_examples_cli_source_contracts",
+                "parity_sqlite_raw_debug_cli_source_contracts",
+                "parity_sqlite_transaction_cli_source_contracts",
+                "parity_state_source_cli_source_contracts",
+                "parity_stream_shapes_cli_source_contracts"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "business_id_lookup_cli",
+                "clock_cli_source",
+                "composed_graph_cli",
+                "configuration_cli_recipes",
+                "configuration_cli_source",
+                "custom_program_source",
+                "custom_public_cli_source",
+                "derived_query_cli",
+                "dynamic_json_cli_source",
+                "entity_constructor_cli",
+                "eval_indexed_cli",
+                "execution_model_cli",
+                "expression_business_ids_cli",
+                "expression_cli_source",
+                "generated_business_ids_cli",
+                "generated_member_alias_cli",
+                "helper_cli_source",
+                "inherited_business_cli",
+                "inherited_checker_cli",
+                "inmemory_cli_source",
+                "json_graph_limits_cli",
+                "lifecycle_cli_source",
+                "logging_cli",
+                "profile_public_cli_source",
+                "protected_behavior_cli",
+                "query_cli_source",
+                "query_input_cli_source",
+                "query_keys_cli",
+                "query_surface_cli_source",
+                "relation_analysis_cli",
+                "runtime_error_cli_source",
+                "runtime_examples_cli",
+                "sqlite_raw_debug_cli",
+                "sqlite_transaction_cli",
+                "state_source_cli",
+                "stream_shapes_cli"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "parity_logging_cli_source_contracts": {
+          "name": "parity_logging_cli_source_contracts",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/scripts/logging_cli_source_binding_5_0_6.py",
+            "--verify-only",
+            "--ctest-build-dir",
+            "@BUILD@"
+          ],
+          "properties": [
+            {
+              "name": "FIXTURES_SETUP",
+              "value": [
+                "logging_cli"
+              ]
+            },
+            {
+              "name": "RUN_SERIAL",
+              "value": true
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "parity_paired_source_binding_join": {
+          "name": "parity_paired_source_binding_join",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/scripts/verify_paired_source_bindings_5_0_6.py",
+            "--build-dir",
+            "@BUILD@"
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "parity_business_id_lookup_cli_source_contracts",
+                "parity_clock_cli_source_contracts",
+                "parity_composed_graph_cli_source_contracts",
+                "parity_configuration_cli_recipes",
+                "parity_configuration_cli_source_contracts",
+                "parity_custom_program_source_contracts",
+                "parity_custom_public_cli_source_contracts",
+                "parity_derived_query_cli_source_contracts",
+                "parity_dynamic_json_cli_source_contracts",
+                "parity_entity_constructor_cli_source_contracts",
+                "parity_eval_indexed_cli_source_contracts",
+                "parity_execution_model_cli_source_contracts",
+                "parity_expression_business_ids_cli_source_contracts",
+                "parity_expression_cli_source_contracts",
+                "parity_generated_business_ids_cli_source_contracts",
+                "parity_generated_member_alias_cli_source_contracts",
+                "parity_helper_cli_source_contracts",
+                "parity_inherited_business_cli_source_contracts",
+                "parity_inherited_checker_cli_source_contracts",
+                "parity_inmemory_cli_source_contracts",
+                "parity_json_graph_limits_cli_source_contracts",
+                "parity_lifecycle_cli_source_contracts",
+                "parity_logging_cli_source_contracts",
+                "parity_profile_public_cli_source_contracts",
+                "parity_protected_behavior_cli_source_contracts",
+                "parity_query_cli_source_contracts",
+                "parity_query_input_cli_source_contracts",
+                "parity_query_keys_cli_source_contracts",
+                "parity_query_surface_cli_source_contracts",
+                "parity_relation_analysis_cli_source_contracts",
+                "parity_runtime_error_cli_source_contracts",
+                "parity_runtime_examples_cli_source_contracts",
+                "parity_sqlite_raw_debug_cli_source_contracts",
+                "parity_sqlite_transaction_cli_source_contracts",
+                "parity_state_source_cli_source_contracts",
+                "parity_stream_shapes_cli_source_contracts"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "business_id_lookup_cli",
+                "clock_cli_source",
+                "composed_graph_cli",
+                "configuration_cli_recipes",
+                "configuration_cli_source",
+                "custom_program_source",
+                "custom_public_cli_source",
+                "derived_query_cli",
+                "dynamic_json_cli_source",
+                "entity_constructor_cli",
+                "eval_indexed_cli",
+                "execution_model_cli",
+                "expression_business_ids_cli",
+                "expression_cli_source",
+                "generated_business_ids_cli",
+                "generated_member_alias_cli",
+                "helper_cli_source",
+                "inherited_business_cli",
+                "inherited_checker_cli",
+                "inmemory_cli_source",
+                "json_graph_limits_cli",
+                "lifecycle_cli_source",
+                "logging_cli",
+                "profile_public_cli_source",
+                "protected_behavior_cli",
+                "query_cli_source",
+                "query_input_cli_source",
+                "query_keys_cli",
+                "query_surface_cli_source",
+                "relation_analysis_cli",
+                "runtime_error_cli_source",
+                "runtime_examples_cli",
+                "sqlite_raw_debug_cli",
+                "sqlite_transaction_cli",
+                "state_source_cli",
+                "stream_shapes_cli"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "parity_profile_public_cli_source_contracts": {
+          "name": "parity_profile_public_cli_source_contracts",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/scripts/profile_public_cli_source_provenance_5_0_6.py",
+            "--verify-only"
+          ],
+          "properties": [
+            {
+              "name": "FIXTURES_SETUP",
+              "value": [
+                "profile_public_cli_source"
+              ]
+            },
+            {
+              "name": "RUN_SERIAL",
+              "value": true
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "profile_public_cli_source_rust_parity": {
+          "name": "profile_public_cli_source_rust_parity",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/scripts/profile_public_cli_source_provenance_5_0_6.py",
+            "--cpp-build-dir",
+            "@BUILD@"
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "parity_profile_public_cli_source_contracts"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "profile_public_cli_source"
+              ]
+            },
+            {
+              "name": "RUN_SERIAL",
+              "value": true
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 240.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "runtime_id_model_rust_parity": {
+          "name": "runtime_id_model_rust_parity",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/parity/compare_runtime_id_models.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_id_model_probe",
+            "--profile=debug",
+            "--cpp-emulator="
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "parity_profile_public_cli_source_contracts"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "profile_public_cli_source"
+              ]
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "sqlite_decoding_rust_parity": {
+          "name": "sqlite_decoding_rust_parity",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/parity/compare_sqlite_decoding.py",
+            "--cpp",
+            "@BUILD@/teaql_sqlite_decoding_checked_probe",
+            "--cpp-emulator="
+          ],
+          "properties": [
+            {
+              "name": "DEPENDS",
+              "value": [
+                "parity_profile_public_cli_source_contracts"
+              ]
+            },
+            {
+              "name": "FIXTURES_REQUIRED",
+              "value": [
+                "profile_public_cli_source"
+              ]
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        }
+      },
+      "fixture_consumers": {
+        "logging_cli": [
+          "audit_event_rust_parity",
+          "log_manager_rust_parity",
+          "logging_cli_source_rust_parity",
+          "parity_custom_comparison_binding_join",
+          "parity_logging_cli_source_controls",
+          "parity_paired_source_binding_join"
+        ],
+        "profile_public_cli_source": [
+          "decimal_pointer_scope_rust_parity",
+          "entity_query_boundary_rust_parity",
+          "log_formatter_rust_parity",
+          "parity_custom_comparison_binding_join",
+          "parity_paired_source_binding_join",
+          "profile_public_cli_source_rust_parity",
+          "runtime_id_model_rust_parity",
+          "sqlite_decoding_rust_parity"
+        ],
+        "logging_context_bootstrap": [
+          "log_manager_rust_parity",
+          "migration_8_2_0_runtime_logging_legacy_manager_optimized",
+          "migration_8_2_0_runtime_logging_legacy_manager_ordinary"
+        ],
+        "module_logging_cli": [
+          "module_audit_event_rust_parity",
+          "module_log_manager_rust_parity"
+        ],
+        "module_profile_public_cli_source": [
+          "module_decimal_pointer_scope_rust_parity",
+          "module_entity_query_boundary_rust_parity",
+          "module_log_formatter_rust_parity",
+          "module_runtime_id_model_rust_parity",
+          "module_sqlite_decoding_rust_parity"
+        ],
+        "module_source_contract_bindings": [
+          "module_aggregate_membership_rust_parity",
+          "module_audit_event_projection_5_0_6_rust_parity",
+          "module_audit_event_rust_parity",
+          "module_audited_auto_save_rust_parity",
+          "module_audited_save_rust_parity",
+          "module_base_entity_api_rust_parity",
+          "module_bootstrap_conflict_rust_parity",
+          "module_bootstrap_extensions_rust_parity",
+          "module_bootstrap_temporal_extensions_rust_parity",
+          "module_business_id_lookups_rust_parity",
+          "module_business_id_rust_parity",
+          "module_business_sample_rust_parity",
+          "module_business_service_rust_parity",
+          "module_canonical_examples_rust_parity",
+          "module_catalog_sample_rust_parity",
+          "module_check_model_rust_parity",
+          "module_checker_clock_composition_rust_parity",
+          "module_checker_clock_scalars_rust_parity",
+          "module_checker_clock_text_rust_parity",
+          "module_checker_rust_parity",
+          "module_chrono_value_rust_parity",
+          "module_clock_epoch_boundary_contracts",
+          "module_commit_audit_error_rust_parity",
+          "module_commit_audit_source_rust_parity",
+          "module_compact_row_api_rust_parity",
+          "module_composed_general_rust_parity",
+          "module_composite_corpus_source_contracts",
+          "module_constant_governance_rust_parity",
+          "module_constant_metadata_comma_identifier_value_rust_parity",
+          "module_constant_metadata_empty_identifier_value_rust_parity",
+          "module_constant_metadata_missing_identifier_rust_parity",
+          "module_constant_metadata_missing_identifier_value_rust_parity",
+          "module_constant_metadata_missing_seed_field_rust_parity",
+          "module_constant_metadata_no_candidates_rust_parity",
+          "module_constant_metadata_unicode_identifier_value_rust_parity",
+          "module_constant_metadata_unknown_identifier_rust_parity",
+          "module_constant_temporal_rust_parity",
+          "module_constant_topology_extensions_ordered_rust_parity",
+          "module_constant_topology_extensions_reversed_rust_parity",
+          "module_constant_topology_extensions_self_reference_required_rust_parity",
+          "module_constant_topology_foreign_value_one_rust_parity",
+          "module_constant_topology_missing_target_one_rust_parity",
+          "module_constant_topology_ordered_rust_parity",
+          "module_constant_topology_reversed_rust_parity",
+          "module_constant_topology_self_reference_required_rust_parity",
+          "module_context_defaults_rust_parity",
+          "module_context_event_rust_parity",
+          "module_context_factory_rust_parity",
+          "module_context_helpers_rust_parity",
+          "module_context_locking_rust_parity",
+          "module_context_logging_rust_parity",
+          "module_context_model_rust_parity",
+          "module_context_mutation_cache_rust_parity",
+          "module_context_privacy_preparation_rust_parity",
+          "module_context_query_intent_rust_parity",
+          "module_context_query_rust_parity",
+          "module_core_api_rust_parity",
+          "module_core_aux_debug_rust_parity",
+          "module_core_expression_boundaries_rust_parity",
+          "module_core_graph_api_rust_parity",
+          "module_core_like_expression_source_rust_parity",
+          "module_core_metadata_source_rust_parity",
+          "module_core_mutation_boundaries_rust_parity",
+          "module_core_primitives_rust_parity",
+          "module_core_query_boundaries_rust_parity",
+          "module_core_query_intent_source_rust_parity",
+          "module_core_shape_presentation_rust_parity",
+          "module_custom_sample_rust_parity",
+          "module_data_service_model_rust_parity",
+          "module_data_service_model_scope_rust_parity",
+          "module_data_service_request_source_rust_parity",
+          "module_data_store_rust_parity",
+          "module_datatype_debug_rust_parity",
+          "module_decimal_pointer_scope_rust_parity",
+          "module_deferred_continuous_page_rust_parity",
+          "module_deferred_facet_page_rust_parity",
+          "module_deferred_id_set_page_rust_parity",
+          "module_deferred_plain_page_rust_parity",
+          "module_deferred_resource_optimized_controls",
+          "module_deferred_resource_replacement_contracts",
+          "module_derived_query_composition_rust_parity",
+          "module_derived_query_diagnostics_rust_parity",
+          "module_document_boundaries_rust_parity",
+          "module_document_model_debug_rust_parity",
+          "module_document_providers_rust_parity",
+          "module_document_round_trip_5_0_6_rust_parity",
+          "module_document_service_async_rust_parity",
+          "module_dynamic_audit_projection_rust_parity",
+          "module_dynamic_carrier_rust_parity",
+          "module_dynamic_field_error_debug_rust_parity",
+          "module_dynamic_fields_rust_parity",
+          "module_dynamic_governance_rust_parity",
+          "module_dynamic_graph_debug_rust_parity",
+          "module_dynamic_json_execution_rust_parity",
+          "module_dynamic_json_policy_rust_parity",
+          "module_dynamic_ledger_rust_parity",
+          "module_dynamic_provider_rust_parity",
+          "module_dynamic_query_rust_parity",
+          "module_dynamic_relation_rust_parity",
+          "module_dynamic_save_audit_rust_parity",
+          "module_dynamic_search_clone_rust_parity",
+          "module_dynamic_storage_rust_parity",
+          "module_dynamic_typed_save_audit_rust_parity",
+          "module_enhanced_aggregate_rust_parity",
+          "module_entity_constructor_helpers_rust_parity",
+          "module_entity_debug_rust_parity",
+          "module_entity_decoder_rust_parity",
+          "module_entity_defaults_api_rust_parity",
+          "module_entity_graph_plan_rust_parity",
+          "module_entity_helper_entries_rust_parity",
+          "module_entity_query_boundary_rust_parity",
+          "module_entity_query_capture_rust_parity",
+          "module_entity_reference_rust_parity",
+          "module_entity_registration_api_rust_parity",
+          "module_entity_runtime_dynamic_debug_rust_parity",
+          "module_entity_runtime_equality_rust_parity",
+          "module_entity_runtime_model_rust_parity",
+          "module_entity_runtime_rust_parity",
+          "module_entity_source_rust_parity",
+          "module_entity_stream_rust_parity",
+          "module_entry_lookup_context_contracts",
+          "module_entry_lookup_rust_parity",
+          "module_eval_indexed_rust_parity",
+          "module_eval_rust_parity",
+          "module_event_model_rust_parity",
+          "module_examples_rust_parity",
+          "module_execution_options_rust_parity",
+          "module_execution_output_optimized_controls",
+          "module_execution_result_model_states_rust_parity",
+          "module_execution_result_models_rust_parity",
+          "module_executor_defaults_scope_rust_parity",
+          "module_explicit_save_scope_rust_parity",
+          "module_expression_business_ids_rust_parity",
+          "module_expression_diagnostic_framing_rust_parity",
+          "module_expression_diagnostic_text_rust_parity",
+          "module_expression_model_types_rust_parity",
+          "module_expression_root_rust_parity",
+          "module_field_layout_rust_parity",
+          "module_format_rust_parity",
+          "module_general_query_guards_rust_parity",
+          "module_generated_analysis_adapter_inputs_rust_parity",
+          "module_generated_behavior_hooks_rust_parity",
+          "module_generated_business_environment_startup_rust_parity",
+          "module_generated_business_runtime_configuration_rust_parity",
+          "module_generated_cli_optimized_controls",
+          "module_generated_core_query_view_rust_parity",
+          "module_generated_dynamic_json_composition_rust_parity",
+          "module_generated_dynamic_json_domains_rust_parity",
+          "module_generated_dynamic_json_facets_rust_parity",
+          "module_generated_dynamic_json_inheritance_rust_parity",
+          "module_generated_dynamic_json_inherited_sql_rust_parity",
+          "module_generated_dynamic_json_persistent_rust_parity",
+          "module_generated_dynamic_json_privacy_rust_parity",
+          "module_generated_dynamic_json_privacy_sink_contracts",
+          "module_generated_dynamic_json_privacy_sink_optimized_controls",
+          "module_generated_dynamic_json_scalar_rust_parity",
+          "module_generated_enhancement_inputs_rust_parity",
+          "module_generated_execution_rust_parity",
+          "module_generated_execution_shapes_rust_parity",
+          "module_generated_filename_configuration_contracts",
+          "module_generated_i18n_rust_parity",
+          "module_generated_inheritance_graph_rust_parity",
+          "module_generated_inheritance_save_rust_parity",
+          "module_generated_inherited_json_rust_parity",
+          "module_generated_json_column_alias_rust_parity",
+          "module_generated_json_graph_views_rust_parity",
+          "module_generated_json_hydration_rust_parity",
+          "module_generated_load_state_bulk_rust_parity",
+          "module_generated_matching_statistics_adapters_rust_parity",
+          "module_generated_member_alias_rust_parity",
+          "module_generated_projection_text_rust_parity",
+          "module_generated_query_field_branches_rust_parity",
+          "module_generated_query_field_extensions_rust_parity",
+          "module_generated_query_field_sql_rust_parity",
+          "module_generated_registry_schema_rust_parity",
+          "module_generated_request_state_rust_parity",
+          "module_generated_reverse_many_helpers_rust_parity",
+          "module_generated_runtime_assembly_configuration_rust_parity",
+          "module_generated_runtime_assembly_rust_parity",
+          "module_generated_runtime_configuration_kernel_rust_parity",
+          "module_generated_runtime_state_bridge_rust_parity",
+          "module_generated_sample_execution_rust_parity",
+          "module_generated_sample_failures_rust_parity",
+          "module_generated_sample_fields_rust_parity",
+          "module_generated_sample_state_rust_parity",
+          "module_generated_scalar_comparison_rust_parity",
+          "module_generated_scalar_membership_rust_parity",
+          "module_generated_selection_scope_rust_parity",
+          "module_generated_support_source_rust_parity",
+          "module_generated_type_match_ranges_rust_parity",
+          "module_graph_execution_rust_parity",
+          "module_graph_fix_rust_parity",
+          "module_graph_node_command_rust_parity",
+          "module_graph_outcome_models_rust_parity",
+          "module_graph_plan_scopes_rust_parity",
+          "module_graph_planner_complete_rows_rust_parity",
+          "module_graph_planner_scopes_rust_parity",
+          "module_graph_planner_upsert_scopes_rust_parity",
+          "module_graph_relation_facets_rust_parity",
+          "module_graph_save_adapter_rust_parity",
+          "module_graph_saver_rust_parity",
+          "module_hot_execution_rust_parity",
+          "module_hydration_flat_facets_rust_parity",
+          "module_hydration_owner_facets_async_rust_parity",
+          "module_hydration_owner_facets_rust_parity",
+          "module_hydration_sibling_keys_rust_parity",
+          "module_i18n_debug_scope_rust_parity",
+          "module_i18n_rust_parity",
+          "module_inherited_business_extensions_rust_parity",
+          "module_inherited_business_governed_rust_parity",
+          "module_inherited_business_update_rust_parity",
+          "module_inherited_checker_helpers_document_rust_parity",
+          "module_inherited_checker_helpers_intermediate_record_rust_parity",
+          "module_inherited_checker_helpers_invoice_rust_parity",
+          "module_inherited_checker_helpers_receipt_rust_parity",
+          "module_inherited_checker_helpers_special_invoice_rust_parity",
+          "module_inherited_sample_execution_rust_parity",
+          "module_initialized_snapshot_cache_rust_parity",
+          "module_intent_trace_rust_parity",
+          "module_internal_id_rust_parity",
+          "module_json_graph_decoder_rust_parity",
+          "module_json_graph_views_rust_parity",
+          "module_json_hydration_rust_parity",
+          "module_ledger_execution_rust_parity",
+          "module_ledger_plan_rust_parity",
+          "module_legacy_graph_intent_extended_rust_parity",
+          "module_legacy_graph_intent_rust_parity",
+          "module_loaded_graph_protocol_rust_parity",
+          "module_loaded_row_graph_rust_parity",
+          "module_loaded_snapshot_rust_parity",
+          "module_loaded_view_move_rust_parity",
+          "module_log_formatter_rust_parity",
+          "module_log_manager_rust_parity",
+          "module_log_model_rust_parity",
+          "module_matching_statistics_inputs_rust_parity",
+          "module_meta_api_rust_parity",
+          "module_model_debug_rust_parity",
+          "module_mutation_debug_rust_parity",
+          "module_mutation_descriptor_cache_rust_parity",
+          "module_mutation_execution_source_rust_parity",
+          "module_mutation_intent_privacy_rust_parity",
+          "module_mutation_model_api_rust_parity",
+          "module_mutation_policy_rust_parity",
+          "module_narrow_integer_codec_rust_parity",
+          "module_narrow_integer_codec_source_contracts",
+          "module_original_core_dynamic_search_warning_privacy",
+          "module_original_runtime_file_log_privacy_contracts",
+          "module_original_runtime_optimistic_conflict_output_contracts",
+          "module_original_snapshot_rust_parity",
+          "module_pagination_convenience_rust_parity",
+          "module_parity_business_id_lookup_cli_source_contracts",
+          "module_parity_clock_cli_source_contracts",
+          "module_parity_composed_graph_cli_source_contracts",
+          "module_parity_configuration_cli_recipes",
+          "module_parity_configuration_cli_source_contracts",
+          "module_parity_configuration_optimized_controls",
+          "module_parity_context_public_driver_contracts",
+          "module_parity_core_model_driver_contracts",
+          "module_parity_corpus_source_contracts",
+          "module_parity_custom_program_source_contracts",
+          "module_parity_custom_public_cli_source_contracts",
+          "module_parity_declared_core_driver_contracts",
+          "module_parity_derived_query_cli_source_contracts",
+          "module_parity_document_protocol_driver_contracts",
+          "module_parity_dynamic_governance_driver_contracts",
+          "module_parity_dynamic_json_cli_source_contracts",
+          "module_parity_entity_api_driver_contracts",
+          "module_parity_entity_constructor_cli_source_contracts",
+          "module_parity_entity_runtime_driver_contracts",
+          "module_parity_eval_indexed_cli_source_contracts",
+          "module_parity_executed_helper_validation",
+          "module_parity_execution_model_cli_source_contracts",
+          "module_parity_expression_business_ids_cli_source_contracts",
+          "module_parity_expression_cli_source_contracts",
+          "module_parity_generated_member_alias_cli_source_contracts",
+          "module_parity_generated_model_driver_contracts",
+          "module_parity_generator_child_checks",
+          "module_parity_helper_cli_source_contracts",
+          "module_parity_inherited_business_cli_source_contracts",
+          "module_parity_inherited_business_driver_contracts",
+          "module_parity_inherited_checker_cli_source_contracts",
+          "module_parity_legacy_observation_identity_contracts",
+          "module_parity_lifecycle_cli_source_contracts",
+          "module_parity_logging_cli_source_contracts",
+          "module_parity_numeric_time_driver_contracts",
+          "module_parity_pagination_driver_contracts",
+          "module_parity_private_key_classifier_driver_contracts",
+          "module_parity_private_runtime_driver_contracts",
+          "module_parity_profile_public_cli_source_contracts",
+          "module_parity_protected_behavior_cli_source_contracts",
+          "module_parity_query_cli_source_contracts",
+          "module_parity_query_input_cli_source_contracts",
+          "module_parity_query_keys_cli_source_contracts",
+          "module_parity_query_surface_cli_source_contracts",
+          "module_parity_registry_driver_contracts",
+          "module_parity_remaining_corpus_source_contracts",
+          "module_parity_remaining_corpus_source_controls",
+          "module_parity_resolved_corpus_source_contracts",
+          "module_parity_runtime_bridge_driver_contracts",
+          "module_parity_runtime_configuration_source_contracts",
+          "module_parity_runtime_error_cli_source_contracts",
+          "module_parity_runtime_examples_cli_source_contracts",
+          "module_parity_runtime_foundation_driver_contracts",
+          "module_parity_runtime_protocol_driver_contracts",
+          "module_parity_sql_executor_driver_contracts",
+          "module_parity_sql_mutation_driver_contracts",
+          "module_parity_sqlite_pipeline_driver_contracts",
+          "module_parity_sqlite_provider_protocol_contracts",
+          "module_parity_sqlite_raw_debug_cli_source_contracts",
+          "module_parity_sqlite_schema_driver_contracts",
+          "module_parity_state_source_cli_source_contracts",
+          "module_parity_stream_shapes_cli_source_contracts",
+          "module_policy_model_rust_parity",
+          "module_policy_plan_rust_parity",
+          "module_presentation_api_rust_parity",
+          "module_presentation_rust_parity",
+          "module_protected_behavior_rust_parity",
+          "module_public_facet_logs_rust_parity",
+          "module_public_facets_rust_parity",
+          "module_purposed_query_debug_rust_parity",
+          "module_query_alias_rust_parity",
+          "module_query_api_rust_parity",
+          "module_query_debug_rust_parity",
+          "module_query_entry_cursor_rust_parity",
+          "module_query_entry_protocol_rust_parity",
+          "module_query_full_state_rust_parity",
+          "module_query_keys_5_0_6_rust_parity",
+          "module_query_metadata_keys_5_0_6_rust_parity",
+          "module_query_predicate_execution_rust_parity",
+          "module_query_result_marker_runtime_rust_parity",
+          "module_query_schema_builder_rust_parity",
+          "module_readonly_schema_hash_5_0_6_rust_parity",
+          "module_recursive_attachment_helpers_rust_parity",
+          "module_recursive_graph_write_rust_parity",
+          "module_reference_model_rust_parity",
+          "module_registry_debug_scope_rust_parity",
+          "module_registry_smart_list_source_rust_parity",
+          "module_relation_analysis_inputs_rust_parity",
+          "module_relation_graph_save_rust_parity",
+          "module_relation_hydration_intent_rust_parity",
+          "module_relation_hydration_replay_rust_parity",
+          "module_relation_identity_rust_parity",
+          "module_relation_key_snapshot_rust_parity",
+          "module_relation_model_rust_parity",
+          "module_relation_selection_inputs_rust_parity",
+          "module_request_api_rust_parity",
+          "module_request_helpers_rust_parity",
+          "module_resolved_cache_intent_rust_parity",
+          "module_resolved_dynamic_guard_rust_parity",
+          "module_resolved_dynamic_loaded_rust_parity",
+          "module_resolved_dynamic_rows_rust_parity",
+          "module_resolved_dynamic_typed_rust_parity",
+          "module_resolved_enhanced_typed_rust_parity",
+          "module_resolved_mutation_execution_rust_parity",
+          "module_resolved_mutation_preparation_rust_parity",
+          "module_resolved_mutation_privacy_rust_parity",
+          "module_resolved_query_schema_rust_parity",
+          "module_resolved_query_typed_schema_rust_parity",
+          "module_resolved_scope_privacy_rust_parity",
+          "module_resolved_select_preparation_rust_parity",
+          "module_resolved_stream_schema_rust_parity",
+          "module_resource_bindings_rust_parity",
+          "module_round_trip_reference_rust_parity",
+          "module_row_constructor_rust_parity",
+          "module_row_enhancement_rust_parity",
+          "module_row_extend_error_rust_parity",
+          "module_row_read_sidecar_rust_parity",
+          "module_runtime_assembly_configuration_rust_parity",
+          "module_runtime_base_intent_rust_parity",
+          "module_runtime_base_rust_parity",
+          "module_runtime_business_id_rust_parity",
+          "module_runtime_check_rust_parity",
+          "module_runtime_configuration_kernel_rust_parity",
+          "module_runtime_connection_rust_parity",
+          "module_runtime_context_rust_parity",
+          "module_runtime_error_debug_rust_parity",
+          "module_runtime_error_source_rust_parity",
+          "module_runtime_graph_model_rust_parity",
+          "module_runtime_graph_rust_parity",
+          "module_runtime_id_model_rust_parity",
+          "module_runtime_log_rust_parity",
+          "module_runtime_mutation_protocol_rust_parity",
+          "module_runtime_query_protocol_rust_parity",
+          "module_runtime_registry_rust_parity",
+          "module_runtime_service_errors_rust_parity",
+          "module_runtime_service_types_rust_parity",
+          "module_runtime_state_bridge_rust_parity",
+          "module_runtime_statement_trace_rust_parity",
+          "module_safe_expression_api_rust_parity",
+          "module_safe_expression_empty_source_rust_parity",
+          "module_sample_data_logging_callback_close",
+          "module_sample_progress_rust_parity",
+          "module_sample_types_rust_parity",
+          "module_save_preparation_rust_parity",
+          "module_scalar_candidate_boolean_rust_parity",
+          "module_scalar_candidate_date_rust_parity",
+          "module_scalar_candidate_double_rust_parity",
+          "module_scalar_candidate_integer_rust_parity",
+          "module_scalar_candidate_nullable_integer_rust_parity",
+          "module_scalar_candidate_number_rust_parity",
+          "module_scalar_candidate_text_rust_parity",
+          "module_scalar_candidate_timestamp_rust_parity",
+          "module_scalar_diagnostic_repair_rust_parity",
+          "module_schema_dynamic_source_rust_parity",
+          "module_schema_runtime_rust_parity",
+          "module_search_rust_parity",
+          "module_smart_list_api_rust_parity",
+          "module_sql_bindings_source_rust_parity",
+          "module_sql_cached_partition_rust_parity",
+          "module_sql_diagnostics_guard_rust_parity",
+          "module_sql_dialect_helpers_rust_parity",
+          "module_sql_dialect_hooks_rust_parity",
+          "module_sql_dialect_in_rust_parity",
+          "module_sql_dialect_rust_parity",
+          "module_sql_dynamic_stream_source_rust_parity",
+          "module_sql_execution_rust_parity",
+          "module_sql_executor_error_rust_parity",
+          "module_sql_executor_kind_rust_parity",
+          "module_sql_grouped_partition_rust_parity",
+          "module_sql_log_query_source_rust_parity",
+          "module_sql_log_rust_parity",
+          "module_sql_model_api_rust_parity",
+          "module_sql_mutation_rust_parity",
+          "module_sql_projection_scope_rust_parity",
+          "module_sql_query_rust_parity",
+          "module_sql_schema_rust_parity",
+          "module_sql_stream_rust_parity",
+          "module_sql_transaction_rust_parity",
+          "module_sql_transport_rust_parity",
+          "module_sql_type_models_boundaries_rust_parity",
+          "module_sql_types_boundaries_rust_parity",
+          "module_sql_types_rust_parity",
+          "module_sqlite_async_lease_rust_parity",
+          "module_sqlite_bindings_rust_parity",
+          "module_sqlite_chunk_capacity_rust_parity",
+          "module_sqlite_decoding_rust_parity",
+          "module_sqlite_dynamic_storage_boundaries_rust_parity",
+          "module_sqlite_dynamic_storage_rust_parity",
+          "module_sqlite_error_model_rust_parity",
+          "module_sqlite_from_sql_error_rust_parity",
+          "module_sqlite_from_sql_raw_debug_rust_parity",
+          "module_sqlite_lease_binding_guard_rust_parity",
+          "module_sqlite_lease_binding_rust_parity",
+          "module_sqlite_native_diagnostics_rust_parity",
+          "module_sqlite_schema_rust_parity",
+          "module_sqlite_simple_error_rust_parity",
+          "module_stream_shapes_rust_parity",
+          "module_system_time_arithmetic_scope_rust_parity",
+          "module_system_time_rust_parity",
+          "module_telemetry_model_scope_rust_parity",
+          "module_telemetry_rust_parity",
+          "module_timestamp_api_rust_parity",
+          "module_transaction_scope_intent_rust_parity",
+          "module_type_configuration_equivalent_integer_rust_parity",
+          "module_type_configuration_equivalent_string_alias_rust_parity",
+          "module_type_configuration_field_parameter_rust_parity",
+          "module_type_configuration_numeric_alias_rust_parity",
+          "module_type_configuration_string_alias_rust_parity",
+          "module_type_configuration_unsigned_recipe_rust_parity",
+          "module_typed_aggregate_scope_rust_parity",
+          "module_unified_buffer_clone_rust_parity",
+          "module_value_api_rust_parity",
+          "module_value_owned_api_rust_parity",
+          "module_value_rust_parity"
+        ]
+      },
+      "current_rows": {
+        "migration_8_2_0_human_sql_formatter_optimized_controls": {
+          "name": "migration_8_2_0_human_sql_formatter_optimized_controls",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/human_sql_formatter_controls.py",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/human_sql_formatter_original/observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "formatter",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 90.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_human_sql_formatter_optimized_differential": {
+          "name": "migration_8_2_0_human_sql_formatter_optimized_differential",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/compare_human_sql_formatter.py",
+            "--cpp",
+            "@BUILD@/teaql_human_sql_formatter_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/human_sql_formatter_original/observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "formatter",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 90.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_human_sql_formatter_ordinary_controls": {
+          "name": "migration_8_2_0_human_sql_formatter_ordinary_controls",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/human_sql_formatter_controls.py",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/human_sql_formatter_original/observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "formatter",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 90.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_human_sql_formatter_ordinary_differential": {
+          "name": "migration_8_2_0_human_sql_formatter_ordinary_differential",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/compare_human_sql_formatter.py",
+            "--cpp",
+            "@BUILD@/teaql_human_sql_formatter_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/human_sql_formatter_original/observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "formatter",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 90.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_dead_resource": {
+          "name": "migration_8_2_0_log_manager_lifecycle_dead_resource",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "dead_resource"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_domains": {
+          "name": "migration_8_2_0_log_manager_lifecycle_domains",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "domains"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_file_failure": {
+          "name": "migration_8_2_0_log_manager_lifecycle_file_failure",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "file_failure"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_global_cold": {
+          "name": "migration_8_2_0_log_manager_lifecycle_global_cold",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "global_cold"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_optimized_controls": {
+          "name": "migration_8_2_0_log_manager_lifecycle_optimized_controls",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/log_manager_lifecycle_controls.py"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "controls",
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_ordinary_controls": {
+          "name": "migration_8_2_0_log_manager_lifecycle_ordinary_controls",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/log_manager_lifecycle_controls.py"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "controls",
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_quiescence": {
+          "name": "migration_8_2_0_log_manager_lifecycle_quiescence",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "quiescence"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_reentrant_audit": {
+          "name": "migration_8_2_0_log_manager_lifecycle_reentrant_audit",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "reentrant_audit"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_reentrant_field": {
+          "name": "migration_8_2_0_log_manager_lifecycle_reentrant_field",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "reentrant_field"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_reentrant_global": {
+          "name": "migration_8_2_0_log_manager_lifecycle_reentrant_global",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "reentrant_global"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_reentrant_sensitive_audit": {
+          "name": "migration_8_2_0_log_manager_lifecycle_reentrant_sensitive_audit",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "reentrant_sensitive_audit"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_reentrant_sensitive_sql": {
+          "name": "migration_8_2_0_log_manager_lifecycle_reentrant_sensitive_sql",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "reentrant_sensitive_sql"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_reentrant_sql": {
+          "name": "migration_8_2_0_log_manager_lifecycle_reentrant_sql",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "reentrant_sql"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_reentrant_warning": {
+          "name": "migration_8_2_0_log_manager_lifecycle_reentrant_warning",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "reentrant_warning"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_scope_rejection": {
+          "name": "migration_8_2_0_log_manager_lifecycle_scope_rejection",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "scope_rejection"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_threads": {
+          "name": "migration_8_2_0_log_manager_lifecycle_threads",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "threads"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_warning": {
+          "name": "migration_8_2_0_log_manager_lifecycle_warning",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "warning"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_log_manager_lifecycle_warning_failure": {
+          "name": "migration_8_2_0_log_manager_lifecycle_warning_failure",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_log_manager_lifecycle_native.py",
+            "--cpp",
+            "@BUILD@/teaql_log_manager_lifecycle_8_2_0_tests",
+            "--contract",
+            "warning_failure"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_cache_growth": {
+          "name": "migration_8_2_0_runtime_logging_context_cache_growth",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_context_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_context_8_2_0_tests",
+            "--contract",
+            "cache_growth"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_cache_poison": {
+          "name": "migration_8_2_0_runtime_logging_context_cache_poison",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_context_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_context_8_2_0_tests",
+            "--contract",
+            "cache_poison"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_defaults": {
+          "name": "migration_8_2_0_runtime_logging_context_defaults",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_context_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_context_8_2_0_tests",
+            "--contract",
+            "defaults"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_failure": {
+          "name": "migration_8_2_0_runtime_logging_context_failure",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_context_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_context_8_2_0_tests",
+            "--contract",
+            "failure"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_injected": {
+          "name": "migration_8_2_0_runtime_logging_context_injected",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_context_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_context_8_2_0_tests",
+            "--contract",
+            "injected"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_keys": {
+          "name": "migration_8_2_0_runtime_logging_context_keys",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_context_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_context_8_2_0_tests",
+            "--contract",
+            "keys"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_optimized_controls": {
+          "name": "migration_8_2_0_runtime_logging_context_optimized_controls",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/runtime_logging_context_controls.py",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/runtime_logging_context_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_optimized_differential": {
+          "name": "migration_8_2_0_runtime_logging_context_optimized_differential",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/compare_runtime_logging_context.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_context_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/runtime_logging_context_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_ordinary_controls": {
+          "name": "migration_8_2_0_runtime_logging_context_ordinary_controls",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/runtime_logging_context_controls.py",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/runtime_logging_context_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_ordinary_differential": {
+          "name": "migration_8_2_0_runtime_logging_context_ordinary_differential",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/compare_runtime_logging_context.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_context_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/runtime_logging_context_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_context_scoped": {
+          "name": "migration_8_2_0_runtime_logging_context_scoped",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_context_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_context_8_2_0_tests",
+            "--contract",
+            "scoped"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "context",
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_audit": {
+          "name": "migration_8_2_0_runtime_logging_routing_audit",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_routing_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_routing_8_2_0_tests",
+            "--contract",
+            "audit"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_copies": {
+          "name": "migration_8_2_0_runtime_logging_routing_copies",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_routing_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_routing_8_2_0_tests",
+            "--contract",
+            "copies"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_diagnostic_close": {
+          "name": "migration_8_2_0_runtime_logging_routing_diagnostic_close",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_routing_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_routing_8_2_0_tests",
+            "--contract",
+            "diagnostic_close"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_diagnostics": {
+          "name": "migration_8_2_0_runtime_logging_routing_diagnostics",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_routing_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_routing_8_2_0_tests",
+            "--contract",
+            "diagnostics"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_failure": {
+          "name": "migration_8_2_0_runtime_logging_routing_failure",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_routing_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_routing_8_2_0_tests",
+            "--contract",
+            "failure"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_local_scope": {
+          "name": "migration_8_2_0_runtime_logging_routing_local_scope",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_routing_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_routing_8_2_0_tests",
+            "--contract",
+            "local_scope"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_optimized_controls": {
+          "name": "migration_8_2_0_runtime_logging_routing_optimized_controls",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/runtime_logging_routing_controls.py",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/runtime_logging_routing_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_optimized_differential": {
+          "name": "migration_8_2_0_runtime_logging_routing_optimized_differential",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/compare_runtime_logging_routing.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_routing_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/runtime_logging_routing_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_ordinary_controls": {
+          "name": "migration_8_2_0_runtime_logging_routing_ordinary_controls",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/runtime_logging_routing_controls.py",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/runtime_logging_routing_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_ordinary_differential": {
+          "name": "migration_8_2_0_runtime_logging_routing_ordinary_differential",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/compare_runtime_logging_routing.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_routing_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/runtime_logging_routing_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_runtime_logging_routing_sql": {
+          "name": "migration_8_2_0_runtime_logging_routing_sql",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/run_runtime_logging_routing_native.py",
+            "--cpp",
+            "@BUILD@/teaql_runtime_logging_routing_8_2_0_tests",
+            "--contract",
+            "sql"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "lifetime",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "routing",
+                "runtime"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 60.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_sql_diagnostic_privacy_optimized_controls": {
+          "name": "migration_8_2_0_sql_diagnostic_privacy_optimized_controls",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/sql_diagnostic_privacy_controls.py"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "migration_8_2_0",
+                "privacy",
+                "sql",
+                "telemetry"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_sql_diagnostic_privacy_optimized_differential": {
+          "name": "migration_8_2_0_sql_diagnostic_privacy_optimized_differential",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/compare_sql_diagnostic_privacy.py",
+            "--cpp",
+            "@BUILD@/teaql_sql_diagnostic_privacy_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/sql_diagnostic_privacy_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "migration_8_2_0",
+                "privacy",
+                "sql",
+                "telemetry"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_sql_diagnostic_privacy_ordinary_controls": {
+          "name": "migration_8_2_0_sql_diagnostic_privacy_ordinary_controls",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/sql_diagnostic_privacy_controls.py"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "migration_8_2_0",
+                "privacy",
+                "sql",
+                "telemetry"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_sql_diagnostic_privacy_ordinary_differential": {
+          "name": "migration_8_2_0_sql_diagnostic_privacy_ordinary_differential",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/compare_sql_diagnostic_privacy.py",
+            "--cpp",
+            "@BUILD@/teaql_sql_diagnostic_privacy_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/sql_diagnostic_privacy_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "migration_8_2_0",
+                "privacy",
+                "sql",
+                "telemetry"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_standalone_logging_optimized_controls": {
+          "name": "migration_8_2_0_standalone_logging_optimized_controls",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/standalone_logging_controls.py",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/standalone_logging_original/original_observations.json",
+            "--original-test-log",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/standalone_logging_original/original_1.log"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "runtime",
+                "standalone"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_standalone_logging_optimized_differential": {
+          "name": "migration_8_2_0_standalone_logging_optimized_differential",
+          "command": [
+            "@PYTHON@",
+            "-O",
+            "@SOURCE@/tests/migration_8_2_0/compare_standalone_logging.py",
+            "--cpp",
+            "@BUILD@/teaql_standalone_logging_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/standalone_logging_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "runtime",
+                "standalone"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_standalone_logging_ordinary_controls": {
+          "name": "migration_8_2_0_standalone_logging_ordinary_controls",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/standalone_logging_controls.py",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/standalone_logging_original/original_observations.json",
+            "--original-test-log",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/standalone_logging_original/original_1.log"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "runtime",
+                "standalone"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        },
+        "migration_8_2_0_standalone_logging_ordinary_differential": {
+          "name": "migration_8_2_0_standalone_logging_ordinary_differential",
+          "command": [
+            "@PYTHON@",
+            "@SOURCE@/tests/migration_8_2_0/compare_standalone_logging.py",
+            "--cpp",
+            "@BUILD@/teaql_standalone_logging_8_2_0_probe",
+            "--expected",
+            "@SOURCE@/measurements/migration/2026_11_23_rust_8_2_0/standalone_logging_original/original_observations.json"
+          ],
+          "properties": [
+            {
+              "name": "LABELS",
+              "value": [
+                "differential",
+                "logging",
+                "migration_8_2_0",
+                "privacy",
+                "runtime",
+                "standalone"
+              ]
+            },
+            {
+              "name": "TIMEOUT",
+              "value": 180.0
+            },
+            {
+              "name": "WORKING_DIRECTORY",
+              "value": "@BUILD@"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

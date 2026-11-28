@@ -1,0 +1,16 @@
+<root name="cpp_checker_presentation" teaql_rs_generated_symbols="true"
+      json_field_naming="PascalCase" org="teaql" data_service="sqlite">
+    <tenant _message_label_en="Workspace" _message_label_fr="Espace"
+            _message_label_zh_CN="工作区" name="string()" />
+    <document _message_label_en="Purchase document" _message_label_fr="Document"
+              _message_label_zh_CN="采购单" tenant="tenant(contextRoot=true)"
+              name="string(min=2 max=24 message_label_en=Title message_label_fr=Titre message_label_zh_CN=标题)" />
+    <entry _message_label_en="Line item" _message_label_fr="Ligne"
+           _message_label_zh_CN="明细" _message_classifier_zh_CN="条"
+           document="document()"
+           note_text="string(min=2 max=24 message_label_en=Memo message_label_fr=Remarque message_label_zh_CN=备注)"
+           quantity="integer(min=1 max=10 message_label_en=Quantity message_label_fr=Quantité message_label_zh_CN=数量)" />
+    <special_entry _parent="entry" _message_label_en="Priority item"
+                   _message_label_fr="Priorité" _message_label_zh_CN="优先明细"
+                   code="string(min=3 message_label_en=Code message_label_fr=Code message_label_zh_CN=编号)" />
+</root>

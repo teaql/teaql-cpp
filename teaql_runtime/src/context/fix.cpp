@@ -3,7 +3,7 @@
 namespace teaql {
 Timestamp UserContext::fix_time() const {
     auto* state = detail::GraphFixActivation::current(*this);
-    return state ? state->time : Timestamp::now();
+    return state ? state->time : detail::capture_fix_time(*this);
 }
 
 void UserContext::record_fix_evidence(const FixEvidence& evidence) const {
@@ -48,10 +48,12 @@ RuntimeHookResult UserContext::validate_required_create_payload(
     auto r = memory_resource();
     CheckResults results(r);
     collect_required_property_results(entity, values, CheckObjectStatus::Create, location, results);
+    collect_boolean_property_results(entity, values.mutation_values(), location, results);
+    collect_numeric_property_results(entity, values.mutation_values(), location, results);
     if (results.empty()) {
         return RuntimeHookResult::ok(r, {});
     }
-    translate_check_results(results);
+    translate_check_results_with_values(results, entity, values);
     return RuntimeHookResult::err(r, RuntimeError::check(r, std::move(results)));
 }
 }

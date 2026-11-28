@@ -24,7 +24,9 @@ enum class ExprFunction {
     VarPop,
     BitAnd,
     BitOr,
-    BitXor
+    BitXor,
+    Identity,
+    CountDistinct
 };
 
 struct Expr {
@@ -90,9 +92,11 @@ struct Expr {
     }
 
     static Expr soundex(const Expr&);
+    static Expr identity(const Expr&);
     static Expr gbk(const Expr&);
     static Expr count_all(Memory);
     static Expr count_expr(const Expr&);
+    static Expr count_distinct(const Expr&);
     static Expr sum_expr(const Expr&);
     static Expr avg_expr(const Expr&);
     static Expr min_expr(const Expr&);

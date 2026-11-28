@@ -1,8 +1,10 @@
 #pragma once
 #include "../../examples/models.hpp"
+#if !defined(TEAQL_USE_MODULES)
 #include <teaql/runtime/dynamic_fields.hpp>
 #include <teaql/runtime/generated_dynamic_fields.hpp>
 #include <teaql/runtime/detail/read_hydration.hpp>
+#endif
 #include <array>
 
 namespace dynamic_hydration_fixture {

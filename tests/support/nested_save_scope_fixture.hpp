@@ -168,7 +168,7 @@ inline void print_labels(std::span<const String> labels) {
     std::cout << ']';
 }
 
-inline bool verify() {
+inline bool verify(bool all_scoped = false) {
     bool matched = true;
     for (auto route : {Route::Ledger, Route::Dynamic, Route::Plain, Route::Executor}) {
         GlobalContext global;
@@ -199,7 +199,7 @@ inline bool verify() {
         std::cout << ",\"final\":";
         print_labels(final_labels);
         std::cout << "}\n";
-        const bool plain = route == Route::Plain;
+        const bool plain = route == Route::Plain && !all_scoped;
         matched &= !result && notes.inner_failed && notes.inherits_parent == plain;
         matched &= plain ? notes.after_inner.empty()
                          : notes.after_inner.size() == 1 && notes.after_inner[0] == "inner";

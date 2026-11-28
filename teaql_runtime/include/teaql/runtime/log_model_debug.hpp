@@ -87,6 +87,11 @@ inline void write_debug(DebugWriter& writer, const SqlLogEntry& value) {
         fields.field("trace_path", [&](auto& out) {
             out.sequence(value.trace_path, DefaultDebugElement{});
         });
+        if (!value.trace_chain.empty()) {
+            fields.field("trace_chain", [&](auto& out) {
+                out.sequence(value.trace_chain, DefaultDebugElement{});
+            });
+        }
         fields.field("sql", [&](auto& out) {
             out.text(value.sql);
         });

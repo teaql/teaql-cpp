@@ -1,0 +1,17 @@
+{
+  "schema": "teaql.cpp.m7.generator_ledger_sync.v1",
+  "complete": true,
+  "ledger": "docs/parity/v8_2_0/generator_capability_ledger.json",
+  "before_sha256": "7f1cffb8f934e5087c6c86146ad0efadbe9078a9fec1909e9c936457b46ae438",
+  "after_sha256": "fc771dc09337c00dcf5a0cbe966734620e269e7430dd9ae790b79eb270846296",
+  "rows_synchronized": 16,
+  "statuses_unchanged": true,
+  "d5_d6_removed_from_remaining_exit_owners": true,
+  "pending_dispositions": [
+    "D1",
+    "D2"
+  ],
+  "d7_applied": false,
+  "whole_stage_complete": false,
+  "whole_goal_complete": false
+}

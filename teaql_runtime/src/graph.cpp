@@ -131,9 +131,10 @@ void GraphMutationPlan::push(std::string_view entity,
 void GraphMutationPlan::rebuild_batches() {
     batches.clear();
     for (const auto& item : items) {
-        std::span<const String> fields = item.kind == GraphMutationKind::Update
-                                             ? std::span<const String>(item.update_fields)
-                                             : std::span<const String>{};
+        std::span<const String> fields =
+            (item.kind == GraphMutationKind::Update || item.kind == GraphMutationKind::Recover)
+                ? std::span<const String>(item.update_fields)
+                : std::span<const String>{};
         if (!batches.empty()) {
             auto& last = batches.back();
             if (last.entity == item.entity && last.kind == item.kind &&

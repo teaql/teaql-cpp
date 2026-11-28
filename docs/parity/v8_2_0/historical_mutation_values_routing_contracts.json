@@ -1,0 +1,30 @@
+{
+  "schema": "teaql.cpp.historical_mutation_values_routing.v1",
+  "native": [
+    "mutation_debug_contracts",
+    "mutation_debug_rust_parity",
+    "mutation_model_api_rust_parity",
+    "core_mutation_boundaries_rust_parity"
+  ],
+  "module": [
+    "module_mutation_debug_contracts",
+    "module_mutation_debug_rust_parity",
+    "module_mutation_model_api_rust_parity",
+    "module_core_mutation_boundaries_rust_parity"
+  ],
+  "current_shared_units": [
+    "mutation_model_api_contracts"
+  ],
+  "profiles": {
+    "native": {
+      "build_directory": "build_native_current",
+      "before_inventory": "measurements/migration/2026_11_23_rust_8_2_0/indexed_mutation_values_before_native.json.gz",
+      "before_sha256": "de50bff3d6e2149ad08aaff3703f0184596266002a12d2a1853f82f9ffa7a59b"
+    },
+    "modules_native": {
+      "build_directory": "build_modules_native",
+      "before_inventory": "measurements/migration/2026_11_23_rust_8_2_0/indexed_mutation_values_before_modules_native.json.gz",
+      "before_sha256": "9d24240ed655e66774f16b5c555a19dccee6c7ef0e97af23158fa982aef8389c"
+    }
+  }
+}

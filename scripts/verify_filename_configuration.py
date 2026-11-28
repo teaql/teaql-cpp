@@ -13,7 +13,7 @@ def main():
     args = parser.parse_args()
     environment = dict(os.environ, TEAQL_LOG_ENDPOINT='off')
     with tempfile.TemporaryDirectory(prefix='teaql_filename_contract_') as directory:
-        subprocess.run([str(args.cpp.resolve()), directory], env=environment, check=True)
+        subprocess.run([str(args.cpp.resolve()), directory], env=environment, cwd=directory, check=True)
 
 
 if __name__ == '__main__':

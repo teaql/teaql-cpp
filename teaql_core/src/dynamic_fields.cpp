@@ -167,6 +167,8 @@ DynamicFieldDefinitions::validate_value(std::string_view code, const Value& valu
                 return type == DataType::Decimal;
             } else if constexpr (std::same_as<T, String>) {
                 return type == DataType::Text || type == DataType::LargeText;
+            } else if constexpr (std::same_as<T, Value::Binary>) {
+                return type == DataType::Binary;
             } else if constexpr (std::same_as<T, Json>) {
                 return type == DataType::Json;
             } else if constexpr (std::same_as<T, Date>) {

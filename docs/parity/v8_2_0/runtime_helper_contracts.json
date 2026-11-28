@@ -1,0 +1,53 @@
+{
+  "schema": "teaql.cpp.runtime_helper_contracts.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "document": "docs/parity/v8_2_0/runtime_helper_request_scope.md",
+  "scope": "Selected runtime implementation contracts; complete helper differential and full M0-M7 remain open",
+  "owners": {
+    "request_adapters": [
+      "teaql_core/include/teaql/core/request.hpp",
+      "teaql_core/src/request.cpp"
+    ],
+    "authorization": [
+      "teaql_runtime/include/teaql/runtime/purposed_query.hpp",
+      "teaql_runtime/src/purposed_query.cpp"
+    ],
+    "facade": [
+      "teaql_runtime/include/teaql/runtime/entity_query.hpp",
+      "teaql_runtime/include/teaql/runtime/detail/generated_query_facets.hpp",
+      "teaql_runtime/include/teaql/runtime/detail/generated_query_execution.hpp"
+    ],
+    "shared_facets": [
+      "teaql_runtime/src/generated_support.cpp",
+      "teaql_runtime/include/teaql/runtime/detail/data_service/relation_facets.hpp"
+    ],
+    "service": [
+      "teaql_runtime/include/teaql/runtime/detail/data_service/entity_service.hpp",
+      "teaql_runtime/include/teaql/runtime/detail/data_service/id_set_page.hpp",
+      "teaql_runtime/src/data_service/relation.cpp"
+    ]
+  },
+  "contracts": {
+    "split": "An explicit matching ungrouped COUNT(*) marker derives count under the original root, preserves membership and other scalar aliases, and retains diagnostic operands without a fake count projection.",
+    "metadata": "Every request operation descriptor survives explicit allocator-aware copies and runtime materialization after source Context closure.",
+    "named_count": "Lists/pages retain typed data, total_count, the requested alias and one native count operation per invocation; descriptions remain reusable.",
+    "scalar_aliases": "Unmarked COUNT remains an ordinary scalar aggregate; an independent SUM survives a named count.",
+    "scalar_execution": "Explicit count honors the selected alias and removes execution-only projections, grouping, ordering, relations and slicing.",
+    "grouped": "Typed-list execution rejects grouped projections before admission; the explicit row-result path remains available.",
+    "relations": "Child templates lose stale headers, retain local comments/native operations and bind to the trusted business root before Policy.",
+    "facets": "Shared runtime attaches actual filtered facet rows/counts, preserving facet parentage and a relation-statistics helper.",
+    "denial": "Count and child denial propagate; shared facet failures retain their runtime category and are not wrapped twice.",
+    "pagination": "Prepared ID collection does not run Policy twice; actual ID/page statements carry business ancestry and reuse named totals.",
+    "cancellation": "Cancellation reaps ordinary and count provider work; shared facet async regressions retain their cleanup obligations."
+  },
+  "qualification": "measurements/migration/2026_11_23_rust_8_2_0/runtime_helper_qualification.json",
+  "remaining": [
+    "A shared exact-source runtime-helper derivation and execution corpus",
+    "Generator 4.3.0 delivery and native generated operation descriptors",
+    "Non-filter statistical membership admission",
+    "Complete telemetry/generated-list observation, RuntimeLogger and other M5 contracts",
+    "Complete query Debug/cache-key/navigation and all remaining M0-M7 requirements"
+  ],
+  "whole_stage_complete": false,
+  "whole_goal_complete": false
+}

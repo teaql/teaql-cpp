@@ -44,15 +44,15 @@ static void native_storage_and_original_operands(UserContext& user_context) {
           "Source integer conversion does not accept text operands");
     detail::EntityRuntimeAccess::update_scalar_value(
         root, entity, "number", number, Value(resource, *Decimal::parse("41.5")));
-    check(number == 41 && root.get(entity, "number")->try_decimal() == Decimal::parse("41.5"),
-          "Converted native storage must retain the original decimal mutation");
+    check(number == 7 && root.get(entity, "number")->try_decimal() == Decimal::parse("41.5"),
+          "Fractional Decimal operands retain integer storage and the original mutation");
     detail::EntityRuntimeAccess::update_scalar_value(
         root, entity, "number", number, Value(resource, false));
-    check(number == 41 && root.get(entity, "number")->try_bool() == false,
+    check(number == 7 && root.get(entity, "number")->try_bool() == false,
           "An incompatible operand must retain native storage");
     root.clear_current_change_set();
-    check(detail::EntityRuntimeAccess::current_field(root, entity, "number", number) == 41,
-          "Converted storage must survive clearing the mutation ledger");
+    check(detail::EntityRuntimeAccess::current_field(root, entity, "number", number) == 7,
+          "Unchanged integer storage must survive clearing the mutation ledger");
 
     bool flag = false;
     detail::EntityRuntimeAccess::update_scalar_value(

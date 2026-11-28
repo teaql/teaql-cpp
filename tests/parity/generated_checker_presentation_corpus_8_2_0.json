@@ -1,0 +1,254 @@
+{
+  "schema": "teaql.cpp.generated_checker_presentation_cases.v1",
+  "findings": [
+    {
+      "id": "root",
+      "origin": "Document",
+      "path": [
+        "name"
+      ],
+      "rule": "required"
+    },
+    {
+      "id": "nested",
+      "origin": "Document",
+      "path": [
+        "entry_list",
+        2,
+        "note_text"
+      ],
+      "rule": "required"
+    },
+    {
+      "id": "aliases",
+      "origin": "Document",
+      "path": [
+        "EntryList",
+        0,
+        "NoteText"
+      ],
+      "rule": "required"
+    },
+    {
+      "id": "forward",
+      "origin": "Entry",
+      "path": [
+        "document",
+        "name"
+      ],
+      "rule": "required"
+    },
+    {
+      "id": "inherited",
+      "origin": "SpecialEntry",
+      "path": [
+        "note_text"
+      ],
+      "rule": "required"
+    },
+    {
+      "id": "bound",
+      "origin": "SpecialEntry",
+      "path": [
+        "code"
+      ],
+      "rule": "min_string_length",
+      "input": "x",
+      "system": 3
+    }
+  ],
+  "cases": [
+    {
+      "id": "module/apply/en",
+      "factory": "module",
+      "assembly": "apply",
+      "language": "en"
+    },
+    {
+      "id": "module/apply/fr",
+      "factory": "module",
+      "assembly": "apply",
+      "language": "fr"
+    },
+    {
+      "id": "module/apply/zh-CN",
+      "factory": "module",
+      "assembly": "apply",
+      "language": "zh-CN"
+    },
+    {
+      "id": "module/apply/ja",
+      "factory": "module",
+      "assembly": "apply",
+      "language": "ja"
+    },
+    {
+      "id": "module/into_context/en",
+      "factory": "module",
+      "assembly": "into_context",
+      "language": "en"
+    },
+    {
+      "id": "module/into_context/fr",
+      "factory": "module",
+      "assembly": "into_context",
+      "language": "fr"
+    },
+    {
+      "id": "module/into_context/zh-CN",
+      "factory": "module",
+      "assembly": "into_context",
+      "language": "zh-CN"
+    },
+    {
+      "id": "module/into_context/ja",
+      "factory": "module",
+      "assembly": "into_context",
+      "language": "ja"
+    },
+    {
+      "id": "with_checkers/apply/en",
+      "factory": "with_checkers",
+      "assembly": "apply",
+      "language": "en"
+    },
+    {
+      "id": "with_checkers/apply/fr",
+      "factory": "with_checkers",
+      "assembly": "apply",
+      "language": "fr"
+    },
+    {
+      "id": "with_checkers/apply/zh-CN",
+      "factory": "with_checkers",
+      "assembly": "apply",
+      "language": "zh-CN"
+    },
+    {
+      "id": "with_checkers/apply/ja",
+      "factory": "with_checkers",
+      "assembly": "apply",
+      "language": "ja"
+    },
+    {
+      "id": "with_checkers/into_context/en",
+      "factory": "with_checkers",
+      "assembly": "into_context",
+      "language": "en"
+    },
+    {
+      "id": "with_checkers/into_context/fr",
+      "factory": "with_checkers",
+      "assembly": "into_context",
+      "language": "fr"
+    },
+    {
+      "id": "with_checkers/into_context/zh-CN",
+      "factory": "with_checkers",
+      "assembly": "into_context",
+      "language": "zh-CN"
+    },
+    {
+      "id": "with_checkers/into_context/ja",
+      "factory": "with_checkers",
+      "assembly": "into_context",
+      "language": "ja"
+    },
+    {
+      "id": "with_behaviors/apply/en",
+      "factory": "with_behaviors",
+      "assembly": "apply",
+      "language": "en"
+    },
+    {
+      "id": "with_behaviors/apply/fr",
+      "factory": "with_behaviors",
+      "assembly": "apply",
+      "language": "fr"
+    },
+    {
+      "id": "with_behaviors/apply/zh-CN",
+      "factory": "with_behaviors",
+      "assembly": "apply",
+      "language": "zh-CN"
+    },
+    {
+      "id": "with_behaviors/apply/ja",
+      "factory": "with_behaviors",
+      "assembly": "apply",
+      "language": "ja"
+    },
+    {
+      "id": "with_behaviors/into_context/en",
+      "factory": "with_behaviors",
+      "assembly": "into_context",
+      "language": "en"
+    },
+    {
+      "id": "with_behaviors/into_context/fr",
+      "factory": "with_behaviors",
+      "assembly": "into_context",
+      "language": "fr"
+    },
+    {
+      "id": "with_behaviors/into_context/zh-CN",
+      "factory": "with_behaviors",
+      "assembly": "into_context",
+      "language": "zh-CN"
+    },
+    {
+      "id": "with_behaviors/into_context/ja",
+      "factory": "with_behaviors",
+      "assembly": "into_context",
+      "language": "ja"
+    },
+    {
+      "id": "with_behaviors_and_checkers/apply/en",
+      "factory": "with_behaviors_and_checkers",
+      "assembly": "apply",
+      "language": "en"
+    },
+    {
+      "id": "with_behaviors_and_checkers/apply/fr",
+      "factory": "with_behaviors_and_checkers",
+      "assembly": "apply",
+      "language": "fr"
+    },
+    {
+      "id": "with_behaviors_and_checkers/apply/zh-CN",
+      "factory": "with_behaviors_and_checkers",
+      "assembly": "apply",
+      "language": "zh-CN"
+    },
+    {
+      "id": "with_behaviors_and_checkers/apply/ja",
+      "factory": "with_behaviors_and_checkers",
+      "assembly": "apply",
+      "language": "ja"
+    },
+    {
+      "id": "with_behaviors_and_checkers/into_context/en",
+      "factory": "with_behaviors_and_checkers",
+      "assembly": "into_context",
+      "language": "en"
+    },
+    {
+      "id": "with_behaviors_and_checkers/into_context/fr",
+      "factory": "with_behaviors_and_checkers",
+      "assembly": "into_context",
+      "language": "fr"
+    },
+    {
+      "id": "with_behaviors_and_checkers/into_context/zh-CN",
+      "factory": "with_behaviors_and_checkers",
+      "assembly": "into_context",
+      "language": "zh-CN"
+    },
+    {
+      "id": "with_behaviors_and_checkers/into_context/ja",
+      "factory": "with_behaviors_and_checkers",
+      "assembly": "into_context",
+      "language": "ja"
+    }
+  ]
+}

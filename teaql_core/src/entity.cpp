@@ -1,7 +1,56 @@
 #include <teaql/core/entity.hpp>
 #include <teaql/core/detail/debug.hpp>
+#include <limits>
 
 namespace teaql {
+Result<const RuntimeSubtypeIdentity*, EntityError>
+decode_runtime_subtype(Memory resource,
+                       const CompactRow& row,
+                       std::string_view owner,
+                       std::span<const RuntimeSubtypeIdentity* const> identities) {
+    using Output = Result<const RuntimeSubtypeIdentity*, EntityError>;
+    const auto* value = row.get("_type_");
+    if (!value || std::holds_alternative<std::monostate>(value->data)) {
+        return Output::ok(resource, nullptr);
+    }
+    if (const auto* name = std::get_if<String>(&value->data)) {
+        for (const auto* identity : identities) {
+            if (identity && identity->for_view(owner) == std::string_view(*name)) {
+                return Output::ok(resource, identity);
+            }
+        }
+    }
+    return Output::err(resource,
+                       EntityError(std::allocator_arg,
+                                   Allocator(resource),
+                                   owner,
+                                   "invalid or ambiguous subtype metadata for typed view"));
+}
+
+void EntityJsonTraversal::reject_dynamic_property_collision() noexcept {
+    failure_ = EntityJsonTraversalError::DynamicPropertyCollision;
+}
+
+bool EntityJsonTraversal::enter(std::string_view entity, std::uintptr_t address) {
+    if (visited_ != std::numeric_limits<std::size_t>::max()) {
+        ++visited_;
+    }
+    const bool cycle = std::ranges::any_of(path_, [&](const auto& entry) {
+        return entry.first == entity && entry.second == address;
+    });
+    if (strict_limits_) {
+        const auto [max_depth, max_nodes] = *strict_limits_;
+        if (path_.size() >= max_depth || visited_ > max_nodes) {
+            failure_ = EntityJsonTraversalError::Limit;
+        } else if (cycle) {
+            failure_ = EntityJsonTraversalError::Cycle;
+        }
+    }
+    const bool expand = path_.size() < 128 && !cycle && !failure_;
+    path_.emplace_back(String(entity, memory_resource()), address);
+    return expand;
+}
+
 Record BaseEntityData::to_values_map(Memory r) const {
     Record values(r);
     values.emplace("id", Value(r, id));

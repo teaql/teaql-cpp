@@ -3,7 +3,9 @@
 #include <teaql/runtime/context.hpp>
 #include <teaql/runtime/event.hpp>
 #include <teaql/core/detail/debug.hpp>
+#include <teaql/sql/inheritance.hpp>
 #include <sqlite3.h>
+#include <algorithm>
 #include <charconv>
 
 namespace teaql::detail {
@@ -466,10 +468,177 @@ SqliteTableColumns sqlite_table_columns(Memory r, sqlite3& db, std::string_view 
     return table_columns(r, db, table);
 }
 
+namespace {
+String lower_ascii(Memory memory, std::string_view text) {
+    String result(text, memory);
+    for (auto& character : result) {
+        if (character >= 'A' && character <= 'Z') {
+            character = static_cast<char>(character + ('a' - 'A'));
+        }
+    }
+    return result;
+}
+
+Vector<String> schema_tokens(Memory memory, std::string_view sql) {
+    Vector<String> tokens(memory);
+    std::size_t position = 0;
+    auto word = [](unsigned char character) {
+        return (character >= 'a' && character <= 'z') || (character >= 'A' && character <= 'Z') ||
+               (character >= '0' && character <= '9') || character == '_' || character == '$' ||
+               character >= 0x80;
+    };
+    while (position < sql.size()) {
+        const auto character = static_cast<unsigned char>(sql[position]);
+        if (character == ' ' || (character >= '\t' && character <= '\r')) {
+            ++position;
+        } else if (sql.substr(position, 2) == "--") {
+            position += 2;
+            while (position < sql.size() && sql[position] != '\n') {
+                ++position;
+            }
+        } else if (sql.substr(position, 2) == "/*") {
+            const auto end = sql.find("*/", position + 2);
+            position = end == sql.npos ? sql.size() : end + 2;
+        } else if (character == '\'' || character == '"' || character == '`' || character == '[') {
+            const char close = character == '[' ? ']' : static_cast<char>(character);
+            ++position;
+            String value(memory);
+            while (position < sql.size()) {
+                const auto current = sql[position++];
+                if (current == close) {
+                    if (position < sql.size() && sql[position] == close) {
+                        value += close;
+                        ++position;
+                        continue;
+                    }
+                    break;
+                }
+                value += current;
+            }
+            tokens.emplace_back(character == '\'' ? String("<sql-string>", memory)
+                                                  : lower_ascii(memory, value));
+        } else if (word(character)) {
+            const auto start = position++;
+            while (position < sql.size() && word(static_cast<unsigned char>(sql[position]))) {
+                ++position;
+            }
+            tokens.emplace_back(lower_ascii(memory, sql.substr(start, position - start)));
+        } else {
+            tokens.emplace_back(1, static_cast<char>(character));
+            ++position;
+        }
+    }
+    return tokens;
+}
+
+bool has_decimal_check(Memory memory, std::string_view ddl, std::string_view column) {
+    const auto tokens = schema_tokens(memory, ddl);
+    auto first = std::find(tokens.begin(), tokens.end(), "(");
+    if (first == tokens.end()) {
+        return false;
+    }
+    std::array<std::string_view, 11> required{
+        "check", "(", column, "is", "null", "or", "teaql_decimal_valid", "(", column, ")", ")"};
+    auto column_valid = [&](auto begin, auto end) {
+        if (end - begin < 2 || *begin != column || *(begin + 1) != "decimal_text") {
+            return false;
+        }
+        unsigned depth = 0;
+        for (auto token = begin; token != end; ++token) {
+            if (depth == 0 && *token == "check" &&
+                static_cast<std::size_t>(end - token) >= required.size() &&
+                std::equal(required.begin(), required.end(), token)) {
+                return true;
+            }
+            if (*token == "(") {
+                ++depth;
+            } else if (*token == ")" && depth) {
+                --depth;
+            }
+        }
+        return false;
+    };
+    auto begin = first + 1;
+    unsigned depth = 1;
+    for (auto token = begin; token != tokens.end(); ++token) {
+        if (*token == "(") {
+            ++depth;
+        } else if (*token == ")") {
+            if (--depth == 0) {
+                return column_valid(begin, token);
+            }
+        } else if (*token == "," && depth == 1) {
+            if (column_valid(begin, token)) {
+                return true;
+            }
+            begin = token + 1;
+        }
+    }
+    return false;
+}
+
+[[noreturn]] void invalid_decimal_schema(Memory memory,
+                                         const EntityDescriptor& entity,
+                                         const PropertyDescriptor& property,
+                                         std::string_view reason) {
+    String message("ensure schema Decimal column lacks ", memory);
+    message.append(reason)
+        .append(": entity=")
+        .append(entity.name)
+        .append(", table=")
+        .append(entity.table_name)
+        .append(", column=")
+        .append(property.column_name)
+        .append("; migrate the column explicitly before retrying");
+    throw MutationExecutorError::bind(memory, message);
+}
+
+void decimal_storage(Memory memory, sqlite3& connection, const EntityDescriptor& entity) {
+    for (const auto& property : entity.properties) {
+        if (property.data_type != DataType::Decimal) {
+            continue;
+        }
+        String sql("EXPLAIN SELECT 1 FROM ", memory);
+        sql.append(quote_identifier_if_needed(memory, entity.table_name, '"'))
+            .append(" NOT INDEXED WHERE ")
+            .append(quote_identifier_if_needed(memory, property.column_name, '"'))
+            .append(" = ?1");
+        Statement program(memory, connection, sql);
+        program.bind("0");
+        bool correct = false;
+        while (program.next()) {
+            const auto opcode = program.text(1);
+            const auto collation = program.optional_text(5);
+            if ((opcode == "Eq" || opcode == "Ne") && collation &&
+                collation->starts_with("TEAQL_DECIMAL")) {
+                correct = true;
+            }
+        }
+        if (!correct) {
+            invalid_decimal_schema(memory, entity, property, "TEAQL_DECIMAL collation");
+        }
+        Statement declaration(
+            memory, connection, "SELECT sql FROM sqlite_master WHERE type='table' AND name=?1");
+        declaration.bind(entity.table_name);
+        if (!declaration.next()) {
+            throw MutationExecutorError::sqlite(memory,
+                                                SqliteDriverError::query_returned_no_rows(memory));
+        }
+        const auto ddl = declaration.text(0);
+        const auto column =
+            lower_ascii(memory, strip_sqlite_identifier_quotes(property.column_name));
+        if (!has_decimal_check(memory, ddl, column)) {
+            invalid_decimal_schema(memory, entity, property, "required Decimal validation");
+        }
+    }
+}
+}
+
 void ensure_sqlite_physical_schema(Memory r,
                                    sqlite3& db,
                                    const SqliteDialect& dialect,
                                    std::span<const EntityDescriptor* const> entities,
+                                   std::span<const EntityDescriptor* const> logical_entities,
                                    const UserContext& context) {
     auto code = sqlite3_create_function_v2(&db,
                                            "soundex",
@@ -486,6 +655,21 @@ void ensure_sqlite_physical_schema(Memory r,
     execute(r, db, "PRAGMA foreign_keys = true");
     execute(r, db, "BEGIN IMMEDIATE");
     try {
+        for (const auto* entity : logical_entities) {
+            const auto* current = entity;
+            while (current->joined_parent) {
+                if (table_exists(r, db, current->table_name)) {
+                    const auto columns = table_columns(r, db, current->table_name);
+                    Vector<std::string_view> names(r);
+                    for (const auto& [name, shape] : columns) {
+                        (void)shape;
+                        names.push_back(name);
+                    }
+                    validate_inherited_storage_columns(r, *current, names);
+                }
+                current = current->joined_parent.get();
+            }
+        }
         execute(
             r,
             db,
@@ -515,6 +699,7 @@ void ensure_sqlite_physical_schema(Memory r,
             for (const auto& sql : dialect.schema_indexes_sqls(r, *entity)) {
                 execute(r, db, sql);
             }
+            decimal_storage(r, db, *entity);
             index_shapes(r, db, *entity);
             (void)context.send_event(RawAuditEvent::schema_verified(
                 r, entity->name, entity->table_name, entity->properties.size()));

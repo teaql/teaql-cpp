@@ -1,5 +1,6 @@
 #pragma once
 #include <span>
+#include <set>
 #include <teaql/runtime/mutation_governance.hpp>
 #include <teaql/runtime/error.hpp>
 #include <teaql/runtime/resources.hpp>
@@ -9,6 +10,7 @@
 namespace teaql {
 class UserContext;
 class EntityRuntimeState;
+class EntityChangeSet;
 struct GraphMutationPlan;
 struct GraphNode;
 inline constexpr std::string_view missing_mutation_policy_warning = "MUTATION-POLICY-001";
@@ -19,7 +21,7 @@ struct MutationOperation {
     MutationOperationKind kind;
     EntityKey entity;
     std::optional<std::int64_t> original_version;
-    Record changed_values;
+    MutationValues changed_values;
 
     MutationOperation(std::allocator_arg_t,
                       Allocator a,
@@ -30,7 +32,7 @@ struct MutationOperation {
     MutationOperation(std::allocator_arg_t, Allocator a, const MutationOperation& other)
         : kind(other.kind), entity(std::allocator_arg, a, other.entity),
           original_version(other.original_version),
-          changed_values(other.changed_values, a.resource()) {}
+          changed_values(a.resource(), other.changed_values) {}
 
     MutationOperation(std::allocator_arg_t, Allocator a, MutationOperation&& other)
         : MutationOperation(detail::move_to(a.resource(), std::move(other))) {}
@@ -42,8 +44,8 @@ struct MutationOperation {
         return detail::assign_scoped(*this, std::move(other));
     }
 
-    Memory memory_resource() const noexcept {
-        return changed_values.get_allocator().resource();
+    Memory memory_resource() const {
+        return changed_values.memory_resource();
     }
 
     bool operator==(const MutationOperation&) const = default;
@@ -345,7 +347,16 @@ private:
 
 namespace detail {
 struct ContextMutationPolicyAccess;
+Result<std::monostate, RuntimeError>
+validate_ledger_models(const UserContext&,
+                       const EntityChangeSet&,
+                       std::span<const std::pmr::set<EntityKey>* const> lifecycle_keys);
 Result<MutationPlan, RuntimeError> graph_policy_plan(const UserContext&, const GraphMutationPlan&);
-MutationPlan ledger_policy_plan(const UserContext&, const GraphNode&, const EntityRuntimeState&);
+Result<MutationPlan, RuntimeError>
+ledger_policy_plan(const UserContext&, const GraphNode&, const EntityRuntimeState&);
+Result<MutationPlan, RuntimeError> ledger_policy_plan_from(const UserContext&,
+                                                           const GraphNode&,
+                                                           const EntityRuntimeState&,
+                                                           const EntityChangeSet&);
 }
 }

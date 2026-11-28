@@ -264,6 +264,10 @@ public:
         return resource_;
     }
 
+    Memory origin_memory_resource() const {
+        return &checked_owner();
+    }
+
 private:
     Arena& checked_owner() const {
         (void)get();

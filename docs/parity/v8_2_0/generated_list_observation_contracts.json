@@ -1,0 +1,101 @@
+{
+  "schema": "teaql.cpp.generated_list_observation_contracts.v1",
+  "references": {
+    "runtime": {
+      "commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+      "source_sha256": {
+        "teaql-runtime/src/telemetry_sql.rs": "8f005b2ca61058d66a7a0996c8354c50b12fcf3dd9e6f6314060922b7ab7746d",
+        "teaql-runtime/src/runtime_logging.rs": "4e2029c7e06848863f887550902db0955bd3ce4ffae2a15bcbce46294b486ba3",
+        "teaql-runtime/src/telemetry.rs": "d27f80bb9b3e37ffd3615d6b731640fd610b8ab3e19d6f543fa1f6c85ed799f0",
+        "teaql-runtime/src/requested_list_count_tests.rs": "f7ed0ce4d2c60cadb6146adec31f164819644129c91339872302202eea181d27"
+      }
+    },
+    "generator": {
+      "commit": "2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7",
+      "source_sha256": {
+        "generator/src/main/resources/generator/rust-lib-core/request/index.stg": "f14ba30e8e207ee63a42b8a2f1a5b1701cade9d7e91f694216e686d1fa9ed4d9"
+      }
+    }
+  },
+  "contracts": [
+    {
+      "id": "comparison_only_context_identity",
+      "responsibility": "Cross-domain comparisons use complete namespace tokens; borrowed payload checks remain distinct.",
+      "cpp_contracts": [
+        "ownership"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "lazy_list_root_and_statement_factory",
+      "responsibility": "A list owns its source-created count/facet/relation requests and statement activation.",
+      "cpp_contracts": [
+        "ownership",
+        "facade"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "independent_request_boundaries",
+      "responsibility": "Other Contexts, prebuilt requests and later queries retain their observations.",
+      "cpp_contracts": [
+        "ownership"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "list_and_request_failure_categories",
+      "responsibility": "Generic list type fallback remains distinct from typed request-variant classification.",
+      "cpp_contracts": [
+        "configuration"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "native_category_precedence",
+      "responsibility": "8.2.0 timeout/deadline priority precedes authorization and transport.",
+      "cpp_contracts": [
+        "configuration"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "call_and_poll_configuration_boundaries",
+      "responsibility": "Direct helper capture and generated async first-poll selection remain distinct.",
+      "cpp_contracts": [
+        "configuration",
+        "facade"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "result_identity_and_lifetime",
+      "responsibility": "Typed results and move-only errors survive; native work stops before root cleanup.",
+      "cpp_contracts": [
+        "ownership",
+        "lifecycle"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "generated_facade_list_one_rows_page",
+      "responsibility": "List/one share a root; rows remain ordinary; retained C++ page maps its sequence to one list.",
+      "cpp_contracts": [
+        "facade",
+        "runtime_entity_query_contracts",
+        "generated_facets_async_contracts",
+        "generated_facets_context_contracts"
+      ],
+      "status": "focused_runtime_verified"
+    }
+  ],
+  "shared_generated_list_differential_claimed": false,
+  "whole_stage_complete": false,
+  "whole_goal_complete": false,
+  "remaining": [
+    "Generated stream root/publication/close lifecycles",
+    "Complete dynamic metadata and extension boundaries",
+    "Shared request-observation corpus",
+    "Standalone logging, HTTP/storage contracts and M6/M7 delivery"
+  ]
+}

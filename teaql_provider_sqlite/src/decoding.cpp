@@ -385,7 +385,7 @@ SqliteDecodeKind sqlite_decode_kind(std::optional<std::string_view> declaration)
     if (is("BOOL") || is("BOOLEAN")) {
         return SqliteDecodeKind::Bool;
     }
-    if (is("NUMERIC") || is("DECIMAL")) {
+    if (is("NUMERIC") || is("DECIMAL") || is("DECIMAL_TEXT")) {
         return SqliteDecodeKind::Decimal;
     }
     if (is("JSON")) {
@@ -506,8 +506,17 @@ decode_sqlite_row(Memory r, sqlite3_stmt& statement, const SqliteRowLayout& layo
             values.push_back(std::move(decoded).value());
             break;
         }
-        case SQLITE_BLOB:
-            return Output::err(r, MutationExecutorError::unsupported_column_type(r, "BLOB"));
+        case SQLITE_BLOB: {
+            const auto* bytes =
+                static_cast<const std::uint8_t*>(sqlite3_column_blob(&statement, column));
+            const auto size = sqlite3_column_bytes(&statement, column);
+            if (!bytes && size != 0) {
+                return Output::err(r,
+                                   MutationExecutorError::sqlite(r, SQLITE_NOMEM, "out of memory"));
+            }
+            values.emplace_back(std::span(bytes, static_cast<std::size_t>(size)));
+            break;
+        }
         default:
             throw std::logic_error("unknown SQLite storage class");
         }

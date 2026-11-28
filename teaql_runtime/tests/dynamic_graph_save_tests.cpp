@@ -18,7 +18,7 @@ static void check(bool condition, const char* message) {
     }
 }
 
-static void sql(SqliteConnection& connection, const char* text) {
+static void execute_sql(SqliteConnection& connection, const char* text) {
     check(sqlite3_exec(connection.native_handle(), text, nullptr, nullptr, nullptr) == SQLITE_OK,
           "dynamic save fixture SQL succeeds");
 }
@@ -78,7 +78,8 @@ struct Fixture {
           definitions(make_definitions(source)), sink(user_context->make<Sink>()) {
         auto r = user_context->memory_resource();
         if (!source_setup) {
-            sql(*connection,
+            execute_sql(
+                *connection,
                 "CREATE TABLE school_data(id INTEGER PRIMARY KEY,name TEXT,version INTEGER);INSERT INTO school_data VALUES(7,'original',3)");
         }
         const std::array defs{&definitions};
@@ -230,7 +231,8 @@ static void automatic_save(Mode mode) {
               nullptr,
               nullptr) == SQLITE_OK,
           "register native DML observation");
-    sql(*fixture.connection,
+    execute_sql(
+        *fixture.connection,
         "CREATE TRIGGER observe_native_update AFTER UPDATE ON school_data BEGIN SELECT remember_native_update(); END");
     EntityKey key(std::allocator_arg, Allocator(r), "School", Value(r, std::uint64_t(7)));
     entity.root.set_comment("save dynamic fixture");
@@ -243,13 +245,16 @@ static void automatic_save(Mode mode) {
               "set dynamic intent records");
     }
     if (mode == Mode::Trigger) {
-        sql(*fixture.connection,
+        execute_sql(
+            *fixture.connection,
             "CREATE TRIGGER change_extension AFTER UPDATE ON teaql_dynamic_field_storage_v1 WHEN NEW.code='title' BEGIN UPDATE teaql_dynamic_field_storage_v1 SET payload='\"triggered\"' WHERE code=NEW.code AND owner_id=NEW.owner_id; END");
     } else if (mode == Mode::WriteFailure) {
-        sql(*fixture.connection,
+        execute_sql(
+            *fixture.connection,
             "CREATE TRIGGER reject_extension BEFORE INSERT ON teaql_dynamic_field_storage_v1 BEGIN SELECT RAISE(ABORT,'private driver failure'); END");
     } else if (mode == Mode::ReadFailure) {
-        sql(*fixture.connection,
+        execute_sql(
+            *fixture.connection,
             "CREATE TRIGGER corrupt_extension AFTER UPDATE ON teaql_dynamic_field_storage_v1 WHEN NEW.code='title' BEGIN UPDATE teaql_dynamic_field_storage_v1 SET payload='123' WHERE code=NEW.code AND owner_id=NEW.owner_id; END");
     }
     fixture.sink.fail = mode == Mode::AuditFailure;
@@ -414,7 +419,8 @@ static void allocated_graph_and_retention() {
         child.property("name", DataType::Text);
         child.property("version", DataType::I64).version();
         metadata.register_entity(std::move(child));
-        sql(*fixture.connection,
+        execute_sql(
+            *fixture.connection,
             "PRAGMA foreign_keys=ON;CREATE TABLE child_data(id INTEGER PRIMARY KEY,school_id INTEGER REFERENCES school_data(id),name TEXT,version INTEGER)");
         auto& generator = user_context.make<AtomicCounterIdGenerator>(100);
         user_context.set_internal_id_generator(user_context, generator);
@@ -872,7 +878,8 @@ static void invalid_readback_rollback_retry() {
     Fixture fixture(true);
     auto& user_context = *fixture.user_context;
     auto r = user_context.memory_resource();
-    sql(*fixture.connection,
+    execute_sql(
+        *fixture.connection,
         "CREATE TRIGGER corrupt_dynamic AFTER INSERT ON teaql_dynamic_field_storage_v1 "
         "BEGIN UPDATE teaql_dynamic_field_storage_v1 SET payload='not-json' WHERE namespace=NEW.namespace AND owner_type=NEW.owner_type AND owner_id=NEW.owner_id AND code=NEW.code; END");
     auto row = read_school(fixture);
@@ -898,7 +905,7 @@ static void invalid_readback_rollback_retry() {
                   DynamicFieldState::NotLoaded &&
               fixture.safe_sink->events.size() == 3 && row.has_pending_dynamic_mutations(),
           "readback failure rolls back both stores without audit and keeps original intent");
-    sql(*fixture.connection, "DROP TRIGGER corrupt_dynamic");
+    execute_sql(*fixture.connection, "DROP TRIGGER corrupt_dynamic");
     const auto& retried =
         AuditedSaveExt<School>::save(
             Audited<School>(
@@ -938,7 +945,8 @@ static void invalid_dynamic_preflight() {
               nullptr,
               nullptr) == SQLITE_OK,
           "register native write observer");
-    sql(*fixture.connection,
+    execute_sql(
+        *fixture.connection,
         "CREATE TRIGGER observe_invalid_update AFTER UPDATE ON school_data BEGIN SELECT observe_invalid_update(); END");
     auto row = read_school(fixture);
     row.updateNativeName("must-not-write");
@@ -1108,7 +1116,8 @@ static void composed_dynamic_graph_rollback() {
           "three independently loaded owners stage dynamic intent");
     check(bool(LedgerEntityDefaults<School>::compose(parent, child)),
           "public ledger protocol explicitly composes the child");
-    sql(*fixture.connection,
+    execute_sql(
+        *fixture.connection,
         "CREATE TRIGGER fail_second_dynamic BEFORE INSERT ON teaql_dynamic_field_storage_v1 "
         "WHEN NEW.owner_id='8' BEGIN SELECT RAISE(ABORT,'reject second entity'); END");
     const auto& rejected =
@@ -1129,7 +1138,7 @@ static void composed_dynamic_graph_rollback() {
               fixture.safe_sink->events.size() == 3 && parent.has_pending_dynamic_mutations() &&
               unrelated.has_pending_dynamic_mutations(),
           "rollback preserves native names and pending intent without delivering audits");
-    sql(*fixture.connection, "DROP TRIGGER fail_second_dynamic");
+    execute_sql(*fixture.connection, "DROP TRIGGER fail_second_dynamic");
     const auto& saved =
         AuditedSaveExt<School>::save(
             Audited<School>(
@@ -1166,9 +1175,9 @@ static void dynamic_dml_failure_retry() {
     row.updateNativeName("native-pending");
     check(bool(row.updateDynamicField("title", Value(r, "private-pending"))),
           "DML failure fixture stages native and dynamic intent");
-    sql(*fixture.connection,
-        "CREATE TRIGGER fail_dynamic_write BEFORE INSERT ON teaql_dynamic_field_storage_v1 "
-        "BEGIN SELECT RAISE(ABORT,'PRIVATE-DRIVER-CANARY'); END");
+    execute_sql(*fixture.connection,
+                "CREATE TRIGGER fail_dynamic_write BEFORE INSERT ON teaql_dynamic_field_storage_v1 "
+                "BEGIN SELECT RAISE(ABORT,'PRIVATE-DRIVER-CANARY'); END");
     const auto& failed =
         save_audited_ledger_entity(
             Audited<School>(std::allocator_arg, Allocator(r), row, "rollback both parts"),
@@ -1187,7 +1196,7 @@ static void dynamic_dml_failure_retry() {
                   DynamicFieldState::NotLoaded &&
               fixture.safe_sink->events.size() == 3,
           "failed extension DML rolls back native changes and audit delivery");
-    sql(*fixture.connection, "DROP TRIGGER fail_dynamic_write");
+    execute_sql(*fixture.connection, "DROP TRIGGER fail_dynamic_write");
     const auto& saved =
         save_audited_ledger_entity(
             Audited<School>(std::allocator_arg, Allocator(r), row, "retry original intents"),
@@ -1260,7 +1269,8 @@ static void new_dynamic_entity_provenance(bool bound) {
         auto resolved = provider.definitions_for_context(user_context, "School");
         check(bool(resolved), "new entity definitions bind to the actual Context storage");
         definitions = &resolved.value().get();
-        sql(*fixture.connection,
+        execute_sql(
+            *fixture.connection,
             "CREATE TRIGGER normalize_dynamic AFTER INSERT ON teaql_dynamic_field_storage_v1 "
             "BEGIN UPDATE teaql_dynamic_field_storage_v1 SET payload=UPPER(NEW.payload) "
             "WHERE namespace=NEW.namespace AND owner_type=NEW.owner_type AND owner_id=NEW.owner_id AND code=NEW.code; END");
@@ -2001,6 +2011,10 @@ static void generic_fix_scope_cancellation() {
             auto fields = DynamicFieldValues::from_values(r, owned, empty);
             check(bool(detail::install_saved_dynamic_fields(r, model.value(), &fields.value())),
                   "generic cancellation model has a dynamic carrier");
+            auto root = detail::borrow_entity_runtime_state(model.value());
+            check(root.has_value(), "A pending Save has its runtime ledger carrier");
+            EntityKey key(std::allocator_arg, Allocator(r), "School", Value(r, std::uint64_t(7)));
+            root->set(key, "name", Value(r, "pending business edit"));
             auto& operation =
                 AuditedSaveExt<Model>::save(Audited<Model>(std::allocator_arg,
                                                            Allocator(r),
@@ -2063,8 +2077,8 @@ static void generic_fix_scope_publication() {
         check(!saved &&
                   saved.error().to_string(r).find("no DynGraphSaver registered") != String::npos,
               "generic save reaches the missing-saver boundary");
-        check(user_context->last_fix_evidence().size() == (dynamic ? 0u : 1u),
-              "only generic dynamic save publishes its completed Fix scope");
+        check(user_context->last_fix_evidence().empty(),
+              "Rust 8.2.0 wraps every generic audited Save in one completed Fix scope");
     }
 }
 

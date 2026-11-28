@@ -62,6 +62,13 @@ inline void write_debug(DebugWriter& writer, const LedgerCompositionError& value
             });
         });
         return;
+    case LedgerCompositionError::Kind::ConflictingSymbolLayout:
+        writer.structure("ConflictingSymbolLayout", [&](auto& fields) {
+            fields.field("entity", [&](auto& out) {
+                out.text(value.entity);
+            });
+        });
+        return;
     case LedgerCompositionError::Kind::ConflictingOriginalVersion:
         writer.structure("ConflictingOriginalVersion", [&](auto& fields) {
             fields.field("entity", [&](auto& out) {

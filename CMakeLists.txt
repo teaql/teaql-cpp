@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 4.4)
-project(teaql_cpp VERSION 0.1.0 LANGUAGES CXX)
+project(teaql_cpp VERSION 0.2.0 LANGUAGES CXX)
 
 # Existing implementation files contain no imports. Module interface file sets
 # and importing consumers will enable scanning explicitly during migration.
@@ -37,6 +37,9 @@ include(GNUInstallDirs)
 # includes through the existing target graph instead of a workspace-wide include.
 function(teaql_configure_package target)
     target_compile_features(${target} PUBLIC cxx_std_20)
+    set_target_properties(${target} PROPERTIES
+        INTERFACE_TEAQL_CPP_VERSION "${PROJECT_VERSION}")
+    set_property(TARGET ${target} APPEND PROPERTY COMPATIBLE_INTERFACE_STRING TEAQL_CPP_VERSION)
     target_include_directories(${target} PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
@@ -95,6 +98,11 @@ if(Python3_Interpreter_FOUND)
         COMMENT "Check handwritten C++ formatting"
         VERBATIM)
 endif()
+include(cmake/historical_inmemory.cmake)
+include(cmake/historical_logging.cmake)
+include(cmake/historical_entity_runtime.cmake)
+include(cmake/historical_mutation_values.cmake)
+include(cmake/historical_query.cmake)
 if(BUILD_TESTING)
     include(tests/CMakeLists.txt)
 endif()

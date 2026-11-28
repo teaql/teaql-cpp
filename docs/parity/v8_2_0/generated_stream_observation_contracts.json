@@ -1,0 +1,112 @@
+{
+  "schema": "teaql.cpp.generated_stream_observation_contracts.v1",
+  "references": {
+    "runtime": {
+      "commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+      "source_sha256": {
+        "teaql-runtime/src/telemetry_stream.rs": "8cbab590acc9a1f98f91efd57a5cb7dda47f14bbbb2da8ff9238a7fb38b71fd9",
+        "teaql-runtime/src/telemetry_stream/tests.rs": "2227cf2a1617d46765d5720c16cc70fecc9f4a2fd5915babcdaa21de714c6668",
+        "teaql-runtime/src/telemetry_sql.rs": "8f005b2ca61058d66a7a0996c8354c50b12fcf3dd9e6f6314060922b7ab7746d",
+        "teaql-runtime/src/telemetry.rs": "d27f80bb9b3e37ffd3615d6b731640fd610b8ab3e19d6f543fa1f6c85ed799f0",
+        "teaql-runtime/src/runtime_logging.rs": "4e2029c7e06848863f887550902db0955bd3ce4ffae2a15bcbce46294b486ba3"
+      }
+    },
+    "generator": {
+      "commit": "2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7",
+      "source_sha256": {
+        "generator/src/main/resources/generator/rust-lib-core/request/index.stg": "f14ba30e8e207ee63a42b8a2f1a5b1701cade9d7e91f694216e686d1fa9ed4d9"
+      }
+    }
+  },
+  "contracts": [
+    {
+      "id": "lazy_root_and_original_passthrough",
+      "responsibility": "No SDK returns the exact source; an unpolled stream never starts a root.",
+      "cpp_contracts": [
+        "lifecycle",
+        "configuration"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "poll_and_close_activation",
+      "responsibility": "Restore SDK, owner identity and captured statement factory after every poll and cleanup.",
+      "cpp_contracts": [
+        "lifecycle",
+        "cancellation",
+        "close",
+        "configuration"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "delivered_entity_publication",
+      "responsibility": "Count successful Context-published entities rather than prefetched chunks; object-limit failures do not count.",
+      "cpp_contracts": [
+        "publication",
+        "facade"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "typed_errors_and_exceptions",
+      "responsibility": "Preserve original typed/move-only errors and exceptions; export only fixed private-safe tags.",
+      "cpp_contracts": [
+        "lifecycle",
+        "cancellation"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "context_owned_request_isolation",
+      "responsibility": "Owned child requests suppress duplicates; other Contexts and nested streams retain their observations.",
+      "cpp_contracts": [
+        "configuration"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "source_first_close",
+      "responsibility": "Stop native children inside the carried root before terminal outcome or Context reclamation.",
+      "cpp_contracts": [
+        "close",
+        "cancellation",
+        "facade"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "callback_fault_containment",
+      "responsibility": "Skipped, repeated or throwing SDK callbacks cannot duplicate business polls or resource cleanup.",
+      "cpp_contracts": [
+        "faults"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "entity_stream_shape_admission",
+      "responsibility": "Reject aggregates/grouping before a generated entity-stream handle or provider work.",
+      "cpp_contracts": [
+        "facade"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "canonical_generated_list_error_boundary",
+      "responsibility": "Generated lists classify through the source RuntimeError boundary; direct generic helpers retain their actual error type.",
+      "cpp_contracts": [
+        "facade"
+      ],
+      "status": "focused_runtime_verified"
+    }
+  ],
+  "shared_generated_stream_differential_claimed": false,
+  "whole_stage_complete": false,
+  "whole_goal_complete": false,
+  "remaining": [
+    "Shared original/candidate observation corpus",
+    "Complete dynamic metadata and extension paths",
+    "Standalone logging and HTTP/storage contracts",
+    "Generator, modules, installed consumer and complete M0-M7 acceptance"
+  ]
+}

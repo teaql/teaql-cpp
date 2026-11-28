@@ -1,0 +1,174 @@
+{
+  "schema": "teaql.cpp.inherited_graph_corpus.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "cases": [
+    {
+      "name": "graph_0_lifecycle",
+      "input": {
+        "scenario": "lifecycle",
+        "name": "Shared academy"
+      }
+    },
+    {
+      "name": "graph_0_governance",
+      "input": {
+        "scenario": "governance",
+        "name": "Shared academy"
+      }
+    },
+    {
+      "name": "graph_0_partial_parent",
+      "input": {
+        "scenario": "partial_parent",
+        "name": "Shared academy"
+      }
+    },
+    {
+      "name": "graph_0_stale_parent",
+      "input": {
+        "scenario": "stale_parent",
+        "name": "Shared academy"
+      }
+    },
+    {
+      "name": "graph_0_recovery_rejection",
+      "input": {
+        "scenario": "recovery_rejection",
+        "name": "Shared academy"
+      }
+    },
+    {
+      "name": "graph_0_fix_denial_retry",
+      "input": {
+        "scenario": "fix_denial_retry",
+        "name": "Shared academy"
+      }
+    },
+    {
+      "name": "graph_0_rollback_retry",
+      "input": {
+        "scenario": "rollback_retry",
+        "name": "Shared academy"
+      }
+    },
+    {
+      "name": "graph_0_deep",
+      "input": {
+        "scenario": "deep",
+        "name": "Shared academy"
+      }
+    },
+    {
+      "name": "graph_1_lifecycle",
+      "input": {
+        "scenario": "lifecycle",
+        "name": "O'Brien \"academy\""
+      }
+    },
+    {
+      "name": "graph_1_governance",
+      "input": {
+        "scenario": "governance",
+        "name": "O'Brien \"academy\""
+      }
+    },
+    {
+      "name": "graph_1_partial_parent",
+      "input": {
+        "scenario": "partial_parent",
+        "name": "O'Brien \"academy\""
+      }
+    },
+    {
+      "name": "graph_1_stale_parent",
+      "input": {
+        "scenario": "stale_parent",
+        "name": "O'Brien \"academy\""
+      }
+    },
+    {
+      "name": "graph_1_recovery_rejection",
+      "input": {
+        "scenario": "recovery_rejection",
+        "name": "O'Brien \"academy\""
+      }
+    },
+    {
+      "name": "graph_1_fix_denial_retry",
+      "input": {
+        "scenario": "fix_denial_retry",
+        "name": "O'Brien \"academy\""
+      }
+    },
+    {
+      "name": "graph_1_rollback_retry",
+      "input": {
+        "scenario": "rollback_retry",
+        "name": "O'Brien \"academy\""
+      }
+    },
+    {
+      "name": "graph_1_deep",
+      "input": {
+        "scenario": "deep",
+        "name": "O'Brien \"academy\""
+      }
+    },
+    {
+      "name": "graph_2_lifecycle",
+      "input": {
+        "scenario": "lifecycle",
+        "name": "\u5b66\u9662 \u03a9"
+      }
+    },
+    {
+      "name": "graph_2_governance",
+      "input": {
+        "scenario": "governance",
+        "name": "\u5b66\u9662 \u03a9"
+      }
+    },
+    {
+      "name": "graph_2_partial_parent",
+      "input": {
+        "scenario": "partial_parent",
+        "name": "\u5b66\u9662 \u03a9"
+      }
+    },
+    {
+      "name": "graph_2_stale_parent",
+      "input": {
+        "scenario": "stale_parent",
+        "name": "\u5b66\u9662 \u03a9"
+      }
+    },
+    {
+      "name": "graph_2_recovery_rejection",
+      "input": {
+        "scenario": "recovery_rejection",
+        "name": "\u5b66\u9662 \u03a9"
+      }
+    },
+    {
+      "name": "graph_2_fix_denial_retry",
+      "input": {
+        "scenario": "fix_denial_retry",
+        "name": "\u5b66\u9662 \u03a9"
+      }
+    },
+    {
+      "name": "graph_2_rollback_retry",
+      "input": {
+        "scenario": "rollback_retry",
+        "name": "\u5b66\u9662 \u03a9"
+      }
+    },
+    {
+      "name": "graph_2_deep",
+      "input": {
+        "scenario": "deep",
+        "name": "\u5b66\u9662 \u03a9"
+      }
+    }
+  ]
+}

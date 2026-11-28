@@ -1,0 +1,4372 @@
+{
+  "schema": "teaql.cpp.generated_sample_types_cases.v1",
+  "historical_expected_results_used": false,
+  "historical_input_artifact": "tests/parity/sample_types_5_0_6_cases.json.gz",
+  "historical_input_sha256": "36c77f06f17ab898b9df7ec5c6c2b9fd3d80aaac997c95322e7216b57fc2334a",
+  "models": [
+    {
+      "kind": "equivalent_integer",
+      "source_model": "tests/generator/parity/sample_type_configuration_contracts/equivalent_integer/model.xml",
+      "source_model_sha256": "0a4593f5820a9128971960076442d8bcc27f3370dad8ff15e1e3532055dab17b",
+      "model": "tests/migration_8_2_0/models/generated_sample_types/equivalent_integer.xml",
+      "model_sha256": "23921d405284b625222cbe25637514fbca1061e32f44a57b18b3cbaa5ee2a627"
+    },
+    {
+      "kind": "equivalent_string_alias",
+      "source_model": "tests/generator/parity/sample_type_configuration_contracts/equivalent_string_alias/model.xml",
+      "source_model_sha256": "9744a6deea2862b5a1c61aacfa17f2080b94d005dc2012cc3aedf5d009325d47",
+      "model": "tests/migration_8_2_0/models/generated_sample_types/equivalent_string_alias.xml",
+      "model_sha256": "504b1c31a7d888e5da008bf554406fed6be68f789151610432794b47bdca63f1"
+    },
+    {
+      "kind": "field_parameter",
+      "source_model": "tests/generator/parity/sample_type_configuration_contracts/field_parameter/model.xml",
+      "source_model_sha256": "cf0dce8f02f15d8e3b18e26b599c69444616092854befbba082e21322f90ac45",
+      "model": "tests/migration_8_2_0/models/generated_sample_types/field_parameter.xml",
+      "model_sha256": "7febb29b6b252a1f1b47b6dc749a0af69992ba8a89fe11d5ee96a5a79fdc5d18"
+    },
+    {
+      "kind": "numeric_alias",
+      "source_model": "tests/generator/parity/sample_type_configuration_contracts/numeric_alias/model.xml",
+      "source_model_sha256": "d9add8119a2e61461cda77375409c4f9cbcd75161162294efe23834835454129",
+      "model": "tests/migration_8_2_0/models/generated_sample_types/numeric_alias.xml",
+      "model_sha256": "5523913666e00a714ea4d3146791cced343b759b38eaf0e4aaacf8b978a33e46"
+    },
+    {
+      "kind": "string_alias",
+      "source_model": "tests/generator/parity/sample_type_configuration_contracts/string_alias/model.xml",
+      "source_model_sha256": "593541775350332d1a622267cf311490376734f3873682c266f976d0df6108f0",
+      "model": "tests/migration_8_2_0/models/generated_sample_types/string_alias.xml",
+      "model_sha256": "ed2963e64485ba9a5b9348993df4a592198ab878f9484428e401fa62f671abd8"
+    },
+    {
+      "kind": "unsigned_recipe",
+      "source_model": "tests/generator/parity/sample_type_configuration_contracts/unsigned_recipe/model.xml",
+      "source_model_sha256": "f011658ed0f7f25646a8ddefd036b5e99ba3cd8b4be155c214e993497ab71cd5",
+      "model": "tests/migration_8_2_0/models/generated_sample_types/unsigned_recipe.xml",
+      "model_sha256": "65f91288b08dafcdc588e4a8c6779230556faa048f535ff131d66d40274ef77f"
+    }
+  ],
+  "cases": [
+    {
+      "id": "equivalent_integer/000",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "plain",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/001",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "plain",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/002",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/003",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/004",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "plain",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/005",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "plain",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/006",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "plain",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/007",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "plain",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/008",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "plain",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/009",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "plain",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/010",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "plain",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/011",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "plain",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/012",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "checker",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/013",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "checker",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/014",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/015",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/016",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "checker",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/017",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "checker",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/018",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "checker",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/019",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "checker",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/020",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "checker",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/021",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "checker",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/022",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "checker",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/023",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "checker",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/024",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/025",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/026",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/027",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/028",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/029",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/030",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/031",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/032",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/033",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/034",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/035",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/036",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "combined",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/037",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "combined",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/038",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/039",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/040",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "combined",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/041",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "combined",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/042",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "combined",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/043",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "combined",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/044",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "combined",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/045",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "combined",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/046",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "combined",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/047",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "combined",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/048",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/049",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/050",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/051",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/052",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/053",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/054",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "plain",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/055",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "plain",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/056",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "plain",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/057",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "plain",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/058",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "plain",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/059",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "plain",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/060",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/061",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/062",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/063",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/064",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/065",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/066",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "checker",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/067",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "checker",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/068",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "checker",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/069",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "checker",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/070",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "checker",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/071",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "checker",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/072",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/073",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/074",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/075",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/076",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/077",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/078",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/079",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/080",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/081",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/082",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/083",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/084",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/085",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/086",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/087",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/088",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/089",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/090",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "combined",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/091",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "combined",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/092",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "combined",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/093",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "combined",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/094",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "combined",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/095",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "combined",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/096",
+      "input": {
+        "case": "field_parameter",
+        "module": "plain",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/097",
+      "input": {
+        "case": "field_parameter",
+        "module": "plain",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/098",
+      "input": {
+        "case": "field_parameter",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/099",
+      "input": {
+        "case": "field_parameter",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/100",
+      "input": {
+        "case": "field_parameter",
+        "module": "plain",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/101",
+      "input": {
+        "case": "field_parameter",
+        "module": "plain",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/102",
+      "input": {
+        "case": "field_parameter",
+        "module": "plain",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/103",
+      "input": {
+        "case": "field_parameter",
+        "module": "plain",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/104",
+      "input": {
+        "case": "field_parameter",
+        "module": "plain",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/105",
+      "input": {
+        "case": "field_parameter",
+        "module": "plain",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/106",
+      "input": {
+        "case": "field_parameter",
+        "module": "plain",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/107",
+      "input": {
+        "case": "field_parameter",
+        "module": "plain",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/108",
+      "input": {
+        "case": "field_parameter",
+        "module": "checker",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/109",
+      "input": {
+        "case": "field_parameter",
+        "module": "checker",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/110",
+      "input": {
+        "case": "field_parameter",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/111",
+      "input": {
+        "case": "field_parameter",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/112",
+      "input": {
+        "case": "field_parameter",
+        "module": "checker",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/113",
+      "input": {
+        "case": "field_parameter",
+        "module": "checker",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/114",
+      "input": {
+        "case": "field_parameter",
+        "module": "checker",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/115",
+      "input": {
+        "case": "field_parameter",
+        "module": "checker",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/116",
+      "input": {
+        "case": "field_parameter",
+        "module": "checker",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/117",
+      "input": {
+        "case": "field_parameter",
+        "module": "checker",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/118",
+      "input": {
+        "case": "field_parameter",
+        "module": "checker",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/119",
+      "input": {
+        "case": "field_parameter",
+        "module": "checker",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/120",
+      "input": {
+        "case": "field_parameter",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/121",
+      "input": {
+        "case": "field_parameter",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/122",
+      "input": {
+        "case": "field_parameter",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/123",
+      "input": {
+        "case": "field_parameter",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/124",
+      "input": {
+        "case": "field_parameter",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/125",
+      "input": {
+        "case": "field_parameter",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/126",
+      "input": {
+        "case": "field_parameter",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/127",
+      "input": {
+        "case": "field_parameter",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/128",
+      "input": {
+        "case": "field_parameter",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/129",
+      "input": {
+        "case": "field_parameter",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/130",
+      "input": {
+        "case": "field_parameter",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/131",
+      "input": {
+        "case": "field_parameter",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/132",
+      "input": {
+        "case": "field_parameter",
+        "module": "combined",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/133",
+      "input": {
+        "case": "field_parameter",
+        "module": "combined",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/134",
+      "input": {
+        "case": "field_parameter",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/135",
+      "input": {
+        "case": "field_parameter",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/136",
+      "input": {
+        "case": "field_parameter",
+        "module": "combined",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/137",
+      "input": {
+        "case": "field_parameter",
+        "module": "combined",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/138",
+      "input": {
+        "case": "field_parameter",
+        "module": "combined",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/139",
+      "input": {
+        "case": "field_parameter",
+        "module": "combined",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/140",
+      "input": {
+        "case": "field_parameter",
+        "module": "combined",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/141",
+      "input": {
+        "case": "field_parameter",
+        "module": "combined",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/142",
+      "input": {
+        "case": "field_parameter",
+        "module": "combined",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/143",
+      "input": {
+        "case": "field_parameter",
+        "module": "combined",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/144",
+      "input": {
+        "case": "numeric_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/145",
+      "input": {
+        "case": "numeric_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/146",
+      "input": {
+        "case": "numeric_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/147",
+      "input": {
+        "case": "numeric_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/148",
+      "input": {
+        "case": "numeric_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/149",
+      "input": {
+        "case": "numeric_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/150",
+      "input": {
+        "case": "numeric_alias",
+        "module": "plain",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/151",
+      "input": {
+        "case": "numeric_alias",
+        "module": "plain",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/152",
+      "input": {
+        "case": "numeric_alias",
+        "module": "plain",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/153",
+      "input": {
+        "case": "numeric_alias",
+        "module": "plain",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/154",
+      "input": {
+        "case": "numeric_alias",
+        "module": "plain",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/155",
+      "input": {
+        "case": "numeric_alias",
+        "module": "plain",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/156",
+      "input": {
+        "case": "numeric_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/157",
+      "input": {
+        "case": "numeric_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/158",
+      "input": {
+        "case": "numeric_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/159",
+      "input": {
+        "case": "numeric_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/160",
+      "input": {
+        "case": "numeric_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/161",
+      "input": {
+        "case": "numeric_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/162",
+      "input": {
+        "case": "numeric_alias",
+        "module": "checker",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/163",
+      "input": {
+        "case": "numeric_alias",
+        "module": "checker",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/164",
+      "input": {
+        "case": "numeric_alias",
+        "module": "checker",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/165",
+      "input": {
+        "case": "numeric_alias",
+        "module": "checker",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/166",
+      "input": {
+        "case": "numeric_alias",
+        "module": "checker",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/167",
+      "input": {
+        "case": "numeric_alias",
+        "module": "checker",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/168",
+      "input": {
+        "case": "numeric_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/169",
+      "input": {
+        "case": "numeric_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/170",
+      "input": {
+        "case": "numeric_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/171",
+      "input": {
+        "case": "numeric_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/172",
+      "input": {
+        "case": "numeric_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/173",
+      "input": {
+        "case": "numeric_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/174",
+      "input": {
+        "case": "numeric_alias",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/175",
+      "input": {
+        "case": "numeric_alias",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/176",
+      "input": {
+        "case": "numeric_alias",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/177",
+      "input": {
+        "case": "numeric_alias",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/178",
+      "input": {
+        "case": "numeric_alias",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/179",
+      "input": {
+        "case": "numeric_alias",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/180",
+      "input": {
+        "case": "numeric_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/181",
+      "input": {
+        "case": "numeric_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/182",
+      "input": {
+        "case": "numeric_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/183",
+      "input": {
+        "case": "numeric_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/184",
+      "input": {
+        "case": "numeric_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/185",
+      "input": {
+        "case": "numeric_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/186",
+      "input": {
+        "case": "numeric_alias",
+        "module": "combined",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/187",
+      "input": {
+        "case": "numeric_alias",
+        "module": "combined",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/188",
+      "input": {
+        "case": "numeric_alias",
+        "module": "combined",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/189",
+      "input": {
+        "case": "numeric_alias",
+        "module": "combined",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/190",
+      "input": {
+        "case": "numeric_alias",
+        "module": "combined",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/191",
+      "input": {
+        "case": "numeric_alias",
+        "module": "combined",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/192",
+      "input": {
+        "case": "string_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/193",
+      "input": {
+        "case": "string_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/194",
+      "input": {
+        "case": "string_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/195",
+      "input": {
+        "case": "string_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/196",
+      "input": {
+        "case": "string_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/197",
+      "input": {
+        "case": "string_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/198",
+      "input": {
+        "case": "string_alias",
+        "module": "plain",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/199",
+      "input": {
+        "case": "string_alias",
+        "module": "plain",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/200",
+      "input": {
+        "case": "string_alias",
+        "module": "plain",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/201",
+      "input": {
+        "case": "string_alias",
+        "module": "plain",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/202",
+      "input": {
+        "case": "string_alias",
+        "module": "plain",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/203",
+      "input": {
+        "case": "string_alias",
+        "module": "plain",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/204",
+      "input": {
+        "case": "string_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/205",
+      "input": {
+        "case": "string_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/206",
+      "input": {
+        "case": "string_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/207",
+      "input": {
+        "case": "string_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/208",
+      "input": {
+        "case": "string_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/209",
+      "input": {
+        "case": "string_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/210",
+      "input": {
+        "case": "string_alias",
+        "module": "checker",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/211",
+      "input": {
+        "case": "string_alias",
+        "module": "checker",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/212",
+      "input": {
+        "case": "string_alias",
+        "module": "checker",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/213",
+      "input": {
+        "case": "string_alias",
+        "module": "checker",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/214",
+      "input": {
+        "case": "string_alias",
+        "module": "checker",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/215",
+      "input": {
+        "case": "string_alias",
+        "module": "checker",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/216",
+      "input": {
+        "case": "string_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/217",
+      "input": {
+        "case": "string_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/218",
+      "input": {
+        "case": "string_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/219",
+      "input": {
+        "case": "string_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/220",
+      "input": {
+        "case": "string_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/221",
+      "input": {
+        "case": "string_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/222",
+      "input": {
+        "case": "string_alias",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/223",
+      "input": {
+        "case": "string_alias",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/224",
+      "input": {
+        "case": "string_alias",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/225",
+      "input": {
+        "case": "string_alias",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/226",
+      "input": {
+        "case": "string_alias",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/227",
+      "input": {
+        "case": "string_alias",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/228",
+      "input": {
+        "case": "string_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/229",
+      "input": {
+        "case": "string_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/230",
+      "input": {
+        "case": "string_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/231",
+      "input": {
+        "case": "string_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/232",
+      "input": {
+        "case": "string_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/233",
+      "input": {
+        "case": "string_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/234",
+      "input": {
+        "case": "string_alias",
+        "module": "combined",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/235",
+      "input": {
+        "case": "string_alias",
+        "module": "combined",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/236",
+      "input": {
+        "case": "string_alias",
+        "module": "combined",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/237",
+      "input": {
+        "case": "string_alias",
+        "module": "combined",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/238",
+      "input": {
+        "case": "string_alias",
+        "module": "combined",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/239",
+      "input": {
+        "case": "string_alias",
+        "module": "combined",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/240",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "plain",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/241",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "plain",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/242",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/243",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/244",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "plain",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/245",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "plain",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/246",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "plain",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/247",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "plain",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/248",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "plain",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/249",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "plain",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/250",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "plain",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/251",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "plain",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/252",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "checker",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/253",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "checker",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/254",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/255",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/256",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "checker",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/257",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "checker",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/258",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "checker",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/259",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "checker",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/260",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "checker",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/261",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "checker",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/262",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "checker",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/263",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "checker",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/264",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/265",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/266",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/267",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/268",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/269",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/270",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/271",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/272",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/273",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/274",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/275",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "behavior",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/276",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "combined",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/277",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "combined",
+        "root": "normal",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/278",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/279",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/280",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "combined",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/281",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "combined",
+        "root": "normal",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/282",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "combined",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/283",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "combined",
+        "root": "missing",
+        "seed": 0,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/284",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "combined",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/285",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "combined",
+        "root": "missing",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/286",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "combined",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 1,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/287",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "combined",
+        "root": "missing",
+        "seed": 18446744073709551596,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/288",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/289",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/290",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/291",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/292",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/293",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/294",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/295",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/296",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/297",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/298",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/299",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/300",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/301",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/302",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_string_alias/303",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/304",
+      "input": {
+        "case": "field_parameter",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/305",
+      "input": {
+        "case": "field_parameter",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/306",
+      "input": {
+        "case": "field_parameter",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/307",
+      "input": {
+        "case": "field_parameter",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/308",
+      "input": {
+        "case": "field_parameter",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/309",
+      "input": {
+        "case": "field_parameter",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/310",
+      "input": {
+        "case": "field_parameter",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "field_parameter/311",
+      "input": {
+        "case": "field_parameter",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/312",
+      "input": {
+        "case": "numeric_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/313",
+      "input": {
+        "case": "numeric_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/314",
+      "input": {
+        "case": "numeric_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/315",
+      "input": {
+        "case": "numeric_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/316",
+      "input": {
+        "case": "numeric_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/317",
+      "input": {
+        "case": "numeric_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/318",
+      "input": {
+        "case": "numeric_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "numeric_alias/319",
+      "input": {
+        "case": "numeric_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/320",
+      "input": {
+        "case": "string_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/321",
+      "input": {
+        "case": "string_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/322",
+      "input": {
+        "case": "string_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/323",
+      "input": {
+        "case": "string_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/324",
+      "input": {
+        "case": "string_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/325",
+      "input": {
+        "case": "string_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/326",
+      "input": {
+        "case": "string_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "string_alias/327",
+      "input": {
+        "case": "string_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/328",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/329",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/330",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/331",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/332",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/333",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/334",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "unsigned_recipe/335",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Small",
+        "fault": false
+      }
+    },
+    {
+      "id": "equivalent_integer/336",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "equivalent_integer/337",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "equivalent_integer/338",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "equivalent_integer/339",
+      "input": {
+        "case": "equivalent_integer",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "equivalent_string_alias/340",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "equivalent_string_alias/341",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "equivalent_string_alias/342",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "equivalent_string_alias/343",
+      "input": {
+        "case": "equivalent_string_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "field_parameter/344",
+      "input": {
+        "case": "field_parameter",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "field_parameter/345",
+      "input": {
+        "case": "field_parameter",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "field_parameter/346",
+      "input": {
+        "case": "field_parameter",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "field_parameter/347",
+      "input": {
+        "case": "field_parameter",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "numeric_alias/348",
+      "input": {
+        "case": "numeric_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "numeric_alias/349",
+      "input": {
+        "case": "numeric_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "numeric_alias/350",
+      "input": {
+        "case": "numeric_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "numeric_alias/351",
+      "input": {
+        "case": "numeric_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "string_alias/352",
+      "input": {
+        "case": "string_alias",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "string_alias/353",
+      "input": {
+        "case": "string_alias",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "string_alias/354",
+      "input": {
+        "case": "string_alias",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "string_alias/355",
+      "input": {
+        "case": "string_alias",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "unsigned_recipe/356",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "plain",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "unsigned_recipe/357",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "checker",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "unsigned_recipe/358",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "behavior",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    },
+    {
+      "id": "unsigned_recipe/359",
+      "input": {
+        "case": "unsigned_recipe",
+        "module": "combined",
+        "root": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "fault": true
+      }
+    }
+  ]
+}

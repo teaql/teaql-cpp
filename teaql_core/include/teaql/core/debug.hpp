@@ -337,8 +337,17 @@ private:
 inline void write_debug(DebugWriter& writer, const Value& value);
 
 inline void write_debug(DebugWriter& writer, DataType type) {
-    constexpr std::array<std::string_view, 10> names{
-        "Bool", "I64", "U64", "F64", "Decimal", "Text", "LargeText", "Json", "Date", "Timestamp"};
+    constexpr std::array<std::string_view, 11> names{"Bool",
+                                                     "I64",
+                                                     "U64",
+                                                     "F64",
+                                                     "Decimal",
+                                                     "Text",
+                                                     "LargeText",
+                                                     "Json",
+                                                     "Date",
+                                                     "Timestamp",
+                                                     "Binary"};
     auto index = static_cast<std::size_t>(type);
     if (index >= names.size()) {
         throw std::invalid_argument("Unknown DataType diagnostic variant");
@@ -389,6 +398,8 @@ inline void write_debug(DebugWriter& writer, const Value& value) {
                         return "F64";
                     } else if constexpr (std::same_as<T, String>) {
                         return "Text";
+                    } else if constexpr (std::same_as<T, Value::Binary>) {
+                        return "Binary";
                     } else if constexpr (std::same_as<T, Decimal>) {
                         return "Decimal";
                     } else if constexpr (std::same_as<T, Json>) {
@@ -414,6 +425,10 @@ inline void write_debug(DebugWriter& writer, const Value& value) {
                         out.floating(item);
                     } else if constexpr (std::same_as<T, String>) {
                         out.text(item);
+                    } else if constexpr (std::same_as<T, Value::Binary>) {
+                        out.sequence(item, [](auto& inner, auto byte) {
+                            inner.integer(byte);
+                        });
                     } else if constexpr (std::same_as<T, Decimal>) {
                         out.decimal(item);
                     } else if constexpr (std::same_as<T, Json>) {

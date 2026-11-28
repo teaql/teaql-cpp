@@ -1,6 +1,7 @@
 #include <teaql/runtime/context.hpp>
 #include <teaql/runtime/dynamic_fields.hpp>
 #include <teaql/runtime/module.hpp>
+#include <teaql/runtime/detail/entity_json.hpp>
 
 namespace teaql {
 namespace detail {
@@ -191,6 +192,12 @@ void RuntimeModule::apply_to(UserContext& context) const {
     auto& behaviors = context.make<InMemoryEntityDataServiceBehaviorRegistry>(behaviors_);
     auto& decoders = context.make<InMemoryEntityGraphDecoderRegistry>(graph_decoders_);
     auto& checkers = context.make<InMemoryCheckerRegistry>(checkers_);
+    for (const auto& [entity, install] : checker_factories_) {
+        install(context, checkers);
+    }
+    for (const auto& [entity, install] : behavior_factories_) {
+        install(context, behaviors, entity);
+    }
     auto& sinks = context.make<InMemoryRawAuditEventSink>(event_sinks_);
     auto& callbacks = context.make<Vector<GeneratedSchemaBootstrap>>(bootstraps_);
     auto& initial = context.make<Vector<GraphNode>>(initial_graphs_);
@@ -204,6 +211,25 @@ void RuntimeModule::apply_to(UserContext& context) const {
     context.initial_graphs_ = &initial;
     context.root_graphs_ = &roots;
     context.generated_schema_bootstraps_ = &callbacks;
+    if (entity_json_model_) {
+        const auto& source = *entity_json_model_;
+        const auto& schemas = source.schemas_.get();
+        auto& destination = detail::ContextArena::from_memory(context.memory_resource());
+        auto& origin = detail::ContextArena::from_memory(schemas.memory_resource());
+        if (origin.can_lend_to(destination)) {
+            entity_json::Model borrow(context.memory_resource(), schemas, source.limits_);
+            auto& installed = context.make<entity_json::Model>(std::move(borrow));
+            context.insert_resource(context, installed);
+        } else {
+            auto& installed = context.make<entity_json::Model>(source);
+            context.insert_resource(context, installed);
+        }
+    }
+    if (checker_presentation_model_) {
+        auto& installed =
+            context.make<checker_messages::CheckerPresentationModel>(*checker_presentation_model_);
+        context.set_checker_presentation_model(context, installed);
+    }
     if (language_) {
         context.set_language(*language_);
     }

@@ -231,7 +231,7 @@ static Json evaluate(UserContext& user, const Json& input) {
             status = detail::preflight_graph(
                 user, *graph, ObjectLocation::root(r), flag(input, "root") ? &root : nullptr);
         } else if (op == "merge") {
-            status = detail::merge_relation_mutations_into_root(root, *graph);
+            status = detail::merge_relation_mutations_into_root(user, root, *graph);
         } else if (op == "hydrate") {
             EntityRuntimeState::Keys visited(r);
             if (const auto* id = graph->id()) {

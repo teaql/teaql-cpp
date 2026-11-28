@@ -65,6 +65,9 @@ public:
                 return Output::err(r, RuntimeError::request_intent(r, intent.error()));
             }
             intent_.emplace(std::move(intent).value());
+            parent_scope_.emplace(outer_.request_scope()
+                                      ? detail::clone_in(r, *outer_.request_scope())
+                                      : QueryRequestScope::root(r, outer_.entity, *intent_));
         }
         while (index_ < options_.facets.size()) {
             if (!query_) {
@@ -80,6 +83,27 @@ public:
                         r, RuntimeError::missing_relation(r, outer_.entity, facet.relation_name));
                 }
                 auto selection = clone_in(r, facet.query);
+                auto operation = facet.operation
+                                     ? clone_in(r, *facet.operation)
+                                     : QueryOperation::framework(r, QueryOperationKind::Facet);
+                if (!facet.operation) {
+                    operation.with_alias(facet.facet_name).with_relation(facet.relation_name);
+                }
+                auto operation_scope = parent_scope_->derive_operation(outer_.entity, operation);
+                auto local_comment =
+                    selection.query_options.comment
+                        ? std::optional<std::string_view>(*selection.query_options.comment)
+                    : selection.query.request_scope()
+                        ? std::optional<std::string_view>(
+                              selection.query.request_scope()->comment())
+                    : selection.query.comment_text
+                        ? std::optional<std::string_view>(*selection.query.comment_text)
+                        : std::nullopt;
+                auto child_scope =
+                    operation_scope.derive_child(selection.query.entity, local_comment);
+                if (!child_scope) {
+                    return Output::err(r, RuntimeError::request_intent(r, child_scope.error()));
+                }
                 request::merge_outer_filter_into_facet_aggregates(selection, outer_);
                 if (!facet.include_all_facets) {
                     auto restricted = restrict_facet_to_outer_query(
@@ -92,7 +116,7 @@ public:
                 aggregates_ = request::runtime_relation_aggregates(r, selection.query_options);
                 nested_options_.emplace(std::allocator_arg, Allocator(r), selection.query_options);
                 auto query = std::move(selection).into_query();
-                query.comment_text.emplace(intent_->comment(), r);
+                query.with_request_scope(child_scope.value());
                 query.trace_chain = clone_in(r, outer_.trace_chain);
                 String edge(outer_.entity, r);
                 edge += ".";
@@ -170,6 +194,7 @@ private:
     request::QueryOptions options_;
     SelectQuery diagnostic_source_;
     std::optional<QueryIntent> intent_;
+    std::optional<QueryRequestScope> parent_scope_;
     FacetResults results_;
     std::size_t index_ = 0;
     String name_;

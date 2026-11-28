@@ -1,0 +1,2632 @@
+{
+  "schema": "teaql.cpp.checker_message_cases.v1",
+  "models": {
+    "base": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}",
+    "sanitized": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"sanitized-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"‮ note\\nlabel⁦ \",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}",
+    "empty": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"empty-v1\",\"entities\":{}}"
+  },
+  "catalogs": {
+    "custom": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{{Review}} {field}: {system}; {input}\",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{ordinal}:{relation}\",\"separator\":\" / \"}}}}",
+    "empty": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{}}"
+  },
+  "arguments": {
+    "system": "1",
+    "input": "0",
+    "input_len": "4",
+    "unit": "characters",
+    "field": "untrusted field",
+    "object": "untrusted owner",
+    "objectPath": "untrusted path",
+    "unknown": "not admitted"
+  },
+  "cases": [
+    {
+      "id": "builtin/en/checker.required",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "en",
+      "rule": "checker.required"
+    },
+    {
+      "id": "builtin/en/checker.min",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "builtin/en/checker.max",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "en",
+      "rule": "checker.max"
+    },
+    {
+      "id": "builtin/en/checker.minLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "en",
+      "rule": "checker.minLength"
+    },
+    {
+      "id": "builtin/en/checker.maxLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "en",
+      "rule": "checker.maxLength"
+    },
+    {
+      "id": "builtin/en/checker.invalid",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "en",
+      "rule": "checker.invalid"
+    },
+    {
+      "id": "builtin/zh-CN/checker.required",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "zh-CN",
+      "rule": "checker.required"
+    },
+    {
+      "id": "builtin/zh-CN/checker.min",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "zh-CN",
+      "rule": "checker.min"
+    },
+    {
+      "id": "builtin/zh-CN/checker.max",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "zh-CN",
+      "rule": "checker.max"
+    },
+    {
+      "id": "builtin/zh-CN/checker.minLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "zh-CN",
+      "rule": "checker.minLength"
+    },
+    {
+      "id": "builtin/zh-CN/checker.maxLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "zh-CN",
+      "rule": "checker.maxLength"
+    },
+    {
+      "id": "builtin/zh-CN/checker.invalid",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "zh-CN",
+      "rule": "checker.invalid"
+    },
+    {
+      "id": "builtin/zh-TW/checker.required",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "zh-TW",
+      "rule": "checker.required"
+    },
+    {
+      "id": "builtin/zh-TW/checker.min",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "zh-TW",
+      "rule": "checker.min"
+    },
+    {
+      "id": "builtin/zh-TW/checker.max",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "zh-TW",
+      "rule": "checker.max"
+    },
+    {
+      "id": "builtin/zh-TW/checker.minLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "zh-TW",
+      "rule": "checker.minLength"
+    },
+    {
+      "id": "builtin/zh-TW/checker.maxLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "zh-TW",
+      "rule": "checker.maxLength"
+    },
+    {
+      "id": "builtin/zh-TW/checker.invalid",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "zh-TW",
+      "rule": "checker.invalid"
+    },
+    {
+      "id": "builtin/ja/checker.required",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "ja",
+      "rule": "checker.required"
+    },
+    {
+      "id": "builtin/ja/checker.min",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "ja",
+      "rule": "checker.min"
+    },
+    {
+      "id": "builtin/ja/checker.max",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "ja",
+      "rule": "checker.max"
+    },
+    {
+      "id": "builtin/ja/checker.minLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "ja",
+      "rule": "checker.minLength"
+    },
+    {
+      "id": "builtin/ja/checker.maxLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "ja",
+      "rule": "checker.maxLength"
+    },
+    {
+      "id": "builtin/ja/checker.invalid",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "ja",
+      "rule": "checker.invalid"
+    },
+    {
+      "id": "builtin/ko/checker.required",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "ko",
+      "rule": "checker.required"
+    },
+    {
+      "id": "builtin/ko/checker.min",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "ko",
+      "rule": "checker.min"
+    },
+    {
+      "id": "builtin/ko/checker.max",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "ko",
+      "rule": "checker.max"
+    },
+    {
+      "id": "builtin/ko/checker.minLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "ko",
+      "rule": "checker.minLength"
+    },
+    {
+      "id": "builtin/ko/checker.maxLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "ko",
+      "rule": "checker.maxLength"
+    },
+    {
+      "id": "builtin/ko/checker.invalid",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "ko",
+      "rule": "checker.invalid"
+    },
+    {
+      "id": "builtin/de/checker.required",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "de",
+      "rule": "checker.required"
+    },
+    {
+      "id": "builtin/de/checker.min",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "de",
+      "rule": "checker.min"
+    },
+    {
+      "id": "builtin/de/checker.max",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "de",
+      "rule": "checker.max"
+    },
+    {
+      "id": "builtin/de/checker.minLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "de",
+      "rule": "checker.minLength"
+    },
+    {
+      "id": "builtin/de/checker.maxLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "de",
+      "rule": "checker.maxLength"
+    },
+    {
+      "id": "builtin/de/checker.invalid",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "de",
+      "rule": "checker.invalid"
+    },
+    {
+      "id": "builtin/fr/checker.required",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "fr",
+      "rule": "checker.required"
+    },
+    {
+      "id": "builtin/fr/checker.min",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "fr",
+      "rule": "checker.min"
+    },
+    {
+      "id": "builtin/fr/checker.max",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "fr",
+      "rule": "checker.max"
+    },
+    {
+      "id": "builtin/fr/checker.minLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "fr",
+      "rule": "checker.minLength"
+    },
+    {
+      "id": "builtin/fr/checker.maxLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "fr",
+      "rule": "checker.maxLength"
+    },
+    {
+      "id": "builtin/fr/checker.invalid",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "fr",
+      "rule": "checker.invalid"
+    },
+    {
+      "id": "builtin/es/checker.required",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "es",
+      "rule": "checker.required"
+    },
+    {
+      "id": "builtin/es/checker.min",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "es",
+      "rule": "checker.min"
+    },
+    {
+      "id": "builtin/es/checker.max",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "es",
+      "rule": "checker.max"
+    },
+    {
+      "id": "builtin/es/checker.minLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "es",
+      "rule": "checker.minLength"
+    },
+    {
+      "id": "builtin/es/checker.maxLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "es",
+      "rule": "checker.maxLength"
+    },
+    {
+      "id": "builtin/es/checker.invalid",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "es",
+      "rule": "checker.invalid"
+    },
+    {
+      "id": "builtin/pt/checker.required",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "pt",
+      "rule": "checker.required"
+    },
+    {
+      "id": "builtin/pt/checker.min",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "pt",
+      "rule": "checker.min"
+    },
+    {
+      "id": "builtin/pt/checker.max",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "pt",
+      "rule": "checker.max"
+    },
+    {
+      "id": "builtin/pt/checker.minLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "pt",
+      "rule": "checker.minLength"
+    },
+    {
+      "id": "builtin/pt/checker.maxLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "pt",
+      "rule": "checker.maxLength"
+    },
+    {
+      "id": "builtin/pt/checker.invalid",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "pt",
+      "rule": "checker.invalid"
+    },
+    {
+      "id": "builtin/ar/checker.required",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "ar",
+      "rule": "checker.required"
+    },
+    {
+      "id": "builtin/ar/checker.min",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "ar",
+      "rule": "checker.min"
+    },
+    {
+      "id": "builtin/ar/checker.max",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "ar",
+      "rule": "checker.max"
+    },
+    {
+      "id": "builtin/ar/checker.minLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "ar",
+      "rule": "checker.minLength"
+    },
+    {
+      "id": "builtin/ar/checker.maxLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "ar",
+      "rule": "checker.maxLength"
+    },
+    {
+      "id": "builtin/ar/checker.invalid",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "ar",
+      "rule": "checker.invalid"
+    },
+    {
+      "id": "builtin/th/checker.required",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "th",
+      "rule": "checker.required"
+    },
+    {
+      "id": "builtin/th/checker.min",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "th",
+      "rule": "checker.min"
+    },
+    {
+      "id": "builtin/th/checker.max",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "th",
+      "rule": "checker.max"
+    },
+    {
+      "id": "builtin/th/checker.minLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "th",
+      "rule": "checker.minLength"
+    },
+    {
+      "id": "builtin/th/checker.maxLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "th",
+      "rule": "checker.maxLength"
+    },
+    {
+      "id": "builtin/th/checker.invalid",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "th",
+      "rule": "checker.invalid"
+    },
+    {
+      "id": "builtin/id/checker.required",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "id",
+      "rule": "checker.required"
+    },
+    {
+      "id": "builtin/id/checker.min",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "id",
+      "rule": "checker.min"
+    },
+    {
+      "id": "builtin/id/checker.max",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "id",
+      "rule": "checker.max"
+    },
+    {
+      "id": "builtin/id/checker.minLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "id",
+      "rule": "checker.minLength"
+    },
+    {
+      "id": "builtin/id/checker.maxLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "id",
+      "rule": "checker.maxLength"
+    },
+    {
+      "id": "builtin/id/checker.invalid",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "id",
+      "rule": "checker.invalid"
+    },
+    {
+      "id": "builtin/fil/checker.required",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "fil",
+      "rule": "checker.required"
+    },
+    {
+      "id": "builtin/fil/checker.min",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "fil",
+      "rule": "checker.min"
+    },
+    {
+      "id": "builtin/fil/checker.max",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "fil",
+      "rule": "checker.max"
+    },
+    {
+      "id": "builtin/fil/checker.minLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "fil",
+      "rule": "checker.minLength"
+    },
+    {
+      "id": "builtin/fil/checker.maxLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "fil",
+      "rule": "checker.maxLength"
+    },
+    {
+      "id": "builtin/fil/checker.invalid",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "fil",
+      "rule": "checker.invalid"
+    },
+    {
+      "id": "builtin/uk/checker.required",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "uk",
+      "rule": "checker.required"
+    },
+    {
+      "id": "builtin/uk/checker.min",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "uk",
+      "rule": "checker.min"
+    },
+    {
+      "id": "builtin/uk/checker.max",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "uk",
+      "rule": "checker.max"
+    },
+    {
+      "id": "builtin/uk/checker.minLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "uk",
+      "rule": "checker.minLength"
+    },
+    {
+      "id": "builtin/uk/checker.maxLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "uk",
+      "rule": "checker.maxLength"
+    },
+    {
+      "id": "builtin/uk/checker.invalid",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "uk",
+      "rule": "checker.invalid"
+    },
+    {
+      "id": "builtin/vi/checker.required",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "vi",
+      "rule": "checker.required"
+    },
+    {
+      "id": "builtin/vi/checker.min",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "vi",
+      "rule": "checker.min"
+    },
+    {
+      "id": "builtin/vi/checker.max",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "vi",
+      "rule": "checker.max"
+    },
+    {
+      "id": "builtin/vi/checker.minLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "vi",
+      "rule": "checker.minLength"
+    },
+    {
+      "id": "builtin/vi/checker.maxLength",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "vi",
+      "rule": "checker.maxLength"
+    },
+    {
+      "id": "builtin/vi/checker.invalid",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        1,
+        "quantity"
+      ],
+      "language": "vi",
+      "rule": "checker.invalid"
+    },
+    {
+      "id": "path/scalar/base",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "title"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/scalar/empty",
+      "operation": "render",
+      "model": "empty",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "title"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/scalar/sanitized",
+      "operation": "render",
+      "model": "sanitized",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "title"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/scalar/None",
+      "operation": "render",
+      "model": null,
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "title"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/list/base",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        0,
+        "quantity"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/list/empty",
+      "operation": "render",
+      "model": "empty",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        0,
+        "quantity"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/list/sanitized",
+      "operation": "render",
+      "model": "sanitized",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        0,
+        "quantity"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/list/None",
+      "operation": "render",
+      "model": null,
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        0,
+        "quantity"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/alias/base",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "rows",
+        1,
+        "note_alias"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/alias/empty",
+      "operation": "render",
+      "model": "empty",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "rows",
+        1,
+        "note_alias"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/alias/sanitized",
+      "operation": "render",
+      "model": "sanitized",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "rows",
+        1,
+        "note_alias"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/alias/None",
+      "operation": "render",
+      "model": null,
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "rows",
+        1,
+        "note_alias"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/forward/base",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "selected_entry",
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/forward/empty",
+      "operation": "render",
+      "model": "empty",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "selected_entry",
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/forward/sanitized",
+      "operation": "render",
+      "model": "sanitized",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "selected_entry",
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/forward/None",
+      "operation": "render",
+      "model": null,
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "selected_entry",
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/deep/base",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        2,
+        "detail",
+        "value"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/deep/empty",
+      "operation": "render",
+      "model": "empty",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        2,
+        "detail",
+        "value"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/deep/sanitized",
+      "operation": "render",
+      "model": "sanitized",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        2,
+        "detail",
+        "value"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/deep/None",
+      "operation": "render",
+      "model": null,
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        2,
+        "detail",
+        "value"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/nested/base",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        0,
+        1,
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/nested/empty",
+      "operation": "render",
+      "model": "empty",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        0,
+        1,
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/nested/sanitized",
+      "operation": "render",
+      "model": "sanitized",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        0,
+        1,
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/nested/None",
+      "operation": "render",
+      "model": null,
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        0,
+        1,
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/selector/base",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        2
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/selector/empty",
+      "operation": "render",
+      "model": "empty",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        2
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/selector/sanitized",
+      "operation": "render",
+      "model": "sanitized",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        2
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/selector/None",
+      "operation": "render",
+      "model": null,
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        2
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/root/base",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/root/empty",
+      "operation": "render",
+      "model": "empty",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/root/sanitized",
+      "operation": "render",
+      "model": "sanitized",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/root/None",
+      "operation": "render",
+      "model": null,
+      "catalog": null,
+      "root": "Catalog",
+      "path": [],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/root_selector/base",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        18446744073709551615,
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/root_selector/empty",
+      "operation": "render",
+      "model": "empty",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        18446744073709551615,
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/root_selector/sanitized",
+      "operation": "render",
+      "model": "sanitized",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        18446744073709551615,
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/root_selector/None",
+      "operation": "render",
+      "model": null,
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        18446744073709551615,
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/unknown/base",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "missing_field",
+        10,
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/unknown/empty",
+      "operation": "render",
+      "model": "empty",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "missing_field",
+        10,
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/unknown/sanitized",
+      "operation": "render",
+      "model": "sanitized",
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "missing_field",
+        10,
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "path/unknown/None",
+      "operation": "render",
+      "model": null,
+      "catalog": null,
+      "root": "Catalog",
+      "path": [
+        "missing_field",
+        10,
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "custom/scalar",
+      "operation": "render",
+      "model": "base",
+      "catalog": "custom",
+      "root": "Catalog",
+      "path": [
+        "title"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "custom/list",
+      "operation": "render",
+      "model": "base",
+      "catalog": "custom",
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        0,
+        "quantity"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "custom/alias",
+      "operation": "render",
+      "model": "base",
+      "catalog": "custom",
+      "root": "Catalog",
+      "path": [
+        "rows",
+        1,
+        "note_alias"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "custom/forward",
+      "operation": "render",
+      "model": "base",
+      "catalog": "custom",
+      "root": "Catalog",
+      "path": [
+        "selected_entry",
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "custom/deep",
+      "operation": "render",
+      "model": "base",
+      "catalog": "custom",
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        2,
+        "detail",
+        "value"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "custom/nested",
+      "operation": "render",
+      "model": "base",
+      "catalog": "custom",
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        0,
+        1,
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "custom/selector",
+      "operation": "render",
+      "model": "base",
+      "catalog": "custom",
+      "root": "Catalog",
+      "path": [
+        "entry_list",
+        2
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "custom/root",
+      "operation": "render",
+      "model": "base",
+      "catalog": "custom",
+      "root": "Catalog",
+      "path": [],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "custom/root_selector",
+      "operation": "render",
+      "model": "base",
+      "catalog": "custom",
+      "root": "Catalog",
+      "path": [
+        18446744073709551615,
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "custom/unknown",
+      "operation": "render",
+      "model": "base",
+      "catalog": "custom",
+      "root": "Catalog",
+      "path": [
+        "missing_field",
+        10,
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.min"
+    },
+    {
+      "id": "relocate/captured_alias",
+      "operation": "render",
+      "model": "base",
+      "catalog": "custom",
+      "root": "Catalog",
+      "path": [
+        "rows",
+        0,
+        "note_alias"
+      ],
+      "relocate": [
+        "rows",
+        12,
+        "note_alias"
+      ],
+      "language": "en",
+      "rule": "checker.required"
+    },
+    {
+      "id": "unconfigured/root",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": null,
+      "path": [
+        "entry_list",
+        0,
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.required"
+    },
+    {
+      "id": "unknown/root",
+      "operation": "render",
+      "model": "base",
+      "catalog": null,
+      "root": "Unknown",
+      "path": [
+        "entry_list",
+        0,
+        "note"
+      ],
+      "language": "en",
+      "rule": "checker.required"
+    },
+    {
+      "id": "select/None/en/one",
+      "operation": "selection",
+      "catalog": null,
+      "language": "en",
+      "shape": "one",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/None/en/two",
+      "operation": "selection",
+      "catalog": null,
+      "language": "en",
+      "shape": "two",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/None/en/deep",
+      "operation": "selection",
+      "catalog": null,
+      "language": "en",
+      "shape": "deep",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/None/de/one",
+      "operation": "selection",
+      "catalog": null,
+      "language": "de",
+      "shape": "one",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/None/de/two",
+      "operation": "selection",
+      "catalog": null,
+      "language": "de",
+      "shape": "two",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/None/de/deep",
+      "operation": "selection",
+      "catalog": null,
+      "language": "de",
+      "shape": "deep",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/None/zh-Hans/one",
+      "operation": "selection",
+      "catalog": null,
+      "language": "zh-Hans",
+      "shape": "one",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/None/zh-Hans/two",
+      "operation": "selection",
+      "catalog": null,
+      "language": "zh-Hans",
+      "shape": "two",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/None/zh-Hans/deep",
+      "operation": "selection",
+      "catalog": null,
+      "language": "zh-Hans",
+      "shape": "deep",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/empty/en/one",
+      "operation": "selection",
+      "catalog": "empty",
+      "language": "en",
+      "shape": "one",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/empty/en/two",
+      "operation": "selection",
+      "catalog": "empty",
+      "language": "en",
+      "shape": "two",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/empty/en/deep",
+      "operation": "selection",
+      "catalog": "empty",
+      "language": "en",
+      "shape": "deep",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/empty/de/one",
+      "operation": "selection",
+      "catalog": "empty",
+      "language": "de",
+      "shape": "one",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/empty/de/two",
+      "operation": "selection",
+      "catalog": "empty",
+      "language": "de",
+      "shape": "two",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/empty/de/deep",
+      "operation": "selection",
+      "catalog": "empty",
+      "language": "de",
+      "shape": "deep",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/empty/zh-Hans/one",
+      "operation": "selection",
+      "catalog": "empty",
+      "language": "zh-Hans",
+      "shape": "one",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/empty/zh-Hans/two",
+      "operation": "selection",
+      "catalog": "empty",
+      "language": "zh-Hans",
+      "shape": "two",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/empty/zh-Hans/deep",
+      "operation": "selection",
+      "catalog": "empty",
+      "language": "zh-Hans",
+      "shape": "deep",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/custom/en/one",
+      "operation": "selection",
+      "catalog": "custom",
+      "language": "en",
+      "shape": "one",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/custom/en/two",
+      "operation": "selection",
+      "catalog": "custom",
+      "language": "en",
+      "shape": "two",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/custom/en/deep",
+      "operation": "selection",
+      "catalog": "custom",
+      "language": "en",
+      "shape": "deep",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/custom/de/one",
+      "operation": "selection",
+      "catalog": "custom",
+      "language": "de",
+      "shape": "one",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/custom/de/two",
+      "operation": "selection",
+      "catalog": "custom",
+      "language": "de",
+      "shape": "two",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/custom/de/deep",
+      "operation": "selection",
+      "catalog": "custom",
+      "language": "de",
+      "shape": "deep",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/custom/zh-Hans/one",
+      "operation": "selection",
+      "catalog": "custom",
+      "language": "zh-Hans",
+      "shape": "one",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/custom/zh-Hans/two",
+      "operation": "selection",
+      "catalog": "custom",
+      "language": "zh-Hans",
+      "shape": "two",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "select/custom/zh-Hans/deep",
+      "operation": "selection",
+      "catalog": "custom",
+      "language": "zh-Hans",
+      "shape": "deep",
+      "rule": "checker.custom"
+    },
+    {
+      "id": "ordinal/0",
+      "operation": "ordinal",
+      "position": "0"
+    },
+    {
+      "id": "ordinal/1",
+      "operation": "ordinal",
+      "position": "1"
+    },
+    {
+      "id": "ordinal/2",
+      "operation": "ordinal",
+      "position": "2"
+    },
+    {
+      "id": "ordinal/3",
+      "operation": "ordinal",
+      "position": "3"
+    },
+    {
+      "id": "ordinal/4",
+      "operation": "ordinal",
+      "position": "4"
+    },
+    {
+      "id": "ordinal/5",
+      "operation": "ordinal",
+      "position": "5"
+    },
+    {
+      "id": "ordinal/6",
+      "operation": "ordinal",
+      "position": "6"
+    },
+    {
+      "id": "ordinal/7",
+      "operation": "ordinal",
+      "position": "7"
+    },
+    {
+      "id": "ordinal/8",
+      "operation": "ordinal",
+      "position": "8"
+    },
+    {
+      "id": "ordinal/9",
+      "operation": "ordinal",
+      "position": "9"
+    },
+    {
+      "id": "ordinal/10",
+      "operation": "ordinal",
+      "position": "10"
+    },
+    {
+      "id": "ordinal/11",
+      "operation": "ordinal",
+      "position": "11"
+    },
+    {
+      "id": "ordinal/12",
+      "operation": "ordinal",
+      "position": "12"
+    },
+    {
+      "id": "ordinal/13",
+      "operation": "ordinal",
+      "position": "13"
+    },
+    {
+      "id": "ordinal/14",
+      "operation": "ordinal",
+      "position": "14"
+    },
+    {
+      "id": "ordinal/15",
+      "operation": "ordinal",
+      "position": "15"
+    },
+    {
+      "id": "ordinal/16",
+      "operation": "ordinal",
+      "position": "16"
+    },
+    {
+      "id": "ordinal/17",
+      "operation": "ordinal",
+      "position": "17"
+    },
+    {
+      "id": "ordinal/18",
+      "operation": "ordinal",
+      "position": "18"
+    },
+    {
+      "id": "ordinal/19",
+      "operation": "ordinal",
+      "position": "19"
+    },
+    {
+      "id": "ordinal/20",
+      "operation": "ordinal",
+      "position": "20"
+    },
+    {
+      "id": "ordinal/21",
+      "operation": "ordinal",
+      "position": "21"
+    },
+    {
+      "id": "ordinal/22",
+      "operation": "ordinal",
+      "position": "22"
+    },
+    {
+      "id": "ordinal/23",
+      "operation": "ordinal",
+      "position": "23"
+    },
+    {
+      "id": "ordinal/24",
+      "operation": "ordinal",
+      "position": "24"
+    },
+    {
+      "id": "ordinal/99",
+      "operation": "ordinal",
+      "position": "99"
+    },
+    {
+      "id": "ordinal/100",
+      "operation": "ordinal",
+      "position": "100"
+    },
+    {
+      "id": "ordinal/101",
+      "operation": "ordinal",
+      "position": "101"
+    },
+    {
+      "id": "ordinal/111",
+      "operation": "ordinal",
+      "position": "111"
+    },
+    {
+      "id": "ordinal/112",
+      "operation": "ordinal",
+      "position": "112"
+    },
+    {
+      "id": "ordinal/113",
+      "operation": "ordinal",
+      "position": "113"
+    },
+    {
+      "id": "ordinal/121",
+      "operation": "ordinal",
+      "position": "121"
+    },
+    {
+      "id": "ordinal/122",
+      "operation": "ordinal",
+      "position": "122"
+    },
+    {
+      "id": "ordinal/123",
+      "operation": "ordinal",
+      "position": "123"
+    },
+    {
+      "id": "ordinal/18446744073709551615",
+      "operation": "ordinal",
+      "position": "18446744073709551615"
+    },
+    {
+      "id": "ordinal/18446744073709551616",
+      "operation": "ordinal",
+      "position": "18446744073709551616"
+    },
+    {
+      "id": "ordinal/340282366920938463463374607431768211455",
+      "operation": "ordinal",
+      "position": "340282366920938463463374607431768211455"
+    },
+    {
+      "id": "catalog/valid_custom",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{{Review}} {field}: {system}; {input}\",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{ordinal}:{relation}\",\"separator\":\" / \"}}}}"
+    },
+    {
+      "id": "catalog/valid_empty",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{}}"
+    },
+    {
+      "id": "catalog/reject_schema",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"bad\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{{Review}} {field}: {system}; {input}\",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{ordinal}:{relation}\",\"separator\":\" / \"}}}}"
+    },
+    {
+      "id": "catalog/reject_default_locale",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en-US\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{{Review}} {field}: {system}; {input}\",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{ordinal}:{relation}\",\"separator\":\" / \"}}}}"
+    },
+    {
+      "id": "catalog/reject_unknown_root",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{{Review}} {field}: {system}; {input}\",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{ordinal}:{relation}\",\"separator\":\" / \"}}},\"extra\":true}"
+    },
+    {
+      "id": "catalog/reject_unknown_locale",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{{Review}} {field}: {system}; {input}\",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{ordinal}:{relation}\",\"separator\":\" / \"}},\"zz\":{}}}"
+    },
+    {
+      "id": "catalog/reject_locale_alias",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{{Review}} {field}: {system}; {input}\",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{ordinal}:{relation}\",\"separator\":\" / \"}},\"EN_us\":{}}}"
+    },
+    {
+      "id": "catalog/reject_unknown_entry",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{{Review}} {field}: {system}; {input}\",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{ordinal}:{relation}\",\"separator\":\" / \"},\"extra\":true}}}"
+    },
+    {
+      "id": "catalog/reject_rule_identity",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{{Review}} {field}: {system}; {input}\",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"},\"checker.\":{\"one\":\"{field}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{ordinal}:{relation}\",\"separator\":\" / \"}}}}"
+    },
+    {
+      "id": "catalog/reject_shape",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{{Review}} {field}: {system}; {input}\",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\",\"many\":\"{field}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{ordinal}:{relation}\",\"separator\":\" / \"}}}}"
+    },
+    {
+      "id": "catalog/reject_blank",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"  \",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{ordinal}:{relation}\",\"separator\":\" / \"}}}}"
+    },
+    {
+      "id": "catalog/reject_argument",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{field} {system} {unknown}\",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{ordinal}:{relation}\",\"separator\":\" / \"}}}}"
+    },
+    {
+      "id": "catalog/reject_missing_system",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{field}\",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{ordinal}:{relation}\",\"separator\":\" / \"}}}}"
+    },
+    {
+      "id": "catalog/reject_missing_object",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{{Review}} {field}: {system}; {input}\",\"two\":\"{field} {system}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{ordinal}:{relation}\",\"separator\":\" / \"}}}}"
+    },
+    {
+      "id": "catalog/reject_bad_braces",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{field} {system} }\",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{ordinal}:{relation}\",\"separator\":\" / \"}}}}"
+    },
+    {
+      "id": "catalog/reject_pattern_position",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{{Review}} {field}: {system}; {input}\",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{relation}\",\"separator\":\" / \"}}}}"
+    },
+    {
+      "id": "catalog/reject_pattern_reference",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{{Review}} {field}: {system}; {input}\",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"nothing\",\"item\":\"{ordinal}:{relation}\",\"separator\":\" / \"}}}}"
+    },
+    {
+      "id": "catalog/reject_separator_control",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{{Review}} {field}: {system}; {input}\",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{ordinal}:{relation}\",\"separator\":\"\\n\"}}}}"
+    },
+    {
+      "id": "catalog/reject_separator_brace",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.min\":{\"one\":\"{{Review}} {field}: {system}; {input}\",\"two\":\"{field} on {object}: {system}; {input}\",\"deep\":\"{field} on {objectPath}: {system}; {input}\"},\"checker.custom\":{\"one\":\"Custom {field}\",\"two\":\"Custom {field} {object}\",\"deep\":\"Custom {field} {objectPath}\"}},\"locationPatterns\":{\"reference\":\"reference<{relation}>\",\"item\":\"{ordinal}:{relation}\",\"separator\":\"{\"}}}}"
+    },
+    {
+      "id": "catalog/reject_null",
+      "operation": "catalog",
+      "payload": "null"
+    },
+    {
+      "id": "catalog/reject_syntax",
+      "operation": "catalog",
+      "payload": "{"
+    },
+    {
+      "id": "catalog/reject_trailing",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{}} false"
+    },
+    {
+      "id": "catalog/reject_duplicate_root",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{}}"
+    },
+    {
+      "id": "catalog/reject_duplicate_deep",
+      "operation": "catalog",
+      "payload": "{\"schema\":\"teaql.checker-messages/v1\",\"defaultLocale\":\"en\",\"locales\":{\"en\":{\"rules\":{\"checker.required\":{\"one\":\"{field}\",\"one\":\"{field}\"}}}}}"
+    },
+    {
+      "id": "model/valid_base",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}"
+    },
+    {
+      "id": "model/valid_empty",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"empty-v1\",\"entities\":{}}"
+    },
+    {
+      "id": "model/reject_schema",
+      "operation": "model",
+      "payload": "{\"schema\":\"bad\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}"
+    },
+    {
+      "id": "model/reject_unknown_root",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}},\"extra\":true}"
+    },
+    {
+      "id": "model/reject_revision",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\" \",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}"
+    },
+    {
+      "id": "model/reject_entity_identity",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]},\" \":{\"fields\":[]}}}"
+    },
+    {
+      "id": "model/reject_field_identity",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\" \",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}"
+    },
+    {
+      "id": "model/reject_label_blank",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\" \",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}"
+    },
+    {
+      "id": "model/reject_label_locale",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\",\"zz\":\"bad\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}"
+    },
+    {
+      "id": "model/reject_label_alias",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\",\"EN_us\":\"note\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}"
+    },
+    {
+      "id": "model/reject_field_alias",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"note\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}"
+    },
+    {
+      "id": "model/reject_field_collision",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"quantity\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}"
+    },
+    {
+      "id": "model/reject_unknown_field",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"],\"extra\":true},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}"
+    },
+    {
+      "id": "model/reject_target_blank",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"],\"targetType\":\" \"},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}"
+    },
+    {
+      "id": "model/reject_duplicate",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"v1\",\"entities\":{\"Entry\":{\"fields\":[],\"fields\":[]}}}"
+    },
+    {
+      "id": "model/reject_syntax",
+      "operation": "model",
+      "payload": "{"
+    },
+    {
+      "id": "model/reject_null",
+      "operation": "model",
+      "payload": "null"
+    },
+    {
+      "id": "merge/equal_fields",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}",
+      "merge": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"same-fields-v2\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}"
+    },
+    {
+      "id": "merge/empty_other",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}",
+      "merge": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"empty-v1\",\"entities\":{}}"
+    },
+    {
+      "id": "merge/new_entity",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}",
+      "merge": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"second-v1\",\"entities\":{\"Other\":{\"fields\":[]}}}"
+    },
+    {
+      "id": "merge/entity_conflict",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}",
+      "merge": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"different\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}"
+    },
+    {
+      "id": "merge/current_object_conflict",
+      "operation": "model",
+      "payload": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"public-model-v1\",\"entities\":{\"Catalog\":{\"labels\":{\"en\":\"catalog\",\"zh-CN\":\"目录\"},\"fields\":[{\"name\":\"title\",\"labels\":{\"en\":\"catalog title\",\"zh-CN\":\"标题\"}},{\"name\":\"entry_list\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"classifiers\":{\"zh-CN\":\"条\"},\"aliases\":[\"rows\"]},{\"name\":\"selected_entry\",\"targetType\":\"Entry\",\"labels\":{\"en\":\"selected entry\",\"zh-CN\":\"选定条目\"}}]},\"Entry\":{\"labels\":{\"en\":\"entry\",\"zh-CN\":\"条目\"},\"fields\":[{\"name\":\"note\",\"labels\":{\"en\":\"note\",\"zh-CN\":\"备注\"},\"aliases\":[\"note_alias\"]},{\"name\":\"quantity\",\"labels\":{\"en\":\"quantity\",\"zh-CN\":\"数量\"}},{\"name\":\"detail\",\"targetType\":\"Detail\",\"labels\":{\"en\":\"detail\",\"zh-CN\":\"详情\"}}]},\"Detail\":{\"labels\":{\"en\":\"detail\"},\"fields\":[{\"name\":\"value\",\"labels\":{\"en\":\"value\"}}]}}}",
+      "merge": "{\"schema\":\"teaql.checker-model/v1\",\"revision\":\"object-label-v1\",\"entities\":{},\"currentObject\":{\"en\":\"different current object\"}}"
+    }
+  ]
+}

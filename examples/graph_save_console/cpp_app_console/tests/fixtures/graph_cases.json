@@ -1,0 +1,17 @@
+{
+  "schema": "teaql.cpp.generated_graph_save_cases.v1",
+  "cases": [
+    {"id": "mixed/plain", "mode": "mixed"},
+    {"id": "mixed/custom_fix", "mode": "repair"},
+    {"id": "reject/child_bound", "mode": "bound"},
+    {"id": "reject/custom_checker", "mode": "checker"},
+    {"id": "reject/policy", "mode": "deny"},
+    {"id": "reject/stale_child", "mode": "stale"},
+    {"id": "rollback/provider_insert", "mode": "provider"},
+    {"id": "committed/audit_delivery_failure", "mode": "audit"},
+    {"id": "unchanged/graph", "mode": "noop"},
+    {"id": "changed/root_only", "mode": "root"},
+    {"id": "changed/delete_only", "mode": "delete"},
+    {"id": "create/root_and_child", "mode": "create"}
+  ]
+}

@@ -69,6 +69,10 @@ inline void write_debug(DebugWriter& writer, const QueryRequest& value) {
     });
 }
 
+inline void write_debug(DebugWriter& writer, const QueryScopeOwnerMismatch&) {
+    writer.raw("QueryScopeOwnerMismatch");
+}
+
 inline void write_debug(DebugWriter& writer, const MutationCommand& value) {
     constexpr std::string_view names[]{"Insert", "Update", "Delete", "Recover", "Batch"};
     if (value.data.valueless_by_exception()) {

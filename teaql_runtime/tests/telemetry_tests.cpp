@@ -194,7 +194,7 @@ static void models_and_release() {
         "retained operation diagnostics survive source User deletion without forbidden identifiers");
 }
 
-static void poison_and_domains() {
+static void business_failure_and_domains() {
     GlobalContext global, other;
     Counts c;
     auto& adapter = global.make<Adapter>(c);
@@ -227,18 +227,18 @@ static void poison_and_domains() {
     }
     check(failed, "business exception propagates");
     auto good = [&] {
-        check(!c.active, "poisoned scope bypasses adapter context");
+        check(c.active, "business failure preserves subsequent adapter activation");
         return 9;
     };
-    check(scope.poll_with_context(good) == 9 && c.activations == 1,
-          "business exception poisons scope lock semantics");
+    check(scope.poll_with_context(good) == 9 && c.activations == 2,
+          "business failure leaves the Rust 8.2.0 scope usable");
     RuntimeAttributes attrs(r);
     scope.success(attrs);
     scope.failure("late");
-    check(c.successes == 0 && c.failures == 0 && c.drops == 0,
-          "poisoned scope suppresses finish and retains delegate until release");
+    check(c.successes == 1 && c.failures == 0 && c.drops == 1,
+          "completion after business failure consumes and destroys the delegate once");
     scope.close();
-    check(c.drops == 1, "poisoned delegate still destructs");
+    check(c.drops == 1, "completed delegate is not destroyed again");
     auto& box = user->make<ContextBox<RuntimeTelemetryScope>>(std::in_place_type<Scope>, c);
     auto& owned = user->make<FailOpenRuntimeTelemetryScope>(&box);
     rejected(
@@ -625,7 +625,7 @@ int main() {
         auto* old = std::pmr::set_default_resource(std::pmr::null_memory_resource());
         models_and_release();
         move_only_telemetry_completions();
-        poison_and_domains();
+        business_failure_and_domains();
         rejected_foreign_boxes_release_payloads();
         rejected_claimed_box_keeps_its_owner();
         native_lifecycle(false);

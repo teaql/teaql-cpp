@@ -1,0 +1,90 @@
+{
+  "schema": "teaql.cpp.transaction_stream_observation_contracts.v1",
+  "references": {
+    "runtime": {
+      "commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+      "source_sha256": {
+        "teaql-sql/src/executor.rs": "ff70f262fb5e105f29997ddd50799bbc0de90715d196f046ab72d07bb4cdf142",
+        "teaql-sql/src/diagnostic_stream.rs": "b65126eaf71a439a73711a7d94dda1b0985d2f04fdd28bacb6aad8ea5da1a578",
+        "teaql-data-service/src/lib.rs": "c57e7f63ec7c47b6ca3692fac5ac667ad5ab24fa3e3a1614893889f7497363dc",
+        "teaql-data-service/src/statement_telemetry.rs": "19ef25dbeea3bd63917fceae933e6ad98660a27867cc2df2766a02ce6f10c446"
+      }
+    },
+    "generator": {
+      "commit": "2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7",
+      "source_sha256": {}
+    }
+  },
+  "contracts": [
+    {
+      "id": "buffered_transaction_stream",
+      "responsibility": "Public buffered transaction streaming preserves normalization, typed rows/errors and Pending cancellation.",
+      "cpp_contracts": [
+        "transaction_stream_ordinary_differential",
+        "transaction_stream_optimized_differential"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "physical_stream_observation",
+      "responsibility": "Capture and observer intent govern physical scope activation/correlation, delivered counts, completion and source-before-sink release.",
+      "cpp_contracts": [
+        "transaction_stream_ordinary_differential"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "diagnostic_fault_isolation",
+      "responsibility": "Factory-start, scope-finish and observer callback faults do not replace business outcomes or leave native resources active.",
+      "cpp_contracts": [
+        "transaction_stream_ordinary_differential"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "optional_extension_defaults",
+      "responsibility": "Legacy opaque providers retain business results without fabricated SQL diagnostics; SQL-forwarding extensions explicitly forward contextual execution.",
+      "cpp_contracts": [
+        "transaction_stream_extensions"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "transaction_stream_borrows",
+      "responsibility": "Open streams block consuming transaction terminals; cancellation/exhaustion releases borrows and consumed transactions reject new work.",
+      "cpp_contracts": [
+        "transaction_stream_extensions"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "context_close_order",
+      "responsibility": "UserContext close stops native work before physical completion and observer delivery; unpolled handles do not start native work.",
+      "cpp_contracts": [
+        "transaction_stream_extensions"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "strict_receipt_preflight",
+      "responsibility": "Canonical typed inputs and complete exact-source receipts reject corruption before candidate execution under ordinary/optimized Python and import.",
+      "cpp_contracts": [
+        "transaction_stream_ordinary_controls",
+        "transaction_stream_optimized_controls"
+      ],
+      "status": "focused_runtime_verified"
+    }
+  ],
+  "shared_corpus_cases": 300,
+  "initial_exact_matches": 300,
+  "final_exact_matches": 300,
+  "production_corrections_required": false,
+  "cpp_extension_lifetime_cases": 12,
+  "comparison_scope": "Public buffered SQL transaction adapter with a scripted transport; no actual database I/O or complete provider-panic recovery claim.",
+  "whole_stage_complete": false,
+  "whole_goal_complete": false,
+  "remaining": [
+    "Complete metadata/privacy and broader observation corpora",
+    "Standalone logging, HTTP/storage, generator and M6/M7 delivery"
+  ]
+}

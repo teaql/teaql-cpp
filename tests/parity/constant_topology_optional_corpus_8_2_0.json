@@ -1,0 +1,2121 @@
+{
+  "schema": "teaql.cpp.constant_topology_cases.v1",
+  "historical_expected_results_used": false,
+  "base_corpus": "tests/parity/constant_topology_corpus_8_2_0.json",
+  "base_corpus_sha256": "b6224c82ee36a4917335bc7101cd330715f42e906947490d14499d4b93d0c272",
+  "new_optional_inputs": true,
+  "cases": [
+    {
+      "id": "optional_forward/execution/000",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "plain",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/001",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "plain",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/002",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "plain",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/003",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "plain",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/004",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "checker",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/005",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "checker",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/006",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "checker",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/007",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "checker",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/008",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/009",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/010",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/011",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/012",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "combined",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/013",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "combined",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/014",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "combined",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/015",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "combined",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/016",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "plain",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/017",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "plain",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/018",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "plain",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/019",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "plain",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/020",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "checker",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/021",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "checker",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/022",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "checker",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/023",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "checker",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/024",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/025",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/026",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/027",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/028",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "combined",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/029",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "combined",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/030",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "combined",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/031",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "combined",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/032",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "plain",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/033",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "plain",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/034",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "plain",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/035",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "plain",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/036",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "checker",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/037",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "checker",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/038",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "checker",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/039",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "checker",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/040",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/041",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/042",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/043",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/044",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "combined",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/045",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "combined",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/046",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "combined",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/047",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "combined",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/048",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "plain",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/049",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "plain",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/050",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "plain",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/051",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "plain",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/052",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "checker",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/053",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "checker",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/054",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "checker",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/055",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "checker",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/056",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/057",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/058",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/059",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/060",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "combined",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/061",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "combined",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/062",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "combined",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/063",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "combined",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/064",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "plain",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/065",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "plain",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/066",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "plain",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/067",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "plain",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/068",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "checker",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/069",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "checker",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/070",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "checker",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/071",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "checker",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/072",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/073",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/074",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/075",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/076",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "combined",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/077",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "combined",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/078",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "combined",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/079",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "combined",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/080",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "plain",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/081",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "plain",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/082",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "plain",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/083",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "plain",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/084",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "checker",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/085",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "checker",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/086",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "checker",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/087",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "checker",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/088",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/089",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/090",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/091",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/092",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "combined",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/093",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "combined",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "optional_forward/execution/094",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "combined",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "optional_forward/execution/095",
+      "kind": "optional_forward",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "combined",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/000",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "plain",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/001",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "plain",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/002",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "plain",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/003",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "plain",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/004",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "checker",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/005",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "checker",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/006",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "checker",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/007",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "checker",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/008",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/009",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/010",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/011",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/012",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "combined",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/013",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "combined",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/014",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "combined",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/015",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "fresh",
+        "module": "combined",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/016",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "plain",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/017",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "plain",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/018",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "plain",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/019",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "plain",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/020",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "checker",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/021",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "checker",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/022",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "checker",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/023",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "checker",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/024",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/025",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/026",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/027",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/028",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "combined",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/029",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "combined",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/030",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "combined",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/031",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "existing",
+        "module": "combined",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/032",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "plain",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/033",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "plain",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/034",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "plain",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/035",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "plain",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/036",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "checker",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/037",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "checker",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/038",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "checker",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/039",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "checker",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/040",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/041",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/042",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/043",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/044",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "combined",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/045",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "combined",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/046",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "combined",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/047",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "drift",
+        "module": "combined",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/048",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "plain",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/049",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "plain",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/050",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "plain",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/051",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "plain",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/052",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "checker",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/053",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "checker",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/054",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "checker",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/055",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "checker",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/056",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/057",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/058",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/059",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/060",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "combined",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/061",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "combined",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/062",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "combined",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/063",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "missing",
+        "module": "combined",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/064",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "plain",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/065",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "plain",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/066",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "plain",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/067",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "plain",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/068",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "checker",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/069",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "checker",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/070",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "checker",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/071",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "checker",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/072",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/073",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/074",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/075",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/076",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "combined",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/077",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "combined",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/078",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "combined",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/079",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "deleted",
+        "module": "combined",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/080",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "plain",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/081",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "plain",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/082",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "plain",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/083",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "plain",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/084",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "checker",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/085",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "checker",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/086",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "checker",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/087",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "checker",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/088",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/089",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "behavior",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/090",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/091",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "behavior",
+        "rounds": 2,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/092",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "combined",
+        "rounds": 1,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/093",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "combined",
+        "rounds": 1,
+        "logging": true
+      }
+    },
+    {
+      "id": "self_reference/execution/094",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "combined",
+        "rounds": 2,
+        "logging": false
+      }
+    },
+    {
+      "id": "self_reference/execution/095",
+      "kind": "self_reference",
+      "family": "execution",
+      "input": {
+        "state": "extra",
+        "module": "combined",
+        "rounds": 2,
+        "logging": true
+      }
+    }
+  ]
+}

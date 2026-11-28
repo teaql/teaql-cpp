@@ -1,5 +1,6 @@
 #pragma once
 #include <teaql/core/query.hpp>
+#include <teaql/data_service/sql_telemetry.hpp>
 #include <teaql/memory/function.hpp>
 #include <teaql/memory/clone.hpp>
 #include <typeinfo>
@@ -163,6 +164,10 @@ private:
 
 struct SqlLogContext {
     using allocator_type = Allocator;
+    // Registered arena payload: the value wrapper cannot extend Context life.
+    detail::ScopedBox<SqlTelemetryState> telemetry;
+    TraceChain request_trace_chain;
+    std::optional<Vector<QueryRequestTraceNode>> request_tree;
     SqlProjectionState projection_state;
     SqlIntentRedactions intent_redactions;
     std::optional<SqlExecutionOutcome> execution_outcome;
@@ -173,11 +178,15 @@ struct SqlLogContext {
     std::optional<String> mode, omission_reason;
 
     explicit SqlLogContext(Memory r)
-        : projection_state(r), intent_redactions(r), parameter_policies(r), masked_parameters(r) {}
+        : request_trace_chain(r), projection_state(r), intent_redactions(r), parameter_policies(r),
+          masked_parameters(r) {}
 
     SqlLogContext(std::allocator_arg_t, Allocator a) : SqlLogContext(a.resource()) {}
 
     SqlLogContext(std::allocator_arg_t, Allocator, const SqlLogContext&);
+    SqlLogContext plan_template(Memory) const;
+    SqlTelemetryState& ensure_telemetry();
+    void set_telemetry(const SqlTelemetryState&);
 
     SqlLogContext(std::allocator_arg_t, Allocator a, SqlLogContext&& other)
         : SqlLogContext(detail::move_to(a.resource(), std::move(other))) {}
@@ -193,6 +202,9 @@ struct SqlLogContext {
         return parameter_policies.get_allocator().resource();
     }
 
-    bool operator==(const SqlLogContext&) const = default;
+    bool operator==(const SqlLogContext&) const;
+
+private:
+    SqlLogContext(std::allocator_arg_t, Allocator, const SqlLogContext&, bool retain_request_data);
 };
 }

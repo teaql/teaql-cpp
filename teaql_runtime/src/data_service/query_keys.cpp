@@ -101,6 +101,7 @@ void canonical_query(SelectQuery& q) {
     }
     q.aggregation_cache.reset();
     q.comment_text.reset();
+    q.clear_request_scope();
     q.trace_chain.clear();
     q.stream_config.reset();
     q.continuous_page_fetch.reset();
@@ -143,9 +144,11 @@ String hashed_key(Memory r,
 }
 
 SelectQuery canonical_aggregation_query(Memory r, const SelectQuery& source) {
-    auto q = source.clone(r);
+    // Drop execution-owned headers in their source domain before retaining the
+    // result in a potentially longer-lived destination, as select_plan_key does.
+    auto q = source.clone(source.memory_resource());
     canonical_query(q);
-    return q;
+    return q.memory_resource() == r ? std::move(q) : q.clone(r);
 }
 
 String aggregation_cache_namespace(Memory r, std::string_view entity) {
@@ -170,11 +173,12 @@ String continuous_page_query_key(Memory r,
                                  const SelectQuery& source,
                                  std::string_view ns,
                                  std::optional<std::string_view> user) {
-    auto q = source.clone(r);
+    auto q = source.clone(source.memory_resource());
     if (q.slice) {
         q.slice->offset = 0;
     }
     q.comment_text.reset();
+    q.clear_request_scope();
     q.trace_chain.clear();
     return hashed_key(r, "teaql:continuous-page:v1:", ns, q, user, {});
 }
@@ -184,7 +188,7 @@ String id_set_query_key(Memory r,
                         std::string_view ns,
                         std::optional<std::string_view> user,
                         std::optional<PaginationKeyRoot> root) {
-    auto q = source.clone(r);
+    auto q = source.clone(source.memory_resource());
     q.slice.reset();
     q.projection.clear();
     q.expr_projection.clear();
@@ -192,6 +196,7 @@ String id_set_query_key(Memory r,
     q.child_enhancements.clear();
     q.object_group_bys.clear();
     q.comment_text.reset();
+    q.clear_request_scope();
     q.trace_chain.clear();
     q.id_set_pagination.reset();
     q.continuous_page_fetch.reset();

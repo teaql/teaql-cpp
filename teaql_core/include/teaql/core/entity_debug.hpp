@@ -3,6 +3,17 @@
 #include <teaql/core/entity.hpp>
 
 namespace teaql {
+inline void write_debug(DebugWriter& writer, const RuntimeSubtypeIdentity& identity) {
+    writer.structure("RuntimeSubtypeIdentity", [&](auto& fields) {
+        fields.field("owner", [&](auto& out) {
+            out.text(identity.owner_);
+        });
+        fields.field("name", [&](auto& out) {
+            out.text(identity.name_);
+        });
+    });
+}
+
 // Raw source-compatible diagnostics; safe audit/log projections are separate.
 inline void write_debug(DebugWriter& writer, const EntityError& error) {
     writer.structure("EntityError", [&](auto& fields) {

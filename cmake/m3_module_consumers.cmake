@@ -1,0 +1,40 @@
+# Reuse the complete native observers through the canonical import preparation.
+file(READ ${PROJECT_SOURCE_DIR}/docs/parity/v8_2_0/m3_module_delivery_contracts.json teaql_m3_delivery)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    ${PROJECT_SOURCE_DIR}/docs/parity/v8_2_0/m3_module_delivery_contracts.json)
+foreach(teaql_m3_group IN ITEMS comparisons direct_tests)
+    string(JSON teaql_m3_count LENGTH "${teaql_m3_delivery}" ${teaql_m3_group})
+    math(EXPR teaql_m3_last "${teaql_m3_count} - 1")
+    foreach(teaql_m3_index RANGE ${teaql_m3_last})
+        string(JSON teaql_m3_name GET "${teaql_m3_delivery}" ${teaql_m3_group} ${teaql_m3_index} name)
+        if(teaql_m3_group STREQUAL "comparisons")
+            string(JSON teaql_m3_arg_count LENGTH "${teaql_m3_delivery}" comparisons ${teaql_m3_index} arguments)
+            math(EXPR teaql_m3_arg_last "${teaql_m3_arg_count} - 1")
+            set(teaql_m3_arguments)
+            foreach(teaql_m3_arg_index RANGE ${teaql_m3_arg_last})
+                string(JSON teaql_m3_argument GET "${teaql_m3_delivery}"
+                    comparisons ${teaql_m3_index} arguments ${teaql_m3_arg_index})
+                if(teaql_m3_argument MATCHES "^@source/(.+)$")
+                    set(teaql_m3_argument "${PROJECT_SOURCE_DIR}/${CMAKE_MATCH_1}")
+                elseif(teaql_m3_argument MATCHES "^@target/(.+)$")
+                    set(teaql_m3_argument "$<TARGET_FILE:${CMAKE_MATCH_1}>")
+                endif()
+                list(APPEND teaql_m3_arguments "${teaql_m3_argument}")
+            endforeach()
+            add_test(NAME ${teaql_m3_name} COMMAND ${Python3_EXECUTABLE} ${teaql_m3_arguments})
+        endif()
+        string(JSON teaql_m3_label_count LENGTH "${teaql_m3_delivery}"
+            ${teaql_m3_group} ${teaql_m3_index} labels)
+        math(EXPR teaql_m3_label_last "${teaql_m3_label_count} - 1")
+        set(teaql_m3_labels)
+        foreach(teaql_m3_label_index RANGE ${teaql_m3_label_last})
+            string(JSON teaql_m3_label GET "${teaql_m3_delivery}"
+                ${teaql_m3_group} ${teaql_m3_index} labels ${teaql_m3_label_index})
+            list(APPEND teaql_m3_labels "${teaql_m3_label}")
+        endforeach()
+        string(JSON teaql_m3_timeout GET "${teaql_m3_delivery}"
+            ${teaql_m3_group} ${teaql_m3_index} timeout)
+        set_tests_properties(${teaql_m3_name} PROPERTIES
+            LABELS "${teaql_m3_labels}" TIMEOUT ${teaql_m3_timeout})
+    endforeach()
+endforeach()

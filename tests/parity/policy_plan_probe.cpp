@@ -112,7 +112,10 @@ static Json evaluate(Memory target, const Json& input) {
         state.set_comment(text(field(input, "ledger_comment")));
     }
     auto plan = detail::ledger_policy_plan(*user, node, state);
-    return Json(target, output(r, plan));
+    if (!plan) {
+        throw std::runtime_error(std::string(plan.error().to_string(r)));
+    }
+    return Json(target, output(r, plan.value()));
 }
 
 int main() {

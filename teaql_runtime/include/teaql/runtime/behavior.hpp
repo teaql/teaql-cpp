@@ -123,6 +123,15 @@ public:
     }
 
 private:
+    friend class RuntimeModule;
+
+    void remove_behavior(std::string_view entity) {
+        auto found = behaviors_.find(entity);
+        if (found != behaviors_.end()) {
+            behaviors_.erase(found);
+        }
+    }
+
     std::pmr::map<String, EntityBehaviorBorrow, std::less<>> behaviors_;
 };
 }

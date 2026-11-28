@@ -7,6 +7,39 @@ namespace teaql {
 namespace {
 std::optional<std::string_view>
 builtin_entry(std::string_view locale, bool vocabulary, std::string_view key) {
+    // Selected 8.2.0 source data; retain the hash-bound historical generated
+    // catalog until its complete M5 migration.
+    constexpr detail::BuiltinI18nEntry version_entries[]{
+        {"en",
+         false,
+         "checker.invalidDeletionState",
+         "Soft deletion requires a positive original {location}; use explicit recovery for a deleted entity"},
+        {"en",
+         false,
+         "checker.invalidVersionState",
+         "The original {location} does not permit this lifecycle operation"},
+        {"en",
+         false,
+         "checker.versionExhausted",
+         "The original {location} cannot advance within the signed 64-bit range"},
+        {"zh-CN",
+         false,
+         "checker.invalidDeletionState",
+         "\u8f6f\u5220\u9664\u8981\u6c42\u539f\u59cb {location} \u4e3a\u6b63\u6570\uff1b\u6062\u590d\u5df2\u5220\u9664\u5bf9\u8c61\u8bf7\u4f7f\u7528\u663e\u5f0f\u6062\u590d\u64cd\u4f5c"},
+        {"zh-CN",
+         false,
+         "checker.invalidVersionState",
+         "\u539f\u59cb {location} \u4e0d\u5141\u8bb8\u6267\u884c\u6b64\u751f\u547d\u5468\u671f\u64cd\u4f5c"},
+        {"zh-CN",
+         false,
+         "checker.versionExhausted",
+         "\u539f\u59cb {location} \u65e0\u6cd5\u5728\u6709\u7b26\u53f7 64 \u4f4d\u8303\u56f4\u5185\u7ee7\u7eed\u9012\u589e"},
+    };
+    for (const auto& entry : version_entries) {
+        if (entry.locale == locale && entry.vocabulary == vocabulary && entry.key == key) {
+            return entry.text;
+        }
+    }
     for (const auto& entry : detail::builtin_i18n_entries) {
         if (entry.locale == locale && entry.vocabulary == vocabulary && entry.key == key) {
             return entry.text;
@@ -87,6 +120,8 @@ String format_value(Memory r, const Value& value) {
                 return data.to_string(r);
             } else if constexpr (std::same_as<T, Value::Object>) {
                 return String("<object>", r);
+            } else if constexpr (std::same_as<T, Value::Binary>) {
+                return String("<binary>", r);
             } else {
                 return String("<list>", r);
             }
@@ -268,16 +303,24 @@ String I18nCatalog::vocabulary(Memory r, Language language, std::string_view key
     return lookup(r, language, true, key);
 }
 
+std::optional<std::string_view> I18nCatalog::application_message(Language language,
+                                                                 std::string_view key) const {
+    return fallback_ ? lookup_exact(language_code(language), false, key) : std::nullopt;
+}
+
 String
 I18nCatalog::translate_check_result(Memory r, Language language, const CheckResult& result) const {
-    constexpr std::array<std::string_view, 8> keys{"checker.required",
-                                                   "checker.invalidType",
-                                                   "checker.min",
-                                                   "checker.max",
-                                                   "checker.minLength",
-                                                   "checker.maxLength",
-                                                   "checker.contextRootMissing",
-                                                   "checker.contextRootMismatch"};
+    constexpr std::array<std::string_view, 11> keys{"checker.required",
+                                                    "checker.invalidType",
+                                                    "checker.min",
+                                                    "checker.max",
+                                                    "checker.minLength",
+                                                    "checker.maxLength",
+                                                    "checker.contextRootMissing",
+                                                    "checker.contextRootMismatch",
+                                                    "checker.invalidDeletionState",
+                                                    "checker.invalidVersionState",
+                                                    "checker.versionExhausted"};
     auto output = message(r, language, keys.at(std::size_t(result.rule)));
     auto location = translate_location(r, language, result.location);
     auto system = result.system_value ? format_value(r, *result.system_value) : String("-", r);

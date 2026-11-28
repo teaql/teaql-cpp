@@ -1,16 +1,28 @@
 #pragma once
 #include <teaql/core/debug.hpp>
+#include <teaql/core/mutation_debug.hpp>
 #include <teaql/sql/types.hpp>
 #include <teaql/sql/error.hpp>
 
 namespace teaql {
 inline void write_debug(DebugWriter& writer, const SqlCompileError& error) {
     using Code = SqlCompileError::Code;
-    if (static_cast<std::size_t>(error.code) >= 12) {
+    if (static_cast<std::size_t>(error.code) >= 15) {
         throw std::invalid_argument("Unknown SQL compile error diagnostic variant");
     }
     if (error.code == Code::EmptyInList) {
         writer.raw("EmptyInList");
+        return;
+    }
+    if (error.code == Code::VersionExhausted) {
+        writer.structure("VersionExhausted", [&](auto& fields) {
+            fields.field("operation", [&](auto& out) {
+                write_debug(out, error.operation);
+            });
+            fields.field("version", [&](auto& out) {
+                out.integer(error.version);
+            });
+        });
         return;
     }
     if (error.code == Code::InvalidSchemaShape) {
@@ -52,9 +64,13 @@ inline void write_debug(DebugWriter& writer, const SqlCompileError& error) {
                                        "InvalidSchemaShape",
                                        "SchemaIdentifierTooLong",
                                        "InvalidFunctionArguments",
-                                       "InvalidSubQueryOperator"};
+                                       "InvalidSubQueryOperator",
+                                       "InvalidDeleteVersion",
+                                       "InvalidUpdateVersion",
+                                       "VersionExhausted"};
     writer.tuple(names[static_cast<std::size_t>(error.code)], [&](auto& out) {
-        if (error.code == Code::InvalidRecoverVersion) {
+        if (error.code == Code::InvalidRecoverVersion || error.code == Code::InvalidUpdateVersion ||
+            error.code == Code::InvalidDeleteVersion) {
             out.integer(error.version);
         } else if (error.code == Code::UnsupportedSchemaType) {
             write_debug(out, error.data_type);

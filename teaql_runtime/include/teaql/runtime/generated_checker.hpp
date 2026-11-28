@@ -3,6 +3,8 @@
 #include <teaql/core/detail/text.hpp>
 #include <charconv>
 #include <array>
+#include <algorithm>
+#include <cmath>
 
 namespace teaql {
 // Shared mechanics for generated model logic; field-specific wrappers are thin.
@@ -97,6 +99,97 @@ private:
 
 class GeneratedFieldChecks {
 public:
+    template <class Fields>
+    static bool direct_fix_eligible(CheckObjectStatus status,
+                                    const Fields& dirty,
+                                    std::span<const std::string_view> managed) {
+        if (status == CheckObjectStatus::Create) {
+            return true;
+        }
+        if (!dirty) {
+            return false;
+        }
+        for (std::string_view field : *dirty) {
+            if (!field.starts_with('_') && field != "id" && field != "version" &&
+                std::find(managed.begin(), managed.end(), field) == managed.end()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static void check_string_bounds(const EntityValues& values,
+                                    std::string_view field,
+                                    std::optional<std::uint64_t> minimum,
+                                    std::optional<std::uint64_t> maximum,
+                                    const ObjectLocation& location,
+                                    CheckResults& results) {
+        const auto* value = values.get(field);
+        const auto text = value ? value->try_text() : std::nullopt;
+        if (!text) {
+            return;
+        }
+        if (minimum) {
+            GeneratedCheckerLogic::minStringLength(*text, field, *minimum, location, results);
+        }
+        if (maximum) {
+            GeneratedCheckerLogic::maxStringLength(*text, field, *maximum, location, results);
+        }
+    }
+
+    template <class T>
+    static void check_numeric_bounds(const EntityValues& values,
+                                     std::string_view field,
+                                     std::optional<T> minimum,
+                                     std::optional<T> maximum,
+                                     const ObjectLocation& location,
+                                     CheckResults& results) {
+        const auto* value = values.get(field);
+        if (!value) {
+            return;
+        }
+        std::optional<T> current;
+        if constexpr (std::same_as<T, std::int64_t>) {
+            current = value->try_i64();
+        } else if constexpr (std::same_as<T, std::uint64_t>) {
+            current = value->try_u64();
+        } else if constexpr (std::same_as<T, Decimal>) {
+            current = value->try_decimal();
+        } else {
+            static_assert(std::same_as<T, float> || std::same_as<T, double>);
+            if (const auto read = value->try_f64(); read && std::isfinite(*read)) {
+                const auto converted = static_cast<T>(*read);
+                if (std::isfinite(converted)) {
+                    current = converted;
+                }
+            }
+        }
+        if (!current) {
+            return;
+        }
+        auto argument = [](T item) {
+            if constexpr (std::same_as<T, float>) {
+                return static_cast<double>(item);
+            } else {
+                return item;
+            }
+        };
+        auto finding = [&](bool is_minimum, T bound) {
+            auto r = results.get_allocator().resource();
+            auto path = detail::clone_in(r, location).member(field);
+            results.emplace_back(
+                is_minimum
+                    ? CheckResult::min(r, std::move(path), argument(bound), argument(*current))
+                    : CheckResult::max(r, std::move(path), argument(bound), argument(*current)));
+        };
+        if (minimum && *current < *minimum) {
+            finding(true, *minimum);
+        }
+        if (maximum && *current > *maximum) {
+            finding(false, *maximum);
+        }
+    }
+
     template <class Base, class Logic>
     static ResourceBorrow<const Base> bind_logic(Allocator a, const Logic& logic) {
         auto& owner = detail::resource_arena(logic.memory_resource());

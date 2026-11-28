@@ -1,6 +1,7 @@
 #pragma once
 #include <teaql/memory/arena.hpp>
 #include <teaql/memory/clone.hpp>
+#include <teaql/async/poll_context.hpp>
 #include <condition_variable>
 #include <cstdint>
 #include <exception>
@@ -10,19 +11,6 @@
 namespace teaql {
 template <class T, class E>
 class Result;
-
-namespace detail {
-inline Arena& async_arena(Memory r) {
-    auto* arena = dynamic_cast<Arena*>(r);
-    if (!arena) {
-        throw std::invalid_argument("Async work requires a Context arena");
-    }
-    if (arena->closed() || arena->closing()) {
-        throw std::logic_error("Cannot start work in a closing Context");
-    }
-    return *arena;
-}
-}
 
 // May be signalled by a native completion thread. Only the Context owner polls
 // operations and allocates model data; notify() does not resume user code.
@@ -54,6 +42,19 @@ public:
         });
     }
 
+    PollContext& poll_context() noexcept {
+        return context_;
+    }
+
+    const PollContext& poll_context() const noexcept {
+        return context_;
+    }
+
+    bool forwards_to(const WakeSignal& parent) const {
+        std::lock_guard lock(mutex_);
+        return parent_ == &parent;
+    }
+
 private:
     mutable std::mutex mutex_;
     std::condition_variable changed_;
@@ -62,6 +63,12 @@ private:
     // threads only notify; the source lock keeps detach waiting until an
     // in-flight notification has finished touching the borrowed parent.
     WakeSignal* parent_ = nullptr;
+    PollContext context_;
+
+    void set_parent(WakeSignal* parent) noexcept {
+        parent_ = parent;
+        context_.parent_ = parent ? &parent->context_ : nullptr;
+    }
 };
 
 // One pending future has one awaiting parent, as with an owned Rust future.
@@ -93,7 +100,7 @@ public:
         if (source.parent_) {
             throw std::logic_error("Operation already has an awaiting parent");
         }
-        source.parent_ = &parent;
+        source.set_parent(&parent);
         source_ = &source;
         parent_ = &parent;
     }
@@ -104,7 +111,7 @@ public:
         }
         {
             std::lock_guard lock(source_->mutex_);
-            source_->parent_ = nullptr;
+            source_->set_parent(nullptr);
         }
         source_ = nullptr;
         parent_ = nullptr;
@@ -179,7 +186,7 @@ public:
         } catch (...) {
             failure_ = std::current_exception();
             status_ = AsyncStatus::Failed;
-            table_->cancel(state_);
+            table_->cancel(state_, wake_);
             polling_ = false;
             quiescence_.reset();
             throw;
@@ -219,10 +226,21 @@ public:
         }
         polling_ = true;
         status_ = AsyncStatus::Cancelled;
-        table_->cancel(state_);
+        table_->cancel(state_, wake_);
         polling_ = false;
         quiescence_.reset();
         wake_.notify();
+    }
+
+    void cancel_in_context(WakeSignal& parent) noexcept {
+        if (status_ != AsyncStatus::Pending) {
+            return;
+        }
+        WakeSignal::Forward forwarding;
+        if (&parent != &wake_ && !wake_.forwards_to(parent)) {
+            forwarding.attach(wake_, parent);
+        }
+        cancel();
     }
 
     AsyncStatus status() const noexcept {
@@ -241,7 +259,7 @@ private:
     struct Table {
         std::optional<T> (*poll)(void*, WakeSignal&);
         void (*finish)(void*) noexcept;
-        void (*cancel)(void*) noexcept;
+        void (*cancel)(void*, WakeSignal&) noexcept;
     };
     template <class State>
     static constexpr Table table{
@@ -252,9 +270,14 @@ private:
             static_assert(noexcept(std::declval<State&>().finish_and_wait()));
             static_cast<State*>(state)->finish_and_wait();
         },
-        [](void* state) noexcept {
-            static_assert(noexcept(std::declval<State&>().cancel_and_wait()));
-            static_cast<State*>(state)->cancel_and_wait();
+        [](void* state, WakeSignal& wake) noexcept {
+            if constexpr (requires(State& value) { value.cancel_and_wait(wake); }) {
+                static_assert(noexcept(std::declval<State&>().cancel_and_wait(wake)));
+                static_cast<State*>(state)->cancel_and_wait(wake);
+            } else {
+                static_assert(noexcept(std::declval<State&>().cancel_and_wait()));
+                static_cast<State*>(state)->cancel_and_wait();
+            }
         }};
     Memory resource_;
     void* state_;

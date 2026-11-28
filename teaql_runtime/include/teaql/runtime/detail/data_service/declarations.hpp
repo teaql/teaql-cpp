@@ -33,14 +33,19 @@ public:
     Vector<const EntityDescriptor*> all_entities(Memory) const override;
 
     void record_metadata_log(const ExecutionMetadata& value) const override;
+
+    const SqlStatementTelemetry* sql_statement_telemetry() const override {
+        return context().sql_statement_factory();
+    }
+
     void with_query_privacy(SqlIntentRedactions&);
 
     bool capture_query_debug() const override {
-        return context().sql_log_options().select;
+        return context().sql_log_options().select || context().records_sql_diagnostics();
     }
 
     bool capture_execution_metadata() const override {
-        return context().sql_log_options().select;
+        return context().sql_log_options().select || context().records_sql_diagnostics();
     }
 
     std::optional<ExecutionObserver> query_diagnostic_observer(Memory) const override;

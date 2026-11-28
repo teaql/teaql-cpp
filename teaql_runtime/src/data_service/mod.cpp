@@ -57,7 +57,7 @@ std::optional<ExecutionObserver> UserContextMetadata::query_diagnostic_observer(
 }
 
 std::optional<ExecutionObserver> UserContextMetadata::mutation_diagnostic_observer(Memory r) const {
-    if (!context().sql_log_options().mutation) {
+    if (!context().sql_log_options().mutation && !context().records_sql_diagnostics()) {
         return {};
     }
     return ExecutionObserver(std::allocator_arg,

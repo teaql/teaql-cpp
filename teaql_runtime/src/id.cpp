@@ -5,14 +5,16 @@
 namespace teaql {
 Result<std::uint64_t, RuntimeError> AtomicCounterIdGenerator::generate_id(Memory r,
                                                                           std::string_view) const {
-    auto previous = counter_.fetch_add(1, std::memory_order_relaxed);
-#ifndef NDEBUG
-    // Rust's fetch_add wraps before the checked '+ 1' panics in debug builds.
-    if (previous == UINT64_MAX) {
-        throw std::overflow_error("attempt to add with overflow");
+    auto previous = counter_.load(std::memory_order_relaxed);
+    for (;;) {
+        if (previous == UINT64_MAX) {
+            return Result<std::uint64_t, RuntimeError>::err(
+                r, RuntimeError::id_generation(r, "internal ID counter exhausted"));
+        }
+        if (counter_.compare_exchange_weak(previous, previous + 1, std::memory_order_relaxed)) {
+            return Result<std::uint64_t, RuntimeError>::ok(r, previous + 1);
+        }
     }
-#endif
-    return Result<std::uint64_t, RuntimeError>::ok(r, previous + std::uint64_t(1));
 }
 
 Result<std::monostate, RuntimeError>

@@ -19,15 +19,18 @@ inline const SmartList<Order>& schema_crud(UserContext& user_context) {
     setup(user_context);
     auto service = user_context.entity_data_service<Executor>("Order");
     auto& repository = value(service).get();
-    value(AuditedSaveExt<Order>::save(
-              std::move(make_order(user_context, 1, "draft")).audit_as("Create the example order"),
-              user_context)
-              .wait());
-    value(AuditedSaveExt<Order>::save(std::move(make_order(user_context, 1, "submitted"))
-                                          .audit_as("Submit the example order"),
-                                      user_context)
-              .wait());
-    auto deleted = make_order(user_context, 2, "submitted");
+    const auto& created = value(
+        AuditedSaveExt<Order>::save(
+            std::move(make_order(user_context, 1, "draft")).audit_as("Create the example order"),
+            user_context)
+            .wait());
+    auto submitted = std::make_obj_using_allocator<Order>(Allocator(r), created);
+    submitted.name = "submitted";
+    const auto& saved =
+        value(AuditedSaveExt<Order>::save(std::move(submitted).audit_as("Submit the example order"),
+                                          user_context)
+                  .wait());
+    auto deleted = std::make_obj_using_allocator<Order>(Allocator(r), saved);
     deleted.root.mark_as_delete(deleted.entity_key());
     value(AuditedSaveExt<Order>::save(std::move(deleted).audit_as("Delete the example order"),
                                       user_context)

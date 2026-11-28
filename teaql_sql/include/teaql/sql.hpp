@@ -7,8 +7,14 @@
 #include <teaql/sql/transaction.hpp>
 #include <teaql/sql/transport.hpp>
 #include <teaql/sql/types.hpp>
+#include <teaql/sql/statistical.hpp>
+#include <teaql/sql/inheritance.hpp>
 
 namespace teaql::sql {
+using ::teaql::physical_entity_descriptors;
+using ::teaql::validate_inherited_storage_columns;
+using ::teaql::compile_statistical_plan;
+using ::teaql::decode_statistical_rows;
 using ::teaql::SqlBindings;
 using ::teaql::SchemaIndexSpec;
 using ::teaql::SqlDialect;

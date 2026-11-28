@@ -1,0 +1,2832 @@
+{
+  "schema": "teaql.cpp.custom_sample_cases.v1",
+  "historical_expected_results_used": false,
+  "source_model": "tests/generator/candidates.xml",
+  "source_model_sha256": "5e506dd4bbaab7274f4f0edeb99a9e857815a5713639b18efef6593f4a63288f",
+  "model": "tests/migration_8_2_0/models/generated_custom_sample.xml",
+  "model_sha256": "86fa306214c5eccd01d864edf61f6683f536f6ad42c29d8b6a716c92955e552a",
+  "groups": [
+    {
+      "family": "full",
+      "historical_input_artifact": "tests/parity/custom_sample_5_0_6_cases.json.gz",
+      "historical_input_sha256": "5d86b3a4a166ce9c618b32d372491b3bef4d35f3d8d9642910564f7a5e601e25",
+      "inputs": 140,
+      "calls": 176
+    },
+    {
+      "family": "focused",
+      "historical_input_artifact": "tests/parity/custom_sample_5_0_6_focused_cases.json.gz",
+      "historical_input_sha256": "ef42329daacb6730b9e7e52e3785d886b25c01b4543c629abf306d65f1088b3f",
+      "inputs": 23,
+      "calls": 32,
+      "indices": [
+        7,
+        31,
+        55,
+        79,
+        73,
+        85,
+        91,
+        78,
+        80,
+        81,
+        82,
+        83,
+        105,
+        106,
+        107,
+        114,
+        115,
+        122,
+        123,
+        130,
+        131,
+        138,
+        139
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "full/000",
+      "family": "full",
+      "historical_index": 0,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "none",
+        "behavior": "none",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/001",
+      "family": "full",
+      "historical_index": 1,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "none",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/002",
+      "family": "full",
+      "historical_index": 2,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "none",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/003",
+      "family": "full",
+      "historical_index": 3,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "none",
+        "behavior": "deny_query",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/004",
+      "family": "full",
+      "historical_index": 4,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "none",
+        "behavior": "deny_insert_person",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/005",
+      "family": "full",
+      "historical_index": 5,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "none",
+        "behavior": "deny_insert_record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/006",
+      "family": "full",
+      "historical_index": 6,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "fix_person",
+        "behavior": "none",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/007",
+      "family": "full",
+      "historical_index": 7,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/008",
+      "family": "full",
+      "historical_index": 8,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "fix_person",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/009",
+      "family": "full",
+      "historical_index": 9,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "fix_person",
+        "behavior": "deny_query",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/010",
+      "family": "full",
+      "historical_index": 10,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "fix_person",
+        "behavior": "deny_insert_person",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/011",
+      "family": "full",
+      "historical_index": 11,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "fix_person",
+        "behavior": "deny_insert_record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/012",
+      "family": "full",
+      "historical_index": 12,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "reject_person",
+        "behavior": "none",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/013",
+      "family": "full",
+      "historical_index": 13,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "reject_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/014",
+      "family": "full",
+      "historical_index": 14,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "reject_person",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/015",
+      "family": "full",
+      "historical_index": 15,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "reject_person",
+        "behavior": "deny_query",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/016",
+      "family": "full",
+      "historical_index": 16,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "reject_person",
+        "behavior": "deny_insert_person",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/017",
+      "family": "full",
+      "historical_index": 17,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "reject_person",
+        "behavior": "deny_insert_record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/018",
+      "family": "full",
+      "historical_index": 18,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "reject_record",
+        "behavior": "none",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/019",
+      "family": "full",
+      "historical_index": 19,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "reject_record",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/020",
+      "family": "full",
+      "historical_index": 20,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "reject_record",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/021",
+      "family": "full",
+      "historical_index": 21,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "reject_record",
+        "behavior": "deny_query",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/022",
+      "family": "full",
+      "historical_index": 22,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "reject_record",
+        "behavior": "deny_insert_person",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/023",
+      "family": "full",
+      "historical_index": 23,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "reject_record",
+        "behavior": "deny_insert_record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/024",
+      "family": "full",
+      "historical_index": 24,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "none",
+        "behavior": "none",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/025",
+      "family": "full",
+      "historical_index": 25,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "none",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/026",
+      "family": "full",
+      "historical_index": 26,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "none",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/027",
+      "family": "full",
+      "historical_index": 27,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "none",
+        "behavior": "deny_query",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/028",
+      "family": "full",
+      "historical_index": 28,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "none",
+        "behavior": "deny_insert_person",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/029",
+      "family": "full",
+      "historical_index": 29,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "none",
+        "behavior": "deny_insert_record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/030",
+      "family": "full",
+      "historical_index": 30,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "fix_person",
+        "behavior": "none",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/031",
+      "family": "full",
+      "historical_index": 31,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/032",
+      "family": "full",
+      "historical_index": 32,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "fix_person",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/033",
+      "family": "full",
+      "historical_index": 33,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "fix_person",
+        "behavior": "deny_query",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/034",
+      "family": "full",
+      "historical_index": 34,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "fix_person",
+        "behavior": "deny_insert_person",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/035",
+      "family": "full",
+      "historical_index": 35,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "fix_person",
+        "behavior": "deny_insert_record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/036",
+      "family": "full",
+      "historical_index": 36,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "reject_person",
+        "behavior": "none",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/037",
+      "family": "full",
+      "historical_index": 37,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "reject_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/038",
+      "family": "full",
+      "historical_index": 38,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "reject_person",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/039",
+      "family": "full",
+      "historical_index": 39,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "reject_person",
+        "behavior": "deny_query",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/040",
+      "family": "full",
+      "historical_index": 40,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "reject_person",
+        "behavior": "deny_insert_person",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/041",
+      "family": "full",
+      "historical_index": 41,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "reject_person",
+        "behavior": "deny_insert_record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/042",
+      "family": "full",
+      "historical_index": 42,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "reject_record",
+        "behavior": "none",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/043",
+      "family": "full",
+      "historical_index": 43,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "reject_record",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/044",
+      "family": "full",
+      "historical_index": 44,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "reject_record",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/045",
+      "family": "full",
+      "historical_index": 45,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "reject_record",
+        "behavior": "deny_query",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/046",
+      "family": "full",
+      "historical_index": 46,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "reject_record",
+        "behavior": "deny_insert_person",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/047",
+      "family": "full",
+      "historical_index": 47,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "reject_record",
+        "behavior": "deny_insert_record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/048",
+      "family": "full",
+      "historical_index": 48,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "none",
+        "behavior": "none",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/049",
+      "family": "full",
+      "historical_index": 49,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "none",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/050",
+      "family": "full",
+      "historical_index": 50,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "none",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/051",
+      "family": "full",
+      "historical_index": 51,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "none",
+        "behavior": "deny_query",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/052",
+      "family": "full",
+      "historical_index": 52,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "none",
+        "behavior": "deny_insert_person",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/053",
+      "family": "full",
+      "historical_index": 53,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "none",
+        "behavior": "deny_insert_record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/054",
+      "family": "full",
+      "historical_index": 54,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "fix_person",
+        "behavior": "none",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/055",
+      "family": "full",
+      "historical_index": 55,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/056",
+      "family": "full",
+      "historical_index": 56,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "fix_person",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/057",
+      "family": "full",
+      "historical_index": 57,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "fix_person",
+        "behavior": "deny_query",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/058",
+      "family": "full",
+      "historical_index": 58,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "fix_person",
+        "behavior": "deny_insert_person",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/059",
+      "family": "full",
+      "historical_index": 59,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "fix_person",
+        "behavior": "deny_insert_record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/060",
+      "family": "full",
+      "historical_index": 60,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "reject_person",
+        "behavior": "none",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/061",
+      "family": "full",
+      "historical_index": 61,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "reject_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/062",
+      "family": "full",
+      "historical_index": 62,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "reject_person",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/063",
+      "family": "full",
+      "historical_index": 63,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "reject_person",
+        "behavior": "deny_query",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/064",
+      "family": "full",
+      "historical_index": 64,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "reject_person",
+        "behavior": "deny_insert_person",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/065",
+      "family": "full",
+      "historical_index": 65,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "reject_person",
+        "behavior": "deny_insert_record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/066",
+      "family": "full",
+      "historical_index": 66,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "reject_record",
+        "behavior": "none",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/067",
+      "family": "full",
+      "historical_index": 67,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "reject_record",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/068",
+      "family": "full",
+      "historical_index": 68,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "reject_record",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/069",
+      "family": "full",
+      "historical_index": 69,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "reject_record",
+        "behavior": "deny_query",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/070",
+      "family": "full",
+      "historical_index": 70,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "reject_record",
+        "behavior": "deny_insert_person",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/071",
+      "family": "full",
+      "historical_index": 71,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "reject_record",
+        "behavior": "deny_insert_record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/072",
+      "family": "full",
+      "historical_index": 72,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "none",
+        "behavior": "none",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/073",
+      "family": "full",
+      "historical_index": 73,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "none",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/074",
+      "family": "full",
+      "historical_index": 74,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "none",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/075",
+      "family": "full",
+      "historical_index": 75,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "none",
+        "behavior": "deny_query",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/076",
+      "family": "full",
+      "historical_index": 76,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "none",
+        "behavior": "deny_insert_person",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/077",
+      "family": "full",
+      "historical_index": 77,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "none",
+        "behavior": "deny_insert_record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/078",
+      "family": "full",
+      "historical_index": 78,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "none",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/079",
+      "family": "full",
+      "historical_index": 79,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/080",
+      "family": "full",
+      "historical_index": 80,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/081",
+      "family": "full",
+      "historical_index": 81,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "deny_query",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/082",
+      "family": "full",
+      "historical_index": 82,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "deny_insert_person",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/083",
+      "family": "full",
+      "historical_index": 83,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "deny_insert_record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/084",
+      "family": "full",
+      "historical_index": 84,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "reject_person",
+        "behavior": "none",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/085",
+      "family": "full",
+      "historical_index": 85,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "reject_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/086",
+      "family": "full",
+      "historical_index": 86,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "reject_person",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/087",
+      "family": "full",
+      "historical_index": 87,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "reject_person",
+        "behavior": "deny_query",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/088",
+      "family": "full",
+      "historical_index": 88,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "reject_person",
+        "behavior": "deny_insert_person",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/089",
+      "family": "full",
+      "historical_index": 89,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "reject_person",
+        "behavior": "deny_insert_record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/090",
+      "family": "full",
+      "historical_index": 90,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "reject_record",
+        "behavior": "none",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/091",
+      "family": "full",
+      "historical_index": 91,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "reject_record",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/092",
+      "family": "full",
+      "historical_index": 92,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "reject_record",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/093",
+      "family": "full",
+      "historical_index": 93,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "reject_record",
+        "behavior": "deny_query",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/094",
+      "family": "full",
+      "historical_index": 94,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "reject_record",
+        "behavior": "deny_insert_person",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/095",
+      "family": "full",
+      "historical_index": 95,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "reject_record",
+        "behavior": "deny_insert_record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/096",
+      "family": "full",
+      "historical_index": 96,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "allow",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/097",
+      "family": "full",
+      "historical_index": 97,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "approved",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/098",
+      "family": "full",
+      "historical_index": 98,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "deny_record",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/099",
+      "family": "full",
+      "historical_index": 99,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "allow",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/100",
+      "family": "full",
+      "historical_index": 100,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "approved",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/101",
+      "family": "full",
+      "historical_index": 101,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "deny_record",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/102",
+      "family": "full",
+      "historical_index": 102,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "allow",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/103",
+      "family": "full",
+      "historical_index": 103,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "approved",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/104",
+      "family": "full",
+      "historical_index": 104,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "deny_record",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/105",
+      "family": "full",
+      "historical_index": 105,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "allow",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/106",
+      "family": "full",
+      "historical_index": 106,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "approved",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/107",
+      "family": "full",
+      "historical_index": 107,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "deny_record",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/108",
+      "family": "full",
+      "historical_index": 108,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "missing_root",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/109",
+      "family": "full",
+      "historical_index": 109,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "missing_constant",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/110",
+      "family": "full",
+      "historical_index": 110,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "missing_root",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/111",
+      "family": "full",
+      "historical_index": 111,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "missing_constant",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/112",
+      "family": "full",
+      "historical_index": 112,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "missing_root",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/113",
+      "family": "full",
+      "historical_index": 113,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "missing_constant",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/114",
+      "family": "full",
+      "historical_index": 114,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "missing_root",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/115",
+      "family": "full",
+      "historical_index": 115,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "missing_constant",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/116",
+      "family": "full",
+      "historical_index": 116,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true,
+        "fault": "person"
+      }
+    },
+    {
+      "id": "full/117",
+      "family": "full",
+      "historical_index": 117,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true,
+        "fault": "record"
+      }
+    },
+    {
+      "id": "full/118",
+      "family": "full",
+      "historical_index": 118,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true,
+        "fault": "person"
+      }
+    },
+    {
+      "id": "full/119",
+      "family": "full",
+      "historical_index": 119,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true,
+        "fault": "record"
+      }
+    },
+    {
+      "id": "full/120",
+      "family": "full",
+      "historical_index": 120,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true,
+        "fault": "person"
+      }
+    },
+    {
+      "id": "full/121",
+      "family": "full",
+      "historical_index": 121,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true,
+        "fault": "record"
+      }
+    },
+    {
+      "id": "full/122",
+      "family": "full",
+      "historical_index": 122,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true,
+        "fault": "person"
+      }
+    },
+    {
+      "id": "full/123",
+      "family": "full",
+      "historical_index": 123,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true,
+        "fault": "record"
+      }
+    },
+    {
+      "id": "full/124",
+      "family": "full",
+      "historical_index": 124,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "none",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": false
+      }
+    },
+    {
+      "id": "full/125",
+      "family": "full",
+      "historical_index": 125,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": false
+      }
+    },
+    {
+      "id": "full/126",
+      "family": "full",
+      "historical_index": 126,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "none",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": false
+      }
+    },
+    {
+      "id": "full/127",
+      "family": "full",
+      "historical_index": 127,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": false
+      }
+    },
+    {
+      "id": "full/128",
+      "family": "full",
+      "historical_index": 128,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "none",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": false
+      }
+    },
+    {
+      "id": "full/129",
+      "family": "full",
+      "historical_index": 129,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": false
+      }
+    },
+    {
+      "id": "full/130",
+      "family": "full",
+      "historical_index": 130,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "none",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": false
+      }
+    },
+    {
+      "id": "full/131",
+      "family": "full",
+      "historical_index": 131,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": false
+      }
+    },
+    {
+      "id": "full/132",
+      "family": "full",
+      "historical_index": 132,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "fix_person",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/133",
+      "family": "full",
+      "historical_index": 133,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "reject_record",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/134",
+      "family": "full",
+      "historical_index": 134,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "fix_person",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/135",
+      "family": "full",
+      "historical_index": 135,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "reject_record",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/136",
+      "family": "full",
+      "historical_index": 136,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "fix_person",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/137",
+      "family": "full",
+      "historical_index": 137,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "reject_record",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/138",
+      "family": "full",
+      "historical_index": 138,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "full/139",
+      "family": "full",
+      "historical_index": 139,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "reject_record",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/000",
+      "family": "focused",
+      "historical_index": 7,
+      "input": {
+        "fixture": "candidates",
+        "module": "plain",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/001",
+      "family": "focused",
+      "historical_index": 31,
+      "input": {
+        "fixture": "candidates",
+        "module": "checker",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/002",
+      "family": "focused",
+      "historical_index": 55,
+      "input": {
+        "fixture": "candidates",
+        "module": "behavior",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/003",
+      "family": "focused",
+      "historical_index": 79,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/004",
+      "family": "focused",
+      "historical_index": 73,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "none",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/005",
+      "family": "focused",
+      "historical_index": 85,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "reject_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/006",
+      "family": "focused",
+      "historical_index": 91,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "reject_record",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/007",
+      "family": "focused",
+      "historical_index": 78,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "none",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/008",
+      "family": "focused",
+      "historical_index": 80,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/009",
+      "family": "focused",
+      "historical_index": 81,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "deny_query",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/010",
+      "family": "focused",
+      "historical_index": 82,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "deny_insert_person",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/011",
+      "family": "focused",
+      "historical_index": 83,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "deny_insert_record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/012",
+      "family": "focused",
+      "historical_index": 105,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "allow",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/013",
+      "family": "focused",
+      "historical_index": 106,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "approved",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/014",
+      "family": "focused",
+      "historical_index": 107,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "deny_record",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/015",
+      "family": "focused",
+      "historical_index": 114,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "missing_root",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/016",
+      "family": "focused",
+      "historical_index": 115,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "missing_constant",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/017",
+      "family": "focused",
+      "historical_index": 122,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true,
+        "fault": "person"
+      }
+    },
+    {
+      "id": "focused/018",
+      "family": "focused",
+      "historical_index": 123,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true,
+        "fault": "record"
+      }
+    },
+    {
+      "id": "focused/019",
+      "family": "focused",
+      "historical_index": 130,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "none",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": false
+      }
+    },
+    {
+      "id": "focused/020",
+      "family": "focused",
+      "historical_index": 131,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "record",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 1,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": false
+      }
+    },
+    {
+      "id": "focused/021",
+      "family": "focused",
+      "historical_index": 138,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "fix_person",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    },
+    {
+      "id": "focused/022",
+      "family": "focused",
+      "historical_index": 139,
+      "input": {
+        "fixture": "candidates",
+        "module": "combined",
+        "checker": "reject_record",
+        "behavior": "reverse_constants",
+        "state": "normal",
+        "seed": 7,
+        "rounds": 2,
+        "scale": "Tiny",
+        "governance": "default",
+        "enabled": true
+      }
+    }
+  ]
+}

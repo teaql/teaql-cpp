@@ -1,6 +1,7 @@
 #include <teaql/runtime/context.hpp>
 #include <teaql/runtime/logging.hpp>
 #include <teaql/core/detail/sha256.hpp>
+#include <teaql/data_service/sql_log_debug.hpp>
 #include <iostream>
 using namespace teaql;
 
@@ -37,6 +38,11 @@ static void lifetime() {
     auto user = global.make_user_context();
     auto r = user->memory_resource(), g = global.memory_resource();
     auto& source = user->make<SqlLogEntry>(sample(r));
+    source.log_context.request_trace_chain.emplace_back(TraceKind::Request, "Item", "read item");
+    source.trace_chain.emplace_back(TraceKind::Request, "Item", "read item");
+    source.log_context.request_tree.emplace(r);
+    source.log_context.ensure_telemetry().correlation.emplace(
+        std::allocator_arg, Allocator(r), "request trace", "statement span");
     auto& sensitive = user->make<SqlLogEntry>(detail::sql_entry_projection(r, source, true));
     auto& expected = global.make<SqlLogEntry>(detail::sql_entry_projection(r, source, false));
     auto& retained = global.make<SqlLogEntry>(sensitive);
@@ -69,6 +75,10 @@ static void lifetime() {
         // cross-domain fingerprints that would take the conservative fallback.
         check(safe.purpose != "[REDACTED]" && safe.result_summary == "1 row affected",
               "valid safe alternative preserves scrubbed intent and count facts");
+        check(safe.log_context.request_trace_chain.empty() && safe.trace_chain.size() == 1 &&
+                  safe.log_context.request_tree->get_allocator().resource() == g &&
+                  safe.log_context.telemetry->correlation->trace_id.get_allocator().resource() == g,
+              "projected provenance drops duplicate intent and retains destination-owned metadata");
     }
     check(assigned_buffer.entries[0].memory_resource() == g &&
               assigned_buffer.entries[0].user_identifier->get_allocator().resource() == g,
@@ -164,12 +174,46 @@ static void models() {
     check(std::equal(actual.begin(), actual.end(), digest), "SHA256 abc known answer");
 }
 
+static void current_context_projection() {
+    GlobalContext global;
+    auto r = global.memory_resource();
+    auto source = sample(r);
+    auto empty_context = debug_string(r, source.log_context);
+    check(empty_context.starts_with(
+              "SqlLogContext { telemetry: None, request_trace_chain: [], request_tree: None, "),
+          "current Context diagnostics distinguish missing fields from empty traces");
+    check(detail::debug_sql_log(r, source).find(", trace_chain: [], sql: ") != String::npos,
+          "current entry diagnostics retain an empty outer trace chain");
+    source.log_context.request_trace_chain.emplace_back(TraceKind::Request, "Item", "read item");
+    source.trace_chain.emplace_back(TraceKind::Request, "Item", "read item");
+    source.log_context.request_tree.emplace(r);
+    source.log_context.ensure_telemetry().correlation.emplace(
+        std::allocator_arg, Allocator(r), "request trace", "statement span");
+    for (bool allow_plaintext : {false, true}) {
+        auto projected = detail::sql_entry_projection(r, source, allow_plaintext);
+        check(projected.log_context.request_trace_chain.empty() &&
+                  projected.trace_chain.size() == 1,
+              "both projection modes retain one projected business trace");
+        check(source.log_context.request_trace_chain.size() == 1 && source.trace_chain.size() == 1,
+              "SQL entry projection leaves original metadata unchanged");
+        auto context = debug_string(r, projected.log_context);
+        check(
+            context.find("telemetry: Some(SqlTelemetryState") != String::npos &&
+                context.find("correlation: Some(SqlExecutionCorrelation") != String::npos &&
+                context.find("request_tree: Some([])") != String::npos,
+            "current diagnostics preserve present telemetry and an explicitly empty request tree");
+        check(detail::debug_sql_log(r, projected).find(context) != String::npos,
+              "entry diagnostics reuse the complete Context representation");
+    }
+}
+
 int main() {
     try {
         auto* previous = std::pmr::set_default_resource(std::pmr::null_memory_resource());
         lifetime();
         protection();
         models();
+        current_context_projection();
         std::pmr::set_default_resource(previous);
         std::cout << "Runtime log contracts passed\n";
     } catch (const std::exception& e) {

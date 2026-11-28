@@ -25,7 +25,7 @@ Result<Vector<EntityKey>, RuntimeError> order_new_ledger_keys(const UserContext&
     };
     for (std::size_t source = 0; source < keys.size(); ++source) {
         // Source requires metadata even when the sparse changes omit this key.
-        auto descriptor = context.require_entity(keys[source].entity);
+        auto descriptor = context.require_entity_key(keys[source]);
         if (!descriptor) {
             return R::err(r, std::move(descriptor).error());
         }
@@ -34,8 +34,8 @@ Result<Vector<EntityKey>, RuntimeError> order_new_ledger_keys(const UserContext&
             continue;
         }
         for (const auto& relation : descriptor.value().get().relations) {
-            auto local = record->second.fields.find(relation.local_key);
-            if (local == record->second.fields.end() || local->second.is_null()) {
+            const auto* local = record->second.get(relation.local_key);
+            if (!local || local->is_null()) {
                 continue;
             }
             for (std::size_t target = 0; target < keys.size(); ++target) {
@@ -45,17 +45,14 @@ Result<Vector<EntityKey>, RuntimeError> order_new_ledger_keys(const UserContext&
                 const Value* target_value = nullptr;
                 auto target_record = changes.find(keys[target]);
                 if (target_record != changes.end()) {
-                    auto foreign = target_record->second.fields.find(relation.foreign_key);
-                    if (foreign != target_record->second.fields.end()) {
-                        target_value = &foreign->second;
-                    }
+                    target_value = target_record->second.get(relation.foreign_key);
                 }
                 if (!target_value && relation.foreign_key == "id") {
                     target_value = &keys[target].id;
                 }
                 // Value equality is intentional. EntityKey canonical equality
                 // would incorrectly join signed and unsigned foreign-key values.
-                if (!target_value || *target_value != local->second) {
+                if (!target_value || *target_value != *local) {
                     continue;
                 }
                 if (relation.many) {

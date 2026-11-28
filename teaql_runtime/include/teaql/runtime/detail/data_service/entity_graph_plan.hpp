@@ -126,6 +126,10 @@ public:
                 message += root.entity;
                 return failed(RuntimeError::graph(r, message));
             }
+            auto versions = mutation_version::graph_input(context, root);
+            if (!versions) {
+                return failed(std::move(versions).error());
+            }
             push(root, nullptr, nullptr, false);
         }
         while (!frames_.empty()) {
@@ -133,8 +137,9 @@ public:
             auto& node = frame.node;
             if (frame.phase == GraphPlanningFrame::Phase::Start) {
                 if (node.operation == GraphOperation::Reference ||
-                    node.operation == GraphOperation::Remove) {
-                    if (node.operation == GraphOperation::Remove && graph_has_comment(node)) {
+                    node.operation == GraphOperation::Remove ||
+                    node.operation == GraphOperation::Recover) {
+                    if (node.operation != GraphOperation::Reference && graph_has_comment(node)) {
                         TraceNode trace(std::allocator_arg,
                                         Allocator(r),
                                         TraceKind::AuditReason,
@@ -144,14 +149,33 @@ public:
                         frame.token = &resource_arena(r).template make_payload<TraceScopeToken>(
                             frame.token, trace, plan_.next_item_index);
                     }
-                    plan_.push(node.entity,
-                               node.operation == GraphOperation::Reference
-                                   ? GraphMutationKind::Reference
-                                   : GraphMutationKind::Delete,
-                               node.values.into_mutation_values(r),
-                               {},
-                               frame.token,
-                               node.original_values);
+                    Vector<String> fields(r);
+                    if (node.operation == GraphOperation::Recover && node.dirty_fields) {
+                        for (const auto& field : *node.dirty_fields) {
+                            if (field != "id" && field != "version") {
+                                fields.emplace_back(field);
+                            }
+                        }
+                    }
+                    plan_.push(
+                        node.entity,
+                        node.operation == GraphOperation::Reference ? GraphMutationKind::Reference
+                        : node.operation == GraphOperation::Recover ? GraphMutationKind::Recover
+                                                                    : GraphMutationKind::Delete,
+                        node.values.into_mutation_values(r),
+                        fields,
+                        frame.token,
+                        node.original_values);
+                    if (node.operation == GraphOperation::Recover) {
+                        auto descriptor = context.require_entity(node.entity);
+                        if (!descriptor) {
+                            return failed(std::move(descriptor).error());
+                        }
+                        frame.descriptor.emplace(
+                            std::allocator_arg, Allocator(r), descriptor.value());
+                        frame.phase = GraphPlanningFrame::Phase::Children;
+                        continue;
+                    }
                     frames_.pop_back();
                     continue;
                 }

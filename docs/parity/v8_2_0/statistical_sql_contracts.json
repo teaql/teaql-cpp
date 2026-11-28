@@ -1,0 +1,88 @@
+{
+  "schema": "teaql.cpp.statistical_sql_contracts.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "status": "shared_compiler_and_decoder_selected_checkpoint",
+  "reference_source_hashes": {
+    "teaql-core/src/aggregation_plan.rs": "668f79c70632d8ee50b6c4ea164dad34a96d4cfa9c7dddfccd7bed14531b9b48",
+    "teaql-core/src/aggregation_plan/measure_expression.rs": "dbc0a6175330ed5609ba62250d08aa324dbc066cfc7f89b53e8554c5a010cad9",
+    "teaql-core/src/query.rs": "e928d3d6656f0e25ff435d9017ead32fee909a64eb2c701515d2c4d16e9629d1",
+    "teaql-core/src/expr.rs": "354bbe6643b963b7a125b42d4382b3d58f181b85bc54f3d4693428093a156f78",
+    "teaql-sql/src/statistical.rs": "3e913d35122b90f110c16422c05044147c0f030fe2c4059ea903cd6280c8fca0",
+    "teaql-sql/src/having.rs": "625cff92a0267fccb7ae91b1f6df6fc338c3bed167a356ffb4a252c0ac3a2a6a",
+    "teaql-sql/src/integer_operand.rs": "8a42fa487ce7de47d55434cfd536296264c5f419a453c0e2743009c298865ec8",
+    "teaql-sql/src/bindings.rs": "0537e4df736f776e53960916f496f445cf382ef0322b18ef6f930140aa2efab8",
+    "teaql-sql/src/dialect.rs": "bdb1c767568c50e8f1305f250ed9ed2da931a04480b58152967b22e0e7a8f5f4",
+    "teaql-provider-sqlite/src/statistical_tests.rs": "8b936847aa20bc0da92f0819d6ff8c910c860e37bc24ff66e49d89d4f49968df",
+    "Cargo.lock": "73198d0db977792421d7ec253ef0400589ededd66f9ee38fad86df9c4b7c86fa"
+  },
+  "whole_stage_complete": false,
+  "whole_goal_complete": false,
+  "owners": [
+    {
+      "source": "teaql-sql/src/statistical.rs",
+      "candidate": [
+        "teaql_sql/src/statistical.cpp",
+        "teaql_sql/include/teaql/sql/statistical.hpp"
+      ],
+      "responsibilities": "Complete plan lowering, owner-grain deduplication, independent populations, parent/root bounds, neutral labels, selected ordering, path decoding and exact Decimal result admission"
+    },
+    {
+      "source": "teaql-sql/src/having.rs",
+      "candidate": [
+        "teaql_sql/src/having.cpp",
+        "teaql_sql/src/query_plan.cpp"
+      ],
+      "responsibilities": "Source/result namespace binding, selected ordinary ordering and fresh compilation for duplicated alias operands"
+    },
+    {
+      "source": "teaql-sql/src/dialect.rs",
+      "candidate": [
+        "teaql_sql/src/dialect.cpp",
+        "teaql_sql/include/teaql/sql/dialect.hpp"
+      ],
+      "responsibilities": "Grouping/projection labels, HAVING/order binding, field-aware aggregate and scalar hooks, typed bitwise inputs and complete statistical membership SQL"
+    },
+    {
+      "source": "teaql-sql/src/bindings.rs",
+      "candidate": [
+        "teaql_sql/include/teaql/sql/bindings.hpp",
+        "teaql_sql/include/teaql/sql/detail/compilation_metadata.hpp"
+      ],
+      "responsibilities": "Synchronous owned compilation metadata and independent parameter policy scopes; new request-scope diagnostic provenance remains M5 work"
+    },
+    {
+      "source": "teaql-core/src/expr.rs",
+      "candidate": [
+        "teaql_core/src/expr.cpp"
+      ],
+      "responsibilities": "Retain the ordinary versus grouped/layered negative membership NULL filtering boundary"
+    }
+  ],
+  "evidence": [
+    "measurements/migration/2026_11_23_rust_8_2_0/statistical_sql_original/report.json",
+    "measurements/migration/2026_11_23_rust_8_2_0/statistical_sql_native_profile.json",
+    "measurements/migration/2026_11_23_rust_8_2_0/statistical_sql_sanitize_profile.json",
+    "measurements/migration/2026_11_23_rust_8_2_0/statistical_sql_qualification.json",
+    "measurements/migration/2026_11_23_rust_8_2_0/statistical_sql_modules_native_profile.json",
+    "measurements/migration/2026_11_23_rust_8_2_0/statistical_sql_source_freeze.json"
+  ],
+  "qualification": {
+    "shared_inputs_matched": 116,
+    "compiled_inputs": 106,
+    "actual_primitive_sqlite_inputs": 98,
+    "extended_compilation_only_inputs": 8,
+    "explicit_rejections": 10,
+    "original_tests_passed": 49,
+    "native_checks_passed": 51,
+    "sanitizer_checks_passed": 18,
+    "independent_module_checks_passed": 3,
+    "module_checks_passed": 3,
+    "module_catalog_exports": 1598
+  },
+  "next_actions": [
+    "Wire complete statement metadata and plan compilation/decoding through SQL executor list and stream paths",
+    "Govern every embedded population and membership through trusted Context before protected I/O",
+    "Implement and qualify exact Decimal storage and bounded SQLite numerical/statistical/bitwise kernels",
+    "Complete joined inheritance and remaining M3 obligations"
+  ]
+}

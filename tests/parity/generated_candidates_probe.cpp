@@ -145,7 +145,7 @@ static void filter(Request& request, const Json& input) {
     }
 }
 
-static void sql(sqlite3* database, const char* statement) {
+static void execute_fixture_sql(sqlite3* database, const char* statement) {
     if (sqlite3_exec(database, statement, nullptr, nullptr, nullptr) != SQLITE_OK) {
         throw std::runtime_error(sqlite3_errmsg(database));
     }
@@ -201,15 +201,16 @@ static Json save(UserContext& user_context, sqlite3* database, Request request, 
     } else {
         entity.updateStatusToDone();
     }
-    auto table = T::entity_descriptor(r).table_name;
+    const auto& table_descriptor = T::entity_descriptor(r);
+    const auto& table = table_descriptor.read().table_name;
     auto fault = text(field(input, "fault"));
     if (fault == "conflict") {
         auto statement = "UPDATE " + std::string(table) + " SET version=version+1 WHERE id=7";
-        sql(database, statement.c_str());
+        execute_fixture_sql(database, statement.c_str());
     } else if (fault == "trigger") {
         auto statement = "CREATE TRIGGER fixture_failure BEFORE UPDATE ON " + std::string(table) +
                          " BEGIN SELECT RAISE(ABORT,'candidate write failed'); END;";
-        sql(database, statement.c_str());
+        execute_fixture_sql(database, statement.c_str());
     }
     auto before = database_view(r, database, table);
     const auto& outcome = AuditedSaveExt<T>::save(
@@ -298,7 +299,8 @@ static Json observe(UserContext& user_context, const Json& input) {
     if (op == "sqlite" || op == "save") {
         auto executor = setup(user_context);
         database = user_context.get(executor).transport.connection().native_handle();
-        sql(database,
+        execute_fixture_sql(
+            database,
             "INSERT INTO order_status_data(id,name,code,platform,version) VALUES(999,'Unknown fixture','OTHER',1,1);"
             "INSERT INTO record_data(id,name,phase,tag,platform,status,version) VALUES(7,'draft','Draft','red',1,11,3),(8,'next','InProgress','blue',1,22,4),(9,'done','done',NULL,1,2104194,5),(10,'unknown','other',NULL,1,999,6),(11,'literal','other','null',1,11,7);"
             "INSERT INTO person_data(id,name,phase,platform,status,version) VALUES(7,'draft','Draft',1,11,3),(8,'next','InProgress',1,22,4),(9,'done','done',1,2104194,5),(10,'unknown','other',1,999,6);");

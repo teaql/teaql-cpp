@@ -3,6 +3,7 @@
 #include <teaql/runtime/detail/data_service/entity_graph_execution.hpp>
 #include <teaql/runtime/detail/graph_fix_scope.hpp>
 #include <teaql/runtime/detail/commit_audit.hpp>
+#include <teaql/runtime/detail/ledger_keys.hpp>
 #include <teaql/runtime/dynamic_fields.hpp>
 #include <bit>
 #include <limits>
@@ -14,11 +15,11 @@ class LedgerExecutionOperation {
     using R = Result<LedgerExecutionOutcome, Error>;
     using Signature = std::pair<String, String>;
     using Updates = std::pmr::map<Signature, Vector<EntityKey>>;
-    enum class Phase { Start, Classify, Prepare, Delete, Insert, Update, Dynamic, Done };
+    enum class Phase { Start, Classify, Prepare, Delete, Insert, Recover, Update, Dynamic, Done };
 
     struct DynamicState {
         using allocator_type = Allocator;
-        EntityChangeSet change_set;
+        Ref<const EntityChangeSet> change_set;
         Vector<DynamicFieldWrite> writes;
         Vector<EntityKey> keys;
         ScopedBox<DynamicReadbacks> readbacks;
@@ -29,9 +30,8 @@ class LedgerExecutionOperation {
         DynamicStorageFuture<DynamicStorageRows>* read = nullptr;
         bool applied = false;
 
-        DynamicState(std::allocator_arg_t, Allocator a, const EntityChangeSet& changes)
-            : change_set(std::allocator_arg, a, changes), writes(a.resource()), keys(a.resource()) {
-        }
+        DynamicState(std::allocator_arg_t, Allocator a, Ref<const EntityChangeSet> changes)
+            : change_set(changes), writes(a.resource()), keys(a.resource()) {}
     };
 
 public:
@@ -41,17 +41,20 @@ public:
                              Allocator a,
                              const EntityDataService<E>& service,
                              const EntityRuntimeState& root,
-                             const LedgerObjectLocations& locations)
+                             const LedgerObjectLocations& locations,
+                             Ref<const EntityChangeSet> source_changes)
         : service_(std::allocator_arg, a, service), root_(std::allocator_arg, a, root),
-          locations_(locations, a.resource()), deleted_(a.resource()), new_(a.resource()),
-          changes_(a.resource()), keys_(a.resource()), deletes_(a.resource()),
-          inserts_(a.resource()), updates_(a.resource()), prepared_(a.resource()),
-          generated_(a.resource()), fallback_(a.resource()) {}
+          source_changes_(source_changes), locations_(locations, a.resource()),
+          deleted_(a.resource()), new_(a.resource()), recovered_(a.resource()),
+          recoveries_(a.resource()), changes_(a.resource()), keys_(a.resource()),
+          deletes_(a.resource()), inserts_(a.resource()), updates_(a.resource()),
+          prepared_(a.resource()), generated_(a.resource()), fallback_(a.resource()) {}
 
     std::optional<R> poll(WakeSignal& wake) {
         auto r = service_.memory_resource();
         const auto& context = EntityDataServiceAccess::context(service_);
         if (phase_ == Phase::Start) {
+            const auto& change_set = context.get(source_changes_);
             if (root_.has_pending_dynamic_mutations()) {
                 auto provider = context.dynamic_graph_provider();
                 if (!provider) {
@@ -64,7 +67,8 @@ public:
             if (!bound) {
                 return fail(std::move(bound).error());
             }
-            auto privacy = EntityDataServiceAccess::bind_ledger_privacy(service_, root_);
+            auto privacy =
+                EntityDataServiceAccess::bind_ledger_privacy(service_, root_, change_set);
             if (!privacy) {
                 return fail(std::move(privacy).error());
             }
@@ -78,13 +82,36 @@ public:
             }
             deleted_ = root_.deleted_keys();
             new_ = root_.new_keys();
-            // Metadata callbacks must not change this execution's captured writes.
-            auto change_set = root_.current_change_set();
+            recovered_ = root_.recovered_keys();
+            // Policy, privacy and execution share the same Context-owned snapshot.
+            const std::array<const EntityRuntimeState::Keys*, 3> lifecycle{
+                &deleted_, &new_, &recovered_};
+            auto admitted = validate_ledger_models(context, change_set, lifecycle);
+            if (!admitted) {
+                return fail(std::move(admitted).error());
+            }
+            for (const auto& key : recovered_) {
+                if (new_.contains(key) || deleted_.contains(key)) {
+                    return fail(RuntimeError::graph(
+                        r, "cannot recover a new entity or conflicting lifecycle intentions"));
+                }
+                auto original = root_.get_original_version(key);
+                if (!original) {
+                    return fail(RuntimeError::graph(
+                        r, "recovery requires a loaded original tombstone version"));
+                }
+                auto version = mutation_version::recovered(r, key.entity, *original);
+                if (!version) {
+                    return fail(std::move(version).error());
+                }
+                recoveries_.emplace_back(key.entity, key.id, *original);
+                recoveries_.back().trace_chain = trace(key);
+            }
             for (const auto& key : deleted_) {
                 if (new_.contains(key)) {
                     continue;
                 }
-                auto descriptor = context.require_entity(key.entity);
+                auto descriptor = context.require_entity_key(key);
                 if (!descriptor) {
                     return fail(std::move(descriptor).error());
                 }
@@ -98,21 +125,31 @@ public:
                 if (deleted_.contains(key)) {
                     continue;
                 }
-                EntityValues checked(std::allocator_arg, Allocator(r), record);
-                checked.fields.try_emplace(String("id", r), key.id);
+                auto descriptor = context.require_entity_key(key);
+                if (!descriptor) {
+                    return fail(std::move(descriptor).error());
+                }
+                auto native = storage_values_from_ledger(r, descriptor.value().get(), record);
+                if (!native) {
+                    return fail(std::move(native).error());
+                }
+                auto checked = std::move(native).value();
+                if (!checked.contains_key("id")) {
+                    checked.insert_named("id", Value(r, key.id));
+                }
                 changes_.emplace(clone_in(r, key), std::move(checked));
                 keys_.emplace_back(key);
             }
             if (auto* changes = change_set.dynamic_changes()) {
                 if (!changes->empty()) {
-                    dynamic_ = make_box<DynamicState>(r, change_set);
+                    dynamic_ = make_box<DynamicState>(r, source_changes_);
                 }
                 for (const auto& [key, fields] : *changes) {
                     if (deleted_.contains(key) || changes_.contains(key)) {
                         continue;
                     }
                     EntityValues record(std::allocator_arg, Allocator(r));
-                    record.fields.emplace(String("id", r), Value(r, key.id));
+                    record.insert_named("id", Value(r, key.id));
                     changes_.emplace(clone_in(r, key), std::move(record));
                     keys_.emplace_back(key);
                 }
@@ -122,6 +159,10 @@ public:
         }
         while (phase_ == Phase::Classify && index_ < keys_.size()) {
             const auto& key = keys_[index_];
+            if (recovered_.contains(key)) {
+                ++index_;
+                continue;
+            }
             bool fresh = new_.contains(key);
             if (!fresh) {
                 if (!read_) {
@@ -166,7 +207,7 @@ public:
             } else {
                 String signature(r);
                 bool first_field = true;
-                for (const auto& [field, value] : changes_.at(key).fields) {
+                for (const auto& [field, value] : changes_.at(key).named_entries()) {
                     if (!first_field) {
                         signature += ',';
                     }
@@ -204,6 +245,16 @@ public:
             if (!rebound) {
                 return fail(std::move(rebound).error());
             }
+            for (auto& command : recoveries_) {
+                EntityKey key(std::allocator_arg, Allocator(r), command.entity, command.id);
+                if (auto changed = changes_.find(key); changed != changes_.end()) {
+                    for (const auto& [field, value] : changed->second.named_entries()) {
+                        if (field != "id" && field != "version") {
+                            command.value(field, value);
+                        }
+                    }
+                }
+            }
             auto dynamic = prepare_dynamic();
             if (!dynamic) {
                 return fail(std::move(dynamic).error());
@@ -226,13 +277,10 @@ public:
                     }
                     (void)context.entity(key.entity);
                     (void)descriptor.value().get();
-                    record.fields.insert_or_assign(String("id", r), std::move(id));
+                    record.insert_named("id", std::move(id));
                     if (auto* version = info.version_property()) {
-                        auto found = record.fields.find(version->name);
-                        if (graph_unassigned(found == record.fields.end() ? nullptr
-                                                                          : &found->second)) {
-                            record.fields.insert_or_assign(String(version->name, r),
-                                                           Value(r, std::int64_t(1)));
+                        if (graph_unassigned(record.get(version->name))) {
+                            record.insert_named(version->name, Value(r, std::int64_t(1)));
                         }
                     }
                     timestamps(record, info, true);
@@ -291,6 +339,25 @@ public:
             ++index_;
         }
         if (phase_ == Phase::Insert) {
+            index_ = 0;
+            phase_ = Phase::Recover;
+        }
+        while (phase_ == Phase::Recover && index_ < recoveries_.size()) {
+            if (!mutation_) {
+                const auto& command = recoveries_[index_];
+                auto scoped = EntityDataServiceAccess::scoped(service_, command.entity);
+                mutation_ = &EntityDataServiceAccess::recover_internal(scoped, command);
+            }
+            auto completed = poll_mutation(wake);
+            if (!completed) {
+                return {};
+            }
+            if (!*completed) {
+                return R::err(r, std::move(*completed).error());
+            }
+            ++index_;
+        }
+        if (phase_ == Phase::Recover) {
             update_ = updates_.begin();
             phase_ = Phase::Update;
         }
@@ -327,18 +394,14 @@ public:
                 }
                 for (const auto& key : keys) {
                     EntityValues record(std::allocator_arg, Allocator(r), changes_.at(key));
-                    record.fields.insert_or_assign(String("id", r), Value(r, key.id));
+                    record.insert_named("id", Value(r, key.id));
                     auto original = root_.get_original_version(key);
                     if (auto* version = info.version_property()) {
-#ifndef NDEBUG
-                        if (original == std::numeric_limits<std::int64_t>::max()) {
-                            throw std::overflow_error("attempt to add with overflow");
+                        auto next = mutation_version::updated(r, key.entity, original);
+                        if (!next) {
+                            return fail(std::move(next).error());
                         }
-#endif
-                        auto next = original ? std::bit_cast<std::int64_t>(
-                                                   std::bit_cast<std::uint64_t>(*original) + 1)
-                                             : 2;
-                        record.fields.insert_or_assign(String(version->name, r), Value(r, next));
+                        record.insert_named(version->name, Value(r, next.value().value_or(2)));
                     }
                     timestamps(record, info, false);
                     command.batch_values.emplace_back(record.into_mutation_values(r));
@@ -437,11 +500,11 @@ private:
                     if (key.entity != referencing) {
                         continue;
                     }
-                    auto value = record.fields.find(field);
-                    if (value == record.fields.end() || value->second.is_null()) {
+                    const auto* value = record.get(field);
+                    if (!value || value->is_null()) {
                         continue;
                     }
-                    EntityKey target(std::allocator_arg, Allocator(r), referenced, value->second);
+                    EntityKey target(std::allocator_arg, Allocator(r), referenced, *value);
                     auto assigned = generated_.find(target);
                     if (assigned == generated_.end()) {
                         continue;
@@ -460,8 +523,7 @@ private:
             }
         }
         for (const auto& [binding, id] : bindings) {
-            changes_.at(binding.first)
-                .fields.insert_or_assign(String(binding.second, r), Value(r, id));
+            changes_.at(binding.first).insert_named(binding.second, Value(r, id));
         }
         return RuntimeHookResult::ok(r, {});
     }
@@ -483,11 +545,12 @@ private:
         if (!store) {
             return dynamic_error("DYNAMIC_FIELD_TRANSACTION_BINDING_REQUIRED", "save");
         }
-        for (const auto& [key, changes] : *dynamic_->change_set.dynamic_changes()) {
+        const auto& change_set = context.get(dynamic_->change_set);
+        for (const auto& [key, changes] : *change_set.dynamic_changes()) {
             if (deleted_.contains(key)) {
                 continue;
             }
-            auto* definitions = EntityRuntimeAccess::dynamic_definitions(dynamic_->change_set, key);
+            auto* definitions = EntityRuntimeAccess::dynamic_definitions(change_set, key);
             if (!definitions) {
                 return dynamic_error("DYNAMIC_FIELD_DEFINITIONS_MISSING", key.entity);
             }
@@ -632,7 +695,8 @@ private:
                 return RuntimeHookResult::err(r, RuntimeError::dynamic_field(r, fields.error()));
             }
             Vector<EntityPropertyChange> changes(r);
-            auto* originals = EntityRuntimeAccess::dynamic_originals(state.change_set, key);
+            auto* originals =
+                EntityRuntimeAccess::dynamic_originals(context.get(state.change_set), key);
             for (const auto& [code, mutation] : write.changes) {
                 std::optional<Value> original;
                 if (originals) {
@@ -666,10 +730,9 @@ private:
         auto r = record.memory_resource();
         auto now = Timestamp::now();
         for (auto name : {std::string_view("create_time"), std::string_view("update_time")}) {
-            auto found = record.fields.find(name);
             if ((fresh || name == "update_time") && descriptor.property_by_name(name) &&
-                graph_unassigned(found == record.fields.end() ? nullptr : &found->second)) {
-                record.fields.insert_or_assign(String(name, r), Value(r, now));
+                graph_unassigned(record.get(name))) {
+                record.insert_named(name, Value(r, now));
             }
         }
     }
@@ -710,8 +773,10 @@ private:
 
     EntityDataService<E> service_;
     EntityRuntimeState root_;
+    Ref<const EntityChangeSet> source_changes_;
     LedgerObjectLocations locations_;
-    EntityRuntimeState::Keys deleted_, new_;
+    EntityRuntimeState::Keys deleted_, new_, recovered_;
+    Vector<RecoverCommand> recoveries_;
     LedgerChanges changes_;
     Vector<EntityKey> keys_, deletes_, inserts_;
     Updates updates_;
@@ -733,8 +798,23 @@ auto EntityDataServiceAccess::execute_ledger_plan_internal(const EntityDataServi
                                                            const EntityRuntimeState& root,
                                                            const LedgerObjectLocations& locations)
     -> AsyncOperation<Result<LedgerExecutionOutcome, DataServiceError<typename E::Error>>>& {
+    const auto& context = EntityDataServiceAccess::context(service);
+    auto captured = context.template make_ref<EntityChangeSet>(
+        root.current_change_set(service.memory_resource()));
+    return execute_ledger_plan_internal_with_changes(
+        service, root, locations, Ref<const EntityChangeSet>(captured.id()));
+}
+
+template <class E>
+auto EntityDataServiceAccess::execute_ledger_plan_internal_with_changes(
+    const EntityDataService<E>& service,
+    const EntityRuntimeState& root,
+    const LedgerObjectLocations& locations,
+    Ref<const EntityChangeSet> changes)
+    -> AsyncOperation<Result<LedgerExecutionOutcome, DataServiceError<typename E::Error>>>& {
+    (void)EntityDataServiceAccess::context(service).get(changes);
     using R = Result<LedgerExecutionOutcome, DataServiceError<typename E::Error>>;
     return make_operation<R, LedgerExecutionOperation<E>>(
-        service.memory_resource(), service, root, locations);
+        service.memory_resource(), service, root, locations, changes);
 }
 }

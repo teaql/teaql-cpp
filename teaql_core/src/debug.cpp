@@ -199,6 +199,8 @@ String debug_value(Memory r, const Value& value) {
                 out = "Decimal(";
             } else if constexpr (std::same_as<T, String>) {
                 out = "Text(";
+            } else if constexpr (std::same_as<T, Value::Binary>) {
+                out = "Binary([";
             } else if constexpr (std::same_as<T, Json>) {
                 out = "Json(";
             } else if constexpr (std::same_as<T, Date>) {
@@ -220,6 +222,16 @@ String debug_value(Memory r, const Value& value) {
                 out += v.to_string(r);
             } else if constexpr (std::same_as<T, String>) {
                 out += debug_text(r, v);
+            } else if constexpr (std::same_as<T, Value::Binary>) {
+                bool first = true;
+                for (auto byte : v) {
+                    if (!first) {
+                        out += ", ";
+                    }
+                    first = false;
+                    out += number(r, static_cast<unsigned>(byte));
+                }
+                out += ']';
             } else if constexpr (std::same_as<T, Json>) {
                 out += json_debug(r, v);
             } else if constexpr (std::same_as<T, Timestamp>) {
@@ -235,7 +247,8 @@ String debug_value(Memory r, const Value& value) {
                                                    "LargeText",
                                                    "Json",
                                                    "Date",
-                                                   "Timestamp"};
+                                                   "Timestamp",
+                                                   "Binary"};
                 out += names[unsigned(v.type)];
             } else if constexpr (std::same_as<T, Value::List>) {
                 bool first = true;

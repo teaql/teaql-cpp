@@ -38,10 +38,11 @@ static void ownership() {
               grouped.query().group_by_fields.size() == 1,
           "roll-up retains the independent object grouping protocol");
     const auto& predicate = grouped.query().predicate->args.back();
-    check(predicate.subquery_data->query.dynamic_properties.empty() &&
-              !predicate.subquery_data->query.comment_text &&
+    check(predicate.subquery_data->query.dynamic_properties.size() == 1 &&
+              predicate.subquery_data->query.comment_text &&
+              *predicate.subquery_data->query.comment_text == "object grouping child" &&
               grouped.query().object_group_bys.front().query.dynamic_properties.size() == 1,
-          "membership uses bare child query while object grouping retains request options");
+          "membership and object grouping retain complete child request options");
     auto retained = parent.copyToGlobal(*user_context);
     auto retained_group = grouped.copyToGlobal(*user_context);
     check(retained.query().relation_aggregates.front().query.memory_resource() ==

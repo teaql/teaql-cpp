@@ -36,8 +36,8 @@ static_assert(HasFields<UpdateCommand> && HasPredicateId<UpdateCommand> &&
               SetsVersion<UpdateCommand>);
 static_assert(!HasFields<DeleteCommand> && HasSoftDelete<DeleteCommand> &&
               !SetsField<DeleteCommand>);
-static_assert(!HasFields<RecoverCommand> && !HasSoftDelete<RecoverCommand> &&
-              !SetsField<RecoverCommand>);
+static_assert(HasFields<RecoverCommand> && HasPredicateId<RecoverCommand> &&
+              !HasSoftDelete<RecoverCommand> && SetsField<RecoverCommand>);
 static_assert(!std::is_convertible_v<GeneratedValues, MutationValues>);
 static_assert(!std::is_convertible_v<EntitySnapshot, MutationValues>);
 

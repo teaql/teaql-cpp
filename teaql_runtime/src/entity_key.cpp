@@ -3,6 +3,8 @@
 #include <bit>
 #include <charconv>
 #include <teaql/core/detail/debug.hpp>
+#include <teaql/core/detail/binary.hpp>
+#include <teaql/core/symbol_debug.hpp>
 
 namespace teaql {
 EntityKey::EntityKey(std::allocator_arg_t, Allocator a, std::string_view name, const Value& value)
@@ -49,6 +51,9 @@ EntityKey::EntityKey(std::allocator_arg_t, Allocator a, std::string_view name, c
                 String text("json:", r);
                 text += v.dump(r);
                 identity_ = Value(r, text);
+            } else if constexpr (std::same_as<T, Value::Binary>) {
+                kind_ = Kind::Other;
+                identity_ = Value(r, detail::binary_key(r, v));
             } else if constexpr (std::same_as<T, Value::Object>) {
                 kind_ = Kind::Other;
                 identity_ = Value(r, "object");
@@ -62,7 +67,9 @@ EntityKey::EntityKey(std::allocator_arg_t, Allocator a, std::string_view name, c
 
 EntityKey::EntityKey(std::allocator_arg_t, Allocator a, const EntityKey& other)
     : entity(other.entity, a.resource()), id(a.resource(), other.id), kind_(other.kind_),
-      identity_(a.resource(), other.identity_) {}
+      identity_(a.resource(), other.identity_) {
+    symbols_ = other.symbols_;
+}
 
 std::strong_ordering EntityKey::operator<=>(const EntityKey& other) const {
     if (auto order = entity <=> other.entity; order != 0) {
@@ -107,6 +114,15 @@ void write_debug(DebugWriter& writer, const EntityKey& key) {
         });
         fields.field("id", [&](auto& out) {
             write_debug(out, key.id);
+        });
+        fields.field("symbols", [&](auto& out) {
+            if (key.symbols_) {
+                out.tuple("Some", [&](auto& inner) {
+                    write_debug(inner, *key.symbols_);
+                });
+            } else {
+                out.raw("None");
+            }
         });
         fields.field("id_key", [&](auto& out) {
             if (key.kind_ == EntityKey::Kind::Null) {

@@ -1,6 +1,7 @@
 #include <teaql/core/query_debug.hpp>
 #include <teaql/core/request_debug.hpp>
 #include <teaql/core/detail/query_debug.hpp>
+#include <teaql/core/detail/query_provenance.hpp>
 
 namespace teaql {
 namespace {
@@ -60,7 +61,9 @@ void write_debug(DebugWriter& writer, ExprFunction value) {
                                        "VarPop",
                                        "BitAnd",
                                        "BitOr",
-                                       "BitXor"};
+                                       "BitXor",
+                                       "Identity",
+                                       "CountDistinct"};
     enum_debug(writer, value, names);
 }
 
@@ -81,7 +84,8 @@ void write_debug(DebugWriter& writer, AggregateFunction value) {
                                        "VarPop",
                                        "BitAnd",
                                        "BitOr",
-                                       "BitXor"};
+                                       "BitXor",
+                                       "CountDistinct"};
     enum_debug(writer, value, names);
 }
 
@@ -249,6 +253,9 @@ void write_debug(DebugWriter& writer, const RelationLoad& value) {
         fields.field("query", [&](auto& out) {
             optional_debug(out, value.query);
         });
+        fields.field("operation", [&](auto& out) {
+            optional_debug(out, value.operation);
+        });
     });
 }
 
@@ -265,6 +272,9 @@ void write_debug(DebugWriter& writer, const RelationAggregate& value) {
         });
         fields.field("single_result", [&](auto& out) {
             write_debug(out, value.single_result);
+        });
+        fields.field("operation", [&](auto& out) {
+            optional_debug(out, value.operation);
         });
     });
 }
@@ -290,6 +300,9 @@ void write_debug(DebugWriter& writer, const ObjectGroupBy& value) {
         });
         fields.field("query", [&](auto& out) {
             write_debug(out, value.query);
+        });
+        fields.field("operation", [&](auto& out) {
+            optional_debug(out, value.operation);
         });
     });
 }
@@ -363,6 +376,23 @@ void write_debug(DebugWriter& writer, const TraceNode& value) {
 
 void write_debug(DebugWriter& writer, const SelectQuery& value) {
     writer.structure("SelectQuery", [&](auto& fields) {
+        fields.field("provenance", [&](auto& out) {
+            if (!detail::QueryProvenanceAccess::has_provenance(value)) {
+                out.raw("None");
+                return;
+            }
+            out.tuple("Some", [&](auto& inner) {
+                inner.structure("QueryProvenance", [&](auto& provenance) {
+                    provenance.field("request_scope", [&](auto& scope) {
+                        optional_debug(scope, value.request_scope());
+                    });
+                    provenance.field("navigation_origin", [&](auto& origin) {
+                        optional_debug(origin,
+                                       detail::QueryProvenanceAccess::navigation_origin(value));
+                    });
+                });
+            });
+        });
         fields.field("hard_limit", [&](auto& out) {
             write_debug(out, value.hard_limit_value);
         });

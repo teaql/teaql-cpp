@@ -319,6 +319,7 @@ def main():
         cases = {name: cases[name] for name in args.cases}
     with tempfile.TemporaryDirectory(prefix='teaql_cpp_type_errors_') as directory:
         precompiled = {}
+        producers = []
         use_pch = not args.no_pch and 'clang' in Path(command[0]).name
         records = []
         for name, (body, succeeds, diagnostic) in cases.items():
@@ -346,7 +347,11 @@ def main():
                        [checker_header] if name.startswith('checker_') else
                        [dynamic_header] if name.startswith('expression_diagnostic_') or 'cpp_dynamic_json::' in body else
                        [candidate_header] if name.startswith('candidate_') else
-                       [header, business_header, optional_header, checker_header, inheritance_header])
+                       [header] + [path for namespace, path in (
+                           ('cpp_business_ids::', business_header),
+                           ('cpp_optional_types::', optional_header),
+                           ('cpp_checker_fixture::', checker_header),
+                           ('cpp_inheritance::', inheritance_header)) if namespace in body])
             case_prelude = 'using namespace teaql;' if name.startswith(('business_lookup_', 'checker_', 'candidate_', 'expression_diagnostic_')) or 'cpp_dynamic_json::' in body or 'cpp_query_branches::' in body or 'cpp_query_aliases::' in body or 'cpp_relation_identities::' in body or 'cpp_expression_roots::' in body or 'cpp_inheritance_graph::' in body else prelude
             prologue = ''.join('#include "' + str(path) + '"\n' for path in headers) + case_prelude + '\n'
             records.append((name, body, succeeds, diagnostic, prologue))
@@ -356,12 +361,25 @@ def main():
                 common = prefix.with_suffix('.hpp')
                 output = prefix.with_suffix('.pch')
                 common.write_text(prologue)
-                producer = [part for part in command if part != '-fsyntax-only']
-                prepared = subprocess.run([*producer, '-c', '-x', 'c++-header', str(common), '-o', str(output)],
-                                          cwd=record['directory'], text=True, capture_output=True)
-                if prepared.returncode:
-                    raise SystemExit('Generated header precompilation failed:\n' + prepared.stderr[-7000:])
                 precompiled[prologue] = output
+                producers.append((common, output))
+
+        def prepare_pch(item):
+            common, output = item
+            producer = [part for part in command if part != '-fsyntax-only']
+            # Cache the shared template work in the PCH instead of repeating it
+            # in every independent positive and negative compiler case.
+            prepared = subprocess.run(
+                [*producer, '-fpch-instantiate-templates', '-c', '-x', 'c++-header',
+                 str(common), '-o', str(output)],
+                cwd=record['directory'], text=True, capture_output=True)
+            if prepared.returncode:
+                raise SystemExit('Generated header precompilation failed:\n' + prepared.stderr[-7000:])
+
+        # Independent PCH producers share the existing worker budget. Joining
+        # this phase guarantees that every PCH is complete before consumption.
+        with ThreadPoolExecutor(max_workers=args.jobs) as workers:
+            list(workers.map(prepare_pch, producers))
 
         def verify(item):
             name, body, succeeds, diagnostic, prologue = item

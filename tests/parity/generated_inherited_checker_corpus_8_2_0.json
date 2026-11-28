@@ -1,0 +1,101 @@
+{
+  "schema": "teaql.cpp.generated_inherited_checker_cases.v1",
+  "cases": [
+    {
+      "id": "en/PriorityDocument/plain",
+      "language": "en",
+      "entity": "PriorityDocument",
+      "mode": "plain"
+    },
+    {
+      "id": "en/PriorityDocument/bound",
+      "language": "en",
+      "entity": "PriorityDocument",
+      "mode": "bound"
+    },
+    {
+      "id": "en/PriorityDocument/code_bound",
+      "language": "en",
+      "entity": "PriorityDocument",
+      "mode": "code_bound"
+    },
+    {
+      "id": "en/PriorityEntry/plain",
+      "language": "en",
+      "entity": "PriorityEntry",
+      "mode": "plain"
+    },
+    {
+      "id": "en/PriorityEntry/repair",
+      "language": "en",
+      "entity": "PriorityEntry",
+      "mode": "repair"
+    },
+    {
+      "id": "en/PriorityEntry/bound",
+      "language": "en",
+      "entity": "PriorityEntry",
+      "mode": "bound"
+    },
+    {
+      "id": "en/PriorityEntry/code_bound",
+      "language": "en",
+      "entity": "PriorityEntry",
+      "mode": "code_bound"
+    },
+    {
+      "id": "en/PriorityEntry/checker",
+      "language": "en",
+      "entity": "PriorityEntry",
+      "mode": "checker"
+    },
+    {
+      "id": "fr/PriorityDocument/plain",
+      "language": "fr",
+      "entity": "PriorityDocument",
+      "mode": "plain"
+    },
+    {
+      "id": "fr/PriorityDocument/bound",
+      "language": "fr",
+      "entity": "PriorityDocument",
+      "mode": "bound"
+    },
+    {
+      "id": "fr/PriorityDocument/code_bound",
+      "language": "fr",
+      "entity": "PriorityDocument",
+      "mode": "code_bound"
+    },
+    {
+      "id": "fr/PriorityEntry/plain",
+      "language": "fr",
+      "entity": "PriorityEntry",
+      "mode": "plain"
+    },
+    {
+      "id": "fr/PriorityEntry/repair",
+      "language": "fr",
+      "entity": "PriorityEntry",
+      "mode": "repair"
+    },
+    {
+      "id": "fr/PriorityEntry/bound",
+      "language": "fr",
+      "entity": "PriorityEntry",
+      "mode": "bound"
+    },
+    {
+      "id": "fr/PriorityEntry/code_bound",
+      "language": "fr",
+      "entity": "PriorityEntry",
+      "mode": "code_bound"
+    },
+    {
+      "id": "fr/PriorityEntry/checker",
+      "language": "fr",
+      "entity": "PriorityEntry",
+      "mode": "checker"
+    }
+  ]
+}

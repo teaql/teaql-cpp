@@ -1,0 +1,96 @@
+{
+  "schema": "teaql.cpp.historical_entity_runtime_replay.v1",
+  "cpp": {
+    "tag": "0.1.0",
+    "commit": "77652acb641c07a42546b4d90240b38bafd92e61"
+  },
+  "runtime": {
+    "version": "5.0.6",
+    "reference": ".reference/teaql-rs",
+    "commit": "fe82a18982415f1746df9a2cf7c42f5e9abdc6d3"
+  },
+  "generator": {
+    "reference": ".reference/teaql_code_gen",
+    "commit": "45e1572c4956ca963410d8ea436ead3c8857087a"
+  },
+  "toolchains_lock_sha256": "cb872117610ef3606215c9ac92f40382fd21321aedf731249175b8f4ff53c102",
+  "registry_sha256": "34a1a27e26e978e954e01fd13039b09a503c1b91e0608d606cda9d2d78697498",
+  "support_sha256": {
+    "tests/migration_8_2_0/historical_logging.py": "bb10edeaf3d968d35cde69f50c1e5fd3e5b545c760101cf4ab4694a461c13e1a",
+    "tests/migration_8_2_0/historical_inmemory.py": "931cad42a14d6edfda22b57eae21f02f9c8d7635083c732ca59c326d457305ad"
+  },
+  "profiles": [
+    {
+      "preset": "native",
+      "targets": [
+        "teaql_entity_runtime_probe",
+        "teaql_entity_runtime_model_probe",
+        "teaql_dynamic_ledger_probe",
+        "teaql_json_graph_views_probe",
+        "teaql_loaded_view_move_probe",
+        "teaql_entity_runtime_equality_probe",
+        "teaql_entity_runtime_dynamic_debug_probe"
+      ],
+      "tests": [
+        "entity_runtime_rust_parity",
+        "entity_runtime_model_rust_parity",
+        "dynamic_ledger_rust_parity",
+        "json_graph_views_rust_parity",
+        "loaded_view_move_rust_parity",
+        "entity_runtime_equality_rust_parity",
+        "entity_runtime_dynamic_debug_rust_parity",
+        "parity_entity_runtime_driver_controls"
+      ],
+      "fixture_closure": [
+        "dynamic_ledger_rust_parity",
+        "entity_runtime_dynamic_debug_rust_parity",
+        "entity_runtime_equality_rust_parity",
+        "entity_runtime_model_rust_parity",
+        "entity_runtime_rust_parity",
+        "json_graph_views_rust_parity",
+        "loaded_view_move_rust_parity",
+        "parity_entity_runtime_driver_contracts",
+        "parity_entity_runtime_driver_controls",
+        "parity_private_runtime_driver_contracts"
+      ]
+    },
+    {
+      "preset": "modules_native",
+      "targets": [
+        "teaql_module_entity_runtime_probe",
+        "teaql_module_entity_runtime_model_probe",
+        "teaql_module_dynamic_ledger_probe",
+        "teaql_module_json_graph_views_probe",
+        "teaql_module_loaded_view_move_probe",
+        "teaql_module_entity_runtime_equality_probe",
+        "teaql_module_entity_runtime_dynamic_debug_probe"
+      ],
+      "tests": [
+        "module_entity_runtime_rust_parity",
+        "module_entity_runtime_model_rust_parity",
+        "module_dynamic_ledger_rust_parity",
+        "module_json_graph_views_rust_parity",
+        "module_loaded_view_move_rust_parity",
+        "module_entity_runtime_equality_rust_parity",
+        "module_entity_runtime_dynamic_debug_rust_parity"
+      ],
+      "fixture_closure": [
+        "module_dynamic_ledger_rust_parity",
+        "module_entity_runtime_dynamic_debug_rust_parity",
+        "module_entity_runtime_equality_rust_parity",
+        "module_entity_runtime_model_rust_parity",
+        "module_entity_runtime_rust_parity",
+        "module_json_graph_views_rust_parity",
+        "module_loaded_view_move_rust_parity",
+        "module_parity_entity_runtime_driver_contracts",
+        "module_parity_private_runtime_driver_contracts",
+        "module_source_contract_bindings"
+      ]
+    }
+  ],
+  "location_scripts": [
+    "scripts/verify_entity_runtime_driver_contracts_5_0_6.py",
+    "scripts/verify_private_runtime_driver_contracts_hardened_5_0_6.py"
+  ],
+  "scope": "Complete unchanged historical entity-runtime family and source-fixture closures; separate from current 8.2.0 acceptance and other historical families"
+}

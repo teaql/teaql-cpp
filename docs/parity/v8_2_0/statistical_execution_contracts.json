@@ -1,0 +1,48 @@
+{
+  "schema": "teaql.cpp.statistical_execution_contracts.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "document": "docs/parity/v8_2_0/statistical_execution.md",
+  "scope": "SQL executor dispatch and decoding; not runtime population admission or complete M3",
+  "owners": [
+    "teaql_sql/src/query_plan.cpp",
+    "teaql_sql/include/teaql/sql/detail/query_plan.hpp",
+    "teaql_sql/include/teaql/sql/detail/query_execution.hpp",
+    "teaql_sql/include/teaql/sql/detail/stream_execution.hpp",
+    "teaql_sql/include/teaql/sql/executor.hpp",
+    "teaql_sql/include/teaql/sql/transaction.hpp"
+  ],
+  "native_contracts": {
+    "list": "Logical final cells, independent owner grains, HAVING and empty scalar populations",
+    "stream": "Actual SQLite native cursor chunks and logical nested fields",
+    "observed": "Returned list success metadata, cursor cancellation and delivered-row counts",
+    "transaction": "Statistical transaction list and buffered stream with released transaction borrow",
+    "membership": "Registered complete metadata for statistical membership in ordinary results",
+    "cache_privacy": "Fresh parent/source parameters and sensitive population intent",
+    "routes": "Statement route compatibility, Core exact route identity and unknown populations",
+    "failures": "Distinct compile/transport/persisted-record errors, no I/O on admission failure and cleanup before observers",
+    "ownership": "Pending list/cursor cancellation and complete UserContext arena reclamation"
+  },
+  "public_executor_observations": {
+    "corpus": "tests/migration_8_2_0/statistical_execution_corpus.json",
+    "count": 464,
+    "successful_real_sqlite_executions": 412,
+    "explicit_errors": 52,
+    "entry_points": ["list", "stream", "transaction", "transaction_stream"],
+    "compared": ["logical_rows", "chunk_indices", "chunk_sizes", "final_markers", "diagnostic_counts", "diagnostic_outcomes", "source_immutability", "errors"]
+  },
+  "source_boundaries": [
+    "Successful lists return metadata without observer duplication",
+    "Statistical operation/cursor decoder plans use explicit Context allocation",
+    "Dynamic-field streams keep their separate source compilation/provider path; statistical DTO decoding is not claimed for that entry"
+  ],
+  "remaining": [
+    "QueryOperationKind, QueryOperation, QueryRequestScope and QueryRequestTraceNode with execution-owned identity and parentage",
+    "Runtime preparation, scoped Policy admission and diagnostics for every statistical population and membership",
+    "EntityDataService statistical list/stream routing",
+    "SQLite exact Decimal and bounded numerical/statistical/bitwise kernels",
+    "Joined inheritance and generated delivery",
+    "Complete M0-M7 acceptance"
+  ],
+  "whole_stage_complete": false,
+  "whole_goal_complete": false
+}

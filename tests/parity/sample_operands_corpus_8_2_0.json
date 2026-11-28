@@ -1,0 +1,102 @@
+{
+  "schema": "teaql.cpp.sample_operands_cases.v1",
+  "historical_expected_results_used": false,
+  "models": [
+    {
+      "kind": "bool_required",
+      "historical_input_artifact": "tests/parity/sample_operand_bool_models_5_0_6.json.gz",
+      "historical_input_sha256": "61f996878da37cbfa8ece7c83ca1f3eed43e4bfb1c8b1700ea6cec89ef8d696b",
+      "historical_case_index": 0,
+      "historical_model_name": "sample_operand_bool_required",
+      "historical_model": "<root name=\"{namespace}\" data_service=\"sqlite\"><platform name=\"string()\"/><item platform=\"platform(contextRoot=true)\" integer_text=\"integer()\" bool_text=\"bool(isNumber=true)\" decimal_text=\"number()\" float_text=\"float()\" string_text=\"string()\" ordinary=\"integer()\" _audit_value_max_len=\"17\"/><child _parent=\"item\" secret=\"string()\"/></root>",
+      "input": "17",
+      "model": "tests/migration_8_2_0/models/sample_operands/bool_required.xml",
+      "model_sha256": "1faf4a4524174d8c57f7512ffa5f52a62b73de77eeccefe3d626e739bad66efa",
+      "namespace": "cpp_sample_operands_bool_required_8_2_0"
+    },
+    {
+      "kind": "bool_optional",
+      "historical_input_artifact": "tests/parity/sample_operand_bool_models_5_0_6.json.gz",
+      "historical_input_sha256": "61f996878da37cbfa8ece7c83ca1f3eed43e4bfb1c8b1700ea6cec89ef8d696b",
+      "historical_case_index": 1,
+      "historical_model_name": "sample_operand_bool_optional",
+      "historical_model": "<root name=\"{namespace}\" data_service=\"sqlite\"><platform name=\"string()\"/><item platform=\"platform(contextRoot=true)\" integer_text=\"integer()?\" bool_text=\"bool(isNumber=true)?\" decimal_text=\"number()?\" float_text=\"float()?\" string_text=\"string()?\" ordinary=\"integer()?\" _audit_value_max_len=\"17\"/><child _parent=\"item\" secret=\"string()\"/></root>",
+      "input": "17",
+      "model": "tests/migration_8_2_0/models/sample_operands/bool_optional.xml",
+      "model_sha256": "84ae6c72fac015954ec769c2d4630b26ae9ca7d7692ef9a982d073bf71e01980",
+      "namespace": "cpp_sample_operands_bool_optional_8_2_0"
+    },
+    {
+      "kind": "json_text_required",
+      "historical_input_artifact": "tests/parity/sample_operand_json_models_5_0_6.json.gz",
+      "historical_input_sha256": "c41cda2856a771a267bb1c2dc7ec565575cd521526ceaa13d9ddbeed566e1c6f",
+      "historical_case_index": 0,
+      "historical_model_name": "sample_operand_json_text_required",
+      "historical_model": "<root name=\"{namespace}\" data_service=\"sqlite\"><platform name=\"string()\"/><item platform=\"platform(contextRoot=true)\" integer_text=\"integer()\" bool_text=\"bool()\" decimal_text=\"number()\" float_text=\"float()\" string_text=\"string()\" ordinary=\"jsonMe(isString=true)\" _audit_value_max_len=\"17\"/><child _parent=\"item\" secret=\"string()\"/></root>",
+      "input": "17",
+      "model": "tests/migration_8_2_0/models/sample_operands/json_text_required.xml",
+      "model_sha256": "7459ee47382dd7adfecc4cdae1f5a9c4cbd36240a4d51151bef8e9d4b7a6e6d7",
+      "namespace": "cpp_sample_operands_json_text_required_8_2_0"
+    },
+    {
+      "kind": "json_text_optional",
+      "historical_input_artifact": "tests/parity/sample_operand_json_models_5_0_6.json.gz",
+      "historical_input_sha256": "c41cda2856a771a267bb1c2dc7ec565575cd521526ceaa13d9ddbeed566e1c6f",
+      "historical_case_index": 1,
+      "historical_model_name": "sample_operand_json_text_optional",
+      "historical_model": "<root name=\"{namespace}\" data_service=\"sqlite\"><platform name=\"string()\"/><item platform=\"platform(contextRoot=true)\" integer_text=\"integer()?\" bool_text=\"bool()?\" decimal_text=\"number()?\" float_text=\"float()?\" string_text=\"string()?\" ordinary=\"jsonMe(isString=true)?\" _audit_value_max_len=\"17\"/><child _parent=\"item\" secret=\"string()\"/></root>",
+      "input": "17",
+      "model": "tests/migration_8_2_0/models/sample_operands/json_text_optional.xml",
+      "model_sha256": "8f9274d1f231cfe91f011d8a8cdc27c12d4d6b096f6d78e06f14a0db0b8f527d",
+      "namespace": "cpp_sample_operands_json_text_optional_8_2_0"
+    },
+    {
+      "kind": "json_numeric_required",
+      "historical_input_artifact": "tests/parity/sample_operand_json_models_5_0_6.json.gz",
+      "historical_input_sha256": "c41cda2856a771a267bb1c2dc7ec565575cd521526ceaa13d9ddbeed566e1c6f",
+      "historical_case_index": 2,
+      "historical_model_name": "sample_operand_json_numeric_required",
+      "historical_model": "<root name=\"{namespace}\" data_service=\"sqlite\"><platform name=\"string()\"/><item platform=\"platform(contextRoot=true)\" integer_text=\"integer()\" bool_text=\"bool()\" decimal_text=\"number()\" float_text=\"float()\" string_text=\"string()\" ordinary=\"jsonMe(isString=false isNumber=true)\" _audit_value_max_len=\"17\"/><child _parent=\"item\" secret=\"string()\"/></root>",
+      "input": "17",
+      "model": "tests/migration_8_2_0/models/sample_operands/json_numeric_required.xml",
+      "model_sha256": "4c019ca116d840bca150c31c93af27f4ef82e0dc0579a7051c553e8430596aed",
+      "namespace": "cpp_sample_operands_json_numeric_required_8_2_0"
+    },
+    {
+      "kind": "json_numeric_optional",
+      "historical_input_artifact": "tests/parity/sample_operand_json_models_5_0_6.json.gz",
+      "historical_input_sha256": "c41cda2856a771a267bb1c2dc7ec565575cd521526ceaa13d9ddbeed566e1c6f",
+      "historical_case_index": 3,
+      "historical_model_name": "sample_operand_json_numeric_optional",
+      "historical_model": "<root name=\"{namespace}\" data_service=\"sqlite\"><platform name=\"string()\"/><item platform=\"platform(contextRoot=true)\" integer_text=\"integer()?\" bool_text=\"bool()?\" decimal_text=\"number()?\" float_text=\"float()?\" string_text=\"string()?\" ordinary=\"jsonMe(isString=false isNumber=true)?\" _audit_value_max_len=\"17\"/><child _parent=\"item\" secret=\"string()\"/></root>",
+      "input": "17",
+      "model": "tests/migration_8_2_0/models/sample_operands/json_numeric_optional.xml",
+      "model_sha256": "2dae96e347ccb3a75f54901de6901c2544d08964d419e764448aa0397714abd7",
+      "namespace": "cpp_sample_operands_json_numeric_optional_8_2_0"
+    },
+    {
+      "kind": "cross_required",
+      "historical_input_artifact": "tests/parity/sample_operand_cross_models_5_0_6.json.gz",
+      "historical_input_sha256": "42e45492c42057873edc0822da0182d23c1a7ca8a9b3a5a39030312b34a85a60",
+      "historical_case_index": 0,
+      "historical_model_name": "sample_operand_cross_required",
+      "historical_model": "<root name=\"{namespace}\" data_service=\"sqlite\"><platform name=\"string()\"/><item platform=\"platform(contextRoot=true)\" integer_text=\"integer(isString=true)\" bool_text=\"bool(isNumber=true)\" decimal_text=\"number(isString=true)\" float_text=\"float(isString=true)\" string_text=\"string(isString=false isNumber=true)\" ordinary=\"date(isNumber=true)\" _audit_value_max_len=\"17\"/><child _parent=\"item\" secret=\"string()\"/></root>",
+      "input": "17",
+      "model": "tests/migration_8_2_0/models/sample_operands/cross_required.xml",
+      "model_sha256": "9baf7eae620437b17479d52c9344de52a5452a730f5749b40a85c9329ff482e8",
+      "namespace": "cpp_sample_operands_cross_required_8_2_0"
+    },
+    {
+      "kind": "cross_optional",
+      "historical_input_artifact": "tests/parity/sample_operand_cross_models_5_0_6.json.gz",
+      "historical_input_sha256": "42e45492c42057873edc0822da0182d23c1a7ca8a9b3a5a39030312b34a85a60",
+      "historical_case_index": 1,
+      "historical_model_name": "sample_operand_cross_optional",
+      "historical_model": "<root name=\"{namespace}\" data_service=\"sqlite\"><platform name=\"string()\"/><item platform=\"platform(contextRoot=true)\" integer_text=\"integer(isString=true)?\" bool_text=\"bool(isNumber=true)?\" decimal_text=\"number(isString=true)?\" float_text=\"float(isString=true)?\" string_text=\"string(isString=false isNumber=true)?\" ordinary=\"date(isNumber=true)?\" _audit_value_max_len=\"17\"/><child _parent=\"item\" secret=\"string()\"/></root>",
+      "input": "17",
+      "model": "tests/migration_8_2_0/models/sample_operands/cross_optional.xml",
+      "model_sha256": "d1dc814c69825cc12d7f7558bd99dcc62fa2b460091a312fb964c3a95229e007",
+      "namespace": "cpp_sample_operands_cross_optional_8_2_0"
+    }
+  ]
+}

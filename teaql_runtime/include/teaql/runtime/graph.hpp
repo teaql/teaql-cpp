@@ -8,23 +8,49 @@
 
 namespace teaql {
 // Mutable checker/planner state is distinct from commands and loaded snapshots.
-struct EntityValues {
+class EntityValues : private MutationValues {
+public:
     using allocator_type = Allocator;
-    Record fields;
+    using MutationValues::fields;
+    using MutationValues::memory_resource;
+    using MutationValues::symbols;
+    using MutationValues::bind_symbols;
+    using MutationValues::len;
+    using MutationValues::is_empty;
+    using MutationValues::get;
+    using MutationValues::get_slot;
+    using MutationValues::contains_key;
+    using MutationValues::insert;
+    using MutationValues::insert_named;
+    using MutationValues::insert_slot;
+    using MutationValues::insert_field;
+    using MutationValues::remove;
+    using MutationValues::named_entries;
+    using MutationValues::into_fields;
+    using MutationValues::to_compact_row;
+    using MutationValues::clone_with_capacity;
+    using MutationValues::begin;
+    using MutationValues::end;
 
-    EntityValues(std::allocator_arg_t, Allocator a) : fields(a.resource()) {}
+    EntityValues(std::allocator_arg_t, Allocator a) : MutationValues(a.resource()) {}
 
     EntityValues(std::allocator_arg_t, Allocator a, const Record& values)
-        : fields(values, a.resource()) {}
+        : MutationValues(a.resource(), values) {}
+
+    EntityValues(std::allocator_arg_t, Allocator a, Record&& values)
+        : MutationValues(a.resource(), std::move(values)) {}
 
     EntityValues(std::allocator_arg_t, Allocator a, const EntityValues& other)
-        : EntityValues(std::allocator_arg, a, other.fields) {}
+        : MutationValues(a.resource(), other) {}
 
     EntityValues(std::allocator_arg_t, Allocator a, const MutationValues& other)
-        : EntityValues(std::allocator_arg, a, other.fields) {}
+        : MutationValues(a.resource(), other) {}
+
+    EntityValues(std::allocator_arg_t, Allocator a, MutationValues&& other)
+        : MutationValues(std::allocator_arg, a, std::move(other)) {}
 
     EntityValues(std::allocator_arg_t, Allocator a, const CompactRow& other)
-        : fields(other.into_map(a.resource())) {}
+        : MutationValues(a.resource(), other.into_map(a.resource())) {}
 
     EntityValues(std::allocator_arg_t, Allocator a, EntityValues&& other)
         : EntityValues(detail::move_to(a.resource(), std::move(other))) {}
@@ -36,40 +62,42 @@ struct EntityValues {
         return detail::assign_scoped(*this, std::move(other));
     }
 
-    Memory memory_resource() const noexcept {
-        return fields.get_allocator().resource();
+    static EntityValues indexed(Memory memory, const EntitySymbols& symbols) {
+        return EntityValues(
+            std::allocator_arg, Allocator(memory), MutationValues::indexed(memory, symbols));
     }
 
-    Record into_map(Memory r) const {
-        return clone_record(r, fields);
+    const MutationValues& mutation_values() const noexcept {
+        return *this;
     }
 
-    MutationValues into_mutation_values(Memory r) const {
-        MutationValues result(r);
-        result.fields = clone_record(r, fields);
-        return result;
+    MutationValues& mutation_values() noexcept {
+        return *this;
     }
 
-    auto begin() {
-        return fields.begin();
+    Record into_map(Memory destination) const& {
+        return copy_map(destination);
     }
 
-    auto end() {
-        return fields.end();
+    Record into_map(Memory destination) && {
+        return std::move(static_cast<MutationValues&>(*this)).into_map(destination);
     }
 
-    auto begin() const {
-        return fields.begin();
+    MutationValues into_mutation_values(Memory destination) const {
+        return MutationValues(destination, *this);
     }
 
-    auto end() const {
-        return fields.end();
+    MutationValues into_mutation() && {
+        return std::move(static_cast<MutationValues&>(*this));
     }
 
-    bool operator==(const EntityValues&) const = default;
+    bool operator==(const EntityValues& other) const {
+        return mutation_values() == other.mutation_values();
+    }
 };
-enum class GraphOperation { Upsert, Create, Reference, Remove };
-enum class GraphMutationKind { Create, Update, Delete, Reference };
+
+enum class GraphOperation { Upsert, Create, Reference, Remove, Recover };
+enum class GraphMutationKind { Create, Update, Delete, Reference, Recover };
 enum class GraphTransactionBoundary { Started, AlreadyActive, Unsupported };
 
 inline GraphMutationKind graph_mutation_kind_for_update(bool update) {
@@ -127,6 +155,10 @@ struct GraphNode {
 
     GraphNode& remove() {
         return with_operation(GraphOperation::Remove);
+    }
+
+    GraphNode& recover() {
+        return with_operation(GraphOperation::Recover);
     }
 
     template <class T>

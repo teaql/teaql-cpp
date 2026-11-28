@@ -1,0 +1,11 @@
+<root name="cpp_scalar_predicate_vocabulary_8_2_0" org="teaql" data_service="sqlite" teaql_rs_version="8.2.0" teaql_rs_generated_symbols="true">
+    <tenant name="string()" />
+    <person cat="human" tenant="tenant(contextRoot=true)"
+            code="string()" large_text="text()" secret_text="password()" unique_text="uniStr()"
+            optional_large_text="text()?" optional_secret_text="password()?"
+            score="integer()" active="bool()" />
+    <device tenant="tenant(contextRoot=true)"
+            code="string()" large_text="text()" secret_text="password()" unique_text="uniStr()"
+            optional_large_text="text()?" optional_secret_text="password()?"
+            score="integer()" active="bool()" />
+</root>

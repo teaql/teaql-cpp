@@ -10,6 +10,7 @@ struct RelationLoadPlan {
     String parent_entity, relation_name, path, target_entity, local_key, foreign_key;
     bool many = false;
     std::optional<SelectQuery> query;
+    std::optional<QueryOperation> operation;
     Vector<RelationLoadPlan> children;
 
     RelationLoadPlan(std::allocator_arg_t,
@@ -28,6 +29,7 @@ struct RelationLoadPlan {
           target_entity(other.target_entity, a.resource()),
           local_key(other.local_key, a.resource()), foreign_key(other.foreign_key, a.resource()),
           many(other.many), query(detail::clone_in(a.resource(), other.query)),
+          operation(detail::clone_in(a.resource(), other.operation)),
           children(other.children, a.resource()) {}
 
     RelationLoadPlan(std::allocator_arg_t, Allocator a, RelationLoadPlan&& other)

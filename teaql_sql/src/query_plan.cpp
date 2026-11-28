@@ -1,7 +1,108 @@
 #include <teaql/sql/detail/query_plan.hpp>
+#include <teaql/sql/detail/having.hpp>
+#include <teaql/sql/detail/statistical.hpp>
 
 namespace teaql::detail {
+std::optional<String> normalize_exact_decimal_aggregates(Memory memory,
+                                                         const EntityDescriptor& entity,
+                                                         const SelectQuery& query,
+                                                         std::span<CompactRow> rows) {
+    const auto normalize_alias = [&](std::string_view alias) -> std::optional<String> {
+        for (auto& row : rows) {
+            auto* value = row.get_mut(alias);
+            if (!value) {
+                return String("exact Decimal aggregate alias is missing", memory);
+            }
+            if (value->is_null() || std::holds_alternative<Decimal>(value->data)) {
+                continue;
+            }
+            if (std::holds_alternative<String>(value->data) ||
+                std::holds_alternative<std::int64_t>(value->data) ||
+                std::holds_alternative<std::uint64_t>(value->data)) {
+                const auto parsed = value->try_decimal();
+                if (!parsed) {
+                    return String("exact Decimal aggregate value is invalid", memory);
+                }
+                *value = Value(memory, *parsed);
+            } else {
+                return String("exact Decimal aggregate returned an inexact type", memory);
+            }
+        }
+        return {};
+    };
+    const auto decimal_field = [&](std::string_view field) {
+        const auto* property = entity.property_by_name(field);
+        return property && property->data_type == DataType::Decimal;
+    };
+    for (const auto& aggregate : query.aggregates) {
+        if ((aggregate.function == AggregateFunction::Sum ||
+             aggregate.function == AggregateFunction::Avg ||
+             aggregate.function == AggregateFunction::Min ||
+             aggregate.function == AggregateFunction::Max) &&
+            decimal_field(aggregate.field)) {
+            if (auto error = normalize_alias(aggregate.alias)) {
+                return error;
+            }
+        }
+    }
+    for (const auto& projection : query.expr_projection) {
+        const auto& expression = projection.expr;
+        if (expression.kind == Expr::Kind::Function &&
+            (expression.function_kind == ExprFunction::Sum ||
+             expression.function_kind == ExprFunction::Avg ||
+             expression.function_kind == ExprFunction::Min ||
+             expression.function_kind == ExprFunction::Max) &&
+            expression.args.size() == 1 && expression.args[0].kind == Expr::Kind::Column &&
+            decimal_field(expression.args[0].name)) {
+            if (auto error = normalize_alias(projection.alias)) {
+                return error;
+            }
+        }
+    }
+    return {};
+}
+
 namespace {
+[[noreturn]] void statistical_error(Memory memory, std::string_view message) {
+    throw SqlCompileError(std::allocator_arg,
+                          Allocator(memory),
+                          SqlCompileError::Code::InvalidFunctionArguments,
+                          message);
+}
+
+CompilationMetadata
+statistical_metadata(Memory memory, const SchemaProvider& schema, const SelectQuery& query) {
+    auto graph = statistical_query_graph(memory, query);
+    if (!graph) {
+        statistical_error(memory, graph.error().message);
+    }
+    CompilationMetadata metadata(std::allocator_arg, Allocator(memory));
+    std::optional<String> source_route;
+    for (const auto* request : graph.value()) {
+        const auto* descriptor = schema.get_entity(request->entity);
+        if (!descriptor) {
+            throw SqlCompileError(std::allocator_arg,
+                                  Allocator(memory),
+                                  SqlCompileError::Code::UnknownEntity,
+                                  request->entity);
+        }
+        const std::string_view route =
+            descriptor->data_service && !descriptor->data_service->empty()
+                ? std::string_view(*descriptor->data_service)
+                : std::string_view("default");
+        if (source_route && *source_route != route) {
+            statistical_error(memory, "statistical SQL populations must use the same data service");
+        }
+        if (!source_route) {
+            source_route.emplace(route, memory);
+        }
+        if (!metadata.find(request->entity)) {
+            metadata.descriptors.emplace_back(*descriptor);
+        }
+    }
+    return metadata;
+}
+
 bool expr_matches(const Expr& a, const Expr& b) {
     if (a.kind != b.kind) {
         return false;
@@ -168,7 +269,11 @@ bool select_plan_matches(const SelectQuery& a, const SelectQuery& b) {
 }
 
 SelectQuery select_plan_key(Memory r, const SelectQuery& query) {
-    auto key = query.clone(r);
+    // Strip execution headers before copying the normalized shape into a
+    // longer-lived cache. Context-owned header payloads cannot be reclaimed
+    // individually after an accidental destination copy.
+    auto key = query.clone(query.memory_resource());
+    key.clear_request_scope();
     key.comment_text.reset();
     key.trace_chain.clear();
     if (key.search_text) {
@@ -188,7 +293,7 @@ SelectQuery select_plan_key(Memory r, const SelectQuery& query) {
             normalize(*order.expr);
         }
     }
-    return key;
+    return key.memory_resource() == r ? std::move(key) : key.clone(r);
 }
 
 SqlBindings collect_select_bindings(Memory r,
@@ -196,6 +301,7 @@ SqlBindings collect_select_bindings(Memory r,
                                     const SelectQuery& query,
                                     bool array) {
     SqlBindings params(r);
+    params.capture_query_scope(query);
     if (query.raw_sql_text) {
         return params;
     }
@@ -299,10 +405,57 @@ const EntityDescriptor* SqlExecutorState::entity_descriptor(const SchemaProvider
     return &descriptors_.emplace(String(name, memory_resource()), *descriptor).first->second;
 }
 
+std::pair<ScopedBox<StatisticalPlan>, CompiledQuery>
+SqlExecutorState::compile_select_for_execution(Memory memory,
+                                               const SqlDialect& dialect,
+                                               const SchemaProvider& schema,
+                                               const EntityDescriptor& entity,
+                                               const SelectQuery& query) const {
+    if (query.requires_statistical_plan()) {
+        auto metadata = statistical_metadata(memory, schema, query);
+        auto logical = StatisticalPlan::build(memory, query, [&](std::string_view name) {
+            return metadata.find(name);
+        });
+        if (!logical) {
+            statistical_error(memory, logical.error().message);
+        }
+        auto plan = make_box<StatisticalPlan>(memory, std::move(logical).value());
+        auto compiled = compile_statistical_plan_with_metadata(memory, dialect, *plan, metadata);
+        return {std::move(plan), std::move(compiled)};
+    }
+    auto nested = has_nested_statistics(memory, query);
+    if (!nested) {
+        statistical_error(memory, nested.error().message);
+    }
+    if (nested.value()) {
+        auto metadata = statistical_metadata(memory, schema, query);
+        SqlBindings bindings(memory);
+        SqlCompilationMetadataScope scope(bindings, metadata);
+        CompiledQuery compiled(std::allocator_arg, Allocator(memory));
+        compiled.sql = dialect.compile_select_sql(memory, entity, query, bindings);
+        compiled.log_context = bindings.log_context(memory, dialect.kind());
+        compiled.params = std::move(bindings).into_values();
+        compiled.comment = clone_in(memory, query.comment_text);
+        return {nullptr, std::move(compiled)};
+    }
+    return {nullptr, compile_select_cached(memory, dialect, entity, query)};
+}
+
+CompiledQuery SqlExecutorState::compile_select_cached(Memory memory,
+                                                      const SqlDialect& dialect,
+                                                      const SchemaProvider& schema,
+                                                      const EntityDescriptor& entity,
+                                                      const SelectQuery& query) const {
+    return compile_select_for_execution(memory, dialect, schema, entity, query).second;
+}
+
 CompiledQuery SqlExecutorState::compile_select_cached(Memory r,
                                                       const SqlDialect& dialect,
                                                       const EntityDescriptor& entity,
                                                       const SelectQuery& query) const {
+    if (requires_fresh_compilation(r, query)) {
+        return dialect.compile_select(r, entity, query);
+    }
     for (const auto& plan : plans_) {
         if (plan->descriptor == entity && select_plan_matches(plan->key, query)) {
             CompiledQuery out(std::allocator_arg, Allocator(r));

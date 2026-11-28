@@ -1,0 +1,56 @@
+{
+  "schema": "teaql.cpp.m7.final_baseline_verification.v1",
+  "complete": true,
+  "qualified_success": true,
+  "verified_at_utc": "2026-11-28T20:17:26.075300+00:00",
+  "scope": "Final source/status/documentation and evidence binding checks; existing full integration executions retain their original source epochs. No new full-suite execution.",
+  "requirements_review_sha256": "f86d98b528fce037562a3e0770f091511525f4526dd8999bea5938dc832d90a3",
+  "accepted_dispositions_sha256": "b220ad76184b8bced59246a158394551086b5f4519bafffc89440a1c1fb1bf0b",
+  "transition_receipt_sha256": "7ee7aac1583eac8aec8f6c949a5e28b0982bc5f12587123c919587eebafa0389",
+  "final_report_sha256": "021c9892e01051bf95b07909e93de8e2f4092b7314d23eaf4b338ead64dc1fa6",
+  "migration_status_sha256": "003411bcd99af0001b465a65102b0725860623e223a4a32fb6266c6e8af40f46",
+  "generator_ledger_sha256": "d95470e8208ced2fd16bb30fe9e1ec05a5e3de5c2b434e4aaca704459ed221cf",
+  "source_comparisons": {
+    "production_sha256_after": {
+      "files": 497,
+      "unchanged": 497,
+      "documented_metadata_changes": []
+    },
+    "acceptance_sha256_after": {
+      "files": 716,
+      "unchanged": 716,
+      "documented_metadata_changes": []
+    },
+    "source_inputs_after": {
+      "files": 11509,
+      "unchanged": 11507,
+      "documented_metadata_changes": [
+        "AGENTS.md",
+        "migration_targets.lock.json"
+      ]
+    }
+  },
+  "source_pin_checks_sha256": "cade053bd580b3a7c94ad5ecd9082b07ae095bfc923c1fe59712dbf03c9e39e9",
+  "historical_generator_lock_sha256": "a22fd0dddbb4e860b85eb5a28e5668a42ab389bdb5720a2d2eee4c47e5816691",
+  "historical_generator_lock_matches_committed_reference": true,
+  "evidence_catalog_sha256": "80040f678260ab97221f61222724d4aa09fd395fa9635e734071b0551dde9ec4",
+  "final_evidence_receipt_sha256": "5f7f546b3e064363cef86ada2059577b025dc19752d38edbcadffc5c292f28ea",
+  "documents_checked": 21,
+  "local_links_checked": 348,
+  "whitespace_scope": "New runtime documents checked in full; generator tracked files checked by actual changed lines. An initial whole-file check detected existing unchanged trailing whitespace in generator AGENTS.md; it remains untouched.",
+  "compatibility_exceptions": 7,
+  "stages_complete": [
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7"
+  ],
+  "new_build_artifacts_created": false,
+  "new_release_published": false,
+  "physical_router_executed": false,
+  "whole_goal_complete": true
+}

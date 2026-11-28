@@ -14,6 +14,7 @@ public:
     void write_sql_log(Memory, std::span<const TraceNode>, const SqlLogEntry&);
     void write_sensitive_sql_log(Memory, std::span<const TraceNode>, const SqlLogEntry&);
     void write_audit_log(Memory, const RawAuditEvent&);
+    void write_sensitive_audit_log(Memory, const RawAuditEvent&);
 
     Memory memory_resource() const noexcept {
         return resource_;
@@ -26,11 +27,9 @@ private:
     bool endpoint_loaded_ = false, sql_endpoint_loaded_ = false, audit_endpoint_loaded_ = false;
     std::optional<String> endpoint_, sql_endpoint_, audit_endpoint_;
     enum class Once { Fresh, Done, Poisoned };
-    Once header_ = Once::Fresh, warning_ = Once::Fresh;
+    Once warning_ = Once::Fresh;
     std::string_view endpoint();
     const std::optional<String>& debug_endpoint(bool sql);
-    void write_header(std::string_view);
-    void write_ordinary(std::string_view);
     void require_scope(Memory) const;
 };
 }

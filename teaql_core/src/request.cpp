@@ -1,5 +1,7 @@
 #include <teaql/core/request_debug.hpp>
 #include <teaql/core/detail/text.hpp>
+#include <teaql/core/detail/query_provenance.hpp>
+#include <teaql/core/aggregation_plan.hpp>
 
 namespace teaql::request {
 namespace {
@@ -9,6 +11,103 @@ void copy_items(Vector<T>& dst, const Vector<T>& src) {
         dst.emplace_back(value);
     }
 }
+
+using NavigationRewrite = Result<std::optional<Expr>, String>;
+
+NavigationRewrite rewrite_navigation(Memory memory,
+                                     const Expr& expression,
+                                     std::string_view relation,
+                                     std::string_view identity,
+                                     std::size_t depth) {
+    if (depth > 64) {
+        return NavigationRewrite::err(
+            memory, String("roll-up navigation expression exceeds 64 levels", memory));
+    }
+    if (expression.kind == Expr::Kind::SubQuery &&
+        detail::QueryProvenanceAccess::navigation_origin(expression.subquery_data->query) ==
+            relation) {
+        return NavigationRewrite::ok(memory, {});
+    }
+    if (expression.kind == Expr::Kind::And) {
+        Vector<Expr> remaining(memory);
+        for (const auto& part : expression.args) {
+            auto rewritten = rewrite_navigation(memory, part, relation, identity, depth + 1);
+            if (!rewritten) {
+                return rewritten;
+            }
+            if (rewritten.value()) {
+                remaining.emplace_back(std::move(*rewritten.value()));
+            }
+        }
+        if (remaining.empty()) {
+            return NavigationRewrite::ok(memory, {});
+        }
+        if (remaining.size() == 1) {
+            return NavigationRewrite::ok(memory, std::move(remaining.back()));
+        }
+        Expr result(memory, Expr::Kind::And);
+        result.args = std::move(remaining);
+        return NavigationRewrite::ok(memory, std::move(result));
+    }
+    switch (expression.kind) {
+    case Expr::Kind::Or:
+    case Expr::Kind::Not:
+    case Expr::Kind::Function:
+    case Expr::Kind::Binary:
+    case Expr::Kind::Between:
+    case Expr::Kind::IsNull:
+    case Expr::Kind::IsNotNull: {
+        Expr result(memory, expression.kind);
+        result.op = expression.op;
+        result.function_kind = expression.function_kind;
+        result.args.reserve(expression.args.size());
+        for (const auto& part : expression.args) {
+            auto rewritten = rewrite_navigation(memory, part, relation, identity, depth + 1);
+            if (!rewritten) {
+                return rewritten;
+            }
+            // Absent navigation means TRUE in an operand, rather than removing
+            // the operand and changing the surrounding expression's arity.
+            result.args.emplace_back(rewritten.value() ? std::move(*rewritten.value())
+                                                       : Expr::is_not_null(memory, identity));
+        }
+        return NavigationRewrite::ok(memory, std::move(result));
+    }
+    default:
+        return NavigationRewrite::ok(memory, expression.clone(memory));
+    }
+}
+}
+
+Expr rollup_navigation_membership(Memory memory,
+                                  std::string_view relation,
+                                  std::string_view storage,
+                                  const EntityDescriptor& descriptor,
+                                  const SelectQuery& query) {
+    auto membership = Expr::in_subquery(memory, storage, descriptor, query, "id");
+    detail::QueryProvenanceAccess::mark_navigation_origin(membership.subquery_data->query,
+                                                          relation);
+    return membership;
+}
+
+Result<std::monostate, String>
+clear_rollup_navigation(SelectQuery& query, std::string_view relation, std::string_view identity) {
+    auto memory = query.memory_resource();
+    {
+        // Release borrowed query pointers before replacing the original filter.
+        auto graph = statistical_query_graph(memory, query);
+        if (!graph) {
+            return Result<std::monostate, String>::err(memory, graph.error().to_string(memory));
+        }
+    }
+    if (query.predicate) {
+        auto rewritten = rewrite_navigation(memory, *query.predicate, relation, identity, 0);
+        if (!rewritten) {
+            return Result<std::monostate, String>::err(memory, std::move(rewritten).error());
+        }
+        query.predicate = std::move(rewritten).value();
+    }
+    return Result<std::monostate, String>::ok(memory, {});
 }
 
 QueryOptions::QueryOptions(std::allocator_arg_t, Allocator a, QueryOptions&& other)
@@ -128,6 +227,7 @@ QueryOptions::QueryOptions(std::allocator_arg_t, Allocator a)
 
 QueryOptions::QueryOptions(std::allocator_arg_t, Allocator a, const QueryOptions& other)
     : QueryOptions(std::allocator_arg, a) {
+    page_count_operation = detail::clone_in(a.resource(), other.page_count_operation);
     if (other.comment) {
         comment.emplace(*other.comment, a.resource());
     }
@@ -181,7 +281,8 @@ RelationSelection::RelationSelection(std::allocator_arg_t,
                                      const RelationSelection& other)
     : name(other.name, a.resource()), query(std::allocator_arg, a, other.query),
       relation_selections(a.resource()), relation_filters(a.resource()),
-      child_enhancements(a.resource()), query_options(std::allocator_arg, a, other.query_options) {
+      child_enhancements(a.resource()), query_options(std::allocator_arg, a, other.query_options),
+      operation(detail::clone_in(a.resource(), other.operation)) {
     copy_items(relation_selections, other.relation_selections);
     copy_items(relation_filters, other.relation_filters);
     copy_items(child_enhancements, other.child_enhancements);
@@ -267,7 +368,9 @@ RelationAggregate::RelationAggregate(std::allocator_arg_t,
                         other.relation_name,
                         other.alias,
                         other.query,
-                        other.single_result) {}
+                        other.single_result) {
+    operation = detail::clone_in(a.resource(), other.operation);
+}
 
 FacetRequest::FacetRequest(std::allocator_arg_t,
                            Allocator a,
@@ -297,7 +400,9 @@ FacetRequest::FacetRequest(std::allocator_arg_t, Allocator a, const FacetRequest
                    other.facet_name,
                    other.relation_name,
                    other.query,
-                   other.include_all_facets) {}
+                   other.include_all_facets) {
+    operation = detail::clone_in(a.resource(), other.operation);
+}
 
 ObjectGroupBy::ObjectGroupBy(std::allocator_arg_t,
                              Allocator a,
@@ -316,7 +421,29 @@ ObjectGroupBy::ObjectGroupBy(std::allocator_arg_t,
           std::allocator_arg, a, first, second, QuerySelection(std::allocator_arg, a, query)) {}
 
 ObjectGroupBy::ObjectGroupBy(std::allocator_arg_t, Allocator a, const ObjectGroupBy& other)
-    : ObjectGroupBy(std::allocator_arg, a, other.property_name, other.storage_field, other.query) {}
+    : ObjectGroupBy(std::allocator_arg, a, other.property_name, other.storage_field, other.query) {
+    operation = detail::clone_in(a.resource(), other.operation);
+}
+
+RelationSelection& RelationSelection::with_operation(const QueryOperation& value) {
+    operation.emplace(std::allocator_arg, Allocator(memory_resource()), value);
+    return *this;
+}
+
+RelationAggregate& RelationAggregate::with_operation(const QueryOperation& value) {
+    operation.emplace(std::allocator_arg, Allocator(memory_resource()), value);
+    return *this;
+}
+
+FacetRequest& FacetRequest::with_operation(const QueryOperation& value) {
+    operation.emplace(std::allocator_arg, Allocator(memory_resource()), value);
+    return *this;
+}
+
+ObjectGroupBy& ObjectGroupBy::with_operation(const QueryOperation& value) {
+    operation.emplace(std::allocator_arg, Allocator(memory_resource()), value);
+    return *this;
+}
 
 SelectQuery QuerySelection::into_query() && {
     auto selected = apply_relation_selections(std::move(query), relation_selections);
@@ -335,6 +462,8 @@ SelectQuery apply_relation_selections(SelectQuery query,
         auto copy = RelationSelection(std::allocator_arg, a, selection);
         auto nested = std::move(copy).into_query();
         query.relation_query(selection.name, nested);
+        query.relations.back().operation =
+            detail::clone_in(query.memory_resource(), selection.operation);
     }
     return query;
 }
@@ -369,6 +498,7 @@ SelectQuery apply_runtime_metadata(SelectQuery query,
         auto copy = QuerySelection(std::allocator_arg, a, group.query);
         query.object_group_bys.emplace_back(
             group.property_name, group.storage_field, std::move(copy).into_query());
+        query.object_group_bys.back().operation = detail::clone_in(r, group.operation);
     }
     query.child_enhancements.clear();
     for (const auto& child : children) {
@@ -387,6 +517,7 @@ Vector<teaql::RelationAggregate> runtime_relation_aggregates(Memory r,
                             aggregate.alias,
                             std::move(copy).into_query(),
                             aggregate.single_result);
+        output.back().operation = detail::clone_in(r, aggregate.operation);
     }
     return output;
 }

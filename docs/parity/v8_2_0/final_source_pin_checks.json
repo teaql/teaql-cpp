@@ -1,0 +1,26 @@
+{
+  "schema": "teaql.cpp.m7.final_pin_checks.v1",
+  "complete": true,
+  "module_paths_verified": true,
+  "historical_upstream_verified": true,
+  "checks": [
+    {
+      "optimized": false,
+      "exit_code": 0,
+      "result": {
+        "qualified_pair_verified": true,
+        "clean_references": 2,
+        "invalid_commits_rejected": 2
+      }
+    },
+    {
+      "optimized": true,
+      "exit_code": 0,
+      "result": {
+        "qualified_pair_verified": true,
+        "clean_references": 2,
+        "invalid_commits_rejected": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<root name="cpp_inherited_graph_8_2_0" teaql_rs_version="8.2.0"
+      teaql_rs_generated_symbols="true" json_field_naming="PascalCase"
+      org="teaql" data_service="sqlite">
+    <tenant _message_label_en="Workspace" _message_label_fr="Espace" name="string()" />
+    <document _message_label_en="Document" _message_label_fr="Document"
+              _audit_mask_fields="name" tenant="tenant(contextRoot=true)"
+              name="string(min=2 max=24 message_label_en=Title message_label_fr=Titre)"
+              created_by="string(createFunction=actorName createFunctionArgNames=prefix prefix=CREATED)"
+              stamp="string(updateFunction=actorName updateFunctionArgNames=prefix prefix=UPDATED)" />
+    <regional_document _parent="document" region="string(min=2 max=8 message_label_en=Region message_label_fr=Région)" />
+    <priority_document _parent="regional_document"
+                       _message_label_en="Priority document" _message_label_fr="Document prioritaire"
+                       code="string(min=3 max=12 message_label_en=Code message_label_fr=Code)" />
+    <entry _message_label_en="Line item" _message_label_fr="Ligne" document="document()"
+           note="string(min=2 max=24 message_label_en=Memo message_label_fr=Remarque)"
+           quantity="integer(min=1 max=10 message_label_en=Quantity message_label_fr=Quantité)"
+           created_by="string(createFunction=actorName createFunctionArgNames=prefix prefix=CREATED)"
+           stamp="string(updateFunction=actorName updateFunctionArgNames=prefix prefix=UPDATED)" />
+    <priority_entry _parent="entry" _message_label_en="Priority item" _message_label_fr="Ligne prioritaire"
+                    code="string(min=3 max=12 message_label_en=Code message_label_fr=Code)" />
+</root>

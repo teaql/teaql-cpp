@@ -1,6 +1,7 @@
 #pragma once
 #include <teaql/runtime/data_service.hpp>
 #include <teaql/runtime/context_binding.hpp>
+#include <teaql/runtime/generated_stream_observation.hpp>
 
 namespace teaql::detail {
 // Repository lookup is part of generated execution. Preserve its Graph result
@@ -36,6 +37,36 @@ auto& generated_query_lookup_failure(Memory r, const ContextError& error) {
     return make_operation<typename State::Output, State>(r, error);
 }
 
+// Publication resolution fails before repository lookup and observation begins.
+template <class T, class Error>
+class GeneratedQueryRuntimeFailure {
+public:
+    using allocator_type = Allocator;
+    using Output = Result<T, DataServiceError<Error>>;
+
+    GeneratedQueryRuntimeFailure(std::allocator_arg_t, Allocator a, const RuntimeError& error)
+        : result_(Output::err(a.resource(),
+                              DataServiceError<Error>::runtime(
+                                  a.resource(), RuntimeError(std::allocator_arg, a, error)))) {}
+
+    std::optional<Output> poll(WakeSignal&) {
+        return std::move(result_);
+    }
+
+    void finish_and_wait() noexcept {}
+
+    void cancel_and_wait() noexcept {}
+
+private:
+    Output result_;
+};
+
+template <class T, class Error>
+auto& generated_query_runtime_failure(Memory memory, const RuntimeError& error) {
+    using State = GeneratedQueryRuntimeFailure<T, Error>;
+    return make_operation<typename State::Output, State>(memory, error);
+}
+
 // The generated Rust runtime maps service failures into RuntimeError::Graph.
 // Keep the C++ service-error carrier while preserving that application boundary.
 template <class Error>
@@ -69,7 +100,7 @@ public:
         auto item = source.take_item();
         if (!item) {
             auto error = generated_query_error(resource_, item.error());
-            source.cancel();
+            source.cancel_in_context(wake);
             return std::optional<Item>(Item::err(resource_, std::move(error)));
         }
         return std::optional<Item>(std::move(item));
@@ -82,6 +113,11 @@ public:
     void cancel_and_wait() noexcept {
         forwarding_.reset();
         source_.get().cancel();
+    }
+
+    void cancel_and_wait(WakeSignal& wake) noexcept {
+        source_.get().cancel_in_context(wake);
+        forwarding_.reset();
     }
 
 private:
@@ -139,6 +175,11 @@ public:
     void cancel_and_wait() noexcept {
         forwarding_.reset();
         input_.cancel();
+    }
+
+    void cancel_and_wait(WakeSignal& wake) noexcept {
+        input_.cancel_in_context(wake);
+        forwarding_.reset();
     }
 
 private:
@@ -239,6 +280,19 @@ public:
         }
     }
 
+    void cancel_and_wait(WakeSignal& wake) noexcept {
+        ended_ = true;
+        if (source_) {
+            source_->get().cancel_in_context(wake);
+            source_.reset();
+        }
+        if (opening_) {
+            opening_->cancel_in_context(wake);
+            opening_ = nullptr;
+        }
+        forwarding_.reset();
+    }
+
 private:
     Memory resource_;
     ContextBinding binding_;
@@ -268,8 +322,20 @@ public:
           query_(std::allocator_arg, a, query) {}
 
     std::optional<Output> poll(WakeSignal&) {
+        const auto& shape = query_.as_query();
+        if (!shape.aggregates.empty() || !shape.group_by_fields.empty() ||
+            !shape.object_group_bys.empty()) {
+            return Output::err(
+                resource_,
+                Error::runtime(
+                    resource_,
+                    RuntimeError::graph(
+                        resource_,
+                        "Entity streams require entity rows; use a record or aggregation query")));
+        }
         stream_ = &make_stream<Item, DeferredGeneratedQueryStreamItems<T, E>>(
             resource_, binding_, entity_, query_);
+        stream_ = &binding_.get().observe_generated_stream(entity_, *stream_);
         return Output::ok(
             resource_,
             Handle(std::allocator_arg, Allocator(resource_), *stream_, resource_arena(resource_)));
@@ -282,6 +348,13 @@ public:
     void cancel_and_wait() noexcept {
         if (stream_) {
             stream_->cancel();
+            stream_ = nullptr;
+        }
+    }
+
+    void cancel_and_wait(WakeSignal& wake) noexcept {
+        if (stream_) {
+            stream_->cancel_in_context(wake);
             stream_ = nullptr;
         }
     }

@@ -117,12 +117,11 @@ static void change_snapshot_precedes_delete_validation() {
             if (const auto* update = std::get_if<UpdateCommand>(&request.data);
                 update && update->entity == "Order") {
                 ++updates;
-                check(update->values.fields.find("name")->second.try_text() ==
-                          (trigger == 1 ? "after" : "before"),
-                      "only metadata changes before the snapshot enter this write");
+                check(update->values.fields.find("name")->second.try_text() == "before",
+                      "metadata callbacks cannot change the frozen write snapshot");
             }
         }
-        const bool fired = trigger == 1 || trigger == 2;
+        const bool fired = trigger != 0;
         check(updates == 1 && callback.callback_fired == fired &&
                   root.get(order, "name")->try_text() == (fired ? "after" : "before"),
               "later metadata changes remain pending without changing the captured write");
@@ -208,7 +207,7 @@ static void required_gate_before_deletes() {
     root.mark_as_delete(deleted);
     root.set_original_version(deleted, 3);
     root.mark_as_new(fresh);
-    root.set(fresh, "other", Value(r, true));
+    root.set(fresh, "name", Value(r));
     auto& locations = user->make<detail::LedgerObjectLocations>();
     auto& result = Access::execute_ledger_plan_internal(service, root, locations).wait();
     check(!result && result.error().runtime_error().kind() == RuntimeError::Kind::Check &&
@@ -269,21 +268,14 @@ static void version_overflow() {
     root.set_original_version(identity, std::numeric_limits<std::int64_t>::max());
     auto& locations = user->make<detail::LedgerObjectLocations>();
     auto& work = Access::execute_ledger_plan_internal(service, root, locations);
-#ifndef NDEBUG
-    bool rejected = false;
-    try {
-        (void)work.wait();
-    } catch (const std::overflow_error&) {
-        rejected = true;
-    }
-    check(rejected && state.requests.empty(), "debug overflow rejects before update dispatch");
-#else
-    check(bool(work.wait()) && state.requests.size() == 1 &&
-              std::get<UpdateCommand>(state.requests.front().data)
-                      .values.fields.at(String("version", r))
-                      .try_i64() == std::numeric_limits<std::int64_t>::min(),
-          "release version arithmetic wraps without C++ signed overflow");
-#endif
+    auto& result = work.wait();
+    check(!result && result.error().kind() == DataServiceError<Executor::Error>::Kind::Runtime &&
+              result.error().runtime_error().kind() == RuntimeError::Kind::Check &&
+              result.error().runtime_error().check_results().size() == 1 &&
+              result.error().runtime_error().check_results().front().rule ==
+                  CheckRule::VersionExhausted &&
+              state.requests.empty(),
+          "version exhaustion returns a structured finding before update dispatch");
 }
 
 static void expired_metadata_after_read() {
@@ -295,6 +287,7 @@ static void expired_metadata_after_read() {
     EntityDescriptor descriptor(std::allocator_arg, Allocator(r), "Order");
     descriptor.property("id", DataType::U64).id();
     descriptor.property("version", DataType::I64).version();
+    descriptor.property("name", DataType::Text);
     user->get(metadata).register_entity(std::move(descriptor));
     user->set_metadata(*user, user->get(metadata));
     auto& state = user->make<State>();

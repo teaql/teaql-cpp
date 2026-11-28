@@ -124,7 +124,8 @@ static Json save(UserContext& user_context, sqlite3* database, Request request, 
         }
     }
     auto before = native(r, entity);
-    auto table = T::entity_descriptor(r).table_name;
+    const auto& table_descriptor = T::entity_descriptor(r);
+    const auto& table = table_descriptor.read().table_name;
     std::string sql;
     if (text(field(input, "fault")) == "conflict") {
         sql = "UPDATE ";
@@ -249,7 +250,9 @@ static Json create(UserContext& user_context,
         sql += fault == "related_trigger" && text(field(input, "secondary")) == "existing"
                    ? "UPDATE ON "
                    : "INSERT ON ";
-        sql += fault == "related_trigger" ? "school_data" : T::entity_descriptor(r).table_name;
+        sql += fault == "related_trigger"
+                   ? std::string_view("school_data")
+                   : std::string_view(T::entity_descriptor(r).read().table_name);
         sql += " BEGIN SELECT RAISE(ABORT,'fixture write failed'); END;";
         execute(database, sql);
     }

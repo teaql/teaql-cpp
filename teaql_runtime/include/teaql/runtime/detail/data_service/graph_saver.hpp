@@ -43,6 +43,7 @@ public:
                         Tx& transaction,
                         const GraphNode& node,
                         const EntityRuntimeState& root,
+                        Ref<const EntityChangeSet> changes,
                         const EntityKey& root_key,
                         std::string_view id_property)
         : service_(
@@ -51,7 +52,7 @@ public:
               context,
               node.entity,
               ResourceBorrow<Tx>(std::allocator_arg, a, transaction, resource_arena(a.resource()))),
-          node_(std::allocator_arg, a, node), root_(std::allocator_arg, a, root),
+          node_(std::allocator_arg, a, node), root_(std::allocator_arg, a, root), changes_(changes),
           root_key_(std::allocator_arg, a, root_key), id_property_(id_property, a.resource()) {}
 
     std::optional<R> poll(WakeSignal& wake) {
@@ -64,13 +65,14 @@ public:
                 if (!bound) {
                     return R::err(r, Error::runtime(r, std::move(bound).error()));
                 }
-                auto privacy = EntityDataServiceAccess::bind_ledger_privacy(service_, root_);
+                auto privacy = EntityDataServiceAccess::bind_ledger_privacy(
+                    service_, root_, EntityDataServiceAccess::context(service_).get(changes_));
                 if (!privacy) {
                     return R::err(r, Error::runtime(r, std::move(privacy).error()));
                 }
                 auto locations = ledger_object_locations(r, node_);
-                ledger_ = &EntityDataServiceAccess::execute_ledger_plan_internal(
-                    service_, root_, locations);
+                ledger_ = &EntityDataServiceAccess::execute_ledger_plan_internal_with_changes(
+                    service_, root_, locations, changes_);
             }
             forwarding_.attach(ledger_->wake_signal(), wake);
             auto* result = ledger_->poll();
@@ -147,6 +149,7 @@ private:
     EntityDataService<Tx> service_;
     GraphNode node_;
     EntityRuntimeState root_;
+    Ref<const EntityChangeSet> changes_;
     EntityKey root_key_;
     String id_property_;
     AsyncOperation<Result<LedgerExecutionOutcome, Error>>* ledger_ = nullptr;
@@ -199,6 +202,9 @@ public:
                 if (!captured) {
                     return fail(std::move(captured).error());
                 }
+                auto frozen =
+                    context_.template make_ref<EntityChangeSet>(root_->current_change_set(r));
+                changes_ = Ref<const EntityChangeSet>(frozen.id());
             }
             if (!executor_) {
                 auto executor = ContextEntityAccess::require_executor<E>(context_);
@@ -230,8 +236,12 @@ public:
                 if (!cancelled) {
                     return fail(std::move(cancelled).error());
                 }
-                auto policy = ledger_policy_plan(context_, node_, *root_);
-                auto governance = context_.review_mutation_plan(policy);
+                auto policy =
+                    ledger_policy_plan_from(context_, node_, *root_, context_.get(changes_));
+                if (!policy) {
+                    return fail(std::move(policy).error());
+                }
+                auto governance = context_.review_mutation_plan(policy.value());
                 if (!governance) {
                     return fail(std::move(governance).error());
                 }
@@ -282,7 +292,7 @@ public:
             transaction_ = &result->value().get();
             if (root_) {
                 execution_ = &make_operation<Execution, LedgerSaveExecution<ProviderError>>(
-                    r, context_, *transaction_, node_, *root_, *root_key_, id_property_);
+                    r, context_, *transaction_, node_, *root_, changes_, *root_key_, id_property_);
             } else {
                 ResourceBorrow<Tx> borrow(
                     std::allocator_arg, Allocator(r), *transaction_, resource_arena(r));
@@ -377,6 +387,7 @@ private:
     const UserContext& context_;
     GraphNode node_;
     std::optional<EntityRuntimeState> root_;
+    Ref<const EntityChangeSet> changes_;
     std::optional<EntityKey> root_key_;
     String id_property_;
     std::optional<ResourceBorrow<E>> executor_;

@@ -3,6 +3,7 @@
 #include <teaql/sql/transport.hpp>
 #include <teaql/sql/detail/query_plan.hpp>
 #include <teaql/sql/detail/diagnostic.hpp>
+#include <teaql/sql/detail/inherited_mutation.hpp>
 #include <limits>
 
 namespace teaql::detail {
@@ -87,7 +88,8 @@ public:
                                                         std::same_as<T, std::uint64_t>
                                                             ? owner_.operation
                                                             : DataServiceOperation::Query),
-                                        owner_.observer);
+                                        owner_.observer,
+                                        &wake);
                 }
                 if constexpr (std::same_as<T, std::uint64_t>) {
                     pending_ = &owner_.inner.execute_sql(resource_, query_);
@@ -100,7 +102,10 @@ public:
                 }
             }
             forwarding_.attach(pending_->wake_signal(), wake);
-            auto* result = pending_->poll();
+            auto* result = diagnostic_ ? diagnostic_->poll_with_context([&] {
+                return pending_->poll();
+            })
+                                       : pending_->poll();
             if (!result) {
                 return {};
             }
@@ -117,6 +122,7 @@ public:
                 if (auto metadata = diagnostic_->success()) {
                     if constexpr (std::same_as<T, std::uint64_t>) {
                         metadata->affected_rows = value;
+                        owner_.successful_write.emplace(clone_in(resource_, *metadata));
                     } else {
                         metadata->result_count = value.size();
                         owner_.successful_readbacks.emplace_back(*metadata);
@@ -179,6 +185,7 @@ public:
     TraceChain statement_trace;
     String root_comment;
     const SqlIntentRedactions* inherited_redactions;
+    std::optional<ExecutionMetadata> successful_write;
     Vector<ExecutionMetadata> successful_readbacks;
 
     ObservedSqlTransport(std::allocator_arg_t,
@@ -252,11 +259,18 @@ public:
                           bool readback,
                           std::optional<ExecutionObserver> observer,
                           std::optional<Expr> guard,
-                          const MutationExecutionScope& scope)
+                          const MutationExecutionScope& scope,
+                          bool transactional = false,
+                          const EntityDescriptor* storage = nullptr,
+                          const EntityDescriptor* logical = nullptr,
+                          std::optional<Expr> readback_guard = {})
         : resource_(a.resource()), dialect_(dialect), transport_(transport), schema_(schema),
           cache_(cache), request_(std::allocator_arg, a, std::move(request)), readback_(readback),
-          observer_(move_in(a.resource(), std::move(observer))),
-          guard_(move_in(a.resource(), std::move(guard))), scope_(std::allocator_arg, a, scope) {}
+          transactional_(transactional), observer_(move_in(a.resource(), std::move(observer))),
+          guard_(move_in(a.resource(), std::move(guard))), scope_(std::allocator_arg, a, scope),
+          storage_(storage), logical_entity_(logical),
+          readback_guard_(move_in(a.resource(), std::move(readback_guard))),
+          inherited_statements_(a.resource()) {}
 
     std::optional<Output> poll(WakeSignal& wake) {
         try {
@@ -264,8 +278,14 @@ public:
                 initialize();
                 initialized_ = true;
             }
+            if (rejected_) {
+                return Output::err(resource_, Error::persisted_record(resource_, *rejected_));
+            }
             if (auto* batch = std::get_if<MutationRequest::Batch>(&request_.data)) {
                 return poll_batch(wake, *batch);
+            }
+            if (inherited_parts_) {
+                return poll_inherited(wake);
             }
             if (write_) {
                 forwarding_.attach(write_->wake_signal(), wake);
@@ -289,16 +309,19 @@ public:
                                           Allocator(resource_),
                                           mutation_entity_name(request_));
                         auto filter = Expr::eq(resource_, "id", *id);
-                        if (guard_) {
-                            Expr both(resource_, Expr::Kind::And);
-                            both.args.emplace_back(std::move(filter));
-                            both.args.emplace_back(*guard_);
-                            query.filter(std::move(both));
+                        const auto& readback_guard = storage_ ? readback_guard_ : guard_;
+                        if (readback_guard) {
+                            const Expr parts[]{std::move(filter),
+                                               clone_in(resource_, *readback_guard)};
+                            query.filter(Expr::all_of(resource_, parts));
                         } else {
                             query.filter(std::move(filter));
                         }
-                        compiled_.emplace(
-                            cache_.compile_select_cached(resource_, dialect_, *entity_, query));
+                        compiled_.emplace(cache_.compile_select_cached(
+                            resource_,
+                            dialect_,
+                            logical_entity_ ? *logical_entity_ : *entity_,
+                            query));
                         read_ = &observed_->fetch_all_compact_sql(resource_, *compiled_);
                     }
                 }
@@ -329,14 +352,19 @@ public:
             if (guard_) {
                 metadata_->backend = mutation_backend_name(dialect_);
             }
+            auto successful_write = std::move(observed_->successful_write);
+            observed_->successful_write.reset();
             if (!observed_->successful_readbacks.empty()) {
-                auto write = clone_in(resource_, *metadata_);
+                auto write = successful_write ? std::move(*successful_write)
+                                              : clone_in(resource_, *metadata_);
                 metadata_->statements.clear();
                 metadata_->statements.emplace_back(std::move(write));
                 for (const auto& readback : observed_->successful_readbacks) {
                     metadata_->statements.emplace_back(readback);
                 }
                 observed_->successful_readbacks.clear();
+            } else if (successful_write) {
+                *metadata_ = std::move(*successful_write);
             }
             MutationResult result(std::allocator_arg,
                                   Allocator(resource_),
@@ -406,12 +434,36 @@ private:
                                   "guarded mutation supports update, delete, and recover only");
         }
         auto name = mutation_entity_name(request_);
-        entity_ = cache_.entity_descriptor(schema_, name);
+        entity_ = storage_ ? storage_ : cache_.entity_descriptor(schema_, name);
         if (!entity_) {
             throw SqlCompileError(std::allocator_arg,
                                   Allocator(resource_),
                                   SqlCompileError::Code::UnknownEntity,
                                   name);
+        }
+        if (!storage_ && entity_->joined_parent) {
+            if (!transactional_) {
+                rejected_.emplace("joined inheritance mutations require an explicit transaction",
+                                  resource_);
+                return;
+            }
+            const auto hierarchy = inheritance_hierarchy(resource_, *entity_);
+            const auto expected = inherited_mutation_version(request_);
+            if (!expected) {
+                rejected_.emplace("joined inheritance mutations require an optimistic version",
+                                  resource_);
+                return;
+            }
+            if (guard_) {
+                inherited_guard_.emplace(inherited_write_guard(
+                    resource_, *entity_, *hierarchy.front(), *guard_, *expected));
+                auto redactions = batch_mutation_redactions(resource_, request_, schema_, cache_);
+                scope_.redactions = &async_arena(resource_).template make<SqlIntentRedactions>(
+                    std::move(redactions));
+            }
+            inherited_parts_.emplace(
+                plan_inherited_mutation(resource_, *entity_, hierarchy, request_));
+            return;
         }
         // Guarded source execution captures its observed transport before
         // compiling the statement; ordinary leaves compile before capture.
@@ -438,6 +490,65 @@ private:
         write_ = &observed_->execute_sql(resource_, *compiled_);
     }
 
+    std::optional<Output> poll_inherited(WakeSignal& wake) {
+        auto& parts = *inherited_parts_;
+        while (index_ < parts.size()) {
+            const auto& part = parts[index_];
+            if (!child_) {
+                auto write_guard =
+                    index_ == 0 ? clone_in(resource_, inherited_guard_) : std::optional<Expr>{};
+                child_ = &make_operation<Output, MutationTreeOperation<E>>(
+                    resource_,
+                    dialect_,
+                    transport_,
+                    schema_,
+                    cache_,
+                    clone_in(resource_, part.request),
+                    index_ + 1 == parts.size(),
+                    clone_in(resource_, observer_),
+                    std::move(write_guard),
+                    scope_,
+                    true,
+                    &part.storage,
+                    entity_,
+                    clone_in(resource_, guard_));
+            }
+            forwarding_.attach(child_->wake_signal(), wake);
+            auto* result = child_->poll();
+            if (!result) {
+                return {};
+            }
+            forwarding_.reset();
+            auto* completed = std::exchange(child_, nullptr);
+            if (!*result) {
+                return Output::err(resource_, copy_or_take_error(*completed, *result));
+            }
+            auto value = clone_in(resource_, result->value());
+            if (index_ == 0 && guard_ && value.affected_rows == 0) {
+                return Output::ok(resource_, std::move(value));
+            }
+            if (value.affected_rows != 1) {
+                String message("joined ", resource_);
+                message.append(entity_->name)
+                    .append(" mutation rejected: missing row or optimistic-version conflict at ")
+                    .append(part.storage.table_name);
+                return Output::err(resource_, Error::persisted_record(resource_, message));
+            }
+            inherited_statements_.emplace_back(value.metadata);
+            ++index_;
+            if (index_ == parts.size()) {
+                value.affected_rows = 1;
+                value.metadata.affected_rows = 1;
+                value.metadata.statements = std::move(inherited_statements_);
+                if (std::holds_alternative<RecoverCommand>(request_.data)) {
+                    value.metadata.operation = DataServiceOperation::Recover;
+                }
+                return Output::ok(resource_, std::move(value));
+            }
+        }
+        throw std::logic_error("A validated inheritance write must contain a root statement");
+    }
+
     std::optional<Output> poll_batch(WakeSignal& wake, const MutationRequest::Batch& batch) {
         while (index_ < batch.size()) {
             if (!child_) {
@@ -451,7 +562,8 @@ private:
                     readback_,
                     observer_,
                     std::optional<Expr>{},
-                    scope_);
+                    scope_,
+                    transactional_);
             }
             forwarding_.attach(child_->wake_signal(), wake);
             auto* result = child_->poll();
@@ -497,11 +609,17 @@ private:
     const SchemaProvider& schema_;
     SqlExecutorState& cache_;
     MutationRequest request_;
-    bool readback_, initialized_ = false;
+    bool readback_, transactional_, initialized_ = false;
     std::optional<ExecutionObserver> observer_;
     std::optional<Expr> guard_;
     MutationExecutionScope scope_;
     const EntityDescriptor* entity_ = nullptr;
+    const EntityDescriptor* storage_ = nullptr;
+    const EntityDescriptor* logical_entity_ = nullptr;
+    std::optional<Expr> readback_guard_, inherited_guard_;
+    std::optional<String> rejected_;
+    std::optional<Vector<InheritedMutationPart>> inherited_parts_;
+    Vector<ExecutionMetadata> inherited_statements_;
     ObservedSqlTransport<E>* observed_ = nullptr;
     std::optional<CompiledQuery> compiled_;
     std::optional<ExecutionMetadata> metadata_;
@@ -527,10 +645,11 @@ public:
                       MutationRequest request,
                       bool readback,
                       std::optional<ExecutionObserver> observer,
-                      std::optional<Expr> guard)
+                      std::optional<Expr> guard,
+                      bool transactional)
         : resource_(a.resource()), dialect_(dialect), transport_(transport), schema_(schema),
           cache_(cache), request_(std::allocator_arg, a, std::move(request)), readback_(readback),
-          observer_(move_in(a.resource(), std::move(observer))),
+          transactional_(transactional), observer_(move_in(a.resource(), std::move(observer))),
           guard_(move_in(a.resource(), std::move(guard))) {}
 
     std::optional<Output> poll(WakeSignal& wake) {
@@ -538,9 +657,8 @@ public:
             if (!pending_) {
                 request_.require_valid_intent();
                 journal_ = &async_arena(resource_).template make<FailureJournal>(observer_);
-                // The guarded source entry does not inherit request sidecars.
-                // Ordinary batches classify through the same descriptor cache
-                // used to compile each leaf, including a previously cached schema.
+                // Classify joined guarded writes after command-kind and metadata
+                // admission in MutationTreeOperation, without an eager lookup here.
                 auto redactions =
                     guard_ ? SqlIntentRedactions(resource_)
                            : batch_mutation_redactions(resource_, request_, schema_, cache_);
@@ -557,7 +675,8 @@ public:
                                                                              readback_,
                                                                              journal_->recorder(),
                                                                              std::move(guard_),
-                                                                             scope);
+                                                                             scope,
+                                                                             transactional_);
             }
             forwarding_.attach(pending_->wake_signal(), wake);
             auto* result = pending_->poll();
@@ -608,7 +727,7 @@ private:
     const SchemaProvider& schema_;
     SqlExecutorState& cache_;
     MutationRequest request_;
-    bool readback_;
+    bool readback_, transactional_;
     std::optional<ExecutionObserver> observer_;
     std::optional<Expr> guard_;
     FailureJournal* journal_ = nullptr;
@@ -626,7 +745,8 @@ execute_mutation(Memory r,
                  MutationRequest request,
                  bool readback,
                  std::optional<ExecutionObserver> observer,
-                 std::optional<Expr> guard = {}) {
+                 std::optional<Expr> guard = {},
+                 bool transactional = false) {
     return make_operation<typename MutationExecution<E>::Output, MutationExecution<E>>(
         r,
         dialect,
@@ -636,6 +756,7 @@ execute_mutation(Memory r,
         std::move(request),
         readback,
         std::move(observer),
-        std::move(guard));
+        std::move(guard),
+        transactional);
 }
 }

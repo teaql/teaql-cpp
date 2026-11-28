@@ -1,0 +1,1088 @@
+{
+  "schema": "teaql.cpp.standalone_logging_corpus.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "cases": [
+    {
+      "name": "destination_0",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "destination_1",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "human"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "destination_2",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "nested/runtime.log",
+          "TEAQL_LOG_FORMAT": "json"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "destination_3",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "nested/runtime.log",
+          "TEAQL_LOG_FORMAT": "human"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "destination_4",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "stdout",
+          "TEAQL_LOG_FORMAT": "json"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "destination_5",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "stdout",
+          "TEAQL_LOG_FORMAT": "human"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "destination_6",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "stderr",
+          "TEAQL_LOG_FORMAT": "json"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "destination_7",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "stderr",
+          "TEAQL_LOG_FORMAT": "human"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "destination_8",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "-",
+          "TEAQL_LOG_FORMAT": "json"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "destination_9",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "-",
+          "TEAQL_LOG_FORMAT": "human"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "destination_10",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "off",
+          "TEAQL_LOG_FORMAT": "json"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "destination_11",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "off",
+          "TEAQL_LOG_FORMAT": "human"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "default_destination",
+      "input": {
+        "env": {
+          "TEAQL_LOG_FORMAT": "json"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "domain_destination",
+      "input": {
+        "env": {
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_DOMAIN": "school"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "invalid_format",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "debug"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          }
+        ]
+      }
+    },
+    {
+      "name": "invalid_format_filtered_sql",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "debug",
+          "TEAQL_SQL_LOG": "_silent"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          }
+        ]
+      }
+    },
+    {
+      "name": "invalid_format_filtered_audit",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "debug",
+          "TEAQL_AUDIT_LOG": "_silent"
+        },
+        "steps": [
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "off_does_not_initialize",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "off",
+          "TEAQL_LOG_FORMAT": "debug"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sql_level_18",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_SQL_LOG": "_silent"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "audit_level_19",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_AUDIT_LOG": "_silent"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sql_level_20",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_SQL_LOG": "_summary"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "audit_level_21",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_AUDIT_LOG": "_summary"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sql_level_22",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_SQL_LOG": "_full"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "audit_level_23",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_AUDIT_LOG": "_full"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sql_level_24",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_SQL_LOG": "_full_with_payload"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "audit_level_25",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_AUDIT_LOG": "_full_with_payload"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sql_level_26",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_SQL_LOG": "unknown"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "audit_level_27",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_AUDIT_LOG": "unknown"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sql_filter_28",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_SQL_LOG_TABLES": "ORDERS"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sql_filter_29",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_SQL_LOG_TABLES": "no_match"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sql_filter_30",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_SQL_LOG_TABLES": ""
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sql_filter_31",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_SQL_LOG_TABLES": " orders , missing "
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "audit_filter_32",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_AUDIT_LOG_ENTITIES": "ORDER"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "audit_filter_33",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_AUDIT_LOG_ENTITIES": "no_match"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "audit_filter_34",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_AUDIT_LOG_ENTITIES": ""
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "audit_filter_35",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_AUDIT_LOG_ENTITIES": " Order , Missing "
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sql_outcome_36",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json"
+        },
+        "steps": [
+          {
+            "op": "sql",
+            "outcome": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "sql_outcome_37",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json"
+        },
+        "steps": [
+          {
+            "op": "sql",
+            "outcome": "success"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sql_outcome_38",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json"
+        },
+        "steps": [
+          {
+            "op": "sql",
+            "outcome": "failure"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sql_outcome_39",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json"
+        },
+        "steps": [
+          {
+            "op": "sql",
+            "outcome": "cancelled"
+          }
+        ]
+      }
+    },
+    {
+      "name": "invalid_sql_is_omitted",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json"
+        },
+        "steps": [
+          {
+            "op": "sql",
+            "invalid": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "ordinary_ignores_plaintext_ack",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS": "I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "audit_debug_42",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_AUDIT_LOG": "_full_with_payload",
+          "TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS": "I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK",
+          "TEAQL_AUDIT_DEBUG_ENDPOINT": "sensitive.log"
+        },
+        "steps": [
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "audit_debug_43",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "off",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_AUDIT_LOG": "_full_with_payload",
+          "TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS": "I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK",
+          "TEAQL_AUDIT_DEBUG_ENDPOINT": "sensitive.log"
+        },
+        "steps": [
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "audit_debug_44",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_AUDIT_LOG": "_full",
+          "TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS": "I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK",
+          "TEAQL_AUDIT_DEBUG_ENDPOINT": "sensitive.log"
+        },
+        "steps": [
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "audit_debug_45",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_AUDIT_LOG": "_full_with_payload",
+          "TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS": "incorrect",
+          "TEAQL_AUDIT_DEBUG_ENDPOINT": "sensitive.log"
+        },
+        "steps": [
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "audit_debug_46",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "off",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_AUDIT_LOG": "_silent",
+          "TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS": "I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK",
+          "TEAQL_AUDIT_DEBUG_ENDPOINT": "sensitive.log"
+        },
+        "steps": [
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "audit_debug_human_off",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "off",
+          "TEAQL_LOG_FORMAT": "human",
+          "TEAQL_AUDIT_LOG": "_full_with_payload",
+          "TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS": "I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK",
+          "TEAQL_AUDIT_DEBUG_ENDPOINT": "sensitive.log"
+        },
+        "steps": [
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "blank_audit_debug",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_AUDIT_LOG": "_full_with_payload",
+          "TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS": "I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK",
+          "TEAQL_AUDIT_DEBUG_ENDPOINT": " \t "
+        },
+        "steps": [
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "audit_debug_entity_filter",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_AUDIT_LOG": "_full_with_payload",
+          "TEAQL_AUDIT_LOG_ENTITIES": "Missing",
+          "TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS": "I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK",
+          "TEAQL_AUDIT_DEBUG_ENDPOINT": "sensitive.log"
+        },
+        "steps": [
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cached_silent_config",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_SQL_LOG": "_silent"
+        },
+        "steps": [
+          {
+            "op": "config"
+          },
+          {
+            "op": "sql",
+            "env": {
+              "TEAQL_SQL_LOG": "_full"
+            }
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cached_enabled_config",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json"
+        },
+        "steps": [
+          {
+            "op": "config"
+          },
+          {
+            "op": "sql",
+            "env": {
+              "TEAQL_SQL_LOG": "_silent"
+            }
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cached_off_gate",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "off",
+          "TEAQL_LOG_FORMAT": "json"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "sql",
+            "env": {
+              "TEAQL_LOG_ENDPOINT": "other.log"
+            }
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "default_key_retarget_and_reuse",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit",
+            "env": {
+              "TEAQL_LOG_ENDPOINT": "other.log"
+            }
+          },
+          {
+            "op": "sql",
+            "env": {
+              "TEAQL_LOG_ENDPOINT": "runtime.log"
+            }
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "default_key_format_changes",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit",
+            "env": {
+              "TEAQL_LOG_FORMAT": "human"
+            }
+          },
+          {
+            "op": "sql",
+            "env": {
+              "TEAQL_LOG_FORMAT": "json"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "startup_once_for_mixed_calls",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          },
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "file_failure_is_fail_open",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "block",
+            "path": "runtime.log"
+          },
+          {
+            "op": "audit"
+          },
+          {
+            "op": "sql"
+          }
+        ]
+      }
+    },
+    {
+      "name": "trace_off_acknowledged",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_TRACE_MODE": "off",
+          "TEAQL_TRACE_OFF_ACK": "__i_agree_to_disable_runtime_trace_only_for_extreme_performance_testing"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "trace_off_unacknowledged",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_TRACE_MODE": "off",
+          "TEAQL_TRACE_OFF_ACK": "incorrect"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sensitive_and_ordinary_destinations",
+      "input": {
+        "env": {
+          "TEAQL_LOG_ENDPOINT": "runtime.log",
+          "TEAQL_LOG_FORMAT": "json",
+          "TEAQL_AUDIT_LOG": "_full_with_payload",
+          "TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS": "I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK",
+          "TEAQL_AUDIT_DEBUG_ENDPOINT": "sensitive.log"
+        },
+        "steps": [
+          {
+            "op": "sql"
+          },
+          {
+            "op": "audit"
+          }
+        ]
+      }
+    }
+  ]
+}

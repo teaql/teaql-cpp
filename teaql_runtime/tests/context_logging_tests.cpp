@@ -1,9 +1,11 @@
+#include "../../tests/support/runtime_logging_fixture.hpp"
 #include <teaql/runtime/context.hpp>
 #include <teaql/runtime/log_manager.hpp>
 #include <teaql/core/detail/debug.hpp>
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
+#include <filesystem>
 #include <iostream>
 #include <limits>
 #include <unistd.h>
@@ -54,8 +56,9 @@ static ExecutionMetadata metadata(Memory r) {
 static void lifetime_and_options() {
     quiet();
     GlobalContext global;
+    test::RuntimeLoggingFixture logging_fixture(global);
     auto& retained = global.make<UnifiedLogBuffer>();
-    auto user = global.make_user_context();
+    auto user = logging_fixture.make_user_context();
     user->insert_resource(global, retained);
     auto r = user->memory_resource();
     user->with_user_identifier("operator whose identity lives in the User arena");
@@ -119,7 +122,8 @@ static void identity_and_quiescence() {
     quiet();
     setenv("USER", "captured-edge-user", 1);
     GlobalContext global;
-    auto user = global.make_user_context();
+    test::RuntimeLoggingFixture logging_fixture(global);
+    auto user = logging_fixture.make_user_context();
     auto id = std::string(*user->user_identifier());
     setenv("USER", "later-user", 1);
     check(user->user_identifier() == id && id.starts_with("captured-edge-user@pid-"),
@@ -131,14 +135,14 @@ static void identity_and_quiescence() {
     setenv("USER", "\xff", 1);
     setenv("USERNAME", "fallback-name", 1);
     {
-        auto other = global.make_user_context();
+        auto other = logging_fixture.make_user_context();
         check(other->user_identifier()->starts_with("fallback-name@pid-"),
               "invalid UTF8 USER falls back to USERNAME");
     }
     unsetenv("USER");
     unsetenv("USERNAME");
     {
-        auto other = global.make_user_context();
+        auto other = logging_fixture.make_user_context();
         check(other->user_identifier()->starts_with("main@pid-"), "missing environment uses main");
     }
     auto& buffer = global.make<UnifiedLogBuffer>();
@@ -185,7 +189,8 @@ static void output_and_failure_order() {
            1);
     {
         GlobalContext global;
-        auto user = global.make_user_context();
+        test::RuntimeLoggingFixture logging_fixture(global);
+        auto user = logging_fixture.make_user_context();
         {
             auto m = metadata(user->memory_resource());
             user->record_metadata_log(m);
@@ -193,22 +198,31 @@ static void output_and_failure_order() {
         auto logs = user->sql_logs();
         check(logs.size() == 1 && logs[0].debug_sql.find("private-customer") == String::npos,
               "plaintext endpoint does not upgrade retained SQL");
+        auto ordinary = file_text(user->runtime_logger().path->c_str());
+        check(ordinary.find("sql.") != ordinary.npos &&
+                  ordinary.find("private-customer") == ordinary.npos &&
+                  ordinary.find("private-password") == ordinary.npos,
+              "the Context-owned ordinary destination remains independently safe");
     }
     auto text = file_text(path);
     auto first = text.find("SqlLogEntry {");
     auto second = text.find("SqlLogEntry {", first + 1);
-    check(first != text.npos && second != text.npos && text.find("private-customer") > second &&
+    check(first != text.npos && second == text.npos && text.find("private-customer") > first &&
               text.find("private-customer") != text.npos,
-          "ordinary output precedes sensitive output");
+          "only the explicit sensitive projection uses the legacy debug destination");
     check(text.find("private-password") == text.npos && text.find("RAW private") == text.npos,
           "credentials and untrusted diagnostic SQL never leave projection");
     quiet();
     setenv("TEAQL_LOG_ENDPOINT", "stdout", 1);
     GlobalContext global;
-    auto user = global.make_user_context();
+    test::RuntimeLoggingFixture logging_fixture(global);
+    auto user = logging_fixture.make_user_context();
     auto& buffer = user->make<UnifiedLogBuffer>();
     user->insert_resource(*user, buffer);
     auto m = metadata(user->memory_resource());
+    auto ordinary_path = std::filesystem::path(*user->runtime_logger().path);
+    std::filesystem::remove(ordinary_path);
+    std::filesystem::create_directory(ordinary_path);
     int saved = dup(fileno(stdout));
     auto* full = std::fopen("/dev/full", "wb");
     check(saved >= 0 && full, "stdout failure setup");
@@ -225,14 +239,15 @@ static void output_and_failure_order() {
     close(saved);
     std::fclose(full);
     std::clearerr(stdout);
-    check(failed && user->sql_logs().size() == 1 && buffer.entries.size() == 1,
-          "retention happens before ordinary output failure");
+    check(!failed && user->sql_logs().size() == 1 && buffer.entries.size() == 1,
+          "ordinary output failure preserves retention and the original execution outcome");
 }
 
 static void request_owned_audit_provenance() {
     quiet();
     GlobalContext global;
-    auto user_context = global.make_user_context();
+    test::RuntimeLoggingFixture logging_fixture(global);
+    auto user_context = logging_fixture.make_user_context();
     auto r = user_context->memory_resource();
     auto make_entry = [&](DataServiceOperation operation,
                           std::optional<std::string_view> owned_reason,

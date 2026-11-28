@@ -1,6 +1,12 @@
 #pragma once
+#include <teaql/core/object_storage.hpp>
+#include <teaql/core/object_location.hpp>
+#include <teaql/core/eval_location.hpp>
+#include <teaql/core/symbol.hpp>
+#include <teaql/core/symbol_debug.hpp>
 #include <teaql/core/business_id.hpp>
 #include <teaql/core/request_intent.hpp>
+#include <teaql/core/request_tree.hpp>
 #include <teaql/core/business_id_debug.hpp>
 #include <teaql/core/chrono_value.hpp>
 #include <teaql/core/debug.hpp>
@@ -22,9 +28,12 @@
 #include <teaql/core/meta.hpp>
 #include <teaql/core/meta_debug.hpp>
 #include <teaql/core/mutation.hpp>
+#include <teaql/core/mutation_version.hpp>
+#include <teaql/core/mutation_version_debug.hpp>
 #include <teaql/core/mutation_debug.hpp>
 #include <teaql/core/presentation_debug.hpp>
 #include <teaql/core/query.hpp>
+#include <teaql/core/aggregation_plan.hpp>
 #include <teaql/core/query_debug.hpp>
 #include <teaql/core/request.hpp>
 #include <teaql/core/request_debug.hpp>
@@ -38,6 +47,48 @@
 
 // Match the Rust crate boundary without merging its graph builder with runtime.
 namespace teaql::core {
+using ::teaql::ExpressionPath;
+using ::teaql::PreloadGuidance;
+using ::teaql::WireNotLoadedDiagnostic;
+using ::teaql::NotLoadedDiagnostic;
+using ::teaql::JsonFieldNamingProfile;
+using ::teaql::LocationSegment;
+using ::teaql::WireLocationSegment;
+using ::teaql::ObjectLocation;
+using ::teaql::json_field_name;
+using ::teaql::json_field_naming_from_model_value;
+using ::teaql::EntityTypeId;
+using ::teaql::FieldSlot;
+using ::teaql::RelationSlot;
+using ::teaql::ModelSymbols;
+using ::teaql::EntitySymbols;
+using ::teaql::SymbolNames;
+namespace object_storage = ::teaql::object_storage;
+using ::teaql::ContentStream;
+using ::teaql::ObjectKey;
+using ::teaql::PutOptions;
+using ::teaql::ObjectMetadata;
+using ::teaql::ObjectContent;
+using ::teaql::ReadUrlOptions;
+using ::teaql::ObjectReadUrl;
+using ::teaql::StorageError;
+using ::teaql::StorageErrorCode;
+using ::teaql::WriteMode;
+using ::teaql::Disposition;
+using ::teaql::QueryOperationKind;
+using ::teaql::QueryOperation;
+using ::teaql::QueryRequestScope;
+using ::teaql::QueryRequestTraceNode;
+using ::teaql::StatisticalPlan;
+using ::teaql::StatisticalLayer;
+using ::teaql::RollupEdge;
+using ::teaql::DimensionBinding;
+using ::teaql::MeasureBinding;
+using ::teaql::StatisticalPlanError;
+using ::teaql::GroupingExpressionSource;
+using ::teaql::statistical_query_graph;
+using ::teaql::has_nested_statistics;
+using ::teaql::grouping_expression_source;
 using ::teaql::RequestKind;
 using ::teaql::RequestIntentError;
 using ::teaql::QueryIntent;
@@ -72,6 +123,7 @@ using ::teaql::Entity;
 using ::teaql::EntityDescriptorStore;
 using ::teaql::EntityError;
 using ::teaql::EntityJsonTraversal;
+using ::teaql::EntityJsonTraversalError;
 using ::teaql::IdentifiableEntity;
 using ::teaql::TeaqlBoxedRelations;
 using ::teaql::TeaqlEntity;
@@ -81,6 +133,8 @@ using ::teaql::Expr;
 using ::teaql::ExprFunction;
 using ::teaql::SmartList;
 using ::teaql::EntityDescriptor;
+using ::teaql::EntityDescriptorData;
+using ::teaql::InheritanceChild;
 using ::teaql::PropertyDescriptor;
 using ::teaql::RelationDescriptor;
 using ::teaql::BatchInsertCommand;
@@ -91,6 +145,9 @@ using ::teaql::GeneratedValues;
 using ::teaql::InsertCommand;
 using ::teaql::MutationKind;
 using ::teaql::MutationValues;
+using ::teaql::MutationField;
+using ::teaql::NamedEntries;
+using ::teaql::FieldEntries;
 using ::teaql::RecoverCommand;
 using ::teaql::UpdateCommand;
 using ::teaql::default_table_name;
@@ -132,6 +189,7 @@ using ::teaql::XlsBlock;
 using ::teaql::XlsBlockBuildContext;
 using ::teaql::XlsPage;
 using ::teaql::XlsWorkbook;
+namespace aggregation_plan = ::teaql::aggregation_plan;
 namespace dynamic_search = ::teaql::dynamic_search;
 namespace eval = ::teaql::eval;
 namespace request = ::teaql::request;

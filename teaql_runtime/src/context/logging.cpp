@@ -1,5 +1,6 @@
 #include <teaql/runtime/context.hpp>
 #include <teaql/runtime/log_manager.hpp>
+#include <teaql/runtime/runtime_logging.hpp>
 #include <teaql/core/detail/text.hpp>
 #include <charconv>
 
@@ -122,6 +123,12 @@ void UserContext::clear_sql_logs() const {
 
 void UserContext::record_metadata_log(const ExecutionMetadata& metadata) const {
     ensure_open();
+    Arena::Quiescence active;
+    if (!memory_.closing()) {
+        active.attach(const_cast<detail::ContextArena&>(memory_), nullptr, [](void*) noexcept {
+            std::terminate();
+        });
+    }
     if (!metadata.statements.empty()) {
         for (const auto& child : metadata.statements) {
             record_metadata_log(child);
@@ -145,17 +152,39 @@ void UserContext::record_metadata_log(const ExecutionMetadata& metadata) const {
     default:
         break;
     }
-    if (!sql_log_options_.enabled_for(op)) {
+    const bool logging = sql_log_options_.enabled_for(op);
+    if (!logging && !records_sql_diagnostics()) {
         return;
     }
     auto r = memory_resource();
     SqlLogEntry sensitive(std::allocator_arg, Allocator(r), op);
     sensitive.log_context = detail::clone_in(r, metadata.sql_log);
+    if (sensitive.log_context.telemetry) {
+        auto& lineage = sensitive.log_context.telemetry->mutation_lineage;
+        lineage.clear();
+        for (const auto& node : metadata.trace_chain) {
+            if (node.kind == TraceKind::AuditReason) {
+                lineage.emplace_back(node);
+            }
+        }
+    }
+    if (sensitive.log_context.telemetry) {
+        auto& lineage = sensitive.log_context.telemetry->mutation_lineage;
+        lineage.clear();
+        for (const auto& node : metadata.trace_chain) {
+            if (node.kind == TraceKind::AuditReason) {
+                lineage.emplace_back(node);
+            }
+        }
+    }
+    sensitive.trace_chain = TraceChain(metadata.sql_log.request_trace_chain, r);
     if (!sensitive.log_context.database_kind) {
         sensitive.log_context.database_kind.emplace(metadata.backend, r);
     }
-    sensitive.comment = trace_value(r, metadata.trace_chain, TraceKind::Comment);
-    if (!sensitive.comment) {
+    if (metadata.sql_log.request_trace_chain.empty()) {
+        sensitive.comment = trace_value(r, metadata.trace_chain, TraceKind::Comment);
+    }
+    if (!sensitive.comment || !metadata.sql_log.request_trace_chain.empty()) {
         sensitive.comment = detail::clone_in(r, metadata.comment);
     }
     sensitive.purpose = trace_value(r, metadata.trace_chain, TraceKind::Purpose);
@@ -187,6 +216,10 @@ void UserContext::record_metadata_log(const ExecutionMetadata& metadata) const {
         sensitive.result_summary += " rows affected";
     }
     auto safe = detail::sql_entry_projection(r, sensitive, false);
+    export_sql_diagnostic(safe);
+    if (!logging) {
+        return;
+    }
     if (!sql_log_entries_) {
         sql_log_entries_ = &make<Vector<SqlLogEntry>>();
     }
@@ -199,13 +232,14 @@ void UserContext::record_metadata_log(const ExecutionMetadata& metadata) const {
         if (auto id = user_identifier()) {
             item.user_identifier.emplace(*id, target);
         }
-        for (const auto& n : safe.trace_path) {
+        const auto& ancestry = safe.trace_chain.empty() ? safe.trace_path : safe.trace_chain;
+        for (const auto& n : ancestry) {
             item.trace_chain.emplace_back(n);
         }
         buffer.entries.emplace_back(std::move(item));
     }
     auto& manager = global_.log_manager();
-    manager.write_sql_log(r, safe.trace_path, safe);
+    runtime_logger().sql(r, safe);
     manager.write_sensitive_sql_log(r, safe.trace_path, sensitive);
 }
 }

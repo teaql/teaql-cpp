@@ -1,0 +1,6438 @@
+[
+  {
+    "id": 0,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "c",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "c",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "c",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "c",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "c",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "peer",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "peer",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "peer",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "peer",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "peer",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "peer",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "b",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "b",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "b",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "b",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "b",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "c",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "c",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "c",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "c",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "c",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "peer",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "peer",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "peer",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "peer",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "peer",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "peer",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "a",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "a",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "a",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "a",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "c",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "c",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "c",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "c",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "c",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "peer",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "peer",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "peer",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "peer",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "peer",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "peer",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "a",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "a",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "a",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "a",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "b",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "b",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "b",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "b",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "b",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "peer",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "peer",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "peer",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "peer",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "peer",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "peer",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "a",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "a",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "a",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "a",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "b",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "b",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "b",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "b",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "b",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "c",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "c",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "c",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "c",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "c",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "peer",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "peer",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 70,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "peer",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "peer",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 71,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "peer",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "peer",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 72,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 0,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 0
+      }
+    ]
+  },
+  {
+    "id": 73,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 3,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 74,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "field": "#extra",
+        "value": null
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 4294967295,
+        "value": 12
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "peer",
+        "id": 7,
+        "owner": "invalid",
+        "slot": 4294967295
+      }
+    ]
+  },
+  {
+    "id": 75,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "slot",
+        "state": 1,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 76,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "new",
+        "state": 1,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 77,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "delete",
+        "state": 1,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 78,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "recover",
+        "state": 1,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 79,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "slot",
+        "state": 1,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 80,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "new",
+        "state": 1,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 81,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "delete",
+        "state": 1,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 82,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "recover",
+        "state": 1,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 83,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "slot",
+        "state": 1,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 84,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "new",
+        "state": 1,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 85,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "delete",
+        "state": 1,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 86,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "recover",
+        "state": 1,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 87,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "slot",
+        "state": 1,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 88,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "new",
+        "state": 1,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 89,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "delete",
+        "state": 1,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 90,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "recover",
+        "state": 1,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 91,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "slot",
+        "state": 1,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 92,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "new",
+        "state": 1,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 93,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "delete",
+        "state": 1,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 94,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "recover",
+        "state": 1,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 95,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "slot",
+        "state": 1,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 96,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "new",
+        "state": 1,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 97,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "delete",
+        "state": 1,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 98,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "recover",
+        "state": 1,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 99,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "slot",
+        "state": 1,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 100,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "new",
+        "state": 1,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 101,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "delete",
+        "state": 1,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 102,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "recover",
+        "state": 1,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 103,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "slot",
+        "state": 1,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 104,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "new",
+        "state": 1,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 105,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "delete",
+        "state": 1,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 106,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "recover",
+        "state": 1,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 107,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "slot",
+        "state": 1,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 108,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "new",
+        "state": 1,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 109,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "delete",
+        "state": 1,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 110,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "recover",
+        "state": 1,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 111,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "slot",
+        "state": 1,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 112,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "new",
+        "state": 1,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 113,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "delete",
+        "state": 1,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 114,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "recover",
+        "state": 1,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 115,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "slot",
+        "state": 1,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 116,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "new",
+        "state": 1,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 117,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "delete",
+        "state": 1,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 118,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "recover",
+        "state": 1,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 119,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "slot",
+        "state": 1,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 120,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "new",
+        "state": 1,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 121,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "delete",
+        "state": 1,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 122,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "recover",
+        "state": 1,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 123,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "slot",
+        "state": 1,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 124,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "new",
+        "state": 1,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 125,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "delete",
+        "state": 1,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 126,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "recover",
+        "state": 1,
+        "key": "named",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 127,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "slot",
+        "state": 1,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 128,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "new",
+        "state": 1,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 129,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "delete",
+        "state": 1,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 130,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "recover",
+        "state": 1,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 131,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "slot",
+        "state": 1,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 132,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "new",
+        "state": 1,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 133,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "delete",
+        "state": 1,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 134,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "recover",
+        "state": 1,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 135,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "slot",
+        "state": 1,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 136,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "new",
+        "state": 1,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 137,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "delete",
+        "state": 1,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 138,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "set",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "field": "#extra",
+        "value": "caller"
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 11
+      },
+      {
+        "op": "recover",
+        "state": 1,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 22
+      },
+      {
+        "op": "compose",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      }
+    ]
+  },
+  {
+    "id": 139,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 10
+      },
+      {
+        "op": "push",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "named",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": null
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      },
+      {
+        "op": "pop",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      },
+      {
+        "op": "clear",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      },
+      {
+        "op": "commit",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      }
+    ]
+  },
+  {
+    "id": 140,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": 10
+      },
+      {
+        "op": "push",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3,
+        "value": null
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      },
+      {
+        "op": "pop",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      },
+      {
+        "op": "clear",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      },
+      {
+        "op": "commit",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      }
+    ]
+  },
+  {
+    "id": 141,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": 10
+      },
+      {
+        "op": "push",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "b",
+        "id": 7,
+        "owner": "b",
+        "slot": 3,
+        "value": null
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "b",
+        "slot": 3
+      },
+      {
+        "op": "pop",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "b",
+        "slot": 3
+      },
+      {
+        "op": "clear",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      },
+      {
+        "op": "commit",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      }
+    ]
+  },
+  {
+    "id": 142,
+    "kind": "ledger",
+    "actions": [
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": 10
+      },
+      {
+        "op": "push",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "slot",
+        "state": 0,
+        "key": "c",
+        "id": 7,
+        "owner": "c",
+        "slot": 3,
+        "value": null
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "c",
+        "slot": 3
+      },
+      {
+        "op": "pop",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "c",
+        "slot": 3
+      },
+      {
+        "op": "clear",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      },
+      {
+        "op": "get_slot",
+        "state": 0,
+        "key": "a",
+        "id": 7,
+        "owner": "a",
+        "slot": 3
+      },
+      {
+        "op": "commit",
+        "state": 0,
+        "key": "a",
+        "id": 7
+      }
+    ]
+  },
+  {
+    "id": 143,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": null,
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": null,
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 144,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": null,
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "a",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 145,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": null,
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "b",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 146,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": null,
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "c",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 147,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": null,
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "bad",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 148,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": null,
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "invalid",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 149,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "a",
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": null,
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 150,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "a",
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "a",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 151,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "a",
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "b",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 152,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "a",
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "c",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 153,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "a",
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "bad",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 154,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "a",
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "invalid",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 155,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "b",
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": null,
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 156,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "b",
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "a",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 157,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "b",
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "b",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 158,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "b",
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "c",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 159,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "b",
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "bad",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 160,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "b",
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "invalid",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 161,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "c",
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": null,
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 162,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "c",
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "a",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 163,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "c",
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "b",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 164,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "c",
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "c",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 165,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "c",
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "bad",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 166,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "c",
+        "checked": true,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "invalid",
+        "checked": true,
+        "table": "second"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 167,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "a",
+        "checked": false,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Alias",
+        "owner": "a",
+        "checked": false,
+        "table": "alias"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 168,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "a",
+        "checked": false,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "a",
+        "checked": false,
+        "table": "alias"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 169,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "a",
+        "checked": false,
+        "table": "first"
+      },
+      {
+        "op": "register",
+        "name": "Peer",
+        "owner": "a",
+        "checked": false,
+        "table": "alias"
+      },
+      {
+        "op": "clone"
+      },
+      {
+        "op": "unbind"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 170,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "bad",
+        "checked": true,
+        "table": "invalid"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 171,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "invalid",
+        "checked": true,
+        "table": "invalid"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 172,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Item",
+        "owner": "peer",
+        "checked": true,
+        "table": "invalid"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 173,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Peer",
+        "owner": "bad",
+        "checked": true,
+        "table": "invalid"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 174,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Peer",
+        "owner": "invalid",
+        "checked": true,
+        "table": "invalid"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  },
+  {
+    "id": 175,
+    "kind": "registry",
+    "actions": [
+      {
+        "op": "register",
+        "name": "Peer",
+        "owner": "peer",
+        "checked": true,
+        "table": "invalid"
+      },
+      {
+        "op": "clone"
+      }
+    ]
+  }
+]

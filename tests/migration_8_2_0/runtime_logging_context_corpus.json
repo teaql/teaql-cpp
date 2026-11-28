@@ -1,0 +1,658 @@
+{
+  "schema": "teaql.cpp.runtime_logging_context_corpus.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "cases": [
+    {
+      "name": "eager",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "default",
+            "id": "a"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "default.log"
+      }
+    },
+    {
+      "name": "reuse",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "default",
+            "id": "a"
+          },
+          {
+            "op": "default",
+            "id": "b"
+          },
+          {
+            "op": "close",
+            "id": "a"
+          },
+          {
+            "op": "default",
+            "id": "c"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "default.log"
+      }
+    },
+    {
+      "name": "replaced_context",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "default",
+            "id": "a"
+          },
+          {
+            "op": "default",
+            "id": "a"
+          },
+          {
+            "op": "close",
+            "id": "a"
+          },
+          {
+            "op": "close",
+            "id": "a"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "default.log"
+      }
+    },
+    {
+      "name": "environment_restore",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "default",
+            "id": "a"
+          },
+          {
+            "op": "env",
+            "name": "TEAQL_LOG_ENDPOINT",
+            "value": "other.log"
+          },
+          {
+            "op": "default",
+            "id": "b"
+          },
+          {
+            "op": "env",
+            "name": "TEAQL_LOG_ENDPOINT",
+            "value": "default.log"
+          },
+          {
+            "op": "default",
+            "id": "c"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "default.log"
+      }
+    },
+    {
+      "name": "key/TEAQL_LOG_FORMAT/json",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "default",
+            "id": "a"
+          },
+          {
+            "op": "env",
+            "name": "TEAQL_LOG_FORMAT",
+            "value": "json"
+          },
+          {
+            "op": "default",
+            "id": "b"
+          },
+          {
+            "op": "env",
+            "name": "TEAQL_LOG_FORMAT",
+            "value": null
+          },
+          {
+            "op": "default",
+            "id": "c"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "default.log"
+      }
+    },
+    {
+      "name": "key/TEAQL_LOG_MAX_SIZE/50M",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "default",
+            "id": "a"
+          },
+          {
+            "op": "env",
+            "name": "TEAQL_LOG_MAX_SIZE",
+            "value": "50M"
+          },
+          {
+            "op": "default",
+            "id": "b"
+          },
+          {
+            "op": "env",
+            "name": "TEAQL_LOG_MAX_SIZE",
+            "value": null
+          },
+          {
+            "op": "default",
+            "id": "c"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "default.log"
+      }
+    },
+    {
+      "name": "key/TEAQL_LOG_MAX_FILES/7",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "default",
+            "id": "a"
+          },
+          {
+            "op": "env",
+            "name": "TEAQL_LOG_MAX_FILES",
+            "value": "7"
+          },
+          {
+            "op": "default",
+            "id": "b"
+          },
+          {
+            "op": "env",
+            "name": "TEAQL_LOG_MAX_FILES",
+            "value": null
+          },
+          {
+            "op": "default",
+            "id": "c"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "default.log"
+      }
+    },
+    {
+      "name": "key/TEAQL_DOMAIN/",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "default",
+            "id": "a"
+          },
+          {
+            "op": "env",
+            "name": "TEAQL_DOMAIN",
+            "value": ""
+          },
+          {
+            "op": "default",
+            "id": "b"
+          },
+          {
+            "op": "env",
+            "name": "TEAQL_DOMAIN",
+            "value": null
+          },
+          {
+            "op": "default",
+            "id": "c"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "default.log"
+      }
+    },
+    {
+      "name": "key/TEAQL_DOMAIN/Domain",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "default",
+            "id": "a"
+          },
+          {
+            "op": "env",
+            "name": "TEAQL_DOMAIN",
+            "value": "Domain"
+          },
+          {
+            "op": "default",
+            "id": "b"
+          },
+          {
+            "op": "env",
+            "name": "TEAQL_DOMAIN",
+            "value": null
+          },
+          {
+            "op": "default",
+            "id": "c"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "default.log"
+      }
+    },
+    {
+      "name": "cwd_restore",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "default",
+            "id": "a"
+          },
+          {
+            "op": "cwd",
+            "value": "$ROOT/other"
+          },
+          {
+            "op": "default",
+            "id": "b"
+          },
+          {
+            "op": "cwd",
+            "value": "$ROOT"
+          },
+          {
+            "op": "default",
+            "id": "c"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "default.log"
+      }
+    },
+    {
+      "name": "endpoint/stdout",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "default",
+            "id": "a"
+          },
+          {
+            "op": "default",
+            "id": "b"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "stdout"
+      }
+    },
+    {
+      "name": "endpoint/stderr",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "default",
+            "id": "a"
+          },
+          {
+            "op": "default",
+            "id": "b"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "stderr"
+      }
+    },
+    {
+      "name": "endpoint/-",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "default",
+            "id": "a"
+          },
+          {
+            "op": "default",
+            "id": "b"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "-"
+      }
+    },
+    {
+      "name": "endpoint/",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "default",
+            "id": "a"
+          },
+          {
+            "op": "default",
+            "id": "b"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": ""
+      }
+    },
+    {
+      "name": "endpoint/off",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "default",
+            "id": "a"
+          },
+          {
+            "op": "default",
+            "id": "b"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "off"
+      }
+    },
+    {
+      "name": "endpoint/file:$ROOT/url.log",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "default",
+            "id": "a"
+          },
+          {
+            "op": "default",
+            "id": "b"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "file:$ROOT/url.log"
+      }
+    },
+    {
+      "name": "injected/json",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "logger",
+            "id": "l",
+            "endpoint": "injected.log",
+            "format": "json"
+          },
+          {
+            "op": "injected",
+            "id": "a",
+            "logger": "l"
+          },
+          {
+            "op": "injected",
+            "id": "b",
+            "logger": "l"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "default.log",
+        "TEAQL_LOG_FORMAT": "debug"
+      }
+    },
+    {
+      "name": "scoped/json",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "scoped",
+            "id": "a",
+            "endpoint": "scoped.log",
+            "format": "json"
+          },
+          {
+            "op": "close",
+            "id": "a"
+          },
+          {
+            "op": "scoped",
+            "id": "b",
+            "endpoint": "scoped.log",
+            "format": "json"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "default.log",
+        "TEAQL_LOG_FORMAT": "debug"
+      }
+    },
+    {
+      "name": "injected/human",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "logger",
+            "id": "l",
+            "endpoint": "injected.log",
+            "format": "human"
+          },
+          {
+            "op": "injected",
+            "id": "a",
+            "logger": "l"
+          },
+          {
+            "op": "injected",
+            "id": "b",
+            "logger": "l"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "default.log",
+        "TEAQL_LOG_FORMAT": "debug"
+      }
+    },
+    {
+      "name": "scoped/human",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "scoped",
+            "id": "a",
+            "endpoint": "scoped.log",
+            "format": "human"
+          },
+          {
+            "op": "close",
+            "id": "a"
+          },
+          {
+            "op": "scoped",
+            "id": "b",
+            "endpoint": "scoped.log",
+            "format": "human"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "default.log",
+        "TEAQL_LOG_FORMAT": "debug"
+      }
+    },
+    {
+      "name": "invalid/TEAQL_LOG_FORMAT",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "env",
+            "name": "TEAQL_LOG_FORMAT",
+            "value": "debug"
+          },
+          {
+            "op": "default",
+            "id": "bad"
+          },
+          {
+            "op": "scoped",
+            "id": "good",
+            "endpoint": "recovery.log",
+            "format": "json"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "default.log"
+      }
+    },
+    {
+      "name": "invalid/TEAQL_LOG_MAX_SIZE",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "env",
+            "name": "TEAQL_LOG_MAX_SIZE",
+            "value": "0"
+          },
+          {
+            "op": "default",
+            "id": "bad"
+          },
+          {
+            "op": "scoped",
+            "id": "good",
+            "endpoint": "recovery.log",
+            "format": "json"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "default.log"
+      }
+    },
+    {
+      "name": "invalid/TEAQL_LOG_MAX_FILES",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "env",
+            "name": "TEAQL_LOG_MAX_FILES",
+            "value": "-1"
+          },
+          {
+            "op": "default",
+            "id": "bad"
+          },
+          {
+            "op": "scoped",
+            "id": "good",
+            "endpoint": "recovery.log",
+            "format": "json"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "default.log"
+      }
+    },
+    {
+      "name": "invalid/TEAQL_DOMAIN",
+      "input": {
+        "working_directory": "$ROOT",
+        "actions": [
+          {
+            "op": "env",
+            "name": "TEAQL_DOMAIN",
+            "value": "invalid/name"
+          },
+          {
+            "op": "default",
+            "id": "bad"
+          },
+          {
+            "op": "scoped",
+            "id": "good",
+            "endpoint": "recovery.log",
+            "format": "json"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {
+        "TEAQL_LOG_ENDPOINT": "default.log"
+      }
+    }
+  ]
+}

@@ -56,7 +56,31 @@ public:
             r, DynamicFieldError(r, "DYNAMIC_FIELD_STREAM_UNSUPPORTED", "stream"));
     }
 
+    virtual Result<QueryStream<E>*, DynamicFieldError>
+    query_stream_with_dynamic_fields_in_context(WakeSignal&,
+                                                Memory memory,
+                                                QueryRequest request,
+                                                std::size_t chunk_size,
+                                                DynamicFieldStreamPlan plan,
+                                                std::optional<ExecutionObserver> observer) {
+        return query_stream_with_dynamic_fields(
+            memory, std::move(request), chunk_size, std::move(plan), std::move(observer));
+    }
+
     virtual QueryStream<E>& query_stream(Memory, QueryRequest, std::size_t chunk_size) = 0;
+
+    virtual QueryStream<E>&
+    query_stream_in_context(WakeSignal&,
+                            Memory memory,
+                            QueryRequest request,
+                            std::size_t chunk_size,
+                            std::optional<ExecutionObserver> observer = {}) {
+        if (observer) {
+            return query_stream_observed(
+                memory, std::move(request), chunk_size, std::move(*observer));
+        }
+        return query_stream(memory, std::move(request), chunk_size);
+    }
 
     virtual QueryStream<E>& query_stream_observed(Memory r,
                                                   QueryRequest request,

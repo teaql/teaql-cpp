@@ -1,0 +1,2850 @@
+{
+  "schema": "teaql.cpp.joined_mutation_corpus.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "cases": [
+    {
+      "name": "joined_mutation_0",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "insert",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_1",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "update_root",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_2",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "update_middle",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_3",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "update_leaf",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_4",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "update_mixed",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_5",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "decimal_update",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_6",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "delete_soft",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_7",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "delete_hard",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_8",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "recover",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_9",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "guard_deny",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_10",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "guard_allow",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_11",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "guard_changed",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_12",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "guard_hard_deny",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_13",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "guard_hard_allow",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_14",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "guard_recover",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_15",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "stale_update",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_16",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "stale_delete",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_17",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "missing_version",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_18",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "missing_row",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_19",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "missing_child",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_20",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "duplicate_insert",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_21",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "rollback_insert",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_22",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "retry_update",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_23",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "unowned",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_24",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "unowned_guard",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_25",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "unowned_batch",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_26",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "recover_id",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_27",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "recover_version",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_28",
+      "input": {
+        "depth": 1,
+        "columns": "default",
+        "form": "recover_unknown",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_29",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "insert",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_30",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "update_root",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_31",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "update_middle",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_32",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "update_leaf",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_33",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "update_mixed",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_34",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "decimal_update",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_35",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "delete_soft",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_36",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "delete_hard",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_37",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "recover",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_38",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "guard_deny",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_39",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "guard_allow",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_40",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "guard_changed",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_41",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "guard_hard_deny",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_42",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "guard_hard_allow",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_43",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "guard_recover",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_44",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "stale_update",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_45",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "stale_delete",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_46",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "missing_version",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_47",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "missing_row",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_48",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "missing_child",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_49",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "duplicate_insert",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_50",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "rollback_insert",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_51",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "retry_update",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_52",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "unowned",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_53",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "unowned_guard",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_54",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "unowned_batch",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_55",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "recover_id",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_56",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "recover_version",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_57",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "recover_unknown",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_58",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "insert",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_59",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "update_root",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_60",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "update_middle",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_61",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "update_leaf",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_62",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "update_mixed",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_63",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "decimal_update",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_64",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "delete_soft",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_65",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "delete_hard",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_66",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "recover",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_67",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "guard_deny",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_68",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "guard_allow",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_69",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "guard_changed",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_70",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "guard_hard_deny",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_71",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "guard_hard_allow",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_72",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "guard_recover",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_73",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "stale_update",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_74",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "stale_delete",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_75",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "missing_version",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_76",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "missing_row",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_77",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "missing_child",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_78",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "duplicate_insert",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_79",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "rollback_insert",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_80",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "retry_update",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_81",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "unowned",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_82",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "unowned_guard",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_83",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "unowned_batch",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_84",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "recover_id",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_85",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "recover_version",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_86",
+      "input": {
+        "depth": 1,
+        "columns": "unicode",
+        "form": "recover_unknown",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_87",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "insert",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_88",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "update_root",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_89",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "update_middle",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_90",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "update_leaf",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_91",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "update_mixed",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_92",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "decimal_update",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_93",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "delete_soft",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_94",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "delete_hard",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_95",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "recover",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_96",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "guard_deny",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_97",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "guard_allow",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_98",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "guard_changed",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_99",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "guard_hard_deny",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_100",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "guard_hard_allow",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_101",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "guard_recover",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_102",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "stale_update",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_103",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "stale_delete",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_104",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "missing_version",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_105",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "missing_row",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_106",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "missing_child",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_107",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "duplicate_insert",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_108",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "rollback_insert",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_109",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "retry_update",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_110",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "unowned",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_111",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "unowned_guard",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_112",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "unowned_batch",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_113",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "recover_id",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_114",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "recover_version",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_115",
+      "input": {
+        "depth": 2,
+        "columns": "default",
+        "form": "recover_unknown",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_116",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "insert",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_117",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "update_root",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_118",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "update_middle",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_119",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "update_leaf",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_120",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "update_mixed",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_121",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "decimal_update",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_122",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "delete_soft",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_123",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "delete_hard",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_124",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "recover",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_125",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "guard_deny",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_126",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "guard_allow",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_127",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "guard_changed",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_128",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "guard_hard_deny",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_129",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "guard_hard_allow",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_130",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "guard_recover",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_131",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "stale_update",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_132",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "stale_delete",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_133",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "missing_version",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_134",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "missing_row",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_135",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "missing_child",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_136",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "duplicate_insert",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_137",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "rollback_insert",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_138",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "retry_update",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_139",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "unowned",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_140",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "unowned_guard",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_141",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "unowned_batch",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_142",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "recover_id",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_143",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "recover_version",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_144",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "recover_unknown",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_145",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "insert",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_146",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "update_root",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_147",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "update_middle",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_148",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "update_leaf",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_149",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "update_mixed",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_150",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "decimal_update",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_151",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "delete_soft",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_152",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "delete_hard",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_153",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "recover",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_154",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "guard_deny",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_155",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "guard_allow",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_156",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "guard_changed",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_157",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "guard_hard_deny",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_158",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "guard_hard_allow",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_159",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "guard_recover",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_160",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "stale_update",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_161",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "stale_delete",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_162",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "missing_version",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_163",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "missing_row",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_164",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "missing_child",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_165",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "duplicate_insert",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_166",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "rollback_insert",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_167",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "retry_update",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_168",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "unowned",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_169",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "unowned_guard",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_170",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "unowned_batch",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_171",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "recover_id",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_172",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "recover_version",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_173",
+      "input": {
+        "depth": 2,
+        "columns": "unicode",
+        "form": "recover_unknown",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_174",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "insert",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_175",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "update_root",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_176",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "update_middle",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_177",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "update_leaf",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_178",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "update_mixed",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_179",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "decimal_update",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_180",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "delete_soft",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_181",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "delete_hard",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_182",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "recover",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_183",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "guard_deny",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_184",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "guard_allow",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_185",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "guard_changed",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_186",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "guard_hard_deny",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_187",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "guard_hard_allow",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_188",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "guard_recover",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_189",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "stale_update",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_190",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "stale_delete",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_191",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "missing_version",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_192",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "missing_row",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_193",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "missing_child",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_194",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "duplicate_insert",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_195",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "rollback_insert",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_196",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "retry_update",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_197",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "unowned",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_198",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "unowned_guard",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_199",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "unowned_batch",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_200",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "recover_id",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_201",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "recover_version",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_202",
+      "input": {
+        "depth": 3,
+        "columns": "default",
+        "form": "recover_unknown",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_203",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "insert",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_204",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "update_root",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_205",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "update_middle",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_206",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "update_leaf",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_207",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "update_mixed",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_208",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "decimal_update",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_209",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "delete_soft",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_210",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "delete_hard",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_211",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "recover",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_212",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "guard_deny",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_213",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "guard_allow",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_214",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "guard_changed",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_215",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "guard_hard_deny",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_216",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "guard_hard_allow",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_217",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "guard_recover",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_218",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "stale_update",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_219",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "stale_delete",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_220",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "missing_version",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_221",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "missing_row",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_222",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "missing_child",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_223",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "duplicate_insert",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_224",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "rollback_insert",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_225",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "retry_update",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_226",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "unowned",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_227",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "unowned_guard",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_228",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "unowned_batch",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_229",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "recover_id",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_230",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "recover_version",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_231",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "recover_unknown",
+        "leaf_only": true
+      }
+    },
+    {
+      "name": "joined_mutation_232",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "insert",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_233",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "update_root",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_234",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "update_middle",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_235",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "update_leaf",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_236",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "update_mixed",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_237",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "decimal_update",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_238",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "delete_soft",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_239",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "delete_hard",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_240",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "recover",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_241",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "guard_deny",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_242",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "guard_allow",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_243",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "guard_changed",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_244",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "guard_hard_deny",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_245",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "guard_hard_allow",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_246",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "guard_recover",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_247",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "stale_update",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_248",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "stale_delete",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_249",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "missing_version",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_250",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "missing_row",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_251",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "missing_child",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_252",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "duplicate_insert",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_253",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "rollback_insert",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_254",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "retry_update",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_255",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "unowned",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_256",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "unowned_guard",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_257",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "unowned_batch",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_258",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "recover_id",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_259",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "recover_version",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_260",
+      "input": {
+        "depth": 3,
+        "columns": "unicode",
+        "form": "recover_unknown",
+        "leaf_only": false
+      }
+    },
+    {
+      "name": "joined_mutation_261",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "update_mixed",
+        "leaf_only": true,
+        "root_policy": "mask",
+        "child_policy": "plain"
+      }
+    },
+    {
+      "name": "joined_mutation_262",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "update_mixed",
+        "leaf_only": true,
+        "root_policy": "plain",
+        "child_policy": "mask"
+      }
+    },
+    {
+      "name": "joined_mutation_263",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "update_mixed",
+        "leaf_only": true,
+        "root_policy": "unknown",
+        "child_policy": "plain"
+      }
+    },
+    {
+      "name": "joined_mutation_264",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "update_mixed",
+        "leaf_only": true,
+        "root_policy": "plain",
+        "child_policy": "unknown"
+      }
+    },
+    {
+      "name": "joined_mutation_265",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "update_mixed",
+        "leaf_only": true,
+        "root_policy": "mask",
+        "child_policy": "unknown"
+      }
+    },
+    {
+      "name": "joined_mutation_266",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "recover",
+        "leaf_only": true,
+        "root_policy": "mask",
+        "child_policy": "plain"
+      }
+    },
+    {
+      "name": "joined_mutation_267",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "recover",
+        "leaf_only": true,
+        "root_policy": "plain",
+        "child_policy": "mask"
+      }
+    },
+    {
+      "name": "joined_mutation_268",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "recover",
+        "leaf_only": true,
+        "root_policy": "unknown",
+        "child_policy": "plain"
+      }
+    },
+    {
+      "name": "joined_mutation_269",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "recover",
+        "leaf_only": true,
+        "root_policy": "plain",
+        "child_policy": "unknown"
+      }
+    },
+    {
+      "name": "joined_mutation_270",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "recover",
+        "leaf_only": true,
+        "root_policy": "mask",
+        "child_policy": "unknown"
+      }
+    },
+    {
+      "name": "joined_mutation_271",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "guard_allow",
+        "leaf_only": true,
+        "root_policy": "mask",
+        "child_policy": "plain"
+      }
+    },
+    {
+      "name": "joined_mutation_272",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "guard_allow",
+        "leaf_only": true,
+        "root_policy": "plain",
+        "child_policy": "mask"
+      }
+    },
+    {
+      "name": "joined_mutation_273",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "guard_allow",
+        "leaf_only": true,
+        "root_policy": "unknown",
+        "child_policy": "plain"
+      }
+    },
+    {
+      "name": "joined_mutation_274",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "guard_allow",
+        "leaf_only": true,
+        "root_policy": "plain",
+        "child_policy": "unknown"
+      }
+    },
+    {
+      "name": "joined_mutation_275",
+      "input": {
+        "depth": 1,
+        "columns": "legacy",
+        "form": "guard_allow",
+        "leaf_only": true,
+        "root_policy": "mask",
+        "child_policy": "unknown"
+      }
+    },
+    {
+      "name": "joined_mutation_276",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "update_mixed",
+        "leaf_only": true,
+        "root_policy": "mask",
+        "child_policy": "plain"
+      }
+    },
+    {
+      "name": "joined_mutation_277",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "update_mixed",
+        "leaf_only": true,
+        "root_policy": "plain",
+        "child_policy": "mask"
+      }
+    },
+    {
+      "name": "joined_mutation_278",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "update_mixed",
+        "leaf_only": true,
+        "root_policy": "unknown",
+        "child_policy": "plain"
+      }
+    },
+    {
+      "name": "joined_mutation_279",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "update_mixed",
+        "leaf_only": true,
+        "root_policy": "plain",
+        "child_policy": "unknown"
+      }
+    },
+    {
+      "name": "joined_mutation_280",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "update_mixed",
+        "leaf_only": true,
+        "root_policy": "mask",
+        "child_policy": "unknown"
+      }
+    },
+    {
+      "name": "joined_mutation_281",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "recover",
+        "leaf_only": true,
+        "root_policy": "mask",
+        "child_policy": "plain"
+      }
+    },
+    {
+      "name": "joined_mutation_282",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "recover",
+        "leaf_only": true,
+        "root_policy": "plain",
+        "child_policy": "mask"
+      }
+    },
+    {
+      "name": "joined_mutation_283",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "recover",
+        "leaf_only": true,
+        "root_policy": "unknown",
+        "child_policy": "plain"
+      }
+    },
+    {
+      "name": "joined_mutation_284",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "recover",
+        "leaf_only": true,
+        "root_policy": "plain",
+        "child_policy": "unknown"
+      }
+    },
+    {
+      "name": "joined_mutation_285",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "recover",
+        "leaf_only": true,
+        "root_policy": "mask",
+        "child_policy": "unknown"
+      }
+    },
+    {
+      "name": "joined_mutation_286",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "guard_allow",
+        "leaf_only": true,
+        "root_policy": "mask",
+        "child_policy": "plain"
+      }
+    },
+    {
+      "name": "joined_mutation_287",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "guard_allow",
+        "leaf_only": true,
+        "root_policy": "plain",
+        "child_policy": "mask"
+      }
+    },
+    {
+      "name": "joined_mutation_288",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "guard_allow",
+        "leaf_only": true,
+        "root_policy": "unknown",
+        "child_policy": "plain"
+      }
+    },
+    {
+      "name": "joined_mutation_289",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "guard_allow",
+        "leaf_only": true,
+        "root_policy": "plain",
+        "child_policy": "unknown"
+      }
+    },
+    {
+      "name": "joined_mutation_290",
+      "input": {
+        "depth": 2,
+        "columns": "legacy",
+        "form": "guard_allow",
+        "leaf_only": true,
+        "root_policy": "mask",
+        "child_policy": "unknown"
+      }
+    },
+    {
+      "name": "joined_mutation_291",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "update_mixed",
+        "leaf_only": true,
+        "root_policy": "mask",
+        "child_policy": "plain"
+      }
+    },
+    {
+      "name": "joined_mutation_292",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "update_mixed",
+        "leaf_only": true,
+        "root_policy": "plain",
+        "child_policy": "mask"
+      }
+    },
+    {
+      "name": "joined_mutation_293",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "update_mixed",
+        "leaf_only": true,
+        "root_policy": "unknown",
+        "child_policy": "plain"
+      }
+    },
+    {
+      "name": "joined_mutation_294",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "update_mixed",
+        "leaf_only": true,
+        "root_policy": "plain",
+        "child_policy": "unknown"
+      }
+    },
+    {
+      "name": "joined_mutation_295",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "update_mixed",
+        "leaf_only": true,
+        "root_policy": "mask",
+        "child_policy": "unknown"
+      }
+    },
+    {
+      "name": "joined_mutation_296",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "recover",
+        "leaf_only": true,
+        "root_policy": "mask",
+        "child_policy": "plain"
+      }
+    },
+    {
+      "name": "joined_mutation_297",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "recover",
+        "leaf_only": true,
+        "root_policy": "plain",
+        "child_policy": "mask"
+      }
+    },
+    {
+      "name": "joined_mutation_298",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "recover",
+        "leaf_only": true,
+        "root_policy": "unknown",
+        "child_policy": "plain"
+      }
+    },
+    {
+      "name": "joined_mutation_299",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "recover",
+        "leaf_only": true,
+        "root_policy": "plain",
+        "child_policy": "unknown"
+      }
+    },
+    {
+      "name": "joined_mutation_300",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "recover",
+        "leaf_only": true,
+        "root_policy": "mask",
+        "child_policy": "unknown"
+      }
+    },
+    {
+      "name": "joined_mutation_301",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "guard_allow",
+        "leaf_only": true,
+        "root_policy": "mask",
+        "child_policy": "plain"
+      }
+    },
+    {
+      "name": "joined_mutation_302",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "guard_allow",
+        "leaf_only": true,
+        "root_policy": "plain",
+        "child_policy": "mask"
+      }
+    },
+    {
+      "name": "joined_mutation_303",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "guard_allow",
+        "leaf_only": true,
+        "root_policy": "unknown",
+        "child_policy": "plain"
+      }
+    },
+    {
+      "name": "joined_mutation_304",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "guard_allow",
+        "leaf_only": true,
+        "root_policy": "plain",
+        "child_policy": "unknown"
+      }
+    },
+    {
+      "name": "joined_mutation_305",
+      "input": {
+        "depth": 3,
+        "columns": "legacy",
+        "form": "guard_allow",
+        "leaf_only": true,
+        "root_policy": "mask",
+        "child_policy": "unknown"
+      }
+    }
+  ]
+}

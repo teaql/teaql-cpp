@@ -1,0 +1,5415 @@
+{
+  "schema": "teaql.cpp.indexed_mutation_values_corpus.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "cases": [
+    {
+      "case": "values_None_0",
+      "layout": null,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_None_1",
+      "layout": null,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "u64",
+            "value": "18446744073709551615"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "u64",
+            "value": "18446744073709551615"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "u64",
+            "value": "18446744073709551615"
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_None_2",
+      "layout": null,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "text",
+            "value": "quoted \" text\n资料"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "text",
+            "value": "quoted \" text\n资料"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "text",
+            "value": "quoted \" text\n资料"
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_None_3",
+      "layout": null,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_None_4",
+      "layout": null,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "null"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "null"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "null"
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_None_5",
+      "layout": null,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "bool",
+            "value": false
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "bool",
+            "value": false
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "bool",
+            "value": false
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_None_6",
+      "layout": null,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "nan"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "nan"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "nan"
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_None_7",
+      "layout": null,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "i64",
+                "value": "7"
+              },
+              {
+                "kind": "typed_null"
+              }
+            ]
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "i64",
+                "value": "7"
+              },
+              {
+                "kind": "typed_null"
+              }
+            ]
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "i64",
+                "value": "7"
+              },
+              {
+                "kind": "typed_null"
+              }
+            ]
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_None_8",
+      "layout": null,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "object",
+            "value": {
+              "nested": {
+                "kind": "list",
+                "value": [
+                  {
+                    "kind": "i64",
+                    "value": "7"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "object",
+            "value": {
+              "nested": {
+                "kind": "list",
+                "value": [
+                  {
+                    "kind": "i64",
+                    "value": "7"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "object",
+            "value": {
+              "nested": {
+                "kind": "list",
+                "value": [
+                  {
+                    "kind": "i64",
+                    "value": "7"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_0_0",
+      "layout": 0,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_0_1",
+      "layout": 0,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "u64",
+            "value": "18446744073709551615"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "u64",
+            "value": "18446744073709551615"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "u64",
+            "value": "18446744073709551615"
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_0_2",
+      "layout": 0,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "text",
+            "value": "quoted \" text\n资料"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "text",
+            "value": "quoted \" text\n资料"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "text",
+            "value": "quoted \" text\n资料"
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_0_3",
+      "layout": 0,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_0_4",
+      "layout": 0,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "null"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "null"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "null"
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_0_5",
+      "layout": 0,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "bool",
+            "value": false
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "bool",
+            "value": false
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "bool",
+            "value": false
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_0_6",
+      "layout": 0,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "nan"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "nan"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "nan"
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_0_7",
+      "layout": 0,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "i64",
+                "value": "7"
+              },
+              {
+                "kind": "typed_null"
+              }
+            ]
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "i64",
+                "value": "7"
+              },
+              {
+                "kind": "typed_null"
+              }
+            ]
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "i64",
+                "value": "7"
+              },
+              {
+                "kind": "typed_null"
+              }
+            ]
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_0_8",
+      "layout": 0,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "object",
+            "value": {
+              "nested": {
+                "kind": "list",
+                "value": [
+                  {
+                    "kind": "i64",
+                    "value": "7"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "object",
+            "value": {
+              "nested": {
+                "kind": "list",
+                "value": [
+                  {
+                    "kind": "i64",
+                    "value": "7"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "object",
+            "value": {
+              "nested": {
+                "kind": "list",
+                "value": [
+                  {
+                    "kind": "i64",
+                    "value": "7"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_1_0",
+      "layout": 1,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_1_1",
+      "layout": 1,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "u64",
+            "value": "18446744073709551615"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "u64",
+            "value": "18446744073709551615"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "u64",
+            "value": "18446744073709551615"
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_1_2",
+      "layout": 1,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "text",
+            "value": "quoted \" text\n资料"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "text",
+            "value": "quoted \" text\n资料"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "text",
+            "value": "quoted \" text\n资料"
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_1_3",
+      "layout": 1,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_1_4",
+      "layout": 1,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "null"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "null"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "null"
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_1_5",
+      "layout": 1,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "bool",
+            "value": false
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "bool",
+            "value": false
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "bool",
+            "value": false
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_1_6",
+      "layout": 1,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "nan"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "nan"
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "nan"
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_1_7",
+      "layout": 1,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "i64",
+                "value": "7"
+              },
+              {
+                "kind": "typed_null"
+              }
+            ]
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "i64",
+                "value": "7"
+              },
+              {
+                "kind": "typed_null"
+              }
+            ]
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "i64",
+                "value": "7"
+              },
+              {
+                "kind": "typed_null"
+              }
+            ]
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "values_1_8",
+      "layout": 1,
+      "capacity": 99,
+      "entries": [],
+      "actions": [
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "object",
+            "value": {
+              "nested": {
+                "kind": "list",
+                "value": [
+                  {
+                    "kind": "i64",
+                    "value": "7"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "insert",
+          "name": "aaa",
+          "value": {
+            "kind": "object",
+            "value": {
+              "nested": {
+                "kind": "list",
+                "value": [
+                  {
+                    "kind": "i64",
+                    "value": "7"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "insert",
+          "name": "zzz",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "get",
+          "name": "name"
+        },
+        {
+          "op": "contains",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "clone",
+          "extra": 18446744073709551615
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "insert",
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "missing"
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "remove",
+          "name": "aaa"
+        },
+        {
+          "op": "legacy_write",
+          "name": "name",
+          "value": {
+            "kind": "object",
+            "value": {
+              "nested": {
+                "kind": "list",
+                "value": [
+                  {
+                    "kind": "i64",
+                    "value": "7"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "admission_None_0_0",
+      "layout": null,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 0
+        },
+        {
+          "op": "slot",
+          "layout": 0,
+          "slot": 0,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 0,
+          "slot": 0,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 0
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "field_name",
+          "layout": 0,
+          "slot": 0
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_None_0_1",
+      "layout": null,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 1
+        },
+        {
+          "op": "slot",
+          "layout": 0,
+          "slot": 1,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 0,
+          "slot": 1,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 1
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "field_name",
+          "layout": 0,
+          "slot": 1
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_None_0_2",
+      "layout": null,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 2
+        },
+        {
+          "op": "slot",
+          "layout": 0,
+          "slot": 2,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 0,
+          "slot": 2,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 2
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "field_name",
+          "layout": 0,
+          "slot": 2
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_None_0_3",
+      "layout": null,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 3
+        },
+        {
+          "op": "slot",
+          "layout": 0,
+          "slot": 3,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 0,
+          "slot": 3,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 3
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "field_name",
+          "layout": 0,
+          "slot": 3
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_None_0_4294967295",
+      "layout": null,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 4294967295
+        },
+        {
+          "op": "slot",
+          "layout": 0,
+          "slot": 4294967295,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 0,
+          "slot": 4294967295,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 4294967295
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "field_name",
+          "layout": 0,
+          "slot": 4294967295
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_None_1_0",
+      "layout": null,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 0
+        },
+        {
+          "op": "slot",
+          "layout": 1,
+          "slot": 0,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 1,
+          "slot": 0,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 0
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "field_name",
+          "layout": 1,
+          "slot": 0
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_None_1_1",
+      "layout": null,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 1
+        },
+        {
+          "op": "slot",
+          "layout": 1,
+          "slot": 1,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 1,
+          "slot": 1,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 1
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "field_name",
+          "layout": 1,
+          "slot": 1
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_None_1_2",
+      "layout": null,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 2
+        },
+        {
+          "op": "slot",
+          "layout": 1,
+          "slot": 2,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 1,
+          "slot": 2,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 2
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "field_name",
+          "layout": 1,
+          "slot": 2
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_None_1_3",
+      "layout": null,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 3
+        },
+        {
+          "op": "slot",
+          "layout": 1,
+          "slot": 3,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 1,
+          "slot": 3,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 3
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "field_name",
+          "layout": 1,
+          "slot": 3
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_None_1_4294967295",
+      "layout": null,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 4294967295
+        },
+        {
+          "op": "slot",
+          "layout": 1,
+          "slot": 4294967295,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 1,
+          "slot": 4294967295,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 4294967295
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "field_name",
+          "layout": 1,
+          "slot": 4294967295
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_0_0_0",
+      "layout": 0,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 0
+        },
+        {
+          "op": "slot",
+          "layout": 0,
+          "slot": 0,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 0,
+          "slot": 0,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 0
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "field_name",
+          "layout": 0,
+          "slot": 0
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_0_0_1",
+      "layout": 0,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 1
+        },
+        {
+          "op": "slot",
+          "layout": 0,
+          "slot": 1,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 0,
+          "slot": 1,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 1
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "field_name",
+          "layout": 0,
+          "slot": 1
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_0_0_2",
+      "layout": 0,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 2
+        },
+        {
+          "op": "slot",
+          "layout": 0,
+          "slot": 2,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 0,
+          "slot": 2,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 2
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "field_name",
+          "layout": 0,
+          "slot": 2
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_0_0_3",
+      "layout": 0,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 3
+        },
+        {
+          "op": "slot",
+          "layout": 0,
+          "slot": 3,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 0,
+          "slot": 3,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 3
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "field_name",
+          "layout": 0,
+          "slot": 3
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_0_0_4294967295",
+      "layout": 0,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 4294967295
+        },
+        {
+          "op": "slot",
+          "layout": 0,
+          "slot": 4294967295,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 0,
+          "slot": 4294967295,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 4294967295
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "field_name",
+          "layout": 0,
+          "slot": 4294967295
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_0_1_0",
+      "layout": 0,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 0
+        },
+        {
+          "op": "slot",
+          "layout": 1,
+          "slot": 0,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 1,
+          "slot": 0,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 0
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "field_name",
+          "layout": 1,
+          "slot": 0
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_0_1_1",
+      "layout": 0,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 1
+        },
+        {
+          "op": "slot",
+          "layout": 1,
+          "slot": 1,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 1,
+          "slot": 1,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 1
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "field_name",
+          "layout": 1,
+          "slot": 1
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_0_1_2",
+      "layout": 0,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 2
+        },
+        {
+          "op": "slot",
+          "layout": 1,
+          "slot": 2,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 1,
+          "slot": 2,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 2
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "field_name",
+          "layout": 1,
+          "slot": 2
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_0_1_3",
+      "layout": 0,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 3
+        },
+        {
+          "op": "slot",
+          "layout": 1,
+          "slot": 3,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 1,
+          "slot": 3,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 3
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "field_name",
+          "layout": 1,
+          "slot": 3
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_0_1_4294967295",
+      "layout": 0,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 4294967295
+        },
+        {
+          "op": "slot",
+          "layout": 1,
+          "slot": 4294967295,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 1,
+          "slot": 4294967295,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 4294967295
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "field_name",
+          "layout": 1,
+          "slot": 4294967295
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_1_0_0",
+      "layout": 1,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 0
+        },
+        {
+          "op": "slot",
+          "layout": 0,
+          "slot": 0,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 0,
+          "slot": 0,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 0
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "field_name",
+          "layout": 0,
+          "slot": 0
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_1_0_1",
+      "layout": 1,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 1
+        },
+        {
+          "op": "slot",
+          "layout": 0,
+          "slot": 1,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 0,
+          "slot": 1,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 1
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "field_name",
+          "layout": 0,
+          "slot": 1
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_1_0_2",
+      "layout": 1,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 2
+        },
+        {
+          "op": "slot",
+          "layout": 0,
+          "slot": 2,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 0,
+          "slot": 2,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 2
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "field_name",
+          "layout": 0,
+          "slot": 2
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_1_0_3",
+      "layout": 1,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 3
+        },
+        {
+          "op": "slot",
+          "layout": 0,
+          "slot": 3,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 0,
+          "slot": 3,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 3
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "field_name",
+          "layout": 0,
+          "slot": 3
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_1_0_4294967295",
+      "layout": 1,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 4294967295
+        },
+        {
+          "op": "slot",
+          "layout": 0,
+          "slot": 4294967295,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 0,
+          "slot": 4294967295,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 0,
+          "slot": 4294967295
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "field_name",
+          "layout": 0,
+          "slot": 4294967295
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 0
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_1_1_0",
+      "layout": 1,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 0
+        },
+        {
+          "op": "slot",
+          "layout": 1,
+          "slot": 0,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 1,
+          "slot": 0,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 0
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "field_name",
+          "layout": 1,
+          "slot": 0
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_1_1_1",
+      "layout": 1,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 1
+        },
+        {
+          "op": "slot",
+          "layout": 1,
+          "slot": 1,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 1,
+          "slot": 1,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 1
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "field_name",
+          "layout": 1,
+          "slot": 1
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_1_1_2",
+      "layout": 1,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 2
+        },
+        {
+          "op": "slot",
+          "layout": 1,
+          "slot": 2,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 1,
+          "slot": 2,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 2
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "field_name",
+          "layout": 1,
+          "slot": 2
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_1_1_3",
+      "layout": 1,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 3
+        },
+        {
+          "op": "slot",
+          "layout": 1,
+          "slot": 3,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 1,
+          "slot": 3,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 3
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "field_name",
+          "layout": 1,
+          "slot": 3
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "admission_1_1_4294967295",
+      "layout": 1,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 4294967295
+        },
+        {
+          "op": "slot",
+          "layout": 1,
+          "slot": 4294967295,
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": 1,
+          "slot": 4294967295,
+          "value": {
+            "kind": "typed_null"
+          }
+        },
+        {
+          "op": "get_slot",
+          "layout": 1,
+          "slot": 4294967295
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "field_name",
+          "layout": 1,
+          "slot": 4294967295
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "bind",
+          "layout": 1
+        },
+        {
+          "op": "remove",
+          "name": "id"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "merge_None_None_False",
+      "layout": null,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "merge",
+          "other": {
+            "layout": null,
+            "capacity": 1,
+            "entries": [
+              [
+                "name",
+                {
+                  "kind": "i64",
+                  "value": "7"
+                }
+              ],
+              [
+                "aaa",
+                {
+                  "kind": "text",
+                  "value": "quoted \" text\n资料"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "merge_None_None_True",
+      "layout": null,
+      "capacity": 0,
+      "entries": [
+        [
+          "payload",
+          {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "i64",
+                "value": "7"
+              },
+              {
+                "kind": "typed_null"
+              }
+            ]
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "merge",
+          "other": {
+            "layout": null,
+            "capacity": 1,
+            "entries": [
+              [
+                "name",
+                {
+                  "kind": "i64",
+                  "value": "7"
+                }
+              ],
+              [
+                "aaa",
+                {
+                  "kind": "text",
+                  "value": "quoted \" text\n资料"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "merge_None_0_False",
+      "layout": null,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "merge",
+          "other": {
+            "layout": 0,
+            "capacity": 1,
+            "entries": [
+              [
+                "name",
+                {
+                  "kind": "i64",
+                  "value": "7"
+                }
+              ],
+              [
+                "aaa",
+                {
+                  "kind": "text",
+                  "value": "quoted \" text\n资料"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "merge_None_0_True",
+      "layout": null,
+      "capacity": 0,
+      "entries": [
+        [
+          "payload",
+          {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "i64",
+                "value": "7"
+              },
+              {
+                "kind": "typed_null"
+              }
+            ]
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "merge",
+          "other": {
+            "layout": 0,
+            "capacity": 1,
+            "entries": [
+              [
+                "name",
+                {
+                  "kind": "i64",
+                  "value": "7"
+                }
+              ],
+              [
+                "aaa",
+                {
+                  "kind": "text",
+                  "value": "quoted \" text\n资料"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "merge_None_1_False",
+      "layout": null,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "merge",
+          "other": {
+            "layout": 1,
+            "capacity": 1,
+            "entries": [
+              [
+                "name",
+                {
+                  "kind": "i64",
+                  "value": "7"
+                }
+              ],
+              [
+                "aaa",
+                {
+                  "kind": "text",
+                  "value": "quoted \" text\n资料"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "merge_None_1_True",
+      "layout": null,
+      "capacity": 0,
+      "entries": [
+        [
+          "payload",
+          {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "i64",
+                "value": "7"
+              },
+              {
+                "kind": "typed_null"
+              }
+            ]
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "merge",
+          "other": {
+            "layout": 1,
+            "capacity": 1,
+            "entries": [
+              [
+                "name",
+                {
+                  "kind": "i64",
+                  "value": "7"
+                }
+              ],
+              [
+                "aaa",
+                {
+                  "kind": "text",
+                  "value": "quoted \" text\n资料"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "merge_0_None_False",
+      "layout": 0,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "merge",
+          "other": {
+            "layout": null,
+            "capacity": 1,
+            "entries": [
+              [
+                "name",
+                {
+                  "kind": "i64",
+                  "value": "7"
+                }
+              ],
+              [
+                "aaa",
+                {
+                  "kind": "text",
+                  "value": "quoted \" text\n资料"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "merge_0_None_True",
+      "layout": 0,
+      "capacity": 0,
+      "entries": [
+        [
+          "payload",
+          {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "i64",
+                "value": "7"
+              },
+              {
+                "kind": "typed_null"
+              }
+            ]
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "merge",
+          "other": {
+            "layout": null,
+            "capacity": 1,
+            "entries": [
+              [
+                "name",
+                {
+                  "kind": "i64",
+                  "value": "7"
+                }
+              ],
+              [
+                "aaa",
+                {
+                  "kind": "text",
+                  "value": "quoted \" text\n资料"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "merge_0_0_False",
+      "layout": 0,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "merge",
+          "other": {
+            "layout": 0,
+            "capacity": 1,
+            "entries": [
+              [
+                "name",
+                {
+                  "kind": "i64",
+                  "value": "7"
+                }
+              ],
+              [
+                "aaa",
+                {
+                  "kind": "text",
+                  "value": "quoted \" text\n资料"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "merge_0_0_True",
+      "layout": 0,
+      "capacity": 0,
+      "entries": [
+        [
+          "payload",
+          {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "i64",
+                "value": "7"
+              },
+              {
+                "kind": "typed_null"
+              }
+            ]
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "merge",
+          "other": {
+            "layout": 0,
+            "capacity": 1,
+            "entries": [
+              [
+                "name",
+                {
+                  "kind": "i64",
+                  "value": "7"
+                }
+              ],
+              [
+                "aaa",
+                {
+                  "kind": "text",
+                  "value": "quoted \" text\n资料"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "merge_0_1_False",
+      "layout": 0,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "merge",
+          "other": {
+            "layout": 1,
+            "capacity": 1,
+            "entries": [
+              [
+                "name",
+                {
+                  "kind": "i64",
+                  "value": "7"
+                }
+              ],
+              [
+                "aaa",
+                {
+                  "kind": "text",
+                  "value": "quoted \" text\n资料"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "merge_0_1_True",
+      "layout": 0,
+      "capacity": 0,
+      "entries": [
+        [
+          "payload",
+          {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "i64",
+                "value": "7"
+              },
+              {
+                "kind": "typed_null"
+              }
+            ]
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "merge",
+          "other": {
+            "layout": 1,
+            "capacity": 1,
+            "entries": [
+              [
+                "name",
+                {
+                  "kind": "i64",
+                  "value": "7"
+                }
+              ],
+              [
+                "aaa",
+                {
+                  "kind": "text",
+                  "value": "quoted \" text\n资料"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "merge_1_None_False",
+      "layout": 1,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "merge",
+          "other": {
+            "layout": null,
+            "capacity": 1,
+            "entries": [
+              [
+                "name",
+                {
+                  "kind": "i64",
+                  "value": "7"
+                }
+              ],
+              [
+                "aaa",
+                {
+                  "kind": "text",
+                  "value": "quoted \" text\n资料"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "merge_1_None_True",
+      "layout": 1,
+      "capacity": 0,
+      "entries": [
+        [
+          "payload",
+          {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "i64",
+                "value": "7"
+              },
+              {
+                "kind": "typed_null"
+              }
+            ]
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "merge",
+          "other": {
+            "layout": null,
+            "capacity": 1,
+            "entries": [
+              [
+                "name",
+                {
+                  "kind": "i64",
+                  "value": "7"
+                }
+              ],
+              [
+                "aaa",
+                {
+                  "kind": "text",
+                  "value": "quoted \" text\n资料"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "merge_1_0_False",
+      "layout": 1,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "merge",
+          "other": {
+            "layout": 0,
+            "capacity": 1,
+            "entries": [
+              [
+                "name",
+                {
+                  "kind": "i64",
+                  "value": "7"
+                }
+              ],
+              [
+                "aaa",
+                {
+                  "kind": "text",
+                  "value": "quoted \" text\n资料"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "merge_1_0_True",
+      "layout": 1,
+      "capacity": 0,
+      "entries": [
+        [
+          "payload",
+          {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "i64",
+                "value": "7"
+              },
+              {
+                "kind": "typed_null"
+              }
+            ]
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "merge",
+          "other": {
+            "layout": 0,
+            "capacity": 1,
+            "entries": [
+              [
+                "name",
+                {
+                  "kind": "i64",
+                  "value": "7"
+                }
+              ],
+              [
+                "aaa",
+                {
+                  "kind": "text",
+                  "value": "quoted \" text\n资料"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "merge_1_1_False",
+      "layout": 1,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "merge",
+          "other": {
+            "layout": 1,
+            "capacity": 1,
+            "entries": [
+              [
+                "name",
+                {
+                  "kind": "i64",
+                  "value": "7"
+                }
+              ],
+              [
+                "aaa",
+                {
+                  "kind": "text",
+                  "value": "quoted \" text\n资料"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "merge_1_1_True",
+      "layout": 1,
+      "capacity": 0,
+      "entries": [
+        [
+          "payload",
+          {
+            "kind": "list",
+            "value": [
+              {
+                "kind": "i64",
+                "value": "7"
+              },
+              {
+                "kind": "typed_null"
+              }
+            ]
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "merge",
+          "other": {
+            "layout": 1,
+            "capacity": 1,
+            "entries": [
+              [
+                "name",
+                {
+                  "kind": "i64",
+                  "value": "7"
+                }
+              ],
+              [
+                "aaa",
+                {
+                  "kind": "text",
+                  "value": "quoted \" text\n资料"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "empty_None",
+      "layout": null,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "named_identity_None",
+      "layout": null,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "field",
+          "layout": null,
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": null,
+          "name": "_extra",
+          "value": {
+            "kind": "text",
+            "value": "quoted \" text\n资料"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "empty_0",
+      "layout": 0,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "named_identity_0",
+      "layout": 0,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "field",
+          "layout": null,
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": null,
+          "name": "_extra",
+          "value": {
+            "kind": "text",
+            "value": "quoted \" text\n资料"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    },
+    {
+      "case": "empty_1",
+      "layout": 1,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "clone",
+          "extra": 0
+        },
+        {
+          "op": "copy_map"
+        },
+        {
+          "op": "row"
+        },
+        {
+          "op": "into_fields"
+        },
+        {
+          "op": "into_map"
+        }
+      ]
+    },
+    {
+      "case": "named_identity_1",
+      "layout": 1,
+      "capacity": 0,
+      "entries": [],
+      "actions": [
+        {
+          "op": "field",
+          "layout": null,
+          "name": "name",
+          "value": {
+            "kind": "i64",
+            "value": "7"
+          }
+        },
+        {
+          "op": "field",
+          "layout": null,
+          "name": "_extra",
+          "value": {
+            "kind": "text",
+            "value": "quoted \" text\n资料"
+          }
+        },
+        {
+          "op": "legacy_read"
+        },
+        {
+          "op": "into_fields"
+        }
+      ]
+    }
+  ]
+}

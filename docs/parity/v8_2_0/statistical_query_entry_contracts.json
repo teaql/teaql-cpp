@@ -1,0 +1,59 @@
+{
+  "schema": "teaql.cpp.statistical_query_entry_contracts.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "status": "implemented_selected_checkpoint_qualified",
+  "scope": "M3 query classification and plan construction prerequisites; not complete statistics acceptance",
+  "reference_sources": {
+    "teaql-core/src/query.rs": "e928d3d6656f0e25ff435d9017ead32fee909a64eb2c701515d2c4d16e9629d1",
+    "teaql-core/src/aggregation_plan.rs": "668f79c70632d8ee50b6c4ea164dad34a96d4cfa9c7dddfccd7bed14531b9b48",
+    "teaql-core/src/aggregation_plan/measure_expression.rs": "dbc0a6175330ed5609ba62250d08aa324dbc066cfc7f89b53e8554c5a010cad9"
+  },
+  "responsibilities": [
+    {
+      "owner": "NamedExpr::is_aggregate",
+      "contract": "Classify aggregate functions through one-argument Identity wrappers; scalar fields/values and SOUNDEX/GBK are not aggregates. Malformed/deep aggregate operands remain the binder responsibility; an oversized valid Identity chain routes fail-closed to planning."
+    },
+    {
+      "owner": "SelectQuery::aggregate_expression",
+      "contract": "Retain the first aggregate with a matching alias across field aggregates and existing aggregate expressions. Scalar dimension aliases stay a separate namespace so collisions reach validation."
+    },
+    {
+      "owner": "SelectQuery::has_aggregate_projection / requires_statistical_plan / has_layered_statistics",
+      "contract": "Route expression aggregates and parent grouping/aggregates/nested rollups into statistical planning. Ordinary to-one object detail selection retains the entity-ID enhancement path."
+    },
+    {
+      "owner": "SelectQuery::group_by_expr",
+      "contract": "Append the declared alias to grouping and retain its expression projection. Do not silently turn a grouped statistical result into an entity-ID selection."
+    },
+    {
+      "owner": "StatisticalPlan / StatisticalLayer / RollupEdge / DimensionBinding / MeasureBinding / StatisticalPlanError",
+      "contract": "Preserve complete named plan types, original population requests and owner identity grain, logical relation keys, output paths, expression operands, scalar domains and failure boundaries."
+    }
+  ],
+  "next_action": "The independent SQL compiler checkpoint is qualified separately; wire SQL executor list/stream dispatch and trusted Context population preparation, then complete provider kernels and inheritance without closing M3 early",
+  "whole_stage_complete": false,
+  "implementation_sources": [
+    "teaql_core/include/teaql/core/aggregation_plan.hpp",
+    "teaql_core/src/aggregation_plan.cpp",
+    "teaql_core/src/measure_expression.cpp",
+    "teaql_core/src/query.cpp"
+  ],
+  "evidence": [
+    "measurements/migration/2026_11_23_rust_8_2_0/statistical_plan_original/report.json",
+    "measurements/migration/2026_11_23_rust_8_2_0/statistical_plan_native.xml",
+    "docs/parity/v8_2_0/statistical_plan.md",
+    "measurements/migration/2026_11_23_rust_8_2_0/statistical_plan_qualification.json",
+    "measurements/migration/2026_11_23_rust_8_2_0/statistical_plan_source_freeze.json",
+    "docs/parity/v8_2_0/statistical_sql.md"
+  ],
+  "qualification": {
+    "original_core_tests_passed": 27,
+    "public_plan_cases_matched": 1000,
+    "native_contracts_passed": 13,
+    "sql_lowering_qualified": false,
+    "runtime_governance_qualified": false,
+    "native_selected_checks_passed": 33,
+    "sanitizer_selected_checks_passed": 17,
+    "independent_module_checks_passed": 2
+  }
+}

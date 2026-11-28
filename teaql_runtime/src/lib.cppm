@@ -1,6 +1,7 @@
 // Publish canonical global declarations; implementation bodies remain unchanged.
 module;
 #include <teaql/runtime.hpp>
+#include <teaql/runtime/runtime_logging.hpp>
 #include <teaql/runtime/detail/reference_crypto.hpp>
 #include <teaql/runtime/detail/audit_privacy.hpp>
 export module teaql_runtime;
@@ -82,6 +83,10 @@ using ::teaql::ContextBinding;
 using ::teaql::ContextEntityRef;
 using ::teaql::ContextError;
 using ::teaql::ContextRootError;
+using ::teaql::ContextFixInput;
+using ::teaql::ContextFixError;
+using ::teaql::ContextFixResolver;
+using ::teaql::ContextFixDecoder;
 using ::teaql::ContinuousPageCursor;
 using ::teaql::ContinuousPageCursorStore;
 using ::teaql::DailySequenceBusinessIdProfile;
@@ -112,10 +117,14 @@ using ::teaql::EntityListBorrow;
 using ::teaql::GeneratedRelationAccess;
 using ::teaql::GeneratedEntityJson;
 using ::teaql::GeneratedScalarCodec;
+using ::teaql::SampleDataLogMetadata;
+using ::teaql::SampleDataLogRecord;
 using ::teaql::SampleDataLogSink;
 using ::teaql::GeneratedBusinessId;
 using ::teaql::GeneratedBusinessIdAccess;
 using ::teaql::RuntimeExpression;
+using ::teaql::ExpressionEvaluation;
+using ::teaql::ExpressionLogicError;
 using ::teaql::ExpressionDiagnostic;
 using ::teaql::GeneratedSampleValues;
 using ::teaql::SampleDataScale;
@@ -184,6 +193,9 @@ using ::teaql::InMemoryEntityRegistry;
 using ::teaql::InMemoryIdSetStore;
 using ::teaql::InMemoryMetadataStore;
 using ::teaql::InMemoryQueryEngine;
+using ::teaql::InMemoryQueryError;
+using ::teaql::InMemoryQueryErrorKind;
+using ::teaql::inmemory_query_error_code;
 using ::teaql::InMemoryRawAuditEventSink;
 using ::teaql::InfoLogEntry;
 using ::teaql::InternalIdGenerator;
@@ -319,6 +331,7 @@ using ::teaql::is_recover;
 using ::teaql::is_select;
 using ::teaql::is_updated;
 using ::teaql::json_field_naming_from_model_value;
+using ::teaql::json_field_name;
 using ::teaql::language_code;
 using ::teaql::language_from_code;
 using ::teaql::limit_audit_value;
@@ -342,6 +355,7 @@ using ::teaql::write_debug;
 }
 
 export namespace teaql::detail {
+using ::teaql::detail::canonical_field_from_storage;
 using ::teaql::detail::DynamicReadbacks;
 using ::teaql::detail::LedgerExecutionOutcome;
 using ::teaql::detail::write_debug;
@@ -362,6 +376,7 @@ using ::teaql::detail::audit_plaintext_enabled;
 using ::teaql::detail::mutation_audit_value;
 using ::teaql::detail::entity_ledger_privacy;
 using ::teaql::detail::install_saved_dynamic_fields;
+using ::teaql::detail::decode_unchanged_ledger_entity;
 using ::teaql::detail::extract_graph_node_from_entity;
 using ::teaql::detail::preflight_pending_dynamic_entities;
 using ::teaql::detail::audit_event_projection;
@@ -544,6 +559,7 @@ using ::teaql::detail::install_flat_relation;
 using ::teaql::detail::is_generated_schema_bootstrap;
 using ::teaql::detail::ledger_object_locations;
 using ::teaql::detail::ledger_policy_plan;
+using ::teaql::detail::ledger_policy_plan_from;
 using ::teaql::detail::make_entity_save_adapter;
 using ::teaql::detail::merge_relation_mutations_into_root;
 using ::teaql::detail::missing_or_untyped_null;
@@ -551,7 +567,6 @@ using ::teaql::detail::mutation_batch;
 using ::teaql::detail::mutation_conflict_id;
 using ::teaql::detail::mutation_count_add;
 using ::teaql::detail::mutation_item;
-using ::teaql::detail::mutation_next_version;
 using ::teaql::detail::mutation_size;
 using ::teaql::detail::order_new_ledger_keys;
 using ::teaql::detail::preflight_graph;
@@ -605,6 +620,8 @@ using ::teaql::runtime::GeneratedReadonlyProperties;
 using ::teaql::runtime::GeneratedRelationAccess;
 using ::teaql::runtime::GeneratedEntityJson;
 using ::teaql::runtime::GeneratedScalarCodec;
+using ::teaql::runtime::SampleDataLogMetadata;
+using ::teaql::runtime::SampleDataLogRecord;
 using ::teaql::runtime::SampleDataLogSink;
 using ::teaql::runtime::GeneratedBusinessId;
 using ::teaql::runtime::GeneratedBusinessIdAccess;
@@ -654,6 +671,10 @@ using ::teaql::runtime::DocumentFieldNames;
 using ::teaql::runtime::ContextEntityRef;
 using ::teaql::runtime::ContextError;
 using ::teaql::runtime::ContextRootError;
+using ::teaql::runtime::ContextFixInput;
+using ::teaql::runtime::ContextFixError;
+using ::teaql::runtime::ContextFixResolver;
+using ::teaql::runtime::ContextFixDecoder;
 using ::teaql::runtime::ContinuousPageCursor;
 using ::teaql::runtime::ContinuousPageCursorStore;
 using ::teaql::runtime::DailySequenceBusinessIdProfile;
@@ -712,10 +733,14 @@ using ::teaql::runtime::InMemoryEntityRegistry;
 using ::teaql::runtime::InMemoryIdSetStore;
 using ::teaql::runtime::InMemoryMetadataStore;
 using ::teaql::runtime::InMemoryQueryEngine;
+using ::teaql::runtime::InMemoryQueryError;
+using ::teaql::runtime::InMemoryQueryErrorKind;
+using ::teaql::runtime::inmemory_query_error_code;
 using ::teaql::runtime::InMemoryRawAuditEventSink;
 using ::teaql::runtime::InfoLogEntry;
 using ::teaql::runtime::InternalIdGenerator;
 using ::teaql::runtime::JsonFieldNamingProfile;
+using ::teaql::runtime::json_field_name;
 using ::teaql::runtime::Language;
 using ::teaql::runtime::LedgerCompositionError;
 using ::teaql::runtime::LedgerEntity;
@@ -827,6 +852,24 @@ export namespace teaql::core {
 using ::teaql::core::EntityGraph;
 }
 
+export namespace teaql::entity_json {
+using ::teaql::entity_json::Definition;
+using ::teaql::entity_json::Error;
+using ::teaql::entity_json::Field;
+using ::teaql::entity_json::Kind;
+using ::teaql::entity_json::Limits;
+using ::teaql::entity_json::Model;
+}
+
+export namespace teaql::runtime::entity_json {
+using ::teaql::runtime::entity_json::Definition;
+using ::teaql::runtime::entity_json::Error;
+using ::teaql::runtime::entity_json::Field;
+using ::teaql::runtime::entity_json::Kind;
+using ::teaql::runtime::entity_json::Limits;
+using ::teaql::runtime::entity_json::Model;
+}
+
 export namespace teaql::runtime::entity_save {
 using ::teaql::runtime::entity_save::AuditedSaveExt;
 using ::teaql::runtime::entity_save::graph_node_from_entity;
@@ -849,6 +892,9 @@ using ::teaql::runtime::generated_support::restrict_facet_to_outer_query;
 export namespace teaql::runtime::inmemory_engine {
 using ::teaql::runtime::inmemory_engine::ExprEvaluator;
 using ::teaql::runtime::inmemory_engine::InMemoryQueryEngine;
+using ::teaql::runtime::inmemory_engine::InMemoryQueryError;
+using ::teaql::runtime::inmemory_engine::InMemoryQueryErrorKind;
+using ::teaql::runtime::inmemory_engine::inmemory_query_error_code;
 }
 
 export namespace teaql::runtime::log_formatter {
@@ -868,4 +914,97 @@ using ::teaql::runtime::dynamic_fields::DatabaseDynamicFieldsProvider;
 using ::teaql::runtime::dynamic_fields::DynamicFieldBatch;
 using ::teaql::runtime::dynamic_fields::DynamicFieldsProvider;
 using ::teaql::runtime::dynamic_fields::InMemoryDynamicFieldsProvider;
+}
+
+export namespace teaql {
+using ::teaql::HttpCall;
+using ::teaql::HttpCancellation;
+using ::teaql::HttpFailure;
+using ::teaql::HttpHeaders;
+using ::teaql::HttpIntentKind;
+using ::teaql::HttpMethod;
+using ::teaql::HttpRequestOperation;
+using ::teaql::HttpRequestService;
+using ::teaql::HttpResponse;
+using ::teaql::HttpRetryMode;
+using ::teaql::ObjectStorage;
+using ::teaql::ObjectStorageProvider;
+using ::teaql::ObjectStorageObserver;
+using ::teaql::StorageInvocation;
+using ::teaql::StorageEvent;
+using ::teaql::StorageOperation;
+using ::teaql::RuntimeLoggingEnvironment;
+using ::teaql::RuntimeLoggingOptions;
+using ::teaql::RuntimeLoggingError;
+using ::teaql::RuntimeLogger;
+using ::teaql::as_str;
+}
+
+export namespace teaql::runtime {
+using ::teaql::runtime::HttpCall;
+using ::teaql::runtime::HttpCancellation;
+using ::teaql::runtime::HttpFailure;
+using ::teaql::runtime::HttpHeaders;
+using ::teaql::runtime::HttpIntentKind;
+using ::teaql::runtime::HttpMethod;
+using ::teaql::runtime::HttpRequestOperation;
+using ::teaql::runtime::HttpRequestService;
+using ::teaql::runtime::HttpResponse;
+using ::teaql::runtime::HttpRetryMode;
+using ::teaql::runtime::ObjectStorage;
+using ::teaql::runtime::ObjectStorageProvider;
+using ::teaql::runtime::ObjectStorageObserver;
+using ::teaql::runtime::StorageInvocation;
+using ::teaql::runtime::StorageEvent;
+using ::teaql::runtime::StorageOperation;
+}
+
+export namespace teaql::http {
+using ::teaql::http::HttpCall;
+using ::teaql::http::HttpCancellation;
+using ::teaql::http::HttpFailure;
+using ::teaql::http::HttpHeaders;
+using ::teaql::http::HttpIntentKind;
+using ::teaql::http::HttpMethod;
+using ::teaql::http::HttpRequestOperation;
+using ::teaql::http::HttpRequestService;
+using ::teaql::http::HttpResponse;
+using ::teaql::http::HttpRetryMode;
+using ::teaql::http::contains_control;
+}
+
+export namespace teaql::checker_messages {
+using ::teaql::checker_messages::MessageShape;
+using ::teaql::checker_messages::CheckerMessageWarning;
+using ::teaql::checker_messages::warning_code;
+using ::teaql::checker_messages::ordinal;
+using ::teaql::checker_messages::MessageArguments;
+using ::teaql::checker_messages::MessageWarnings;
+using ::teaql::checker_messages::MessageSelection;
+using ::teaql::checker_messages::CheckerMessageCatalog;
+using ::teaql::checker_messages::CheckerPresentationModel;
+using ::teaql::checker_messages::CheckerMessageOutput;
+using ::teaql::checker_messages::CheckerPresentation;
+using ::teaql::checker_messages::CheckerMessageRequest;
+using ::teaql::checker_messages::CheckerMessageRenderError;
+using ::teaql::checker_messages::CheckerMessageRenderer;
+using ::teaql::checker_messages::StandardCheckerMessageRenderer;
+}
+
+export namespace teaql::runtime::checker_messages {
+using ::teaql::runtime::checker_messages::MessageShape;
+using ::teaql::runtime::checker_messages::CheckerMessageWarning;
+using ::teaql::runtime::checker_messages::warning_code;
+using ::teaql::runtime::checker_messages::ordinal;
+using ::teaql::runtime::checker_messages::MessageArguments;
+using ::teaql::runtime::checker_messages::MessageWarnings;
+using ::teaql::runtime::checker_messages::MessageSelection;
+using ::teaql::runtime::checker_messages::CheckerMessageCatalog;
+using ::teaql::runtime::checker_messages::CheckerPresentationModel;
+using ::teaql::runtime::checker_messages::CheckerMessageOutput;
+using ::teaql::runtime::checker_messages::CheckerPresentation;
+using ::teaql::runtime::checker_messages::CheckerMessageRequest;
+using ::teaql::runtime::checker_messages::CheckerMessageRenderError;
+using ::teaql::runtime::checker_messages::CheckerMessageRenderer;
+using ::teaql::runtime::checker_messages::StandardCheckerMessageRenderer;
 }

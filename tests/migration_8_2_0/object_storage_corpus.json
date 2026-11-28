@@ -1,0 +1,4507 @@
+{
+  "schema": "teaql.cpp.object_storage_corpus.v1",
+  "cases": [
+    {
+      "name": "key_0",
+      "input": {
+        "kind": "key",
+        "value": ""
+      }
+    },
+    {
+      "name": "key_1",
+      "input": {
+        "kind": "key",
+        "value": " "
+      }
+    },
+    {
+      "name": "key_2",
+      "input": {
+        "kind": "key",
+        "value": "PRIVATE-KEY"
+      }
+    },
+    {
+      "name": "key_3",
+      "input": {
+        "kind": "key",
+        "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    },
+    {
+      "name": "key_4",
+      "input": {
+        "kind": "key",
+        "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    },
+    {
+      "name": "key_5",
+      "input": {
+        "kind": "key",
+        "value": "\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8"
+      }
+    },
+    {
+      "name": "key_6",
+      "input": {
+        "kind": "key",
+        "value": "\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8\u79d8"
+      }
+    },
+    {
+      "name": "key_7",
+      "input": {
+        "kind": "key",
+        "value": "/a/../b?x=y"
+      }
+    },
+    {
+      "name": "key_8",
+      "input": {
+        "kind": "key",
+        "value": "\u2028"
+      }
+    },
+    {
+      "name": "key_9",
+      "input": {
+        "kind": "key",
+        "value": "\u200b"
+      }
+    },
+    {
+      "name": "key_10",
+      "input": {
+        "kind": "key",
+        "value": "a\u0000z"
+      }
+    },
+    {
+      "name": "key_11",
+      "input": {
+        "kind": "key",
+        "value": "a\u0001z"
+      }
+    },
+    {
+      "name": "key_12",
+      "input": {
+        "kind": "key",
+        "value": "a\tz"
+      }
+    },
+    {
+      "name": "key_13",
+      "input": {
+        "kind": "key",
+        "value": "a\nz"
+      }
+    },
+    {
+      "name": "key_14",
+      "input": {
+        "kind": "key",
+        "value": "a\u001fz"
+      }
+    },
+    {
+      "name": "key_15",
+      "input": {
+        "kind": "key",
+        "value": "a z"
+      }
+    },
+    {
+      "name": "key_16",
+      "input": {
+        "kind": "key",
+        "value": "a~z"
+      }
+    },
+    {
+      "name": "key_17",
+      "input": {
+        "kind": "key",
+        "value": "a\u007fz"
+      }
+    },
+    {
+      "name": "key_18",
+      "input": {
+        "kind": "key",
+        "value": "a\u0080z"
+      }
+    },
+    {
+      "name": "key_19",
+      "input": {
+        "kind": "key",
+        "value": "a\u0085z"
+      }
+    },
+    {
+      "name": "key_20",
+      "input": {
+        "kind": "key",
+        "value": "a\u009fz"
+      }
+    },
+    {
+      "name": "key_21",
+      "input": {
+        "kind": "key",
+        "value": "a\u00a0z"
+      }
+    },
+    {
+      "name": "put_size_0_0",
+      "input": {
+        "kind": "put",
+        "size": 0,
+        "mode": 0,
+        "content_type": null,
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_size_0_1",
+      "input": {
+        "kind": "put",
+        "size": 0,
+        "mode": 1,
+        "content_type": null,
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_size_1_0",
+      "input": {
+        "kind": "put",
+        "size": 1,
+        "mode": 0,
+        "content_type": null,
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_size_1_1",
+      "input": {
+        "kind": "put",
+        "size": 1,
+        "mode": 1,
+        "content_type": null,
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_size_4294967296_0",
+      "input": {
+        "kind": "put",
+        "size": 4294967296,
+        "mode": 0,
+        "content_type": null,
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_size_4294967296_1",
+      "input": {
+        "kind": "put",
+        "size": 4294967296,
+        "mode": 1,
+        "content_type": null,
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_size_5368709120_0",
+      "input": {
+        "kind": "put",
+        "size": 5368709120,
+        "mode": 0,
+        "content_type": null,
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_size_5368709120_1",
+      "input": {
+        "kind": "put",
+        "size": 5368709120,
+        "mode": 1,
+        "content_type": null,
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_size_5368709121_0",
+      "input": {
+        "kind": "put",
+        "size": 5368709121,
+        "mode": 0,
+        "content_type": null,
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_size_5368709121_1",
+      "input": {
+        "kind": "put",
+        "size": 5368709121,
+        "mode": 1,
+        "content_type": null,
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_size_18446744073709551615_0",
+      "input": {
+        "kind": "put",
+        "size": 18446744073709551615,
+        "mode": 0,
+        "content_type": null,
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_size_18446744073709551615_1",
+      "input": {
+        "kind": "put",
+        "size": 18446744073709551615,
+        "mode": 1,
+        "content_type": null,
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_header_0",
+      "input": {
+        "kind": "put",
+        "size": 3,
+        "mode": 1,
+        "content_type": "",
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_header_1",
+      "input": {
+        "kind": "put",
+        "size": 3,
+        "mode": 1,
+        "content_type": " ",
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_header_2",
+      "input": {
+        "kind": "put",
+        "size": 3,
+        "mode": 1,
+        "content_type": "text/plain",
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_header_3",
+      "input": {
+        "kind": "put",
+        "size": 3,
+        "mode": 1,
+        "content_type": "PRIVATE-CONTENT",
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_header_4",
+      "input": {
+        "kind": "put",
+        "size": 3,
+        "mode": 1,
+        "content_type": "x\ty",
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_header_5",
+      "input": {
+        "kind": "put",
+        "size": 3,
+        "mode": 1,
+        "content_type": "x\ry",
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_header_6",
+      "input": {
+        "kind": "put",
+        "size": 3,
+        "mode": 1,
+        "content_type": "x\ny",
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_header_7",
+      "input": {
+        "kind": "put",
+        "size": 3,
+        "mode": 1,
+        "content_type": "x\u0000y",
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_header_8",
+      "input": {
+        "kind": "put",
+        "size": 3,
+        "mode": 1,
+        "content_type": "\u00a0",
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_header_9",
+      "input": {
+        "kind": "put",
+        "size": 3,
+        "mode": 1,
+        "content_type": "\u79d8",
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_header_10",
+      "input": {
+        "kind": "put",
+        "size": 3,
+        "mode": 1,
+        "content_type": "~",
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_header_11",
+      "input": {
+        "kind": "put",
+        "size": 3,
+        "mode": 1,
+        "content_type": "\u007f",
+        "metadata": null
+      }
+    },
+    {
+      "name": "put_metadata_0",
+      "input": {
+        "kind": "put",
+        "size": 0,
+        "mode": 0,
+        "content_type": null,
+        "metadata": []
+      }
+    },
+    {
+      "name": "put_metadata_1",
+      "input": {
+        "kind": "put",
+        "size": 0,
+        "mode": 0,
+        "content_type": null,
+        "metadata": [
+          [
+            "a",
+            "value"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "put_metadata_2",
+      "input": {
+        "kind": "put",
+        "size": 0,
+        "mode": 0,
+        "content_type": null,
+        "metadata": [
+          [
+            "a-",
+            " "
+          ]
+        ]
+      }
+    },
+    {
+      "name": "put_metadata_3",
+      "input": {
+        "kind": "put",
+        "size": 0,
+        "mode": 0,
+        "content_type": null,
+        "metadata": [
+          [
+            "1-a",
+            "~"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "put_metadata_4",
+      "input": {
+        "kind": "put",
+        "size": 0,
+        "mode": 0,
+        "content_type": null,
+        "metadata": [
+          [
+            "",
+            "x"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "put_metadata_5",
+      "input": {
+        "kind": "put",
+        "size": 0,
+        "mode": 0,
+        "content_type": null,
+        "metadata": [
+          [
+            "-a",
+            "x"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "put_metadata_6",
+      "input": {
+        "kind": "put",
+        "size": 0,
+        "mode": 0,
+        "content_type": null,
+        "metadata": [
+          [
+            "A",
+            "x"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "put_metadata_7",
+      "input": {
+        "kind": "put",
+        "size": 0,
+        "mode": 0,
+        "content_type": null,
+        "metadata": [
+          [
+            "a_b",
+            "x"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "put_metadata_8",
+      "input": {
+        "kind": "put",
+        "size": 0,
+        "mode": 0,
+        "content_type": null,
+        "metadata": [
+          [
+            "a.b",
+            "x"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "put_metadata_9",
+      "input": {
+        "kind": "put",
+        "size": 0,
+        "mode": 0,
+        "content_type": null,
+        "metadata": [
+          [
+            "\u79d8",
+            "x"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "put_metadata_10",
+      "input": {
+        "kind": "put",
+        "size": 0,
+        "mode": 0,
+        "content_type": null,
+        "metadata": [
+          [
+            "x",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "name": "put_metadata_11",
+      "input": {
+        "kind": "put",
+        "size": 0,
+        "mode": 0,
+        "content_type": null,
+        "metadata": [
+          [
+            "x",
+            "\u00a0"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "put_metadata_12",
+      "input": {
+        "kind": "put",
+        "size": 0,
+        "mode": 0,
+        "content_type": null,
+        "metadata": [
+          [
+            "x",
+            "\u007f"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "put_metadata_13",
+      "input": {
+        "kind": "put",
+        "size": 0,
+        "mode": 0,
+        "content_type": null,
+        "metadata": [
+          [
+            "x",
+            "a\nb"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "put_metadata_14",
+      "input": {
+        "kind": "put",
+        "size": 0,
+        "mode": 0,
+        "content_type": null,
+        "metadata": [
+          [
+            "z",
+            "PRIVATE"
+          ],
+          [
+            "a",
+            "first"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "read_lifetime_0_0",
+      "input": {
+        "kind": "read",
+        "seconds": 0,
+        "nanos": 0,
+        "default": false,
+        "disposition": null,
+        "filename": null
+      }
+    },
+    {
+      "name": "read_lifetime_0_1",
+      "input": {
+        "kind": "read",
+        "seconds": 0,
+        "nanos": 1,
+        "default": false,
+        "disposition": null,
+        "filename": null
+      }
+    },
+    {
+      "name": "read_lifetime_1_0",
+      "input": {
+        "kind": "read",
+        "seconds": 1,
+        "nanos": 0,
+        "default": false,
+        "disposition": null,
+        "filename": null
+      }
+    },
+    {
+      "name": "read_lifetime_300_0",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": false,
+        "disposition": null,
+        "filename": null
+      }
+    },
+    {
+      "name": "read_lifetime_604800_0",
+      "input": {
+        "kind": "read",
+        "seconds": 604800,
+        "nanos": 0,
+        "default": false,
+        "disposition": null,
+        "filename": null
+      }
+    },
+    {
+      "name": "read_lifetime_604801_0",
+      "input": {
+        "kind": "read",
+        "seconds": 604801,
+        "nanos": 0,
+        "default": false,
+        "disposition": null,
+        "filename": null
+      }
+    },
+    {
+      "name": "read_lifetime_1_1",
+      "input": {
+        "kind": "read",
+        "seconds": 1,
+        "nanos": 1,
+        "default": false,
+        "disposition": null,
+        "filename": null
+      }
+    },
+    {
+      "name": "read_lifetime_18446744073709551615_0",
+      "input": {
+        "kind": "read",
+        "seconds": 18446744073709551615,
+        "nanos": 0,
+        "default": false,
+        "disposition": null,
+        "filename": null
+      }
+    },
+    {
+      "name": "read_disposition_69",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 0,
+        "filename": null
+      }
+    },
+    {
+      "name": "read_disposition_70",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 0,
+        "filename": ""
+      }
+    },
+    {
+      "name": "read_disposition_71",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 0,
+        "filename": "PRIVATE.txt"
+      }
+    },
+    {
+      "name": "read_disposition_72",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 0,
+        "filename": "a b"
+      }
+    },
+    {
+      "name": "read_disposition_73",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 0,
+        "filename": "~"
+      }
+    },
+    {
+      "name": "read_disposition_74",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 0,
+        "filename": "a/b"
+      }
+    },
+    {
+      "name": "read_disposition_75",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 0,
+        "filename": "a\\b"
+      }
+    },
+    {
+      "name": "read_disposition_76",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 0,
+        "filename": "a\"b"
+      }
+    },
+    {
+      "name": "read_disposition_77",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 0,
+        "filename": "a\tb"
+      }
+    },
+    {
+      "name": "read_disposition_78",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 0,
+        "filename": "\u79d8"
+      }
+    },
+    {
+      "name": "read_disposition_79",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 0,
+        "filename": "\u0085"
+      }
+    },
+    {
+      "name": "read_disposition_80",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 1,
+        "filename": null
+      }
+    },
+    {
+      "name": "read_disposition_81",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 1,
+        "filename": ""
+      }
+    },
+    {
+      "name": "read_disposition_82",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 1,
+        "filename": "PRIVATE.txt"
+      }
+    },
+    {
+      "name": "read_disposition_83",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 1,
+        "filename": "a b"
+      }
+    },
+    {
+      "name": "read_disposition_84",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 1,
+        "filename": "~"
+      }
+    },
+    {
+      "name": "read_disposition_85",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 1,
+        "filename": "a/b"
+      }
+    },
+    {
+      "name": "read_disposition_86",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 1,
+        "filename": "a\\b"
+      }
+    },
+    {
+      "name": "read_disposition_87",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 1,
+        "filename": "a\"b"
+      }
+    },
+    {
+      "name": "read_disposition_88",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 1,
+        "filename": "a\tb"
+      }
+    },
+    {
+      "name": "read_disposition_89",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 1,
+        "filename": "\u79d8"
+      }
+    },
+    {
+      "name": "read_disposition_90",
+      "input": {
+        "kind": "read",
+        "seconds": 300,
+        "nanos": 0,
+        "default": true,
+        "disposition": 1,
+        "filename": "\u0085"
+      }
+    },
+    {
+      "name": "read_default",
+      "input": {
+        "kind": "read",
+        "seconds": 0,
+        "nanos": 0,
+        "default": true,
+        "disposition": null,
+        "filename": null
+      }
+    },
+    {
+      "name": "url_92",
+      "input": {
+        "kind": "url",
+        "value": ""
+      }
+    },
+    {
+      "name": "url_93",
+      "input": {
+        "kind": "url",
+        "value": "opaque"
+      }
+    },
+    {
+      "name": "url_94",
+      "input": {
+        "kind": "url",
+        "value": "https://example.invalid/?secret=PRIVATE"
+      }
+    },
+    {
+      "name": "url_95",
+      "input": {
+        "kind": "url",
+        "value": "line\nbreak"
+      }
+    },
+    {
+      "name": "url_96",
+      "input": {
+        "kind": "url",
+        "value": "\u79d8"
+      }
+    },
+    {
+      "name": "error_0",
+      "input": {
+        "kind": "error",
+        "code": 0
+      }
+    },
+    {
+      "name": "error_1",
+      "input": {
+        "kind": "error",
+        "code": 1
+      }
+    },
+    {
+      "name": "error_2",
+      "input": {
+        "kind": "error",
+        "code": 2
+      }
+    },
+    {
+      "name": "error_3",
+      "input": {
+        "kind": "error",
+        "code": 3
+      }
+    },
+    {
+      "name": "error_4",
+      "input": {
+        "kind": "error",
+        "code": 4
+      }
+    },
+    {
+      "name": "error_5",
+      "input": {
+        "kind": "error",
+        "code": 5
+      }
+    },
+    {
+      "name": "error_6",
+      "input": {
+        "kind": "error",
+        "code": 6
+      }
+    },
+    {
+      "name": "error_7",
+      "input": {
+        "kind": "error",
+        "code": 7
+      }
+    },
+    {
+      "name": "error_8",
+      "input": {
+        "kind": "error",
+        "code": 8
+      }
+    },
+    {
+      "name": "error_9",
+      "input": {
+        "kind": "error",
+        "code": 9
+      }
+    },
+    {
+      "name": "metadata_masked",
+      "input": {
+        "kind": "metadata"
+      }
+    },
+    {
+      "name": "lookup_108",
+      "input": {
+        "kind": "runtime",
+        "action": "lookup",
+        "configured": false,
+        "comment": "",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "lookup_109",
+      "input": {
+        "kind": "runtime",
+        "action": "lookup",
+        "configured": false,
+        "comment": " ",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "lookup_110",
+      "input": {
+        "kind": "runtime",
+        "action": "lookup",
+        "configured": false,
+        "comment": "\u0085",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "lookup_111",
+      "input": {
+        "kind": "runtime",
+        "action": "lookup",
+        "configured": false,
+        "comment": "\u2003",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "lookup_112",
+      "input": {
+        "kind": "runtime",
+        "action": "lookup",
+        "configured": false,
+        "comment": "read object",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "lookup_113",
+      "input": {
+        "kind": "runtime",
+        "action": "lookup",
+        "configured": true,
+        "comment": "",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "lookup_114",
+      "input": {
+        "kind": "runtime",
+        "action": "lookup",
+        "configured": true,
+        "comment": " ",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "lookup_115",
+      "input": {
+        "kind": "runtime",
+        "action": "lookup",
+        "configured": true,
+        "comment": "\u0085",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "lookup_116",
+      "input": {
+        "kind": "runtime",
+        "action": "lookup",
+        "configured": true,
+        "comment": "\u2003",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "lookup_117",
+      "input": {
+        "kind": "runtime",
+        "action": "lookup",
+        "configured": true,
+        "comment": "read object",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "success_put",
+      "input": {
+        "kind": "runtime",
+        "action": "put",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "unpolled_put",
+      "input": {
+        "kind": "runtime",
+        "action": "put",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "unpolled",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "pending_drop_put",
+      "input": {
+        "kind": "runtime",
+        "action": "put",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": true,
+        "pending_stream": false,
+        "mode": "provider_drop",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "success_put_bytes",
+      "input": {
+        "kind": "runtime",
+        "action": "put_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "unpolled_put_bytes",
+      "input": {
+        "kind": "runtime",
+        "action": "put_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "unpolled",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "pending_drop_put_bytes",
+      "input": {
+        "kind": "runtime",
+        "action": "put_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": true,
+        "pending_stream": false,
+        "mode": "provider_drop",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "success_get",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "unpolled_get",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "unpolled",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "pending_drop_get",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": true,
+        "pending_stream": false,
+        "mode": "provider_drop",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "success_get_bytes",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "unpolled_get_bytes",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "unpolled",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "pending_drop_get_bytes",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": true,
+        "pending_stream": false,
+        "mode": "provider_drop",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "success_head",
+      "input": {
+        "kind": "runtime",
+        "action": "head",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "unpolled_head",
+      "input": {
+        "kind": "runtime",
+        "action": "head",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "unpolled",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "pending_drop_head",
+      "input": {
+        "kind": "runtime",
+        "action": "head",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": true,
+        "pending_stream": false,
+        "mode": "provider_drop",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "success_exists",
+      "input": {
+        "kind": "runtime",
+        "action": "exists",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "unpolled_exists",
+      "input": {
+        "kind": "runtime",
+        "action": "exists",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "unpolled",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "pending_drop_exists",
+      "input": {
+        "kind": "runtime",
+        "action": "exists",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": true,
+        "pending_stream": false,
+        "mode": "provider_drop",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "success_delete",
+      "input": {
+        "kind": "runtime",
+        "action": "delete",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "unpolled_delete",
+      "input": {
+        "kind": "runtime",
+        "action": "delete",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "unpolled",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "pending_drop_delete",
+      "input": {
+        "kind": "runtime",
+        "action": "delete",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": true,
+        "pending_stream": false,
+        "mode": "provider_drop",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "success_read_url",
+      "input": {
+        "kind": "runtime",
+        "action": "read_url",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "unpolled_read_url",
+      "input": {
+        "kind": "runtime",
+        "action": "read_url",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "unpolled",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "pending_drop_read_url",
+      "input": {
+        "kind": "runtime",
+        "action": "read_url",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": true,
+        "pending_stream": false,
+        "mode": "provider_drop",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_get_2",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 2,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_get_3",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 3,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_get_5",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 5,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_get_6",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 6,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_get_7",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 7,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_get_9",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 9,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_get_bytes_2",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 2,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_get_bytes_3",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 3,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_get_bytes_5",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 5,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_get_bytes_6",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 6,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_get_bytes_7",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 7,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_get_bytes_9",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 9,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_head_2",
+      "input": {
+        "kind": "runtime",
+        "action": "head",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 2,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_head_3",
+      "input": {
+        "kind": "runtime",
+        "action": "head",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 3,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_head_5",
+      "input": {
+        "kind": "runtime",
+        "action": "head",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 5,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_head_6",
+      "input": {
+        "kind": "runtime",
+        "action": "head",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 6,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_head_7",
+      "input": {
+        "kind": "runtime",
+        "action": "head",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 7,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_head_9",
+      "input": {
+        "kind": "runtime",
+        "action": "head",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 9,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_exists_2",
+      "input": {
+        "kind": "runtime",
+        "action": "exists",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 2,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_exists_3",
+      "input": {
+        "kind": "runtime",
+        "action": "exists",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 3,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_exists_5",
+      "input": {
+        "kind": "runtime",
+        "action": "exists",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 5,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_exists_6",
+      "input": {
+        "kind": "runtime",
+        "action": "exists",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 6,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_exists_7",
+      "input": {
+        "kind": "runtime",
+        "action": "exists",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 7,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_exists_9",
+      "input": {
+        "kind": "runtime",
+        "action": "exists",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 9,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_delete_2",
+      "input": {
+        "kind": "runtime",
+        "action": "delete",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 2,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_delete_3",
+      "input": {
+        "kind": "runtime",
+        "action": "delete",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 3,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_delete_5",
+      "input": {
+        "kind": "runtime",
+        "action": "delete",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 5,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_delete_6",
+      "input": {
+        "kind": "runtime",
+        "action": "delete",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 6,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_delete_7",
+      "input": {
+        "kind": "runtime",
+        "action": "delete",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 7,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_delete_9",
+      "input": {
+        "kind": "runtime",
+        "action": "delete",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 9,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_read_url_2",
+      "input": {
+        "kind": "runtime",
+        "action": "read_url",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 2,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_read_url_3",
+      "input": {
+        "kind": "runtime",
+        "action": "read_url",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 3,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_read_url_5",
+      "input": {
+        "kind": "runtime",
+        "action": "read_url",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 5,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_read_url_6",
+      "input": {
+        "kind": "runtime",
+        "action": "read_url",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 6,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_read_url_7",
+      "input": {
+        "kind": "runtime",
+        "action": "read_url",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 7,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_read_url_9",
+      "input": {
+        "kind": "runtime",
+        "action": "read_url",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 9,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_put_2",
+      "input": {
+        "kind": "runtime",
+        "action": "put",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 2,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_put_3",
+      "input": {
+        "kind": "runtime",
+        "action": "put",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 3,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_put_5",
+      "input": {
+        "kind": "runtime",
+        "action": "put",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 5,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_put_6",
+      "input": {
+        "kind": "runtime",
+        "action": "put",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 6,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_put_7",
+      "input": {
+        "kind": "runtime",
+        "action": "put",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 7,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_put_9",
+      "input": {
+        "kind": "runtime",
+        "action": "put",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 9,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_put_bytes_2",
+      "input": {
+        "kind": "runtime",
+        "action": "put_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 2,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_put_bytes_3",
+      "input": {
+        "kind": "runtime",
+        "action": "put_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 3,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_put_bytes_5",
+      "input": {
+        "kind": "runtime",
+        "action": "put_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 5,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_put_bytes_6",
+      "input": {
+        "kind": "runtime",
+        "action": "put_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 6,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_put_bytes_7",
+      "input": {
+        "kind": "runtime",
+        "action": "put_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 7,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "provider_error_put_bytes_9",
+      "input": {
+        "kind": "runtime",
+        "action": "put_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": 9,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "size_get_0",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 0,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "size_get_bytes_0",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 0,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "size_get_2",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 2,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "size_get_bytes_2",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 2,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "size_get_3",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "size_get_bytes_3",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "size_get_4",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 4,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "size_get_bytes_4",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 4,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "size_get_4294967296",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 4294967296,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "size_get_bytes_4294967296",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 4294967296,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "size_get_18446744073709551615",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 18446744073709551615,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "size_get_bytes_18446744073709551615",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 18446744073709551615,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "bounded_0",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 0,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "bounded_2",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 2,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "bounded_3",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 3,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "bounded_4",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 4,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "content_drop",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "content_drop",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "partial_drop",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "partial_drop",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "pending_stream_get",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": true,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "pending_stream_get_bytes",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": true,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "pending_stream_put",
+      "input": {
+        "kind": "runtime",
+        "action": "put",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": true,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "pending_stream_drop",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": true,
+        "mode": "partial_drop",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "chunks_212",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "chunks_213",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "chunks_214",
+      "input": {
+        "kind": "runtime",
+        "action": "put",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "chunks_215",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": []
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "chunks_216",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": []
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "chunks_217",
+      "input": {
+        "kind": "runtime",
+        "action": "put",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": []
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "chunks_218",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97
+            ]
+          },
+          {
+            "bytes": []
+          },
+          {
+            "bytes": [
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "chunks_219",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97
+            ]
+          },
+          {
+            "bytes": []
+          },
+          {
+            "bytes": [
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "chunks_220",
+      "input": {
+        "kind": "runtime",
+        "action": "put",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97
+            ]
+          },
+          {
+            "bytes": []
+          },
+          {
+            "bytes": [
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "chunks_221",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97
+            ]
+          },
+          {
+            "error": 3
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "chunks_222",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97
+            ]
+          },
+          {
+            "error": 3
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "chunks_223",
+      "input": {
+        "kind": "runtime",
+        "action": "put",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97
+            ]
+          },
+          {
+            "error": 3
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "chunks_224",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "error": 9
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "chunks_225",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "error": 9
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "chunks_226",
+      "input": {
+        "kind": "runtime",
+        "action": "put",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "error": 9
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "chunks_227",
+      "input": {
+        "kind": "runtime",
+        "action": "get",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              0,
+              255,
+              128
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "chunks_228",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              0,
+              255,
+              128
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "chunks_229",
+      "input": {
+        "kind": "runtime",
+        "action": "put",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              0,
+              255,
+              128
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "head_present_True",
+      "input": {
+        "kind": "runtime",
+        "action": "head",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": true,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "exists_present_True",
+      "input": {
+        "kind": "runtime",
+        "action": "exists",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": true,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "head_present_False",
+      "input": {
+        "kind": "runtime",
+        "action": "head",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "exists_present_False",
+      "input": {
+        "kind": "runtime",
+        "action": "exists",
+        "configured": true,
+        "comment": "read attachment",
+        "trace": "trace-a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "safe_event_controls",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read\nattachment\u0085now",
+        "trace": "trace\tline\u009fend",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    },
+    {
+      "name": "safe_event_unicode_separator",
+      "input": {
+        "kind": "runtime",
+        "action": "get_bytes",
+        "configured": true,
+        "comment": "read\u2028attachment",
+        "trace": "trace\u2003a",
+        "error": null,
+        "metadata_size": 3,
+        "chunks": [
+          {
+            "bytes": [
+              97,
+              98,
+              99
+            ]
+          }
+        ],
+        "present": false,
+        "pending_provider": false,
+        "pending_stream": false,
+        "mode": "complete",
+        "maximum": 10,
+        "put_size": 3
+      }
+    }
+  ]
+}

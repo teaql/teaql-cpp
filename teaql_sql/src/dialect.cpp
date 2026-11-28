@@ -1,4 +1,7 @@
 #include <teaql/sql/dialect.hpp>
+#include <teaql/sql/detail/having.hpp>
+#include <teaql/sql/detail/statistical.hpp>
+#include <teaql/sql/detail/inheritance.hpp>
 #include <algorithm>
 #include <array>
 #include <charconv>
@@ -38,8 +41,17 @@ void add_unique(Vector<String>& parts, String value) {
 }
 
 std::string_view type_name(DataType t) {
-    constexpr std::string_view names[] = {
-        "Bool", "I64", "U64", "F64", "Decimal", "Text", "LargeText", "Json", "Date", "Timestamp"};
+    constexpr std::string_view names[] = {"Bool",
+                                          "I64",
+                                          "U64",
+                                          "F64",
+                                          "Decimal",
+                                          "Text",
+                                          "LargeText",
+                                          "Json",
+                                          "Date",
+                                          "Timestamp",
+                                          "Binary"};
     return names[unsigned(t)];
 }
 
@@ -209,6 +221,8 @@ SqlDialect::schema_type_sql(Memory r, DataType type, const PropertyDescriptor& p
     switch (type) {
     case DataType::Bool:
         return String("BOOLEAN", r);
+    case DataType::Binary:
+        return String("BLOB", r);
     case DataType::I64:
     case DataType::U64:
         return String("INTEGER", r);
@@ -277,6 +291,8 @@ std::string_view SqlDialect::fallback_default_value_sql(DataType type) const {
         return "''";
     case DataType::Json:
         return "'{}'";
+    case DataType::Binary:
+        return "X''";
     case DataType::Date:
         return "'1970-01-01'";
     case DataType::Timestamp:
@@ -316,6 +332,7 @@ String SqlDialect::compile_select_sql(Memory r,
                                       const EntityDescriptor& entity,
                                       const SelectQuery& query,
                                       SqlBindings& params) const {
+    params.capture_query_scope(query);
     if (query.raw_sql_text || !query.raw_sql_search_criteria.empty() ||
         !query.raw_projections.empty() || !query.dynamic_properties.empty()) {
         params.mark_untrusted_sql();
@@ -324,6 +341,21 @@ String SqlDialect::compile_select_sql(Memory r,
         return String(*query.raw_sql_text, r);
     }
     auto projection = compile_projection(r, entity, query, params);
+    if (query.aggregates.empty() && query.group_by_fields.empty() &&
+        !query.has_aggregate_projection()) {
+        if (auto subtype = detail::runtime_type_projection(r, *this, entity)) {
+            projection.append(", ").append(*subtype);
+        }
+    }
+    auto compile_order = [&](const OrderBy& order) {
+        if (query.group_by_fields.empty() && query.aggregates.empty()) {
+            return order_by_sql(r, entity, order, params);
+        }
+        auto expression = order.expr ? order.expr->clone(r) : Expr::column(r, order.field);
+        OrderBy bound(std::allocator_arg, Allocator(r), order);
+        bound.expr.emplace(detail::bind_statistical_order(r, query, expression));
+        return order_by_sql(r, entity, bound, params);
+    };
     bool partitioned = query.partition_field.has_value() && query.slice.has_value();
     if (partitioned) {
         auto column = column_sql(r, entity, *query.partition_field);
@@ -331,7 +363,7 @@ String SqlDialect::compile_select_sql(Memory r,
         if (!query.order_by.empty()) {
             Vector<String> parts(r);
             for (const auto& item : query.order_by) {
-                parts.emplace_back(order_by_sql(r, entity, item, params));
+                parts.emplace_back(compile_order(item));
             }
             order = " ORDER BY ";
             order += join(r, parts, ", ");
@@ -345,7 +377,7 @@ String SqlDialect::compile_select_sql(Memory r,
     String sql("SELECT ", r);
     sql += projection;
     sql += " FROM ";
-    sql += quote_ident(r, entity.table_name);
+    sql += detail::inheritance_source(r, *this, entity);
     Vector<String> where(r);
     if (query.predicate) {
         where.emplace_back(compile_expr(r, entity, *query.predicate, params));
@@ -381,13 +413,23 @@ String SqlDialect::compile_select_sql(Memory r,
     if (!query.group_by_fields.empty()) {
         Vector<String> parts(r);
         for (const auto& field : query.group_by_fields) {
-            parts.emplace_back(column_sql(r, entity, field));
+            if (const auto* expression = detail::grouping_projection(r, query, field)) {
+                auto source = grouping_expression_source(r, entity, *expression);
+                if (!source) {
+                    fail(
+                        r, SqlCompileError::Code::InvalidFunctionArguments, source.error().message);
+                }
+                parts.emplace_back(compile_expr(r, entity, *expression, params));
+            } else {
+                parts.emplace_back(column_sql(r, entity, field));
+            }
         }
         sql += " GROUP BY ";
         sql += join(r, parts, ", ");
     }
     if (query.having_predicate) {
-        auto having = compile_expr(r, entity, *query.having_predicate, params);
+        auto bound = detail::bind_having(r, query, *query.having_predicate);
+        auto having = compile_expr(r, entity, bound, params);
         sql += " HAVING ";
         sql += having;
     }
@@ -416,7 +458,7 @@ String SqlDialect::compile_select_sql(Memory r,
     if (!query.order_by.empty()) {
         Vector<String> parts(r);
         for (const auto& order : query.order_by) {
-            parts.emplace_back(order_by_sql(r, entity, order, params));
+            parts.emplace_back(compile_order(order));
         }
         sql += " ORDER BY ";
         sql += join(r, parts, ", ");
@@ -447,7 +489,7 @@ String SqlDialect::column_with_alias(Memory r, const PropertyDescriptor& propert
     auto out = quote_ident(r, property.column_name);
     if (property.column_name != property.name) {
         out += " AS ";
-        out += quote_ident(r, property.name);
+        out += quote_result_alias(r, property.name);
     }
     return out;
 }
@@ -496,14 +538,14 @@ String SqlDialect::select_projection(Memory r,
     for (const auto& p : query.expr_projection) {
         auto part = compile_expr(r, entity, p.expr, params);
         part += " AS ";
-        part += quote_ident(r, p.alias);
+        part += quote_result_alias(r, p.alias);
         parts.emplace_back(std::move(part));
     }
     for (const auto* projections : {&query.raw_projections, &query.dynamic_properties}) {
         for (const auto& p : *projections) {
             String part(p.raw_sql_segment, r);
             part += " AS ";
-            part += quote_ident(r, p.property_name);
+            part += quote_result_alias(r, p.property_name);
             parts.emplace_back(std::move(part));
         }
     }
@@ -516,27 +558,38 @@ String SqlDialect::aggregate_projection(Memory r,
                                         SqlBindings& params) const {
     Vector<String> parts(r);
     for (const auto& field : query.group_by_fields) {
-        add_unique(parts, column_sql(r, entity, field));
+        if (const auto* expression = detail::grouping_projection(r, query, field)) {
+            auto source = grouping_expression_source(r, entity, *expression);
+            if (!source) {
+                fail(r, SqlCompileError::Code::InvalidFunctionArguments, source.error().message);
+            }
+            continue;
+        }
+        const auto* property = entity.property_by_name(field);
+        if (!property) {
+            fail(r, SqlCompileError::Code::UnknownField, field);
+        }
+        add_unique(parts, column_with_alias(r, *property));
     }
     for (const auto& p : query.expr_projection) {
         auto part = compile_expr(r, entity, p.expr, params);
         part += " AS ";
-        part += quote_ident(r, p.alias);
+        part += quote_result_alias(r, p.alias);
         add_unique(parts, std::move(part));
     }
     for (const auto* projections : {&query.raw_projections, &query.dynamic_properties}) {
         for (const auto& p : *projections) {
             String part(p.raw_sql_segment, r);
             part += " AS ";
-            part += quote_ident(r, p.property_name);
+            part += quote_result_alias(r, p.property_name);
             add_unique(parts, std::move(part));
         }
     }
     for (const auto& aggregate : query.aggregates) {
         auto field = resolve_aggregate_field(r, entity, aggregate);
-        auto part = aggregate_call_sql(r, aggregate.function, field);
+        auto part = aggregate_call_sql_for(r, entity, aggregate, field);
         part += " AS ";
-        part += quote_ident(r, aggregate.alias);
+        part += quote_result_alias(r, aggregate.alias);
         parts.emplace_back(std::move(part));
     }
     return join(r, parts, ", ");
@@ -546,8 +599,9 @@ String SqlDialect::compile_projection(Memory r,
                                       const EntityDescriptor& entity,
                                       const SelectQuery& query,
                                       SqlBindings& params) const {
-    return query.aggregates.empty() ? select_projection(r, entity, query, params)
-                                    : aggregate_projection(r, entity, query, params);
+    return query.aggregates.empty() && query.group_by_fields.empty()
+               ? select_projection(r, entity, query, params)
+               : aggregate_projection(r, entity, query, params);
 }
 
 std::string_view SqlDialect::aggregate_function_sql(AggregateFunction function) const {
@@ -562,17 +616,56 @@ std::string_view SqlDialect::aggregate_function_sql(AggregateFunction function) 
                                           "VAR_POP",
                                           "BIT_AND",
                                           "BIT_OR",
-                                          "BIT_XOR"};
+                                          "BIT_XOR",
+                                          "COUNT"};
     return names[unsigned(function)];
 }
 
 String
 SqlDialect::aggregate_call_sql(Memory r, AggregateFunction function, std::string_view field) const {
+    if (function == AggregateFunction::CountDistinct) {
+        String out("COUNT(DISTINCT ", r);
+        out += field;
+        out += ')';
+        return out;
+    }
     String out(aggregate_function_sql(function), r);
     out += '(';
     out += field;
     out += ')';
     return out;
+}
+
+void SqlDialect::validate_aggregate_field_type(Memory memory,
+                                               const EntityDescriptor& descriptor,
+                                               const Aggregate& aggregate) const {
+    if (aggregate.function == AggregateFunction::BitAnd ||
+        aggregate.function == AggregateFunction::BitOr ||
+        aggregate.function == AggregateFunction::BitXor) {
+        const auto* property = descriptor.property_by_name(aggregate.field);
+        if (!property ||
+            (property->data_type != DataType::I64 && property->data_type != DataType::U64)) {
+            fail(memory,
+                 SqlCompileError::Code::InvalidFunctionArguments,
+                 "bitwise aggregate requires an integer field");
+        }
+    }
+}
+
+String SqlDialect::aggregate_call_sql_for(Memory memory,
+                                          const EntityDescriptor& descriptor,
+                                          const Aggregate& aggregate,
+                                          std::string_view field) const {
+    validate_aggregate_field_type(memory, descriptor, aggregate);
+    return aggregate_call_sql(memory, aggregate.function, field);
+}
+
+String SqlDialect::compile_statistical_operand(Memory memory,
+                                               const EntityDescriptor& descriptor,
+                                               const Expr& operand,
+                                               DataType,
+                                               SqlBindings& bindings) const {
+    return compile_expr(memory, descriptor, operand, bindings);
 }
 
 String SqlDialect::resolve_aggregate_field(Memory r,
@@ -614,7 +707,8 @@ String SqlDialect::compile_expr(Memory r,
             expr.op == BinaryOp::NotInLarge) {
             return compile_in(r, entity, expr.args.at(0), expr.op, expr.args.at(1), params);
         }
-        auto left = arg(0);
+        const Expr* peers[]{&expr.args.at(0), &expr.args.at(1)};
+        auto left = comparison_operand_sql(r, entity, expr.args.at(0), peers, arg(0));
         auto right = [&] {
             if (auto operand = expr.lowered_like_operand()) {
                 params.push_like_pattern(operand->first, operand->second);
@@ -622,6 +716,7 @@ String SqlDialect::compile_expr(Memory r,
             }
             return arg(1);
         }();
+        right = comparison_operand_sql(r, entity, expr.args.at(1), peers, std::move(right));
         constexpr std::string_view ops[] = {"=", "!=", ">", ">=", "<", "<=", "LIKE", "NOT LIKE"};
         String out("(", r);
         out += left;
@@ -633,7 +728,10 @@ String SqlDialect::compile_expr(Memory r,
         return out;
     }
     case K::Between: {
-        auto value = arg(0), lower = arg(1), upper = arg(2);
+        const Expr* peers[]{&expr.args.at(0), &expr.args.at(1), &expr.args.at(2)};
+        auto value = comparison_operand_sql(r, entity, expr.args.at(0), peers, arg(0));
+        auto lower = comparison_operand_sql(r, entity, expr.args.at(1), peers, arg(1));
+        auto upper = comparison_operand_sql(r, entity, expr.args.at(2), peers, arg(2));
         String out("(", r);
         out += value;
         out += " BETWEEN ";
@@ -666,11 +764,36 @@ String SqlDialect::compile_expr(Memory r,
     throw std::invalid_argument("Invalid expression kind");
 }
 
+String SqlDialect::comparison_operand_sql(Memory memory,
+                                          const EntityDescriptor&,
+                                          const Expr&,
+                                          std::span<const Expr* const>,
+                                          String sql) const {
+    return String(std::move(sql), memory);
+}
+
 String SqlDialect::compile_function(Memory r,
                                     const EntityDescriptor& entity,
                                     ExprFunction function,
                                     std::span<const Expr> args,
                                     SqlBindings& params) const {
+    if (function == ExprFunction::Identity || function == ExprFunction::CountDistinct) {
+        if (args.size() != 1) {
+            fail(r,
+                 SqlCompileError::Code::InvalidFunctionArguments,
+                 function == ExprFunction::Identity
+                     ? "IDENTITY expects exactly one argument"
+                     : "COUNT DISTINCT expects exactly one argument");
+        }
+        auto argument = compile_expr(r, entity, args.front(), params);
+        if (function == ExprFunction::Identity) {
+            return argument;
+        }
+        String result("COUNT(DISTINCT ", r);
+        result += argument;
+        result += ')';
+        return result;
+    }
     // SOUNDEX has its own branch in the source trait; overriding the generic
     // single-argument helper must not intercept this extension point.
     if (function == ExprFunction::Soundex) {
@@ -690,6 +813,13 @@ String SqlDialect::compile_function(Memory r,
     }
     if (function == ExprFunction::Count && args.empty()) {
         return String("COUNT(*)", r);
+    }
+    if (function == ExprFunction::BitAnd || function == ExprFunction::BitOr ||
+        function == ExprFunction::BitXor) {
+        const auto name = function == ExprFunction::BitAnd  ? "BIT_AND"
+                          : function == ExprFunction::BitOr ? "BIT_OR"
+                                                            : "BIT_XOR";
+        return compile_bitwise_function(r, entity, name, args, params);
     }
     constexpr std::string_view names[] = {"SOUNDEX",
                                           "GBK",
@@ -726,6 +856,120 @@ String SqlDialect::compile_single_arg_function(Memory r,
     return out;
 }
 
+String SqlDialect::bitwise_parameter_sql(Memory memory, std::string_view sql) const {
+    return String(sql, memory);
+}
+
+String SqlDialect::compile_bitwise_function(Memory memory,
+                                            const EntityDescriptor& descriptor,
+                                            std::string_view function,
+                                            std::span<const Expr> args,
+                                            SqlBindings& params) const {
+    if (args.size() != 1) {
+        fail(memory,
+             SqlCompileError::Code::InvalidFunctionArguments,
+             "bitwise aggregate expects one operand");
+    }
+    const auto* operand = &args.front();
+    std::optional<bool> parameter;
+    for (unsigned depth = 0; depth <= 64; ++depth) {
+        if (operand->kind == Expr::Kind::Function &&
+            operand->function_kind == ExprFunction::Identity) {
+            if (operand->args.size() != 1) {
+                fail(memory,
+                     SqlCompileError::Code::InvalidFunctionArguments,
+                     "bitwise SELF expects one operand");
+            }
+            operand = &operand->args.front();
+            continue;
+        }
+        if (operand->kind == Expr::Kind::Column) {
+            const auto* property = descriptor.property_by_name(operand->name);
+            if (!property ||
+                (property->data_type != DataType::I64 && property->data_type != DataType::U64)) {
+                fail(memory,
+                     SqlCompileError::Code::InvalidFunctionArguments,
+                     "bitwise aggregate requires an integer field");
+            }
+            parameter = false;
+            break;
+        }
+        if (operand->kind == Expr::Kind::Value) {
+            const auto& value = operand->literal.data;
+            bool valid = std::holds_alternative<std::monostate>(value) ||
+                         std::holds_alternative<std::int64_t>(value);
+            if (const auto* null = std::get_if<TypedNull>(&value)) {
+                valid = null->type == DataType::I64 || null->type == DataType::U64;
+            }
+            if (const auto* number = std::get_if<std::uint64_t>(&value)) {
+                valid = *number <= std::uint64_t(INT64_MAX);
+            }
+            if (valid) {
+                parameter = true;
+                break;
+            }
+        }
+        fail(memory,
+             SqlCompileError::Code::InvalidFunctionArguments,
+             "bitwise expression requires a signed 64-bit integer operand");
+    }
+    if (!parameter) {
+        fail(memory,
+             SqlCompileError::Code::InvalidFunctionArguments,
+             "bitwise operand exceeds 64 wrappers");
+    }
+    auto sql = compile_expr(memory, descriptor, args.front(), params);
+    if (*parameter) {
+        sql = bitwise_parameter_sql(memory, sql);
+    }
+    String result(function, memory);
+    result.append("(").append(sql).append(")");
+    return result;
+}
+
+String SqlDialect::compile_gbk_text_operand(Memory memory,
+                                            const EntityDescriptor& descriptor,
+                                            std::span<const Expr> args,
+                                            SqlBindings& params) const {
+    if (args.size() != 1) {
+        fail(memory,
+             SqlCompileError::Code::InvalidFunctionArguments,
+             "GBK expects exactly one argument");
+    }
+    const auto* operand = &args.front();
+    bool text = false;
+    for (unsigned depth = 0; depth <= 64; ++depth) {
+        if (operand->kind == Expr::Kind::Column) {
+            const auto* property = descriptor.property_by_name(operand->name);
+            text = property && (property->data_type == DataType::Text ||
+                                property->data_type == DataType::LargeText);
+            break;
+        }
+        if (operand->kind == Expr::Kind::Value) {
+            text = std::holds_alternative<std::monostate>(operand->literal.data) ||
+                   std::holds_alternative<String>(operand->literal.data);
+            if (const auto* null = std::get_if<TypedNull>(&operand->literal.data)) {
+                text = null->type == DataType::Text || null->type == DataType::LargeText;
+            }
+            break;
+        }
+        if (operand->kind == Expr::Kind::Function && operand->args.size() == 1 &&
+            (operand->function_kind == ExprFunction::Identity ||
+             operand->function_kind == ExprFunction::Soundex ||
+             operand->function_kind == ExprFunction::Min ||
+             operand->function_kind == ExprFunction::Max)) {
+            operand = &operand->args.front();
+            continue;
+        }
+        break;
+    }
+    if (!text) {
+        fail(
+            memory, SqlCompileError::Code::InvalidFunctionArguments, "GBK requires a text operand");
+    }
+    return compile_expr(memory, descriptor, args.front(), params);
+}
+
 String SqlDialect::compile_gbk_function(Memory r,
                                         const EntityDescriptor& entity,
                                         std::span<const Expr> args,
@@ -734,7 +978,11 @@ String SqlDialect::compile_gbk_function(Memory r,
         fail(
             r, SqlCompileError::Code::InvalidFunctionArguments, "GBK expects exactly one argument");
     }
-    return compile_expr(r, entity, args[0], params);
+    (void)entity;
+    (void)params;
+    fail(r,
+         SqlCompileError::Code::InvalidFunctionArguments,
+         "GBK is unsupported by this SQL dialect");
 }
 
 String SqlDialect::compile_subquery(Memory r,
@@ -755,8 +1003,156 @@ String SqlDialect::compile_subquery(Memory r,
             "Eq", "Ne", "Gt", "Gte", "Lt", "Lte", "Like", "NotLike"};
         fail(r, SqlCompileError::Code::InvalidSubQueryOperator, names[unsigned(op)]);
     }
-    detail::SqlBindingScope subquery_scope(params, {}, false);
-    auto subquery = compile_select_sql(r, sub_entity, query, params);
+    bool statistical = !query.group_by_fields.empty() || !query.aggregates.empty() ||
+                       query.has_aggregate_projection();
+    const auto* metadata = detail::compilation_metadata(params);
+    if (metadata) {
+        const auto* descriptor = metadata->find(query.entity);
+        if (!descriptor) {
+            fail(r, SqlCompileError::Code::UnknownEntity, query.entity);
+        }
+        if (*descriptor != sub_entity) {
+            fail(r,
+                 SqlCompileError::Code::InvalidFunctionArguments,
+                 "statistical membership descriptor does not match registered metadata");
+        }
+    }
+    auto path_name = [&](std::span<const String> path) {
+        String name(r);
+        for (const auto& component : path) {
+            if (&component != path.data()) {
+                name.push_back('.');
+            }
+            name.append(component);
+        }
+        return name;
+    };
+    String subquery(r);
+    if (query.requires_statistical_plan()) {
+        detail::CompilationMetadata fallback(std::allocator_arg, Allocator(r));
+        if (!metadata) {
+            if (!query.object_group_bys.empty()) {
+                fail(r,
+                     SqlCompileError::Code::InvalidFunctionArguments,
+                     "layered statistical membership requires registered metadata");
+            }
+            fallback.descriptors.emplace_back(sub_entity);
+            metadata = &fallback;
+        }
+        auto planned = StatisticalPlan::build(r, query, [&](std::string_view name) {
+            return metadata->find(name);
+        });
+        if (!planned) {
+            fail(r, SqlCompileError::Code::InvalidFunctionArguments, planned.error().message);
+        }
+        const auto& plan = planned.value();
+        String key(r);
+        if (query.projection.size() == 1) {
+            key = query.projection.front();
+        } else if (query.projection.empty() && plan.layers.size() == 1 && plan.dimensions.empty() &&
+                   plan.measures.size() == 1) {
+            key = path_name(plan.measures.front().output_path);
+        } else {
+            fail(r,
+                 SqlCompileError::Code::InvalidFunctionArguments,
+                 "statistical membership requires exactly one selected result key");
+        }
+        Vector<String> candidates(r);
+        for (std::size_t index = 0; index < plan.dimensions.size(); ++index) {
+            if (path_name(plan.dimensions[index].output_path) == key) {
+                String label("__teaql_d", r);
+                number(label, index);
+                candidates.emplace_back(std::move(label));
+            }
+        }
+        for (std::size_t index = 0; index < plan.measures.size(); ++index) {
+            if (path_name(plan.measures[index].output_path) == key) {
+                String label("__teaql_m", r);
+                number(label, index);
+                candidates.emplace_back(std::move(label));
+            }
+        }
+        if (candidates.size() != 1) {
+            fail(r,
+                 SqlCompileError::Code::InvalidFunctionArguments,
+                 "membership key is not an unambiguous selected statistical result");
+        }
+        {
+            detail::SqlBindingScope subquery_scope(params, {}, false);
+            subquery = detail::compile_statistical_plan_sql(r, *this, plan, params);
+        }
+        auto alias = quote_ident(r, "__teaql_membership");
+        String field(alias, r);
+        field.append(".").append(quote_ident(r, candidates.front()));
+        String wrapped("SELECT ", r);
+        wrapped.append(field)
+            .append(" FROM (")
+            .append(subquery)
+            .append(") AS ")
+            .append(alias)
+            .append(" WHERE ")
+            .append(field)
+            .append(" IS NOT NULL");
+        subquery = std::move(wrapped);
+    } else {
+        const String* key = nullptr;
+        if (statistical) {
+            if (query.projection.size() != 1) {
+                fail(r,
+                     SqlCompileError::Code::InvalidFunctionArguments,
+                     "statistical membership requires exactly one selected result key");
+            }
+            key = &query.projection.front();
+            std::size_t matches =
+                std::find(query.group_by_fields.begin(), query.group_by_fields.end(), *key) !=
+                        query.group_by_fields.end()
+                    ? 1
+                    : 0;
+            for (const auto& aggregate : query.aggregates) {
+                matches += aggregate.alias == *key;
+            }
+            if (matches != 1) {
+                fail(r,
+                     SqlCompileError::Code::InvalidFunctionArguments,
+                     "membership key is not an unambiguous selected statistical result");
+            }
+        }
+        {
+            detail::SqlBindingScope subquery_scope(params, {}, false);
+            subquery = compile_select_sql(r, sub_entity, query, params);
+        }
+        if (key) {
+            auto alias = quote_ident(r, "__teaql_membership");
+            String field(alias, r);
+            field.append(".").append(quote_ident(r, *key));
+            String wrapped("SELECT ", r);
+            wrapped.append(field)
+                .append(" FROM (")
+                .append(subquery)
+                .append(") AS ")
+                .append(alias)
+                .append(" WHERE ")
+                .append(field)
+                .append(" IS NOT NULL");
+            subquery = std::move(wrapped);
+        } else if (!sub_entity.inheritance_children.empty()) {
+            if (query.projection.size() != 1) {
+                fail(r,
+                     SqlCompileError::Code::InvalidFunctionArguments,
+                     "entity membership requires one selected key");
+            }
+            const auto alias = quote_ident(r, "__teaql_membership");
+            String wrapped("SELECT ", r);
+            wrapped.append(alias)
+                .append(".")
+                .append(quote_result_alias(r, query.projection.front()))
+                .append(" FROM (")
+                .append(subquery)
+                .append(") AS ")
+                .append(alias);
+            subquery = std::move(wrapped);
+        }
+    }
     String out("(", r);
     out += lhs;
     out += ' ';
@@ -791,7 +1187,9 @@ String SqlDialect::compile_in(Memory r,
                               BinaryOp op,
                               const Expr& right,
                               SqlBindings& params) const {
-    auto lhs = compile_expr(r, entity, left, params);
+    const Expr* peers[]{&left, &right};
+    auto lhs =
+        comparison_operand_sql(r, entity, left, peers, compile_expr(r, entity, left, params));
     if (op != BinaryOp::In && op != BinaryOp::NotIn && op != BinaryOp::InLarge &&
         op != BinaryOp::NotInLarge) {
         // Preserve the source's unreachable precondition after left evaluation;
@@ -813,10 +1211,12 @@ String SqlDialect::compile_in(Memory r,
             }
             first = false;
             params.push(value);
-            out += placeholder(r, params.size());
+            auto operand = Expr::value(r, value);
+            out += comparison_operand_sql(r, entity, operand, peers, placeholder(r, params.size()));
         }
     } else {
-        out += compile_expr(r, entity, right, params);
+        out +=
+            comparison_operand_sql(r, entity, right, peers, compile_expr(r, entity, right, params));
     }
     out += "))";
     return out;

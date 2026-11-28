@@ -91,15 +91,7 @@ inline void write_debug(DebugWriter& writer, const MutationOperation& value) {
             detail::write_policy_optional(out, value.original_version);
         });
         fields.field("changed_values", [&](auto& out) {
-            out.sequence(
-                value.changed_values,
-                [](auto& inner, const auto& entry) {
-                    write_debug(inner, entry.first);
-                    inner.raw(": ");
-                    write_debug(inner, entry.second);
-                },
-                "{",
-                "}");
+            write_debug(out, value.changed_values);
         });
     });
 }

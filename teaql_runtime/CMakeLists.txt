@@ -1,8 +1,23 @@
 add_library(teaql_runtime
+    src/checker_messages/rendering.cpp
+    src/checker_messages/catalog.cpp
+    src/checker_messages/presentation.cpp
+    src/query_publication.cpp
+    src/object_storage.cpp
+    src/http.cpp
+    src/runtime_logging.cpp
+    src/runtime_logging_config.cpp
+    src/runtime_logging_io.cpp
+    src/runtime_logging_presentation.cpp
+    src/runtime_logging_reconfiguration.cpp
+    src/runtime_logging_events.cpp
+    src/runtime_logging_local.cpp
+    src/purposed_query.cpp
     src/data_service/query_keys.cpp
     src/data_service/id_set_build_lock.cpp
     src/data_service/query_stores.cpp
     src/context/pagination.cpp
+    src/context/runtime_logging.cpp
     src/data_service/relation_enhancement.cpp
     src/data_service/relation_installation.cpp
     src/data_service/relation.cpp
@@ -11,19 +26,27 @@ add_library(teaql_runtime
     src/entity_graph_decoder.cpp
     src/context/entity.cpp
     src/context/json.cpp
+    src/entity_json/model.cpp
+    src/entity_json/input.cpp
+    src/entity_json/output.cpp
+    src/entity_json/scalar.cpp
     src/dynamic_fields.cpp
     src/entity_runtime.cpp
     src/graph.cpp
     src/context/graph.cpp
     src/context/event.cpp
     src/telemetry.cpp
+    src/telemetry_sql.cpp
+    src/telemetry_sql.cpp
     src/context/logging.cpp
+    src/context/sql_diagnostics.cpp
     src/log_manager.cpp
     src/log_formatter.cpp
     src/logging.cpp
     src/entity_key.cpp
     src/commit_audit.cpp
     src/event.cpp
+    src/mutation_version.cpp
     src/audit_privacy.cpp
     src/schema.cpp
     src/generated_bootstrap.cpp
@@ -50,6 +73,8 @@ add_library(teaql_runtime
     src/entity_reference.cpp
     src/context/entity_reference.cpp
     src/inmemory_engine.cpp
+    src/inmemory_query_error.cpp
+    src/inmemory_sum.cpp
     src/context/root.cpp
     src/context/locking.cpp
     src/data_service/relation_graph.cpp
@@ -59,9 +84,15 @@ add_library(teaql_runtime
     src/context/language.cpp
     src/checker.cpp
     src/context/checker.cpp
+    src/context/scalar_validation.cpp
     src/fix_evidence.cpp
     src/context/fix.cpp
+    src/context/context_fix.cpp
     src/entity_save_preparation.cpp
+    src/entity_save/context_roots.cpp
+    src/entity_save/restoration.cpp
+    src/entity_save/context_undo.cpp
+    src/ledger_keys.cpp
     src/data_service/ledger_plan.cpp
     src/mutation_policy.cpp
     src/context/mutation_policy.cpp

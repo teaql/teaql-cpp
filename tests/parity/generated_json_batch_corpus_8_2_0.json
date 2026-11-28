@@ -1,0 +1,719 @@
+{
+  "schema": "teaql.cpp.generated_json_batch_cases.v1",
+  "cases": [
+    {
+      "id": "camel/empty",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[]"
+    },
+    {
+      "id": "camel/identities",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"version\":\"1\"},{\"id\":\"8\",\"version\":\"2\"}]"
+    },
+    {
+      "id": "camel/projections",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"name\":\"first\"},{\"id\":\"8\",\"rank\":12,\"optionalRank\":null},{\"id\":\"9\"}]"
+    },
+    {
+      "id": "camel/nullable",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"advisor\":null,\"optionalRank\":null},{\"id\":\"8\",\"optionalRank\":3}]"
+    },
+    {
+      "id": "camel/forward",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"platform\":{\"id\":\"1\",\"name\":\"first\"}},{\"id\":\"8\",\"platform\":{\"id\":\"2\",\"name\":\"second\"}}]"
+    },
+    {
+      "id": "camel/many",
+      "entity": "Platform",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"1\",\"schoolList\":[{\"id\":\"7\",\"rank\":12},{\"id\":\"8\",\"name\":\"child\"}]},{\"id\":\"2\",\"schoolList\":[]}]"
+    },
+    {
+      "id": "camel/one",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"schoolProfile\":{\"id\":\"31\",\"school\":\"7\",\"note\":\"profile\"}},{\"id\":\"8\",\"schoolProfile\":null}]"
+    },
+    {
+      "id": "camel/inherited",
+      "entity": "Academy",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"name\":\"Academy\",\"rank\":4,\"campusCode\":\"A1\"},{\"id\":\"8\",\"campusCode\":\"B2\"}]"
+    },
+    {
+      "id": "camel/deep_inherited",
+      "entity": "ResearchAcademy",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"campusCode\":\"R1\",\"budget\":\"42.500\"},{\"id\":\"8\",\"name\":\"Other\",\"budget\":\"12.00\"}]"
+    },
+    {
+      "id": "camel/json",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"payload\":{\"native_key\":[1,true,null,\"雪\"]}},{\"id\":\"8\",\"payload\":null},{\"id\":\"9\",\"payload\":\"text\"}]"
+    },
+    {
+      "id": "camel/dynamic",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"_note\":\"first\"},{\"id\":\"8\",\"_note\":\"second\",\"_data\":{\"key\":3}}]"
+    },
+    {
+      "id": "camel/duplicate_id",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"name\":\"first\"},{\"id\":\"7\",\"name\":\"second\"}]"
+    },
+    {
+      "id": "camel/shared_target",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"platform\":{\"id\":\"1\",\"name\":\"same\"}},{\"id\":\"8\",\"platform\":{\"id\":\"1\",\"name\":\"same\"}}]"
+    },
+    {
+      "id": "camel/unknown",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\"},{\"id\":\"8\",\"bad/name~0\":3}]"
+    },
+    {
+      "id": "camel/invalid_integer",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"rank\":2},{\"id\":\"8\",\"rank\":\"invalid\"}]"
+    },
+    {
+      "id": "camel/integer_range",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\"},{\"id\":\"8\",\"rank\":2147483648}]"
+    },
+    {
+      "id": "camel/nullable_type",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\"},{\"id\":\"8\",\"optionalRank\":{}}]"
+    },
+    {
+      "id": "camel/reference_id",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\"},{\"id\":\"8\",\"platform\":{\"name\":\"missing ID\"}}]"
+    },
+    {
+      "id": "camel/nested_unknown",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\"},{\"id\":\"8\",\"platform\":{\"id\":\"1\",\"unknownValue\":true}}]"
+    },
+    {
+      "id": "camel/many_type",
+      "entity": "Platform",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"1\",\"schoolList\":[]},{\"id\":\"2\",\"schoolList\":null}]"
+    },
+    {
+      "id": "camel/one_type",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"schoolProfile\":null},{\"id\":\"8\",\"schoolProfile\":[]}]"
+    },
+    {
+      "id": "camel/runtime_state",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\"},{\"id\":\"8\",\"_dirty_fields\":[]}]"
+    },
+    {
+      "id": "camel/null_element",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[null]"
+    },
+    {
+      "id": "camel/late_null",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\"},null]"
+    },
+    {
+      "id": "camel/scalar_element",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\"},12]"
+    },
+    {
+      "id": "camel/array_element",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\"},[]]"
+    },
+    {
+      "id": "camel/object_root",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "{}"
+    },
+    {
+      "id": "camel/null_root",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "null"
+    },
+    {
+      "id": "camel/scalar_root",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "false"
+    },
+    {
+      "id": "camel/duplicate_field",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"id\":\"8\"}]"
+    },
+    {
+      "id": "camel/duplicate_alias",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{}, {\"optionalRank\":1,\"optional_rank\":2}]"
+    },
+    {
+      "id": "camel/trailing",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[] []"
+    },
+    {
+      "id": "snake/empty",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[]"
+    },
+    {
+      "id": "snake/identities",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"version\":\"1\"},{\"id\":\"8\",\"version\":\"2\"}]"
+    },
+    {
+      "id": "snake/projections",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"name\":\"first\"},{\"id\":\"8\",\"rank\":12,\"optional_rank\":null},{\"id\":\"9\"}]"
+    },
+    {
+      "id": "snake/nullable",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"advisor\":null,\"optional_rank\":null},{\"id\":\"8\",\"optional_rank\":3}]"
+    },
+    {
+      "id": "snake/forward",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"platform\":{\"id\":\"1\",\"name\":\"first\"}},{\"id\":\"8\",\"platform\":{\"id\":\"2\",\"name\":\"second\"}}]"
+    },
+    {
+      "id": "snake/many",
+      "entity": "Platform",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"1\",\"school_list\":[{\"id\":\"7\",\"rank\":12},{\"id\":\"8\",\"name\":\"child\"}]},{\"id\":\"2\",\"school_list\":[]}]"
+    },
+    {
+      "id": "snake/one",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"school_profile\":{\"id\":\"31\",\"school\":\"7\",\"note\":\"profile\"}},{\"id\":\"8\",\"school_profile\":null}]"
+    },
+    {
+      "id": "snake/inherited",
+      "entity": "Academy",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"name\":\"Academy\",\"rank\":4,\"campus_code\":\"A1\"},{\"id\":\"8\",\"campus_code\":\"B2\"}]"
+    },
+    {
+      "id": "snake/deep_inherited",
+      "entity": "ResearchAcademy",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"campus_code\":\"R1\",\"budget\":\"42.500\"},{\"id\":\"8\",\"name\":\"Other\",\"budget\":\"12.00\"}]"
+    },
+    {
+      "id": "snake/json",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"payload\":{\"native_key\":[1,true,null,\"雪\"]}},{\"id\":\"8\",\"payload\":null},{\"id\":\"9\",\"payload\":\"text\"}]"
+    },
+    {
+      "id": "snake/dynamic",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"_note\":\"first\"},{\"id\":\"8\",\"_note\":\"second\",\"_data\":{\"key\":3}}]"
+    },
+    {
+      "id": "snake/duplicate_id",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"name\":\"first\"},{\"id\":\"7\",\"name\":\"second\"}]"
+    },
+    {
+      "id": "snake/shared_target",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"platform\":{\"id\":\"1\",\"name\":\"same\"}},{\"id\":\"8\",\"platform\":{\"id\":\"1\",\"name\":\"same\"}}]"
+    },
+    {
+      "id": "snake/unknown",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\"},{\"id\":\"8\",\"bad/name~0\":3}]"
+    },
+    {
+      "id": "snake/invalid_integer",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"rank\":2},{\"id\":\"8\",\"rank\":\"invalid\"}]"
+    },
+    {
+      "id": "snake/integer_range",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\"},{\"id\":\"8\",\"rank\":2147483648}]"
+    },
+    {
+      "id": "snake/nullable_type",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\"},{\"id\":\"8\",\"optional_rank\":{}}]"
+    },
+    {
+      "id": "snake/reference_id",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\"},{\"id\":\"8\",\"platform\":{\"name\":\"missing ID\"}}]"
+    },
+    {
+      "id": "snake/nested_unknown",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\"},{\"id\":\"8\",\"platform\":{\"id\":\"1\",\"unknown_value\":true}}]"
+    },
+    {
+      "id": "snake/many_type",
+      "entity": "Platform",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"1\",\"school_list\":[]},{\"id\":\"2\",\"school_list\":null}]"
+    },
+    {
+      "id": "snake/one_type",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"school_profile\":null},{\"id\":\"8\",\"school_profile\":[]}]"
+    },
+    {
+      "id": "snake/runtime_state",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\"},{\"id\":\"8\",\"_dirty_fields\":[]}]"
+    },
+    {
+      "id": "snake/null_element",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[null]"
+    },
+    {
+      "id": "snake/late_null",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\"},null]"
+    },
+    {
+      "id": "snake/scalar_element",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\"},12]"
+    },
+    {
+      "id": "snake/array_element",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\"},[]]"
+    },
+    {
+      "id": "snake/object_root",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "{}"
+    },
+    {
+      "id": "snake/null_root",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "null"
+    },
+    {
+      "id": "snake/scalar_root",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "false"
+    },
+    {
+      "id": "snake/duplicate_field",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"id\":\"8\"}]"
+    },
+    {
+      "id": "snake/duplicate_alias",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[{}, {\"optional_rank\":1,\"optional_rank\":2}]"
+    },
+    {
+      "id": "snake/trailing",
+      "entity": "School",
+      "profile": "snake",
+      "module": "plain",
+      "payload": "[] []"
+    },
+    {
+      "id": "pascal/empty",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[]"
+    },
+    {
+      "id": "pascal/identities",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\",\"Version\":\"1\"},{\"Id\":\"8\",\"Version\":\"2\"}]"
+    },
+    {
+      "id": "pascal/projections",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\",\"Name\":\"first\"},{\"Id\":\"8\",\"Rank\":12,\"OptionalRank\":null},{\"Id\":\"9\"}]"
+    },
+    {
+      "id": "pascal/nullable",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\",\"Advisor\":null,\"OptionalRank\":null},{\"Id\":\"8\",\"OptionalRank\":3}]"
+    },
+    {
+      "id": "pascal/forward",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\",\"Platform\":{\"Id\":\"1\",\"Name\":\"first\"}},{\"Id\":\"8\",\"Platform\":{\"Id\":\"2\",\"Name\":\"second\"}}]"
+    },
+    {
+      "id": "pascal/many",
+      "entity": "Platform",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"1\",\"SchoolList\":[{\"Id\":\"7\",\"Rank\":12},{\"Id\":\"8\",\"Name\":\"child\"}]},{\"Id\":\"2\",\"SchoolList\":[]}]"
+    },
+    {
+      "id": "pascal/one",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\",\"SchoolProfile\":{\"Id\":\"31\",\"School\":\"7\",\"Note\":\"profile\"}},{\"Id\":\"8\",\"SchoolProfile\":null}]"
+    },
+    {
+      "id": "pascal/inherited",
+      "entity": "Academy",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\",\"Name\":\"Academy\",\"Rank\":4,\"CampusCode\":\"A1\"},{\"Id\":\"8\",\"CampusCode\":\"B2\"}]"
+    },
+    {
+      "id": "pascal/deep_inherited",
+      "entity": "ResearchAcademy",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\",\"CampusCode\":\"R1\",\"Budget\":\"42.500\"},{\"Id\":\"8\",\"Name\":\"Other\",\"Budget\":\"12.00\"}]"
+    },
+    {
+      "id": "pascal/json",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\",\"Payload\":{\"native_key\":[1,true,null,\"雪\"]}},{\"Id\":\"8\",\"Payload\":null},{\"Id\":\"9\",\"Payload\":\"text\"}]"
+    },
+    {
+      "id": "pascal/dynamic",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\",\"_note\":\"first\"},{\"Id\":\"8\",\"_note\":\"second\",\"_data\":{\"key\":3}}]"
+    },
+    {
+      "id": "pascal/duplicate_id",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\",\"Name\":\"first\"},{\"Id\":\"7\",\"Name\":\"second\"}]"
+    },
+    {
+      "id": "pascal/shared_target",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\",\"Platform\":{\"Id\":\"1\",\"Name\":\"same\"}},{\"Id\":\"8\",\"Platform\":{\"Id\":\"1\",\"Name\":\"same\"}}]"
+    },
+    {
+      "id": "pascal/unknown",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\"},{\"Id\":\"8\",\"Bad/name~0\":3}]"
+    },
+    {
+      "id": "pascal/invalid_integer",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\",\"Rank\":2},{\"Id\":\"8\",\"Rank\":\"invalid\"}]"
+    },
+    {
+      "id": "pascal/integer_range",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\"},{\"Id\":\"8\",\"Rank\":2147483648}]"
+    },
+    {
+      "id": "pascal/nullable_type",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\"},{\"Id\":\"8\",\"OptionalRank\":{}}]"
+    },
+    {
+      "id": "pascal/reference_id",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\"},{\"Id\":\"8\",\"Platform\":{\"Name\":\"missing ID\"}}]"
+    },
+    {
+      "id": "pascal/nested_unknown",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\"},{\"Id\":\"8\",\"Platform\":{\"Id\":\"1\",\"UnknownValue\":true}}]"
+    },
+    {
+      "id": "pascal/many_type",
+      "entity": "Platform",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"1\",\"SchoolList\":[]},{\"Id\":\"2\",\"SchoolList\":null}]"
+    },
+    {
+      "id": "pascal/one_type",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\",\"SchoolProfile\":null},{\"Id\":\"8\",\"SchoolProfile\":[]}]"
+    },
+    {
+      "id": "pascal/runtime_state",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\"},{\"Id\":\"8\",\"_dirty_fields\":[]}]"
+    },
+    {
+      "id": "pascal/null_element",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[null]"
+    },
+    {
+      "id": "pascal/late_null",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\"},null]"
+    },
+    {
+      "id": "pascal/scalar_element",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\"},12]"
+    },
+    {
+      "id": "pascal/array_element",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\"},[]]"
+    },
+    {
+      "id": "pascal/object_root",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "{}"
+    },
+    {
+      "id": "pascal/null_root",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "null"
+    },
+    {
+      "id": "pascal/scalar_root",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "false"
+    },
+    {
+      "id": "pascal/duplicate_field",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{\"Id\":\"7\",\"Id\":\"8\"}]"
+    },
+    {
+      "id": "pascal/duplicate_alias",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[{}, {\"OptionalRank\":1,\"optional_rank\":2}]"
+    },
+    {
+      "id": "pascal/trailing",
+      "entity": "School",
+      "profile": "pascal",
+      "module": "plain",
+      "payload": "[] []"
+    },
+    {
+      "id": "module/plain",
+      "entity": "School",
+      "profile": "camel",
+      "module": "plain",
+      "payload": "[{\"id\":\"7\",\"name\":\"Module\"},{\"id\":\"8\",\"optionalRank\":null}]"
+    },
+    {
+      "id": "module/checkers",
+      "entity": "School",
+      "profile": "camel",
+      "module": "checkers",
+      "payload": "[{\"id\":\"7\",\"name\":\"Module\"},{\"id\":\"8\",\"optionalRank\":null}]"
+    },
+    {
+      "id": "module/behaviors",
+      "entity": "School",
+      "profile": "camel",
+      "module": "behaviors",
+      "payload": "[{\"id\":\"7\",\"name\":\"Module\"},{\"id\":\"8\",\"optionalRank\":null}]"
+    },
+    {
+      "id": "module/both",
+      "entity": "School",
+      "profile": "camel",
+      "module": "both",
+      "payload": "[{\"id\":\"7\",\"name\":\"Module\"},{\"id\":\"8\",\"optionalRank\":null}]"
+    },
+    {
+      "id": "module/missing",
+      "entity": "School",
+      "profile": "camel",
+      "module": "missing",
+      "payload": "[{\"id\":\"7\",\"name\":\"Module\"},{\"id\":\"8\",\"optionalRank\":null}]"
+    },
+    {
+      "id": "module/missing_empty",
+      "entity": "School",
+      "profile": "camel",
+      "module": "missing",
+      "payload": "[]"
+    }
+  ]
+}

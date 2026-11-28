@@ -7,6 +7,7 @@
 #include <map>
 #include <memory_resource>
 #include <optional>
+#include <span>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -14,7 +15,19 @@
 #include <vector>
 
 namespace teaql {
-enum class DataType { Bool, I64, U64, F64, Decimal, Text, LargeText, Json, Date, Timestamp };
+enum class DataType {
+    Bool,
+    I64,
+    U64,
+    F64,
+    Decimal,
+    Text,
+    LargeText,
+    Json,
+    Date,
+    Timestamp,
+    Binary
+};
 
 struct TypedNull {
     DataType type;
@@ -25,6 +38,7 @@ struct TypedNull {
 struct Value {
     using allocator_type = Allocator;
     using List = Vector<Value>;
+    using Binary = Vector<std::uint8_t>;
     using Object = std::pmr::map<String, Value, std::less<>>;
     using Storage = std::variant<std::monostate,
                                  bool,
@@ -38,7 +52,8 @@ struct Value {
                                  Decimal,
                                  Json,
                                  Date,
-                                 Timestamp>;
+                                 Timestamp,
+                                 Binary>;
     Storage data;
 
     explicit Value(Memory r) : resource_(r) {}
@@ -62,7 +77,14 @@ struct Value {
 
     Value(Memory r, const String& v) : Value(r, std::string_view(v)) {}
 
+    template <class T>
+        requires std::convertible_to<const T&, std::string_view>
+    Value(Memory r, const T& v) : Value(r, std::string_view(v)) {}
+
     Value(Memory, String&&);
+    Value(Memory, std::span<const std::uint8_t>);
+    Value(Memory, const Binary&);
+    Value(Memory, Binary&&);
 
     Value(Memory r, TypedNull v) : data(v), resource_(r) {}
 
@@ -98,6 +120,7 @@ struct Value {
     }
 
     std::optional<std::int64_t> try_i64() const;
+    std::optional<std::int32_t> try_i32() const;
     std::optional<std::uint64_t> try_u64() const;
     std::optional<double> try_f64() const;
     std::optional<Decimal> try_decimal() const;
@@ -106,6 +129,8 @@ struct Value {
     Json to_json_value(Memory destination) const;
     std::optional<bool> try_bool() const;
     std::optional<std::string_view> try_text() const;
+    std::optional<std::span<const std::uint8_t>> try_binary() const;
+    static std::optional<Value> binary_from_base64(Memory, std::string_view);
 
     const Object* as_object() const {
         return std::get_if<Object>(&data);

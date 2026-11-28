@@ -1,0 +1,80 @@
+{
+  "schema": "teaql.cpp.historical_mutation_values_replay.v1",
+  "cpp": {
+    "tag": "0.1.0",
+    "commit": "77652acb641c07a42546b4d90240b38bafd92e61"
+  },
+  "runtime": {
+    "version": "5.0.6",
+    "reference": ".reference/teaql-rs",
+    "commit": "fe82a18982415f1746df9a2cf7c42f5e9abdc6d3"
+  },
+  "generator": {
+    "reference": ".reference/teaql_code_gen",
+    "commit": "45e1572c4956ca963410d8ea436ead3c8857087a"
+  },
+  "toolchains_lock_sha256": "cb872117610ef3606215c9ac92f40382fd21321aedf731249175b8f4ff53c102",
+  "registry_sha256": "802ee3ae45a8c6f47115b66f1c81dc2ba73db1c803a21c0c3e025e704c87d454",
+  "support_sha256": {
+    "tests/migration_8_2_0/historical_logging.py": "bb10edeaf3d968d35cde69f50c1e5fd3e5b545c760101cf4ab4694a461c13e1a",
+    "tests/migration_8_2_0/historical_inmemory.py": "931cad42a14d6edfda22b57eae21f02f9c8d7635083c732ca59c326d457305ad"
+  },
+  "profiles": [
+    {
+      "preset": "native",
+      "targets": [
+        "teaql_mutation_debug_probe",
+        "teaql_mutation_debug_tests",
+        "teaql_mutation_model_api_probe",
+        "teaql_mutation_model_api_tests"
+      ],
+      "tests": [
+        "mutation_debug_contracts",
+        "mutation_debug_rust_parity",
+        "mutation_model_api_contracts",
+        "mutation_model_api_rust_parity",
+        "core_mutation_boundaries_rust_parity"
+      ],
+      "fixture_closure": [
+        "core_mutation_boundaries_rust_parity",
+        "mutation_debug_contracts",
+        "mutation_debug_rust_parity",
+        "mutation_model_api_contracts",
+        "mutation_model_api_rust_parity",
+        "parity_core_model_driver_contracts",
+        "parity_declared_core_driver_contracts"
+      ]
+    },
+    {
+      "preset": "modules_native",
+      "targets": [
+        "teaql_module_mutation_debug_probe",
+        "teaql_module_mutation_debug_tests",
+        "teaql_module_mutation_model_api_probe",
+        "teaql_module_mutation_model_api_tests"
+      ],
+      "tests": [
+        "module_mutation_debug_contracts",
+        "module_mutation_debug_rust_parity",
+        "module_mutation_model_api_contracts",
+        "module_mutation_model_api_rust_parity",
+        "module_core_mutation_boundaries_rust_parity"
+      ],
+      "fixture_closure": [
+        "module_core_mutation_boundaries_rust_parity",
+        "module_mutation_debug_contracts",
+        "module_mutation_debug_rust_parity",
+        "module_mutation_model_api_contracts",
+        "module_mutation_model_api_rust_parity",
+        "module_parity_core_model_driver_contracts",
+        "module_parity_declared_core_driver_contracts",
+        "module_source_contract_bindings"
+      ]
+    }
+  ],
+  "location_scripts": [
+    "scripts/verify_declared_core_drivers_5_0_6.py",
+    "scripts/generated_driver_provenance_hardened_5_0_6.py"
+  ],
+  "scope": "Complete unchanged mutation Debug, model API, core mutation boundaries and source-fixture closures; separate from current 8.2.0 indexed values"
+}

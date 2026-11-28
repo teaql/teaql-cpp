@@ -5,12 +5,26 @@ namespace teaql::detail {
 StatementDiagnostic::StatementDiagnostic(std::allocator_arg_t,
                                          Allocator a,
                                          std::optional<ExecutionMetadata> metadata,
-                                         std::optional<ExecutionObserver> observer)
+                                         std::optional<ExecutionObserver> observer,
+                                         WakeSignal* wake)
     : metadata_(move_in(a.resource(), std::move(metadata))),
       observer_(move_in(a.resource(), std::move(observer))) {
     quiescence_.attach(async_arena(a.resource()), this, [](void* p) noexcept {
         static_cast<StatementDiagnostic*>(p)->cancel();
     });
+    if (metadata_ && wake) {
+        scope_ = start_sql_statement(*wake, a.resource(), metadata_->backend, metadata_->operation);
+        if (scope_) {
+            try {
+                SqlTelemetryState telemetry(std::allocator_arg, a);
+                telemetry.correlation = sql_statement_correlation(a.resource(), scope_);
+                metadata_->sql_log.set_telemetry(telemetry);
+            } catch (...) {
+                discard_sql_statement(scope_);
+                throw;
+            }
+        }
+    }
 }
 
 StatementDiagnostic::~StatementDiagnostic() {
@@ -18,6 +32,7 @@ StatementDiagnostic::~StatementDiagnostic() {
 }
 
 std::optional<ExecutionMetadata> StatementDiagnostic::success() {
+    finish_sql_statement(scope_, SqlExecutionOutcome::Success);
     auto result = std::move(metadata_);
     metadata_.reset();
     quiescence_.reset();
@@ -29,6 +44,7 @@ std::optional<ExecutionMetadata> StatementDiagnostic::success() {
 }
 
 void StatementDiagnostic::notify(SqlExecutionOutcome outcome) noexcept {
+    finish_sql_statement(scope_, outcome);
     auto metadata = std::move(metadata_);
     metadata_.reset();
     quiescence_.reset();

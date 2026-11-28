@@ -1,5 +1,6 @@
 #pragma once
 #include <teaql/core/debug.hpp>
+#include <teaql/core/query_debug.hpp>
 #include <teaql/data_service/sql_log.hpp>
 
 namespace teaql {
@@ -46,8 +47,51 @@ void write_sql_log_optional(DebugWriter& writer, const std::optional<T>& value) 
 }
 }
 
+inline void write_debug(DebugWriter& writer, const SqlExecutionCorrelation& value) {
+    writer.structure("SqlExecutionCorrelation", [&](auto& fields) {
+        fields.field("trace_id", [&](auto& out) {
+            out.text(value.trace_id);
+        });
+        fields.field("span_id", [&](auto& out) {
+            out.text(value.span_id);
+        });
+    });
+}
+
+inline void write_debug(DebugWriter& writer, const SqlTelemetryState& value) {
+    writer.structure("SqlTelemetryState", [&](auto& fields) {
+        fields.field("correlation", [&](auto& out) {
+            detail::write_sql_log_optional(out, value.correlation);
+        });
+        fields.field("mutation_lineage", [&](auto& out) {
+            out.sequence(value.mutation_lineage, DefaultDebugElement{});
+        });
+    });
+}
+
 inline void write_debug(DebugWriter& writer, const SqlLogContext& value) {
     writer.structure("SqlLogContext", [&](auto& fields) {
+        fields.field("telemetry", [&](auto& out) {
+            if (value.telemetry) {
+                out.tuple("Some", [&](auto& inner) {
+                    write_debug(inner, *value.telemetry);
+                });
+            } else {
+                out.raw("None");
+            }
+        });
+        fields.field("request_trace_chain", [&](auto& out) {
+            out.sequence(value.request_trace_chain, DefaultDebugElement{});
+        });
+        fields.field("request_tree", [&](auto& out) {
+            if (value.request_tree) {
+                out.tuple("Some", [&](auto& inner) {
+                    inner.sequence(*value.request_tree, DefaultDebugElement{});
+                });
+            } else {
+                out.raw("None");
+            }
+        });
         fields.field("projection_state", [&](auto& out) {
             write_debug(out, value.projection_state);
         });

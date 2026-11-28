@@ -23,6 +23,24 @@ public:
     }
 
     String schema_type_sql(Memory, DataType, const PropertyDescriptor&) const override;
+    String comparison_operand_sql(Memory,
+                                  const EntityDescriptor&,
+                                  const Expr&,
+                                  std::span<const Expr* const>,
+                                  String) const override;
+    String
+    order_by_sql(Memory, const EntityDescriptor&, const OrderBy&, SqlBindings&) const override;
+    String aggregate_call_sql_for(Memory,
+                                  const EntityDescriptor&,
+                                  const Aggregate&,
+                                  std::string_view) const override;
+    String compile_statistical_operand(
+        Memory, const EntityDescriptor&, const Expr&, DataType, SqlBindings&) const override;
+    String compile_single_arg_function(Memory,
+                                       const EntityDescriptor&,
+                                       std::string_view,
+                                       std::span<const Expr>,
+                                       SqlBindings&) const override;
     String
     compile_add_column(Memory, const EntityDescriptor&, const PropertyDescriptor&) const override;
 };

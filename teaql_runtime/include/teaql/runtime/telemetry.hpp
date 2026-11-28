@@ -1,5 +1,6 @@
 #pragma once
 #include <teaql/runtime/resources.hpp>
+#include <teaql/data_service/sql_telemetry.hpp>
 #include <teaql/async/operation.hpp>
 #include <teaql/memory/context_box.hpp>
 #include <teaql/memory/function_ref.hpp>
@@ -7,6 +8,8 @@
 #include <bit>
 
 namespace teaql {
+class RuntimeError;
+
 struct RuntimeAttributeValue {
     using allocator_type = Allocator;
     using Data = std::variant<String, std::int64_t, double, bool>;
@@ -71,6 +74,41 @@ struct RuntimeAttributeValue {
 using RuntimeAttributes = std::pmr::map<String, RuntimeAttributeValue, std::less<>>;
 using RuntimeContextCarrier = std::pmr::map<String, String, std::less<>>;
 
+struct RuntimeDiagnosticEvent {
+    using allocator_type = Allocator;
+    SqlExecutionCorrelation correlation;
+    RuntimeAttributes attributes;
+
+    RuntimeDiagnosticEvent(std::allocator_arg_t,
+                           Allocator allocator,
+                           const SqlExecutionCorrelation& identity)
+        : correlation(std::allocator_arg, allocator, identity), attributes(allocator.resource()) {}
+
+    RuntimeDiagnosticEvent(std::allocator_arg_t,
+                           Allocator allocator,
+                           const RuntimeDiagnosticEvent& other)
+        : correlation(std::allocator_arg, allocator, other.correlation),
+          attributes(other.attributes, allocator.resource()) {}
+
+    RuntimeDiagnosticEvent(std::allocator_arg_t,
+                           Allocator allocator,
+                           RuntimeDiagnosticEvent&& other)
+        : RuntimeDiagnosticEvent(detail::move_to(allocator.resource(), std::move(other))) {}
+
+    RuntimeDiagnosticEvent(const RuntimeDiagnosticEvent&) = delete;
+    RuntimeDiagnosticEvent(RuntimeDiagnosticEvent&&) noexcept = default;
+
+    RuntimeDiagnosticEvent& operator=(RuntimeDiagnosticEvent&& other) {
+        return detail::assign_scoped(*this, std::move(other));
+    }
+
+    Memory memory_resource() const noexcept {
+        return attributes.get_allocator().resource();
+    }
+
+    bool operator==(const RuntimeDiagnosticEvent&) const = default;
+};
+
 struct RuntimeOperation {
     using allocator_type = Allocator;
     String family, name;
@@ -112,10 +150,15 @@ struct RuntimeOperation {
 };
 
 std::string_view runtime_error_category(std::string_view) noexcept;
+std::string_view runtime_error_category(const RuntimeError&) noexcept;
 
 class RuntimeTelemetryScope {
 public:
     virtual ~RuntimeTelemetryScope() = default;
+
+    virtual std::optional<SqlExecutionCorrelation> correlation(Memory) const {
+        return {};
+    }
 
     virtual void with_context(FunctionRef<void()> callback) const {
         callback();
@@ -123,6 +166,10 @@ public:
 
     virtual void success(const RuntimeAttributes&) = 0;
     virtual void failure(std::string_view error_type) = 0;
+
+    virtual void failure_with_attributes(std::string_view error_type, const RuntimeAttributes&) {
+        failure(error_type);
+    }
 };
 
 class RuntimeTelemetryPropagationContext {
@@ -145,6 +192,13 @@ public:
     virtual bool is_noop() const {
         return false;
     }
+
+    virtual bool records_sql_diagnostics() const {
+        return false;
+    }
+
+    // Call-duration borrow. A retaining sink copies into its explicit owner.
+    virtual void record_diagnostic(const RuntimeDiagnosticEvent&) const {}
 
     virtual ContextBox<RuntimeTelemetryPropagationContext>&
     extract_context(Memory, const RuntimeContextCarrier&) const;
@@ -175,33 +229,21 @@ private:
 };
 
 namespace detail {
+struct RuntimeFailureClassification {
+    using allocator_type = Allocator;
+    Memory resource;
+    std::uint8_t category = 0;
+
+    RuntimeFailureClassification(std::allocator_arg_t, Allocator allocator)
+        : resource(allocator.resource()) {}
+};
+
 // The callback result has two states: never polled, and polled (possibly Pending).
 // A provider throwing after a completed poll cannot replace its result/error.
 template <class Delegate, class Poll>
-auto telemetry_poll(Delegate* delegate, Poll&& poll) {
-    using R = decltype(poll());
-    if (!delegate) {
-        return poll();
-    }
-    std::optional<R> result;
-    bool invoked = false;
-    std::exception_ptr failure;
-    auto callback = [&] {
-        invoked = true;
-        result.emplace(poll());
-    };
-    try {
-        delegate->with_context(callback);
-    } catch (...) {
-        failure = std::current_exception();
-    }
-    if (result) {
-        return std::move(*result);
-    }
-    if (failure && invoked) {
-        std::rethrow_exception(failure);
-    }
-    return poll();
+auto telemetry_poll(Delegate* delegate, Poll&& poll, bool suppress_duplicate_callbacks = false) {
+    return poll_with_optional_context(
+        delegate, std::forward<Poll>(poll), suppress_duplicate_callbacks);
 }
 
 template <class T, class Scope>
@@ -265,6 +307,8 @@ public:
 
     void success(const RuntimeAttributes&);
     void failure(std::string_view error_type);
+    void failure_with_attributes(std::string_view error_type, const RuntimeAttributes&);
+    std::optional<SqlExecutionCorrelation> correlation(Memory) const;
 
     Memory memory_resource() const noexcept {
         return resource_;
@@ -272,8 +316,8 @@ public:
 
     template <class Poll>
     auto poll_with_context(Poll&& poll) const {
-        // A business exception escaping the lock's lifetime poisons the source
-        // scope. Telemetry exceptions caught inside that lifetime do not.
+        // Rust 8.2.0 releases its lock before resuming a business panic. Keep
+        // subsequent activation and completion available after that failure.
         if (polling_) {
             throw std::logic_error("Recursive telemetry scope activation");
         }
@@ -287,15 +331,8 @@ public:
             }
         } guard{polling_};
 
-        try {
-            return detail::telemetry_poll(poisoned_   ? nullptr
-                                          : delegate_ ? delegate_->get()
-                                                      : nullptr,
-                                          std::forward<Poll>(poll));
-        } catch (...) {
-            poisoned_ = true;
-            throw;
-        }
+        return detail::telemetry_poll(
+            delegate_ ? delegate_->get() : nullptr, std::forward<Poll>(poll), true);
     }
 
     template <class T>
@@ -307,7 +344,31 @@ public:
 private:
     Memory resource_;
     ContextBox<RuntimeTelemetryScope>* delegate_;
-    mutable bool poisoned_ = false, polling_ = false;
+    mutable bool polling_ = false;
+};
+
+class ClassifiedRuntimeScope final {
+public:
+    using allocator_type = Allocator;
+    ClassifiedRuntimeScope(std::allocator_arg_t,
+                           Allocator,
+                           FailOpenRuntimeTelemetryScope&,
+                           detail::RuntimeFailureClassification&);
+    ClassifiedRuntimeScope(const ClassifiedRuntimeScope&) = delete;
+
+    FailOpenRuntimeTelemetryScope& scope() const noexcept {
+        return scope_;
+    }
+
+    void failure_with_category(std::string_view error_type, std::string_view category);
+
+    Memory memory_resource() const noexcept {
+        return scope_.memory_resource();
+    }
+
+private:
+    FailOpenRuntimeTelemetryScope& scope_;
+    detail::RuntimeFailureClassification& classification_;
 };
 
 class FailOpenRuntimeTelemetryPropagationContext final {

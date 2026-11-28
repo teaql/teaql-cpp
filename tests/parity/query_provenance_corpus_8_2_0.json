@@ -1,0 +1,1559 @@
+[
+  {
+    "id": 0,
+    "shape": "plain",
+    "scope": "none",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 1,
+    "shape": "plain",
+    "scope": "none",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 2,
+    "shape": "plain",
+    "scope": "none",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 3,
+    "shape": "plain",
+    "scope": "none",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 4,
+    "shape": "plain",
+    "scope": "root",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 5,
+    "shape": "plain",
+    "scope": "root",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 6,
+    "shape": "plain",
+    "scope": "root",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 7,
+    "shape": "plain",
+    "scope": "root",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 8,
+    "shape": "plain",
+    "scope": "child",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 9,
+    "shape": "plain",
+    "scope": "child",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 10,
+    "shape": "plain",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 11,
+    "shape": "plain",
+    "scope": "child",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 12,
+    "shape": "plain",
+    "scope": "sibling",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 13,
+    "shape": "plain",
+    "scope": "sibling",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 14,
+    "shape": "plain",
+    "scope": "sibling",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 15,
+    "shape": "plain",
+    "scope": "sibling",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 16,
+    "shape": "expression",
+    "scope": "none",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 17,
+    "shape": "expression",
+    "scope": "none",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 18,
+    "shape": "expression",
+    "scope": "none",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 19,
+    "shape": "expression",
+    "scope": "none",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 20,
+    "shape": "expression",
+    "scope": "root",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 21,
+    "shape": "expression",
+    "scope": "root",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 22,
+    "shape": "expression",
+    "scope": "root",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 23,
+    "shape": "expression",
+    "scope": "root",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 24,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 25,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 26,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 27,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 28,
+    "shape": "expression",
+    "scope": "sibling",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 29,
+    "shape": "expression",
+    "scope": "sibling",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 30,
+    "shape": "expression",
+    "scope": "sibling",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 31,
+    "shape": "expression",
+    "scope": "sibling",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 32,
+    "shape": "nested",
+    "scope": "none",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 33,
+    "shape": "nested",
+    "scope": "none",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 34,
+    "shape": "nested",
+    "scope": "none",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 35,
+    "shape": "nested",
+    "scope": "none",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 36,
+    "shape": "nested",
+    "scope": "root",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 37,
+    "shape": "nested",
+    "scope": "root",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 38,
+    "shape": "nested",
+    "scope": "root",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 39,
+    "shape": "nested",
+    "scope": "root",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 40,
+    "shape": "nested",
+    "scope": "child",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 41,
+    "shape": "nested",
+    "scope": "child",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 42,
+    "shape": "nested",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 43,
+    "shape": "nested",
+    "scope": "child",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 44,
+    "shape": "nested",
+    "scope": "sibling",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 45,
+    "shape": "nested",
+    "scope": "sibling",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 46,
+    "shape": "nested",
+    "scope": "sibling",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 47,
+    "shape": "nested",
+    "scope": "sibling",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 48,
+    "shape": "facets",
+    "scope": "none",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 49,
+    "shape": "facets",
+    "scope": "none",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 50,
+    "shape": "facets",
+    "scope": "none",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 51,
+    "shape": "facets",
+    "scope": "none",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 52,
+    "shape": "facets",
+    "scope": "root",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 53,
+    "shape": "facets",
+    "scope": "root",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 54,
+    "shape": "facets",
+    "scope": "root",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 55,
+    "shape": "facets",
+    "scope": "root",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 56,
+    "shape": "facets",
+    "scope": "child",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 57,
+    "shape": "facets",
+    "scope": "child",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 58,
+    "shape": "facets",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 59,
+    "shape": "facets",
+    "scope": "child",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 60,
+    "shape": "facets",
+    "scope": "sibling",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 61,
+    "shape": "facets",
+    "scope": "sibling",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 62,
+    "shape": "facets",
+    "scope": "sibling",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 63,
+    "shape": "facets",
+    "scope": "sibling",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 64,
+    "shape": "dynamic_all",
+    "scope": "none",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 65,
+    "shape": "dynamic_all",
+    "scope": "none",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 66,
+    "shape": "dynamic_all",
+    "scope": "none",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 67,
+    "shape": "dynamic_all",
+    "scope": "none",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 68,
+    "shape": "dynamic_all",
+    "scope": "root",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 69,
+    "shape": "dynamic_all",
+    "scope": "root",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 70,
+    "shape": "dynamic_all",
+    "scope": "root",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 71,
+    "shape": "dynamic_all",
+    "scope": "root",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 72,
+    "shape": "dynamic_all",
+    "scope": "child",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 73,
+    "shape": "dynamic_all",
+    "scope": "child",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 74,
+    "shape": "dynamic_all",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 75,
+    "shape": "dynamic_all",
+    "scope": "child",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 76,
+    "shape": "dynamic_all",
+    "scope": "sibling",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 77,
+    "shape": "dynamic_all",
+    "scope": "sibling",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 78,
+    "shape": "dynamic_all",
+    "scope": "sibling",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 79,
+    "shape": "dynamic_all",
+    "scope": "sibling",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 80,
+    "shape": "dynamic_fields",
+    "scope": "none",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 81,
+    "shape": "dynamic_fields",
+    "scope": "none",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 82,
+    "shape": "dynamic_fields",
+    "scope": "none",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 83,
+    "shape": "dynamic_fields",
+    "scope": "none",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 84,
+    "shape": "dynamic_fields",
+    "scope": "root",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 85,
+    "shape": "dynamic_fields",
+    "scope": "root",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 86,
+    "shape": "dynamic_fields",
+    "scope": "root",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 87,
+    "shape": "dynamic_fields",
+    "scope": "root",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 88,
+    "shape": "dynamic_fields",
+    "scope": "child",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 89,
+    "shape": "dynamic_fields",
+    "scope": "child",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 90,
+    "shape": "dynamic_fields",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 91,
+    "shape": "dynamic_fields",
+    "scope": "child",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 92,
+    "shape": "dynamic_fields",
+    "scope": "sibling",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 93,
+    "shape": "dynamic_fields",
+    "scope": "sibling",
+    "navigation": false,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 94,
+    "shape": "dynamic_fields",
+    "scope": "sibling",
+    "navigation": true,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 95,
+    "shape": "dynamic_fields",
+    "scope": "sibling",
+    "navigation": true,
+    "clear": true,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 96,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 97,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "",
+    "user": null,
+    "root": {
+      "entity_type": "School",
+      "id": 0
+    },
+    "offset": 9
+  },
+  {
+    "id": 98,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "",
+    "user": null,
+    "root": {
+      "entity_type": "Other",
+      "id": 18446744073709551615
+    },
+    "offset": 9
+  },
+  {
+    "id": 99,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "",
+    "user": "",
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 100,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "",
+    "user": "",
+    "root": {
+      "entity_type": "School",
+      "id": 0
+    },
+    "offset": 9
+  },
+  {
+    "id": 101,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "",
+    "user": "",
+    "root": {
+      "entity_type": "Other",
+      "id": 18446744073709551615
+    },
+    "offset": 9
+  },
+  {
+    "id": 102,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "",
+    "user": "actor",
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 103,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "",
+    "user": "actor",
+    "root": {
+      "entity_type": "School",
+      "id": 0
+    },
+    "offset": 9
+  },
+  {
+    "id": 104,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "",
+    "user": "actor",
+    "root": {
+      "entity_type": "Other",
+      "id": 18446744073709551615
+    },
+    "offset": 9
+  },
+  {
+    "id": 105,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "",
+    "user": "用户",
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 106,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "",
+    "user": "用户",
+    "root": {
+      "entity_type": "School",
+      "id": 0
+    },
+    "offset": 9
+  },
+  {
+    "id": 107,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "",
+    "user": "用户",
+    "root": {
+      "entity_type": "Other",
+      "id": 18446744073709551615
+    },
+    "offset": 9
+  },
+  {
+    "id": 108,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "A::B",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 109,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "A::B",
+    "user": null,
+    "root": {
+      "entity_type": "School",
+      "id": 0
+    },
+    "offset": 9
+  },
+  {
+    "id": 110,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "A::B",
+    "user": null,
+    "root": {
+      "entity_type": "Other",
+      "id": 18446744073709551615
+    },
+    "offset": 9
+  },
+  {
+    "id": 111,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "A::B",
+    "user": "",
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 112,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "A::B",
+    "user": "",
+    "root": {
+      "entity_type": "School",
+      "id": 0
+    },
+    "offset": 9
+  },
+  {
+    "id": 113,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "A::B",
+    "user": "",
+    "root": {
+      "entity_type": "Other",
+      "id": 18446744073709551615
+    },
+    "offset": 9
+  },
+  {
+    "id": 114,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "A::B",
+    "user": "actor",
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 115,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "A::B",
+    "user": "actor",
+    "root": {
+      "entity_type": "School",
+      "id": 0
+    },
+    "offset": 9
+  },
+  {
+    "id": 116,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "A::B",
+    "user": "actor",
+    "root": {
+      "entity_type": "Other",
+      "id": 18446744073709551615
+    },
+    "offset": 9
+  },
+  {
+    "id": 117,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "A::B",
+    "user": "用户",
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 118,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "A::B",
+    "user": "用户",
+    "root": {
+      "entity_type": "School",
+      "id": 0
+    },
+    "offset": 9
+  },
+  {
+    "id": 119,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "A::B",
+    "user": "用户",
+    "root": {
+      "entity_type": "Other",
+      "id": 18446744073709551615
+    },
+    "offset": 9
+  },
+  {
+    "id": 120,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "学校\n\"",
+    "user": null,
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 121,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "学校\n\"",
+    "user": null,
+    "root": {
+      "entity_type": "School",
+      "id": 0
+    },
+    "offset": 9
+  },
+  {
+    "id": 122,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "学校\n\"",
+    "user": null,
+    "root": {
+      "entity_type": "Other",
+      "id": 18446744073709551615
+    },
+    "offset": 9
+  },
+  {
+    "id": 123,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "学校\n\"",
+    "user": "",
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 124,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "学校\n\"",
+    "user": "",
+    "root": {
+      "entity_type": "School",
+      "id": 0
+    },
+    "offset": 9
+  },
+  {
+    "id": 125,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "学校\n\"",
+    "user": "",
+    "root": {
+      "entity_type": "Other",
+      "id": 18446744073709551615
+    },
+    "offset": 9
+  },
+  {
+    "id": 126,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "学校\n\"",
+    "user": "actor",
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 127,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "学校\n\"",
+    "user": "actor",
+    "root": {
+      "entity_type": "School",
+      "id": 0
+    },
+    "offset": 9
+  },
+  {
+    "id": 128,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "学校\n\"",
+    "user": "actor",
+    "root": {
+      "entity_type": "Other",
+      "id": 18446744073709551615
+    },
+    "offset": 9
+  },
+  {
+    "id": 129,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "学校\n\"",
+    "user": "用户",
+    "root": null,
+    "offset": 9
+  },
+  {
+    "id": 130,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "学校\n\"",
+    "user": "用户",
+    "root": {
+      "entity_type": "School",
+      "id": 0
+    },
+    "offset": 9
+  },
+  {
+    "id": 131,
+    "shape": "expression",
+    "scope": "child",
+    "navigation": true,
+    "clear": false,
+    "namespace": "学校\n\"",
+    "user": "用户",
+    "root": {
+      "entity_type": "Other",
+      "id": 18446744073709551615
+    },
+    "offset": 9
+  },
+  {
+    "id": 132,
+    "shape": "nested",
+    "scope": "root",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 0
+  },
+  {
+    "id": 133,
+    "shape": "nested",
+    "scope": "root",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 1
+  },
+  {
+    "id": 134,
+    "shape": "nested",
+    "scope": "root",
+    "navigation": false,
+    "clear": false,
+    "namespace": "query",
+    "user": null,
+    "root": null,
+    "offset": 18446744073709551615
+  }
+]

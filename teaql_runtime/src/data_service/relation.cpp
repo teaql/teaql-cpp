@@ -2,6 +2,7 @@
 #include <teaql/runtime/detail/context/entity.hpp>
 #include <teaql/core/request.hpp>
 #include <teaql/core/detail/number_text.hpp>
+#include <teaql/core/detail/binary.hpp>
 #include <algorithm>
 #include <charconv>
 
@@ -68,6 +69,7 @@ RelationPlansResult build_relation_plans_from_loads(const UserContext& context,
         if (load.query) {
             plan.query.emplace(std::allocator_arg, Allocator(r), *load.query);
         }
+        plan.operation = detail::clone_in(r, load.operation);
         plan.children = std::move(children).value();
     }
     return RelationPlansResult::ok(r, std::move(out));
@@ -101,6 +103,8 @@ String bucket_key(Memory r, const Value& value) {
             } else if constexpr (std::same_as<T, String>) {
                 out = "t:";
                 out += v;
+            } else if constexpr (std::same_as<T, Value::Binary>) {
+                out = binary_key(r, v);
             } else if constexpr (std::same_as<T, Decimal> || std::same_as<T, Date>) {
                 out = "d:";
                 out += v.to_string(r);
@@ -186,6 +190,7 @@ SelectQuery query_for_relation_plan(const UserContext& context,
     auto query = plan.query ? detail::clone_in(r, *plan.query)
                             : SelectQuery(std::allocator_arg, Allocator(r), plan.target_entity);
     query.entity = plan.target_entity;
+    query.clear_request_scope();
     // The hydration planner owns every descendant in both execution modes.
     query.relations.clear();
     query.facets.clear();

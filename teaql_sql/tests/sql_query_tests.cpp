@@ -1,5 +1,6 @@
 #include <teaql/sql/executor.hpp>
 #include <teaql/runtime/context.hpp>
+#include <teaql/runtime/generated_service_executor.hpp>
 #include <iostream>
 using namespace teaql;
 
@@ -173,10 +174,14 @@ static void execution_and_diagnostics() {
               result.metadata.sql_log.execution_outcome == SqlExecutionOutcome::Success &&
               result.metadata.result_count == 1,
           "success metadata is returned without observer duplication");
-    check(result.metadata.comment == "request comment" &&
-              transport.seen[0].comment == "query comment" && !result.metadata.debug_query &&
-              result.metadata.parameterized_query->find("PRIVATE-VALUE") == String::npos,
-          "request and compiled comments stay separate and debug does not expand private values");
+    check(
+        result.metadata.comment == "request comment" &&
+            transport.seen[0].comment == "request comment" &&
+            query.comment_text == "query comment" &&
+            result.metadata.sql_log.request_trace_chain[1].comment == "request comment" &&
+            !result.metadata.debug_query &&
+            result.metadata.parameterized_query->find("PRIVATE-VALUE") == String::npos,
+        "8.2.0 request binding preserves root intent and reusable templates without expanding private values");
     check(result.metadata.sql_log.parameter_policies[0] == SqlParameterLogPolicy::Masked,
           "compiler provenance survives executor metadata");
     auto& clone = global.make<SqlDataServiceExecutor<Error>>(executor);
@@ -549,10 +554,85 @@ static void cached_partition_having_bindings() {
           "changed HAVING values reuse the compiled statement");
 }
 
+static void generated_query_observation_policies() {
+    GlobalContext global;
+    auto user_context = global.make_user_context();
+    auto r = user_context->memory_resource();
+    auto& entity = model(global);
+    entity.property("public_value", DataType::Text);
+    auto& dialect = global.make_resource<Dialect>();
+    auto& schema = global.make_resource<Schema>(entity);
+    auto& transport = global.make<Transport>();
+    auto& cache = global.make<SqlExecutorState>();
+    using Inner = SqlDataServiceExecutor<Error>;
+    using Historical = GeneratedServiceRuntimeExecutor<Inner>;
+    using Current = GeneratedServiceRuntimeExecutor<Inner, true>;
+    auto& historical = global.make<Historical>(dialect, transport, schema, cache);
+    auto& current = global.make<Current>(dialect, transport, schema, cache);
+    auto& copied = global.make<Current>(current);
+    auto& observed = global.make<Vector<ExecutionMetadata>>();
+    {
+        auto& query = user_context->make<SelectQuery>("Record");
+        query.filter(Expr::eq(r, "public_value", "declared public value"));
+        check(
+            !historical.query_log_intent(r, query).is_empty() &&
+                current.query_log_intent(r, query).is_empty(),
+            "Current generated query intent delegates actual field classification; historical defaults remain distinct");
+        query.filter(Expr::eq(r, "name", "PRIVATE-VALUE"));
+        check(!current.query_log_intent(r, query).is_empty(),
+              "Current generated query intent retains the inner sensitive-field policy");
+        auto request = [&] {
+            auto intent =
+                QueryIntent::create(r, "query comment", "verify generated query observation");
+            return QueryRequest(
+                std::allocator_arg, Allocator(r), query, intent.value(), false, true);
+        };
+        auto observer =
+            ExecutionObserver(std::allocator_arg, Allocator(r), [&](ExecutionMetadata value) {
+                check(transport.finished + transport.cancelled > 0,
+                      "Generated query observers run after provider cleanup");
+                observed.emplace_back(detail::clone_in(global.memory_resource(), value));
+            });
+        transport.mode = Transport::Failure;
+        check(!historical.query_observed(r, request(), observer).wait() && observed.empty(),
+              "Historical generated query observation retains its original default behavior");
+        check(!current.query_observed(r, request(), observer).wait() && observed.size() == 1 &&
+                  observed.back().sql_log.execution_outcome == SqlExecutionOutcome::Failure &&
+                  !observed.back().result_count,
+              "Current generated transport failures deliver one complete failure observation");
+        transport.mode = Transport::Panic;
+        bool threw = false;
+        try {
+            copied.query_observed(r, request(), observer).wait();
+        } catch (const std::runtime_error&) {
+            threw = true;
+        }
+        check(threw && observed.size() == 2 &&
+                  observed.back().sql_log.execution_outcome == SqlExecutionOutcome::Failure,
+              "Copied current adapters preserve provider exceptions and observer delivery");
+        transport.mode = Transport::Pending;
+        auto& pending = copied.query_observed(r, request(), observer);
+        check(!pending.poll(), "Generated observed work remains lazy and pollable");
+        pending.cancel();
+        check(observed.size() == 3 &&
+                  observed.back().sql_log.execution_outcome == SqlExecutionOutcome::Cancelled,
+              "Current generated cancellation delivers exactly one terminal observation");
+        transport.mode = Transport::Failure;
+        check(!current.query_observed(r, request(), {}).wait() && observed.size() == 3,
+              "An absent observer does not fabricate a retained callback");
+    }
+    user_context.reset();
+    check(
+        global.live_user_bytes() == 0 && observed.size() == 3 && observed[0].parameterized_query &&
+            observed[0].params[0] == Value(global.memory_resource(), "PRIVATE-VALUE"),
+        "Explicit Global copies of generated failure metadata survive actual User Context destruction");
+}
+
 int main() {
     try {
         auto* previous = std::pmr::set_default_resource(std::pmr::null_memory_resource());
         execution_and_diagnostics();
+        generated_query_observation_policies();
         cached_partition_having_bindings();
         probes_and_cache();
         lowered_like_provenance();

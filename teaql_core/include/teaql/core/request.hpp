@@ -128,6 +128,7 @@ struct ObjectGroupBy;
 struct QueryOptions {
     using allocator_type = Allocator;
     std::optional<String> comment, raw_sql;
+    std::optional<QueryOperation> page_count_operation;
     Vector<String> raw_sql_search_criteria;
     Vector<RawDynamicProperty> dynamic_properties;
     Vector<RawProjection> raw_projections;
@@ -180,6 +181,7 @@ struct RelationSelection {
     Vector<RelationFilter> relation_filters;
     Vector<QuerySelection> child_enhancements;
     QueryOptions query_options;
+    std::optional<QueryOperation> operation;
     RelationSelection(std::allocator_arg_t, Allocator, std::string_view, const QuerySelection&);
     RelationSelection(std::allocator_arg_t, Allocator, std::string_view, const SelectQuery&);
     RelationSelection(std::allocator_arg_t, Allocator, const RelationSelection&);
@@ -194,6 +196,7 @@ struct RelationSelection {
     }
 
     bool operator==(const RelationSelection&) const;
+    RelationSelection& with_operation(const QueryOperation&);
     SelectQuery into_query() &&;
 };
 
@@ -262,6 +265,7 @@ struct RelationAggregate {
     String relation_name, alias;
     QuerySelection query;
     bool single_result;
+    std::optional<QueryOperation> operation;
     RelationAggregate(std::allocator_arg_t,
                       Allocator,
                       std::string_view,
@@ -286,6 +290,7 @@ struct RelationAggregate {
     }
 
     bool operator==(const RelationAggregate&) const;
+    RelationAggregate& with_operation(const QueryOperation&);
 };
 
 struct FacetRequest {
@@ -293,6 +298,7 @@ struct FacetRequest {
     String facet_name, relation_name;
     QuerySelection query;
     bool include_all_facets;
+    std::optional<QueryOperation> operation;
     FacetRequest(std::allocator_arg_t,
                  Allocator,
                  std::string_view,
@@ -317,12 +323,14 @@ struct FacetRequest {
     }
 
     bool operator==(const FacetRequest&) const;
+    FacetRequest& with_operation(const QueryOperation&);
 };
 
 struct ObjectGroupBy {
     using allocator_type = Allocator;
     String property_name, storage_field;
     QuerySelection query;
+    std::optional<QueryOperation> operation;
     ObjectGroupBy(
         std::allocator_arg_t, Allocator, std::string_view, std::string_view, const QuerySelection&);
     ObjectGroupBy(
@@ -339,7 +347,17 @@ struct ObjectGroupBy {
     }
 
     bool operator==(const ObjectGroupBy&) const;
+    ObjectGroupBy& with_operation(const QueryOperation&);
 };
+
+// Trusted framework navigation, distinct from caller-owned business membership.
+Expr rollup_navigation_membership(Memory,
+                                  std::string_view relation,
+                                  std::string_view storage,
+                                  const EntityDescriptor&,
+                                  const SelectQuery&);
+Result<std::monostate, String>
+clear_rollup_navigation(SelectQuery&, std::string_view relation, std::string_view identity);
 
 SelectQuery apply_relation_selections(SelectQuery, std::span<const RelationSelection>);
 SelectQuery

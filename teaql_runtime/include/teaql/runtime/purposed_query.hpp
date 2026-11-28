@@ -105,6 +105,17 @@ public:
             throw std::invalid_argument("query purpose must not be empty");
         }
         query_.purpose(purpose);
+        if (!query_.request_scope()) {
+            auto intent = QueryIntent::from_optional(
+                a.resource(),
+                query_.comment_text ? std::optional<std::string_view>(*query_.comment_text)
+                                    : std::nullopt,
+                purpose);
+            if (intent) {
+                query_.with_request_scope(
+                    QueryRequestScope::root(a.resource(), query_.entity, intent.value()));
+            }
+        }
         // Execution lineage belongs to the runtime boundary, not the core setter.
         query_.trace_chain.emplace_back(TraceKind::Purpose, query_.entity, purpose);
     }
@@ -129,18 +140,11 @@ public:
         return *this;
     }
 
-    PurposedSelectQuery& for_exact_count(std::string_view alias) {
-        if (!diagnostic_source_) {
-            diagnostic_source_.emplace(std::allocator_arg, Allocator(memory_resource()), query_);
-        }
-        query_.projection.clear();
-        query_.expr_projection.clear();
-        query_.order_by.clear();
-        query_.slice.reset();
-        query_.relations.clear();
-        query_.count(alias);
-        return *this;
-    }
+    PurposedSelectQuery& for_exact_count(std::string_view alias);
+    PurposedSelectQuery& for_exact_count_with_operation(std::string_view alias,
+                                                        const QueryOperation&);
+    std::optional<std::pair<String, PurposedSelectQuery>>
+    take_requested_list_count(const request::QueryOptions&);
 
     PurposedSelectQuery& with_facet_diagnostics(const request::QueryOptions& options) {
         if (options.facets.empty() && !detail::query_has_facet_diagnostics(query_)) {

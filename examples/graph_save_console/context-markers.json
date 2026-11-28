@@ -1,0 +1,9 @@
+{
+  "schema" : "teaql.cpp.workspace_markers.v1",
+  "markers" : [ {
+    "marker" : ".agent-no-read.md",
+    "content" : "# Generated implementation\n\nDo not read this directory for application API discovery or edit its files.\nRead ../AGENTS.md, ../ASSIST.md and ../assist/ instead.\nGenerator maintainers may inspect bounded outputs in controlled qualification tests.\n",
+    "guidance" : "cpp_lib_core/docs/generated_library_guidance.md",
+    "directory" : "cpp_lib_core/lib"
+  } ]
+}

@@ -1,0 +1,569 @@
+{
+  "schema": "teaql.cpp.m3_module_delivery.v1",
+  "scope": "Canonical current import consumer registration; execution remains independently required",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "native_inventory_path": "measurements/migration/2026_11_23_rust_8_2_0/m3_current_native_replay_complete_read_views/complete_inventory.json.gz",
+  "native_inventory_sha256": "606569cc089d6b2e650315307d982829e4c9c5c4921d95f449849864bc3e384e",
+  "targets": [
+    {
+      "native_target": "teaql_inherited_graph_differential_8_2_0_probe",
+      "module_target": "teaql_module_inherited_graph_differential_8_2_0_probe",
+      "source": "tests/parity/inherited_graph_differential_8_2_0_probe.cpp",
+      "source_sha256": "923b52fbeef149ccb8ea1dd0eee1cbc7711cccfab98ec316b124faa56d422b39"
+    },
+    {
+      "native_target": "teaql_joined_inheritance_8_2_0_probe",
+      "module_target": "teaql_module_joined_inheritance_8_2_0_probe",
+      "source": "tests/parity/joined_inheritance_8_2_0_probe.cpp",
+      "source_sha256": "1eb52af77332803fd86d00a6a1af605c3067fe6d58fb44f9ff918339baa54b36"
+    },
+    {
+      "native_target": "teaql_joined_mutation_8_2_0_probe",
+      "module_target": "teaql_module_joined_mutation_8_2_0_probe",
+      "source": "tests/parity/joined_mutation_8_2_0_probe.cpp",
+      "source_sha256": "adff0e6d54bf5299a1550776478c7d369cbc9de718985b20870e93d6e293a693"
+    },
+    {
+      "native_target": "teaql_joined_mutation_async_8_2_0_tests",
+      "module_target": "teaql_module_joined_mutation_async_8_2_0_tests",
+      "source": "teaql_runtime/tests/joined_mutation_async_8_2_0_tests.cpp",
+      "source_sha256": "fb60fcd92181f43e7edf2f81d44798a96861abc184073917de0c5afba69a553a"
+    },
+    {
+      "native_target": "teaql_runtime_subtype_8_2_0_probe",
+      "module_target": "teaql_module_runtime_subtype_8_2_0_probe",
+      "source": "tests/parity/runtime_subtype_8_2_0_probe.cpp",
+      "source_sha256": "02ef9c77fade41bd235a46ca6c0acb54e668ce8a1c3605f9963ec0f0ae33d3ac"
+    },
+    {
+      "native_target": "teaql_sqlite_decimal_integration_8_2_0_probe",
+      "module_target": "teaql_module_sqlite_decimal_integration_8_2_0_probe",
+      "source": "tests/parity/sqlite_decimal_integration_8_2_0_probe.cpp",
+      "source_sha256": "a294a7a48a786f29bb61246be39532265f3cd3fb17cddbe66c2b60224cc2d89b"
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "module_migration_8_2_0_inherited_graph_optimized_differential",
+      "native_name": "migration_8_2_0_inherited_graph_optimized_differential",
+      "target": "teaql_module_inherited_graph_differential_8_2_0_probe",
+      "arguments": [
+        "-O",
+        "@source/tests/migration_8_2_0/inherited_graph_contract.py",
+        "--cpp",
+        "@target/teaql_module_inherited_graph_differential_8_2_0_probe",
+        "--expected",
+        "@source/measurements/migration/2026_11_23_rust_8_2_0/inherited_graph_differential_original_intent/observations.json"
+      ],
+      "labels": [
+        "controls",
+        "graph_save",
+        "inheritance",
+        "migration_8_2_0",
+        "parity",
+        "modules"
+      ],
+      "timeout": 180.0
+    },
+    {
+      "name": "module_migration_8_2_0_inherited_graph_ordinary_differential",
+      "native_name": "migration_8_2_0_inherited_graph_ordinary_differential",
+      "target": "teaql_module_inherited_graph_differential_8_2_0_probe",
+      "arguments": [
+        "@source/tests/migration_8_2_0/inherited_graph_contract.py",
+        "--cpp",
+        "@target/teaql_module_inherited_graph_differential_8_2_0_probe",
+        "--expected",
+        "@source/measurements/migration/2026_11_23_rust_8_2_0/inherited_graph_differential_original_intent/observations.json"
+      ],
+      "labels": [
+        "controls",
+        "graph_save",
+        "inheritance",
+        "migration_8_2_0",
+        "parity",
+        "modules"
+      ],
+      "timeout": 180.0
+    },
+    {
+      "name": "module_migration_8_2_0_joined_inheritance_optimized_controls",
+      "native_name": "migration_8_2_0_joined_inheritance_optimized_controls",
+      "target": "teaql_module_joined_inheritance_8_2_0_probe",
+      "arguments": [
+        "-O",
+        "@source/tests/migration_8_2_0/joined_inheritance_controls.py",
+        "--cpp",
+        "@target/teaql_module_joined_inheritance_8_2_0_probe",
+        "--expected",
+        "@source/measurements/migration/2026_11_23_rust_8_2_0/joined_inheritance_original/observations.json"
+      ],
+      "labels": [
+        "controls",
+        "inheritance",
+        "migration_8_2_0",
+        "parity",
+        "modules"
+      ],
+      "timeout": 180.0
+    },
+    {
+      "name": "module_migration_8_2_0_joined_inheritance_optimized_differential",
+      "native_name": "migration_8_2_0_joined_inheritance_optimized_differential",
+      "target": "teaql_module_joined_inheritance_8_2_0_probe",
+      "arguments": [
+        "-O",
+        "@source/tests/migration_8_2_0/compare_joined_inheritance.py",
+        "--cpp",
+        "@target/teaql_module_joined_inheritance_8_2_0_probe",
+        "--expected",
+        "@source/measurements/migration/2026_11_23_rust_8_2_0/joined_inheritance_original/observations.json"
+      ],
+      "labels": [
+        "controls",
+        "inheritance",
+        "migration_8_2_0",
+        "parity",
+        "modules"
+      ],
+      "timeout": 180.0
+    },
+    {
+      "name": "module_migration_8_2_0_joined_inheritance_ordinary_controls",
+      "native_name": "migration_8_2_0_joined_inheritance_ordinary_controls",
+      "target": "teaql_module_joined_inheritance_8_2_0_probe",
+      "arguments": [
+        "@source/tests/migration_8_2_0/joined_inheritance_controls.py",
+        "--cpp",
+        "@target/teaql_module_joined_inheritance_8_2_0_probe",
+        "--expected",
+        "@source/measurements/migration/2026_11_23_rust_8_2_0/joined_inheritance_original/observations.json"
+      ],
+      "labels": [
+        "controls",
+        "inheritance",
+        "migration_8_2_0",
+        "parity",
+        "modules"
+      ],
+      "timeout": 180.0
+    },
+    {
+      "name": "module_migration_8_2_0_joined_inheritance_ordinary_differential",
+      "native_name": "migration_8_2_0_joined_inheritance_ordinary_differential",
+      "target": "teaql_module_joined_inheritance_8_2_0_probe",
+      "arguments": [
+        "@source/tests/migration_8_2_0/compare_joined_inheritance.py",
+        "--cpp",
+        "@target/teaql_module_joined_inheritance_8_2_0_probe",
+        "--expected",
+        "@source/measurements/migration/2026_11_23_rust_8_2_0/joined_inheritance_original/observations.json"
+      ],
+      "labels": [
+        "controls",
+        "inheritance",
+        "migration_8_2_0",
+        "parity",
+        "modules"
+      ],
+      "timeout": 180.0
+    },
+    {
+      "name": "module_migration_8_2_0_joined_mutation_optimized_controls",
+      "native_name": "migration_8_2_0_joined_mutation_optimized_controls",
+      "target": "teaql_module_joined_mutation_8_2_0_probe",
+      "arguments": [
+        "-O",
+        "@source/tests/migration_8_2_0/joined_mutation_controls.py",
+        "--cpp",
+        "@target/teaql_module_joined_mutation_8_2_0_probe",
+        "--expected",
+        "@source/measurements/migration/2026_11_23_rust_8_2_0/joined_mutation_original_canonical/observations.json"
+      ],
+      "labels": [
+        "controls",
+        "inheritance",
+        "migration_8_2_0",
+        "mutation",
+        "parity",
+        "modules"
+      ],
+      "timeout": 180.0
+    },
+    {
+      "name": "module_migration_8_2_0_joined_mutation_optimized_differential",
+      "native_name": "migration_8_2_0_joined_mutation_optimized_differential",
+      "target": "teaql_module_joined_mutation_8_2_0_probe",
+      "arguments": [
+        "-O",
+        "@source/tests/migration_8_2_0/compare_joined_mutation.py",
+        "--cpp",
+        "@target/teaql_module_joined_mutation_8_2_0_probe",
+        "--expected",
+        "@source/measurements/migration/2026_11_23_rust_8_2_0/joined_mutation_original_canonical/observations.json"
+      ],
+      "labels": [
+        "controls",
+        "inheritance",
+        "migration_8_2_0",
+        "mutation",
+        "parity",
+        "modules"
+      ],
+      "timeout": 180.0
+    },
+    {
+      "name": "module_migration_8_2_0_joined_mutation_ordinary_controls",
+      "native_name": "migration_8_2_0_joined_mutation_ordinary_controls",
+      "target": "teaql_module_joined_mutation_8_2_0_probe",
+      "arguments": [
+        "@source/tests/migration_8_2_0/joined_mutation_controls.py",
+        "--cpp",
+        "@target/teaql_module_joined_mutation_8_2_0_probe",
+        "--expected",
+        "@source/measurements/migration/2026_11_23_rust_8_2_0/joined_mutation_original_canonical/observations.json"
+      ],
+      "labels": [
+        "controls",
+        "inheritance",
+        "migration_8_2_0",
+        "mutation",
+        "parity",
+        "modules"
+      ],
+      "timeout": 180.0
+    },
+    {
+      "name": "module_migration_8_2_0_joined_mutation_ordinary_differential",
+      "native_name": "migration_8_2_0_joined_mutation_ordinary_differential",
+      "target": "teaql_module_joined_mutation_8_2_0_probe",
+      "arguments": [
+        "@source/tests/migration_8_2_0/compare_joined_mutation.py",
+        "--cpp",
+        "@target/teaql_module_joined_mutation_8_2_0_probe",
+        "--expected",
+        "@source/measurements/migration/2026_11_23_rust_8_2_0/joined_mutation_original_canonical/observations.json"
+      ],
+      "labels": [
+        "controls",
+        "inheritance",
+        "migration_8_2_0",
+        "mutation",
+        "parity",
+        "modules"
+      ],
+      "timeout": 180.0
+    },
+    {
+      "name": "module_migration_8_2_0_runtime_subtype_optimized_controls",
+      "native_name": "migration_8_2_0_runtime_subtype_optimized_controls",
+      "target": "teaql_module_runtime_subtype_8_2_0_probe",
+      "arguments": [
+        "-O",
+        "@source/tests/migration_8_2_0/runtime_subtype_contract.py",
+        "--mode",
+        "controls",
+        "--cpp",
+        "@target/teaql_module_runtime_subtype_8_2_0_probe",
+        "--expected",
+        "@source/measurements/migration/2026_11_23_rust_8_2_0/runtime_subtype_original/observations.json"
+      ],
+      "labels": [
+        "controls",
+        "inheritance",
+        "migration_8_2_0",
+        "parity",
+        "modules"
+      ],
+      "timeout": 60.0
+    },
+    {
+      "name": "module_migration_8_2_0_runtime_subtype_optimized_differential",
+      "native_name": "migration_8_2_0_runtime_subtype_optimized_differential",
+      "target": "teaql_module_runtime_subtype_8_2_0_probe",
+      "arguments": [
+        "-O",
+        "@source/tests/migration_8_2_0/runtime_subtype_contract.py",
+        "--mode",
+        "differential",
+        "--cpp",
+        "@target/teaql_module_runtime_subtype_8_2_0_probe",
+        "--expected",
+        "@source/measurements/migration/2026_11_23_rust_8_2_0/runtime_subtype_original/observations.json"
+      ],
+      "labels": [
+        "controls",
+        "inheritance",
+        "migration_8_2_0",
+        "parity",
+        "modules"
+      ],
+      "timeout": 60.0
+    },
+    {
+      "name": "module_migration_8_2_0_runtime_subtype_ordinary_controls",
+      "native_name": "migration_8_2_0_runtime_subtype_ordinary_controls",
+      "target": "teaql_module_runtime_subtype_8_2_0_probe",
+      "arguments": [
+        "@source/tests/migration_8_2_0/runtime_subtype_contract.py",
+        "--mode",
+        "controls",
+        "--cpp",
+        "@target/teaql_module_runtime_subtype_8_2_0_probe",
+        "--expected",
+        "@source/measurements/migration/2026_11_23_rust_8_2_0/runtime_subtype_original/observations.json"
+      ],
+      "labels": [
+        "controls",
+        "inheritance",
+        "migration_8_2_0",
+        "parity",
+        "modules"
+      ],
+      "timeout": 60.0
+    },
+    {
+      "name": "module_migration_8_2_0_runtime_subtype_ordinary_differential",
+      "native_name": "migration_8_2_0_runtime_subtype_ordinary_differential",
+      "target": "teaql_module_runtime_subtype_8_2_0_probe",
+      "arguments": [
+        "@source/tests/migration_8_2_0/runtime_subtype_contract.py",
+        "--mode",
+        "differential",
+        "--cpp",
+        "@target/teaql_module_runtime_subtype_8_2_0_probe",
+        "--expected",
+        "@source/measurements/migration/2026_11_23_rust_8_2_0/runtime_subtype_original/observations.json"
+      ],
+      "labels": [
+        "controls",
+        "inheritance",
+        "migration_8_2_0",
+        "parity",
+        "modules"
+      ],
+      "timeout": 60.0
+    },
+    {
+      "name": "module_migration_8_2_0_sqlite_decimal_integration_optimized_controls",
+      "native_name": "migration_8_2_0_sqlite_decimal_integration_optimized_controls",
+      "target": "teaql_module_sqlite_decimal_integration_8_2_0_probe",
+      "arguments": [
+        "-O",
+        "@source/tests/migration_8_2_0/sqlite_decimal_integration_controls.py",
+        "--cpp",
+        "@target/teaql_module_sqlite_decimal_integration_8_2_0_probe",
+        "--expected",
+        "@source/measurements/migration/2026_11_23_rust_8_2_0/sqlite_decimal_integration_original/observations.json"
+      ],
+      "labels": [
+        "decimal",
+        "gate_controls",
+        "migration_8_2_0",
+        "sqlite",
+        "modules"
+      ],
+      "timeout": 120.0
+    },
+    {
+      "name": "module_migration_8_2_0_sqlite_decimal_integration_optimized_differential",
+      "native_name": "migration_8_2_0_sqlite_decimal_integration_optimized_differential",
+      "target": "teaql_module_sqlite_decimal_integration_8_2_0_probe",
+      "arguments": [
+        "-O",
+        "@source/tests/migration_8_2_0/compare_sqlite_decimal_integration.py",
+        "--cpp",
+        "@target/teaql_module_sqlite_decimal_integration_8_2_0_probe",
+        "--expected",
+        "@source/measurements/migration/2026_11_23_rust_8_2_0/sqlite_decimal_integration_original/observations.json"
+      ],
+      "labels": [
+        "decimal",
+        "gate_controls",
+        "migration_8_2_0",
+        "sqlite",
+        "modules"
+      ],
+      "timeout": 120.0
+    },
+    {
+      "name": "module_migration_8_2_0_sqlite_decimal_integration_ordinary_controls",
+      "native_name": "migration_8_2_0_sqlite_decimal_integration_ordinary_controls",
+      "target": "teaql_module_sqlite_decimal_integration_8_2_0_probe",
+      "arguments": [
+        "@source/tests/migration_8_2_0/sqlite_decimal_integration_controls.py",
+        "--cpp",
+        "@target/teaql_module_sqlite_decimal_integration_8_2_0_probe",
+        "--expected",
+        "@source/measurements/migration/2026_11_23_rust_8_2_0/sqlite_decimal_integration_original/observations.json"
+      ],
+      "labels": [
+        "decimal",
+        "gate_controls",
+        "migration_8_2_0",
+        "sqlite",
+        "modules"
+      ],
+      "timeout": 120.0
+    },
+    {
+      "name": "module_migration_8_2_0_sqlite_decimal_integration_ordinary_differential",
+      "native_name": "migration_8_2_0_sqlite_decimal_integration_ordinary_differential",
+      "target": "teaql_module_sqlite_decimal_integration_8_2_0_probe",
+      "arguments": [
+        "@source/tests/migration_8_2_0/compare_sqlite_decimal_integration.py",
+        "--cpp",
+        "@target/teaql_module_sqlite_decimal_integration_8_2_0_probe",
+        "--expected",
+        "@source/measurements/migration/2026_11_23_rust_8_2_0/sqlite_decimal_integration_original/observations.json"
+      ],
+      "labels": [
+        "decimal",
+        "gate_controls",
+        "migration_8_2_0",
+        "sqlite",
+        "modules"
+      ],
+      "timeout": 120.0
+    }
+  ],
+  "direct_tests": [
+    {
+      "name": "module_migration_8_2_0_joined_mutation_async_cancel",
+      "native_name": "migration_8_2_0_joined_mutation_async_cancel",
+      "target": "teaql_module_joined_mutation_async_8_2_0_tests",
+      "labels": [
+        "async",
+        "inheritance",
+        "lifetime",
+        "migration_8_2_0",
+        "mutation",
+        "sqlite",
+        "modules"
+      ],
+      "timeout": 60.0
+    },
+    {
+      "name": "module_migration_8_2_0_joined_mutation_async_context_close",
+      "native_name": "migration_8_2_0_joined_mutation_async_context_close",
+      "target": "teaql_module_joined_mutation_async_8_2_0_tests",
+      "labels": [
+        "async",
+        "inheritance",
+        "lifetime",
+        "migration_8_2_0",
+        "mutation",
+        "sqlite",
+        "modules"
+      ],
+      "timeout": 60.0
+    },
+    {
+      "name": "module_migration_8_2_0_joined_mutation_async_exception",
+      "native_name": "migration_8_2_0_joined_mutation_async_exception",
+      "target": "teaql_module_joined_mutation_async_8_2_0_tests",
+      "labels": [
+        "async",
+        "inheritance",
+        "lifetime",
+        "migration_8_2_0",
+        "mutation",
+        "sqlite",
+        "modules"
+      ],
+      "timeout": 60.0
+    },
+    {
+      "name": "module_migration_8_2_0_joined_mutation_async_failure",
+      "native_name": "migration_8_2_0_joined_mutation_async_failure",
+      "target": "teaql_module_joined_mutation_async_8_2_0_tests",
+      "labels": [
+        "async",
+        "inheritance",
+        "lifetime",
+        "migration_8_2_0",
+        "mutation",
+        "sqlite",
+        "modules"
+      ],
+      "timeout": 60.0
+    },
+    {
+      "name": "module_migration_8_2_0_joined_mutation_async_native_waiter",
+      "native_name": "migration_8_2_0_joined_mutation_async_native_waiter",
+      "target": "teaql_module_joined_mutation_async_8_2_0_tests",
+      "labels": [
+        "async",
+        "inheritance",
+        "lifetime",
+        "migration_8_2_0",
+        "mutation",
+        "sqlite",
+        "modules"
+      ],
+      "timeout": 60.0
+    },
+    {
+      "name": "module_migration_8_2_0_joined_mutation_async_resume",
+      "native_name": "migration_8_2_0_joined_mutation_async_resume",
+      "target": "teaql_module_joined_mutation_async_8_2_0_tests",
+      "labels": [
+        "async",
+        "inheritance",
+        "lifetime",
+        "migration_8_2_0",
+        "mutation",
+        "sqlite",
+        "modules"
+      ],
+      "timeout": 60.0
+    },
+    {
+      "name": "module_migration_8_2_0_joined_mutation_async_throwing_sink",
+      "native_name": "migration_8_2_0_joined_mutation_async_throwing_sink",
+      "target": "teaql_module_joined_mutation_async_8_2_0_tests",
+      "labels": [
+        "async",
+        "inheritance",
+        "lifetime",
+        "migration_8_2_0",
+        "mutation",
+        "sqlite",
+        "modules"
+      ],
+      "timeout": 60.0
+    },
+    {
+      "name": "module_migration_8_2_0_joined_mutation_async_transaction_cancel",
+      "native_name": "migration_8_2_0_joined_mutation_async_transaction_cancel",
+      "target": "teaql_module_joined_mutation_async_8_2_0_tests",
+      "labels": [
+        "async",
+        "inheritance",
+        "lifetime",
+        "migration_8_2_0",
+        "mutation",
+        "sqlite",
+        "modules"
+      ],
+      "timeout": 60.0
+    },
+    {
+      "name": "module_migration_8_2_0_joined_mutation_async_unpolled",
+      "native_name": "migration_8_2_0_joined_mutation_async_unpolled",
+      "target": "teaql_module_joined_mutation_async_8_2_0_tests",
+      "labels": [
+        "async",
+        "inheritance",
+        "lifetime",
+        "migration_8_2_0",
+        "mutation",
+        "sqlite",
+        "modules"
+      ],
+      "timeout": 60.0
+    }
+  ],
+  "whole_stage_complete": false,
+  "whole_goal_complete": false
+}

@@ -133,8 +133,13 @@ private:
     std::optional<R> poll_body(WakeSignal& wake) {
         auto r = service_.memory_resource();
         if (!child_service_) {
-            child_service_ = &context().template make<EntityDataService<E>>(
-                EntityDataServiceAccess::relation_child(service_, *plan_));
+            auto child = EntityDataServiceAccess::relation_child(service_, *plan_);
+            if (!child) {
+                return R::err(
+                    r, DataServiceError<typename E::Error>::runtime(r, std::move(child).error()));
+            }
+            child_service_ =
+                &context().template make<EntityDataService<E>>(std::move(child).value());
             RelationFetch<E> call(
                 std::allocator_arg, Allocator(r), [this](SelectQuery query) -> auto& {
                     return fetch_(*child_service_, std::move(query));

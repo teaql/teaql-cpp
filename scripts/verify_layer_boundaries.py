@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 EXPECTED = {
-    "teaql_core": {"teaql::memory"},
+    "teaql_core": {"teaql::memory", "teaql::async"},
     "teaql_memory": {"Threads::Threads"},
     "teaql_data_service": {"teaql::core", "teaql::async", "Threads::Threads"},
     "teaql_sql": {"teaql::data_service"},

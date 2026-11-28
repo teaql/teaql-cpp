@@ -1,5 +1,10 @@
 #pragma once
+#include <teaql/core/symbol.hpp>
 #include <teaql/core/value.hpp>
+#include <teaql/core/detail/text.hpp>
+#include <teaql/core/detail/metadata_fields.hpp>
+#include <teaql/memory/arena.hpp>
+#include <teaql/memory/scoped.hpp>
 #include <stdexcept>
 #include <ranges>
 #include <span>
@@ -15,7 +20,9 @@ struct PropertyDescriptor {
     String column_name;
     // Authentic presentation input alias when SQL uses a different spelling.
     std::optional<String> json_column_name;
+    std::optional<String> context_root_entity;
     bool nullable = true, is_id = false, is_version = false;
+    bool is_int32 = false;
     std::optional<std::uint32_t> max_length, numeric_precision, numeric_scale;
 
     PropertyDescriptor(Memory r, std::string_view name, DataType type, std::string_view column = {})
@@ -34,14 +41,25 @@ struct PropertyDescriptor {
         nullable = other.nullable;
         is_id = other.is_id;
         is_version = other.is_version;
+        is_int32 = other.is_int32;
         max_length = other.max_length;
         numeric_precision = other.numeric_precision;
         numeric_scale = other.numeric_scale;
         json_column_name = detail::clone_in(a.resource(), other.json_column_name);
+        context_root_entity = detail::clone_in(a.resource(), other.context_root_entity);
     }
 
     PropertyDescriptor(const PropertyDescriptor&) = delete;
     PropertyDescriptor(PropertyDescriptor&&) noexcept = default;
+
+    PropertyDescriptor& operator=(PropertyDescriptor&& other) {
+        return detail::assign_scoped(*this, std::move(other));
+    }
+
+    Memory memory_resource() const {
+        return name.get_allocator().resource();
+    }
+
     bool operator==(const PropertyDescriptor&) const = default;
 
     PropertyDescriptor& not_null() {
@@ -50,12 +68,40 @@ struct PropertyDescriptor {
     }
 
     PropertyDescriptor& id() {
+        if (is_int32) {
+            throw std::invalid_argument("identity must not use modeled Integer metadata");
+        }
         is_id = true;
         return *this;
     }
 
     PropertyDescriptor& version() {
+        if (is_int32) {
+            throw std::invalid_argument("version must not use modeled Integer metadata");
+        }
         is_version = true;
+        return *this;
+    }
+
+    PropertyDescriptor& integer32() {
+        if (data_type != DataType::I64 || is_id || is_version) {
+            throw std::invalid_argument(
+                "Integer metadata requires a non-identity signed integral property");
+        }
+        is_int32 = true;
+        return *this;
+    }
+
+    PropertyDescriptor& context_root(std::string_view entity) {
+        auto trimmed = entity;
+        detail::trim(trimmed);
+        if (trimmed.empty()) {
+            throw std::invalid_argument("context root type must not be empty");
+        }
+        if (is_id || is_version) {
+            throw std::invalid_argument("identity/version cannot be a context root");
+        }
+        context_root_entity.emplace(entity, name.get_allocator().resource());
         return *this;
     }
 
@@ -103,6 +149,15 @@ struct RelationDescriptor {
 
     RelationDescriptor(const RelationDescriptor&) = delete;
     RelationDescriptor(RelationDescriptor&&) noexcept = default;
+
+    RelationDescriptor& operator=(RelationDescriptor&& other) {
+        return detail::assign_scoped(*this, std::move(other));
+    }
+
+    Memory memory_resource() const {
+        return name.get_allocator().resource();
+    }
+
     bool operator==(const RelationDescriptor&) const = default;
 
     RelationDescriptor& local(std::string_view key) {
@@ -141,75 +196,132 @@ struct RelationDescriptor {
     }
 };
 
-struct EntityDescriptor {
+struct InheritanceChild {
     using allocator_type = Allocator;
-    String name, table_name;
+    String name, table_name, id_column;
+
+    InheritanceChild(std::allocator_arg_t,
+                     Allocator a,
+                     std::string_view name,
+                     std::string_view table,
+                     std::string_view id_column)
+        : name(name, a.resource()), table_name(table, a.resource()),
+          id_column(id_column, a.resource()) {}
+
+    InheritanceChild(std::allocator_arg_t, Allocator a, const InheritanceChild& other)
+        : InheritanceChild(std::allocator_arg, a, other.name, other.table_name, other.id_column) {}
+
+    InheritanceChild(const InheritanceChild&) = delete;
+    InheritanceChild(InheritanceChild&&) noexcept = default;
+
+    InheritanceChild& operator=(InheritanceChild&& other) {
+        return detail::assign_scoped(*this, std::move(other));
+    }
+
+    Memory memory_resource() const {
+        return name.get_allocator().resource();
+    }
+
+    bool operator==(const InheritanceChild&) const = default;
+};
+
+struct EntityDescriptor;
+
+struct EntityDescriptorData {
+    using allocator_type = Allocator;
+    String name;
+    const EntitySymbols* symbols = nullptr;
+    String table_name;
     std::optional<String> data_service;
     Vector<PropertyDescriptor> properties;
     Vector<RelationDescriptor> relations;
     Vector<String> audit_mask_fields;
     bool audit_mask_fields_declared = false;
     std::optional<std::size_t> audit_value_max_len;
+    detail::MetadataParent<EntityDescriptor> joined_parent;
+    Vector<InheritanceChild> inheritance_children;
+    EntityDescriptorData(std::allocator_arg_t, Allocator, std::string_view);
+    EntityDescriptorData(std::allocator_arg_t, Allocator, const EntityDescriptorData&);
+    EntityDescriptorData(const EntityDescriptorData&) = delete;
+    EntityDescriptorData(EntityDescriptorData&&) noexcept = default;
+    ~EntityDescriptorData();
 
-    EntityDescriptor(std::allocator_arg_t, Allocator a, std::string_view name)
-        : name(name, a.resource()), table_name(default_table_name(a.resource(), name)),
-          properties(a.resource()), relations(a.resource()), audit_mask_fields(a.resource()) {}
-
-    EntityDescriptor(std::allocator_arg_t, Allocator a, const EntityDescriptor& other)
-        : EntityDescriptor(std::allocator_arg, a, other.name) {
-        table_name = other.table_name;
-        if (other.data_service) {
-            data_service.emplace(*other.data_service, a.resource());
-        }
-        for (const auto& property : other.properties) {
-            properties.emplace_back(property);
-        }
-        for (const auto& relation : other.relations) {
-            relations.emplace_back(relation);
-        }
-        for (const auto& field : other.audit_mask_fields) {
-            audit_mask_fields.emplace_back(field);
-        }
-        audit_mask_fields_declared = other.audit_mask_fields_declared;
-        audit_value_max_len = other.audit_value_max_len;
+    Memory memory_resource() const {
+        return name.get_allocator().resource();
     }
 
+    bool operator==(const EntityDescriptorData&) const;
+};
+
+namespace detail {
+struct DescriptorCell;
+
+class MetadataScope {
+public:
+    explicit MetadataScope(Memory);
+    Memory get(std::source_location = std::source_location::current()) const;
+    bool is_open() const noexcept;
+
+private:
+    Memory memory_;
+    const ContextState* state_ = nullptr;
+    std::uint64_t identity_ = 0;
+};
+}
+
+struct EntityDescriptor {
+public:
+    using allocator_type = Allocator;
+    detail::MetadataField<EntityDescriptor, &EntityDescriptorData::name> name{*this};
+    detail::MetadataField<EntityDescriptor, &EntityDescriptorData::symbols> symbols{*this};
+    detail::MetadataField<EntityDescriptor, &EntityDescriptorData::table_name> table_name{*this};
+    detail::MetadataField<EntityDescriptor, &EntityDescriptorData::data_service> data_service{
+        *this};
+    detail::MetadataField<EntityDescriptor, &EntityDescriptorData::properties> properties{*this};
+    detail::MetadataField<EntityDescriptor, &EntityDescriptorData::relations> relations{*this};
+    detail::MetadataField<EntityDescriptor, &EntityDescriptorData::audit_mask_fields>
+        audit_mask_fields{*this};
+    detail::MetadataField<EntityDescriptor, &EntityDescriptorData::audit_mask_fields_declared>
+        audit_mask_fields_declared{*this};
+    detail::MetadataField<EntityDescriptor, &EntityDescriptorData::audit_value_max_len>
+        audit_value_max_len{*this};
+    detail::MetadataField<EntityDescriptor, &EntityDescriptorData::joined_parent> joined_parent{
+        *this};
+    detail::MetadataField<EntityDescriptor, &EntityDescriptorData::inheritance_children>
+        inheritance_children{*this};
+
+    EntityDescriptor(std::allocator_arg_t, Allocator, std::string_view);
+    EntityDescriptor(std::allocator_arg_t, Allocator, const EntityDescriptor&);
+    EntityDescriptor(std::allocator_arg_t, Allocator, EntityDescriptor&&);
     EntityDescriptor(const EntityDescriptor&) = delete;
-    EntityDescriptor(EntityDescriptor&&) noexcept = default;
+    EntityDescriptor(EntityDescriptor&&) noexcept;
+    ~EntityDescriptor();
     EntityDescriptor& operator=(const EntityDescriptor&) = delete;
-    bool operator==(const EntityDescriptor&) const = default;
 
-    EntityDescriptor& table(std::string_view value) {
-        table_name = value;
-        return *this;
+    EntityDescriptor& operator=(EntityDescriptor&& other) {
+        return detail::assign_scoped(*this, std::move(other));
     }
 
-    EntityDescriptor& service(std::string_view value) {
-        String copy(value, memory_resource());
-        data_service.emplace(std::move(copy));
-        return *this;
+    const EntityDescriptorData& read() const;
+    EntityDescriptorData& edit();
+    EntityDescriptor& freeze();
+
+    Memory memory_resource() const {
+        return scope_.get();
     }
 
-    PropertyDescriptor&
-    property(std::string_view field, DataType type, std::string_view column = {}) {
-        properties.emplace_back(field, type, column);
-        return properties.back();
-    }
-
-    EntityDescriptor& property(const PropertyDescriptor& value) {
-        properties.emplace_back(value);
-        return *this;
-    }
-
-    RelationDescriptor& relation(std::string_view name, std::string_view target) {
-        relations.emplace_back(name, target);
-        return relations.back();
-    }
-
-    EntityDescriptor& relation(const RelationDescriptor& value) {
-        relations.emplace_back(value);
-        return *this;
-    }
+    bool operator==(const EntityDescriptor&) const;
+    EntityDescriptor& inherits(const EntityDescriptor&);
+    EntityDescriptor& with_symbols(const EntitySymbols&);
+    EntityDescriptor& inheritance_child(std::string_view, std::string_view, std::string_view);
+    const EntityDescriptor& inheritance_root() const;
+    EntityDescriptor storage_descriptor(Memory destination) const;
+    EntityDescriptor& table(std::string_view);
+    EntityDescriptor& service(std::string_view);
+    PropertyDescriptor& property(std::string_view, DataType, std::string_view column = {});
+    EntityDescriptor& property(const PropertyDescriptor&);
+    RelationDescriptor& relation(std::string_view, std::string_view);
+    EntityDescriptor& relation(const RelationDescriptor&);
 
     EntityDescriptor& mask_fields(std::initializer_list<std::string_view> names) {
         return mask_fields(std::span<const std::string_view>(names.begin(), names.size()));
@@ -218,7 +330,6 @@ struct EntityDescriptor {
     template <std::ranges::input_range Names>
         requires std::convertible_to<std::ranges::range_reference_t<Names>, std::string_view>
     EntityDescriptor& mask_fields(Names&& names) {
-        // Snapshot before publication, including when names aliases our current fields.
         Vector<String> copy(memory_resource());
         if constexpr (std::ranges::sized_range<Names>) {
             copy.reserve(std::ranges::size(names));
@@ -226,44 +337,44 @@ struct EntityDescriptor {
         for (auto&& name : names) {
             copy.emplace_back(std::string_view(name));
         }
-        audit_mask_fields.swap(copy);
-        audit_mask_fields_declared = true;
+        auto& data = writable(false);
+        data.audit_mask_fields.swap(copy);
+        data.audit_mask_fields_declared = true;
         return *this;
     }
 
-    EntityDescriptor& audit_max_length(std::optional<std::size_t> value) {
-        audit_value_max_len = value;
-        return *this;
-    }
+    EntityDescriptor& audit_max_length(std::optional<std::size_t>);
+    const PropertyDescriptor* find_property(std::string_view) const;
+    const RelationDescriptor* find_relation(std::string_view) const;
 
-    Memory memory_resource() const {
-        return name.get_allocator().resource();
-    }
-
-    const PropertyDescriptor* find_property(std::string_view) const noexcept;
-    const RelationDescriptor* find_relation(std::string_view) const noexcept;
-
-    const PropertyDescriptor* property_by_name(std::string_view field) const noexcept {
+    const PropertyDescriptor* property_by_name(std::string_view field) const {
         return find_property(field);
     }
 
-    const RelationDescriptor* relation_by_name(std::string_view name) const noexcept {
-        return find_relation(name);
+    const RelationDescriptor* relation_by_name(std::string_view field) const {
+        return find_relation(field);
     }
 
-    const PropertyDescriptor* id_property() const noexcept;
-    const PropertyDescriptor* version_property() const noexcept;
+    const PropertyDescriptor* id_property() const;
+    const PropertyDescriptor* version_property() const;
 
     auto writable_properties() const {
-        return properties | std::views::filter([](const auto& property) {
+        return read().properties | std::views::filter([](const auto& property) {
                    return !property.is_id;
                });
     }
 
-    // Required lookups are explicit at consumers such as SQL compilation.
     const PropertyDescriptor& require_property(std::string_view) const;
     const RelationDescriptor& require_relation(std::string_view) const;
     const PropertyDescriptor& require_id_property() const;
     const PropertyDescriptor& require_version_property() const;
+
+private:
+    template <class, auto>
+    friend class detail::MetadataField;
+    detail::MetadataScope scope_;
+    detail::DescriptorCell* cell_ = nullptr;
+    EntityDescriptorData& writable(bool exposed);
+    void release() noexcept;
 };
 }

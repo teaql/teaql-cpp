@@ -1,0 +1,1784 @@
+[
+  {
+    "id": 0,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "table",
+        "value": "",
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "service",
+        "value": "",
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "table",
+        "value": "short",
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "service",
+        "value": "short",
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "table",
+        "value": "A deliberately long physical or service identifier",
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "service",
+        "value": "A deliberately long physical or service identifier",
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "table",
+        "value": "Café 学校",
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "service",
+        "value": "Café 学校",
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "max",
+        "value": null,
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "max",
+        "value": 0,
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "max",
+        "value": 127,
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "mask",
+        "value": [],
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "mask",
+        "value": [
+          "secret"
+        ],
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "mask",
+        "value": [
+          "secret",
+          "secret",
+          "name"
+        ],
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "property",
+        "name": "count",
+        "kind": "I64",
+        "int32": false,
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "property",
+        "name": "count",
+        "kind": "I64",
+        "int32": true,
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "property",
+        "name": "count",
+        "kind": "U64",
+        "int32": false,
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "property",
+        "name": "count",
+        "kind": "U64",
+        "int32": true,
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "property",
+        "name": "count",
+        "kind": "Text",
+        "int32": false,
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "property",
+        "name": "count",
+        "kind": "Text",
+        "int32": true,
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "property",
+        "name": "count",
+        "kind": "Decimal",
+        "int32": false,
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "property",
+        "name": "count",
+        "kind": "Decimal",
+        "int32": true,
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "context_property",
+        "name": "owner",
+        "kind": "Text",
+        "value": "  School  ",
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "context_property",
+        "name": "owner",
+        "kind": "I64",
+        "value": "  School  ",
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "relation",
+        "many": false,
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "relation",
+        "many": true,
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "child",
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "symbols",
+        "value": "a",
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "symbols",
+        "value": "b",
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "symbols",
+        "value": "bad",
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "symbols",
+        "value": "invalid",
+        "target": 0
+      },
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "table",
+        "value": "",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "service",
+        "value": "",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "table",
+        "value": "short",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "service",
+        "value": "short",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "table",
+        "value": "A deliberately long physical or service identifier",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "service",
+        "value": "A deliberately long physical or service identifier",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "table",
+        "value": "Café 学校",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "service",
+        "value": "Café 学校",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "max",
+        "value": null,
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "max",
+        "value": 0,
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "max",
+        "value": 127,
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "mask",
+        "value": [],
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "mask",
+        "value": [
+          "secret"
+        ],
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "mask",
+        "value": [
+          "secret",
+          "secret",
+          "name"
+        ],
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "property",
+        "name": "count",
+        "kind": "I64",
+        "int32": false,
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "property",
+        "name": "count",
+        "kind": "I64",
+        "int32": true,
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "property",
+        "name": "count",
+        "kind": "U64",
+        "int32": false,
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "property",
+        "name": "count",
+        "kind": "U64",
+        "int32": true,
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "property",
+        "name": "count",
+        "kind": "Text",
+        "int32": false,
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "property",
+        "name": "count",
+        "kind": "Text",
+        "int32": true,
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "property",
+        "name": "count",
+        "kind": "Decimal",
+        "int32": false,
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "property",
+        "name": "count",
+        "kind": "Decimal",
+        "int32": true,
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "context_property",
+        "name": "owner",
+        "kind": "Text",
+        "value": "  School  ",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "context_property",
+        "name": "owner",
+        "kind": "I64",
+        "value": "  School  ",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "relation",
+        "many": false,
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "relation",
+        "many": true,
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "child",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "symbols",
+        "value": "a",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "symbols",
+        "value": "b",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "symbols",
+        "value": "bad",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "symbols",
+        "value": "invalid",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 1,
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "actions": [
+      {
+        "op": "new",
+        "target": 1,
+        "value": "Academy"
+      },
+      {
+        "op": "inherit",
+        "target": 1,
+        "source": 0
+      },
+      {
+        "op": "child",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "table",
+        "target": 1,
+        "value": "custom_child"
+      },
+      {
+        "op": "storage",
+        "source": 2,
+        "target": 2
+      },
+      {
+        "op": "drop",
+        "target": 0
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "actions": [
+      {
+        "op": "new",
+        "target": 1,
+        "value": "TrainingAcademy"
+      },
+      {
+        "op": "inherit",
+        "target": 1,
+        "source": 0
+      },
+      {
+        "op": "child",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "table",
+        "target": 1,
+        "value": "custom_child"
+      },
+      {
+        "op": "storage",
+        "source": 2,
+        "target": 2
+      },
+      {
+        "op": "drop",
+        "target": 0
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "actions": [
+      {
+        "op": "new",
+        "target": 1,
+        "value": ""
+      },
+      {
+        "op": "inherit",
+        "target": 1,
+        "source": 0
+      },
+      {
+        "op": "child",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "table",
+        "target": 1,
+        "value": "custom_child"
+      },
+      {
+        "op": "storage",
+        "source": 2,
+        "target": 2
+      },
+      {
+        "op": "drop",
+        "target": 0
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "actions": [
+      {
+        "op": "new",
+        "target": 1,
+        "value": "学校"
+      },
+      {
+        "op": "inherit",
+        "target": 1,
+        "source": 0
+      },
+      {
+        "op": "child",
+        "target": 1
+      },
+      {
+        "op": "clone",
+        "source": 1,
+        "target": 2
+      },
+      {
+        "op": "table",
+        "target": 1,
+        "value": "custom_child"
+      },
+      {
+        "op": "storage",
+        "source": 2,
+        "target": 2
+      },
+      {
+        "op": "drop",
+        "target": 0
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "actions": [
+      {
+        "op": "clone",
+        "source": 0,
+        "target": 1
+      },
+      {
+        "op": "inherit",
+        "source": 0,
+        "target": 0
+      },
+      {
+        "op": "new",
+        "target": 2,
+        "value": "Academy"
+      },
+      {
+        "op": "inherit",
+        "source": 0,
+        "target": 2
+      },
+      {
+        "op": "storage",
+        "source": 0,
+        "target": 2
+      }
+    ]
+  }
+]

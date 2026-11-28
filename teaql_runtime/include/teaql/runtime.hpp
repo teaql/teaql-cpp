@@ -5,6 +5,15 @@
 #include <teaql/runtime/generated_service_runtime_error.hpp>
 #include <teaql/runtime/business_id.hpp>
 #include <teaql/runtime/context.hpp>
+#include <teaql/runtime/http.hpp>
+#include <teaql/runtime/object_storage.hpp>
+#include <teaql/runtime/operation_observation.hpp>
+#include <teaql/runtime/generated_observation.hpp>
+#include <teaql/runtime/generated_stream_observation.hpp>
+#include <teaql/runtime/context_fix.hpp>
+#include <teaql/runtime/checker_messages.hpp>
+#include <teaql/runtime/checker_message_renderer.hpp>
+#include <teaql/runtime/entity_json.hpp>
 #include <teaql/runtime/checker_model_debug.hpp>
 #include <teaql/runtime/context_model_debug.hpp>
 #include <teaql/runtime/data_service.hpp>
@@ -19,6 +28,7 @@
 #include <teaql/runtime/generated_sample_data.hpp>
 #include <teaql/runtime/generated_service_executor.hpp>
 #include <teaql/runtime/entity_expression.hpp>
+#include <teaql/runtime/expression_evaluation.hpp>
 #include <teaql/runtime/entity_runtime_debug.hpp>
 #include <teaql/runtime/graph_debug.hpp>
 #include <teaql/runtime/detail/ledger_execution_outcome_debug.hpp>
@@ -59,6 +69,22 @@
 #include <teaql/runtime/transaction.hpp>
 
 namespace teaql::runtime {
+using ::teaql::ObjectStorage;
+using ::teaql::ObjectStorageProvider;
+using ::teaql::ObjectStorageObserver;
+using ::teaql::StorageInvocation;
+using ::teaql::StorageEvent;
+using ::teaql::StorageOperation;
+using ::teaql::HttpCall;
+using ::teaql::HttpCancellation;
+using ::teaql::HttpFailure;
+using ::teaql::HttpHeaders;
+using ::teaql::HttpIntentKind;
+using ::teaql::HttpMethod;
+using ::teaql::HttpRequestOperation;
+using ::teaql::HttpRequestService;
+using ::teaql::HttpResponse;
+using ::teaql::HttpRetryMode;
 using ::teaql::GeneratedLocalSchemaProvider;
 using ::teaql::GeneratedEnvironmentError;
 using ::teaql::GeneratedRuntimeConfigurationError;
@@ -102,6 +128,8 @@ using ::teaql::GeneratedReadonlyProperties;
 using ::teaql::GeneratedRelationAccess;
 using ::teaql::GeneratedEntityJson;
 using ::teaql::GeneratedScalarCodec;
+using ::teaql::SampleDataLogMetadata;
+using ::teaql::SampleDataLogRecord;
 using ::teaql::SampleDataLogSink;
 using ::teaql::GeneratedBusinessId;
 using ::teaql::GeneratedBusinessIdAccess;
@@ -122,6 +150,10 @@ using ::teaql::StaticBusinessIdKeyProvider;
 using ::teaql::SystemBusinessClock;
 using ::teaql::ContextEntityRef;
 using ::teaql::ContextRootError;
+using ::teaql::ContextFixInput;
+using ::teaql::ContextFixError;
+using ::teaql::ContextFixResolver;
+using ::teaql::ContextFixDecoder;
 using ::teaql::ContinuousPageCursor;
 using ::teaql::ContinuousPageCursorStore;
 using ::teaql::DataStore;
@@ -204,6 +236,9 @@ using ::teaql::SnowflakeIdGenerator;
 using ::teaql::canonical_id_space_entity;
 using ::teaql::ExprEvaluator;
 using ::teaql::InMemoryQueryEngine;
+using ::teaql::InMemoryQueryError;
+using ::teaql::InMemoryQueryErrorKind;
+using ::teaql::inmemory_query_error_code;
 using ::teaql::BuiltinTranslator;
 using ::teaql::Language;
 using ::teaql::Locale;
@@ -280,6 +315,7 @@ using ::teaql::CheckerRegistry;
 using ::teaql::I18nCatalog;
 using ::teaql::InMemoryCheckerRegistry;
 using ::teaql::JsonFieldNamingProfile;
+using ::teaql::json_field_name;
 using ::teaql::LocationSegment;
 using ::teaql::ObjectLocation;
 using ::teaql::TypedChecker;
@@ -300,6 +336,15 @@ using ::teaql::EntityQuery;
 using ::teaql::TypedEntityQueryStream;
 using ::teaql::execute_facets;
 using ::teaql::restrict_facet_to_outer_query;
+}
+
+namespace teaql::runtime::entity_json {
+using ::teaql::entity_json::Definition;
+using ::teaql::entity_json::Error;
+using ::teaql::entity_json::Field;
+using ::teaql::entity_json::Kind;
+using ::teaql::entity_json::Limits;
+using ::teaql::entity_json::Model;
 }
 
 namespace teaql::runtime::entity_save {
@@ -324,6 +369,9 @@ using ::teaql::restrict_facet_to_outer_query;
 namespace teaql::runtime::inmemory_engine {
 using ::teaql::ExprEvaluator;
 using ::teaql::InMemoryQueryEngine;
+using ::teaql::InMemoryQueryError;
+using ::teaql::InMemoryQueryErrorKind;
+using ::teaql::inmemory_query_error_code;
 }
 
 namespace teaql::runtime::log_formatter {
@@ -343,4 +391,22 @@ using ::teaql::DatabaseDynamicFieldsProvider;
 using ::teaql::DynamicFieldBatch;
 using ::teaql::DynamicFieldsProvider;
 using ::teaql::InMemoryDynamicFieldsProvider;
+}
+
+namespace teaql::runtime::checker_messages {
+using ::teaql::checker_messages::MessageShape;
+using ::teaql::checker_messages::CheckerMessageWarning;
+using ::teaql::checker_messages::warning_code;
+using ::teaql::checker_messages::ordinal;
+using ::teaql::checker_messages::MessageArguments;
+using ::teaql::checker_messages::MessageWarnings;
+using ::teaql::checker_messages::MessageSelection;
+using ::teaql::checker_messages::CheckerMessageCatalog;
+using ::teaql::checker_messages::CheckerPresentationModel;
+using ::teaql::checker_messages::CheckerMessageOutput;
+using ::teaql::checker_messages::CheckerPresentation;
+using ::teaql::checker_messages::CheckerMessageRequest;
+using ::teaql::checker_messages::CheckerMessageRenderError;
+using ::teaql::checker_messages::CheckerMessageRenderer;
+using ::teaql::checker_messages::StandardCheckerMessageRenderer;
 }

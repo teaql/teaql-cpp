@@ -117,26 +117,51 @@ RawAuditEvent::recovered(Memory r, std::string_view entity, const Value& id, std
     return out;
 }
 
-RawAuditEvent RawAuditEvent::recovered_with_old_values(Memory r,
-                                                       std::string_view entity,
-                                                       const Value& id,
-                                                       std::int64_t version,
-                                                       const std::optional<Record>& old_values) {
-#ifndef NDEBUG
-    if (version <= std::numeric_limits<std::int64_t>::min() + 1) {
-        throw std::overflow_error("attempt to recover version with overflow");
+Result<RawAuditEvent, MutationVersionError>
+RawAuditEvent::recovered_with_old_values(Memory r,
+                                         std::string_view entity,
+                                         const Value& id,
+                                         std::int64_t version,
+                                         const std::optional<Record>& old_values) {
+    auto recovered_version = mutation_version::recovered(r, version);
+    if (!recovered_version) {
+        return Result<RawAuditEvent, MutationVersionError>::err(r, recovered_version.error());
     }
-#endif
-    auto recovered_version = std::bit_cast<std::int64_t>(std::uint64_t(1) - std::uint64_t(version));
     auto out = recovered(r, entity, id, version);
     out.old_values = detail::clone_in(r, old_values);
     out.new_values.emplace(old_values ? clone_record(r, *old_values) : Record(r));
     out.new_values->insert_or_assign(String("id", r), Value(r, id));
-    out.new_values->insert_or_assign(String("version", r), Value(r, recovered_version));
+    out.new_values->insert_or_assign(String("version", r), Value(r, recovered_version.value()));
     String field("version", r);
     changes_for_fields(
         out, old_values ? &*old_values : nullptr, &*out.new_values, std::span(&field, 1));
-    return out;
+    return Result<RawAuditEvent, MutationVersionError>::ok(r, std::move(out));
+}
+
+Result<RawAuditEvent, MutationVersionError>
+RawAuditEvent::recovered_with_changes(Memory resource,
+                                      std::string_view entity,
+                                      const Value& id,
+                                      std::int64_t version,
+                                      const std::optional<Record>& old_values,
+                                      const Record& values) {
+    auto result = recovered_with_old_values(resource, entity, id, version, old_values);
+    if (!result || values.empty()) {
+        return result;
+    }
+    auto& event = result.value();
+    for (const auto& [field, value] : values) {
+        event.updated_fields.emplace_back(field);
+        event.values.insert_or_assign(String(field, resource), Value(resource, value));
+        event.new_values->insert_or_assign(String(field, resource), Value(resource, value));
+    }
+    event.updated_fields.emplace_back("version");
+    event.changes.clear();
+    changes_for_fields(event,
+                       event.old_values ? &*event.old_values : nullptr,
+                       &*event.new_values,
+                       event.updated_fields);
+    return result;
 }
 
 RawAuditEvent RawAuditEvent::schema_created(Memory r,

@@ -1,0 +1,21 @@
+{
+  "schema": "teaql.cpp.migration_targets.v1",
+  "status": "qualified",
+  "plan": "docs/migration_8_2_0_plan.md",
+  "historical_runtime_lock": "docs/parity/baselines/v5_0_6.lock.json",
+  "runtime": {
+    "repository": "https://github.com/teaql/teaql-rs.git",
+    "tag": "v8.2.0",
+    "version": "8.2.0",
+    "commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+    "reference": ".reference/teaql_rs_8_2_0"
+  },
+  "generator": {
+    "repository": "https://github.com/teaql/teaql-code-gen.git",
+    "tag": "v4.3.0",
+    "version": "4.3.0",
+    "commit": "2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7",
+    "reference": ".reference/teaql_code_gen_4_3_0"
+  },
+  "policy": "Use these exact source commits for the new migration. Preserve historical 5.0.6 locks and evidence until an explicit qualified handoff. Target pinning is not migration acceptance."
+}

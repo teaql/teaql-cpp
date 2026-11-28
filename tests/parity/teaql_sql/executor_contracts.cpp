@@ -557,6 +557,7 @@ static void cached_partition_having_rebinds_numeric_and_private_like_operands() 
         having.args.emplace_back(Expr::contain(f.owner, "name", original));
         auto query = f.query();
         query.project_expr("marker", Expr::value(f.owner, number))
+            .project_expr("sort_key", Expr::value(f.owner, number + 3))
             .filter(Expr::gt(f.owner, "id", number + 1))
             .search_with_text(search)
             .group_by("id")
@@ -578,7 +579,7 @@ static void cached_partition_having_rebinds_numeric_and_private_like_operands() 
         private_pattern += original;
         private_pattern += '%';
         Vector<Value> values(f.owner);
-        for (auto value : {number, number + 3, number + 1}) {
+        for (auto value : {number, number + 3, number + 3, number + 1}) {
             values.emplace_back(value);
         }
         values.emplace_back(Value(f.owner, search_pattern));

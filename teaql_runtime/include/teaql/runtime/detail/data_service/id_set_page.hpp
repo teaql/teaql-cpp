@@ -110,6 +110,27 @@ public:
                     ids.object_group_bys.clear();
                     ids.id_set_pagination.reset();
                     ids.continuous_page_fetch.reset();
+                    auto intent = EntityDataServiceAccess::request_intent(service_, ids);
+                    if (!intent) {
+                        return R::err(r,
+                                      DataServiceError<typename E::Error>::runtime(
+                                          r, std::move(intent).error()));
+                    }
+                    auto parent =
+                        query_.request_scope() ? detail::clone_in(r, *query_.request_scope())
+                        : EntityDataServiceAccess::request_scope(service_)
+                            ? detail::clone_in(r, *EntityDataServiceAccess::request_scope(service_))
+                            : QueryRequestScope::root(r, query_.entity, intent.value());
+                    String comment("collect ", r);
+                    comment += query_.entity;
+                    comment += " IDs for pagination";
+                    auto helper = parent.derive_helper(query_.entity, comment);
+                    if (!helper) {
+                        return R::err(r,
+                                      DataServiceError<typename E::Error>::runtime(
+                                          r, RuntimeError::request_intent(r, helper.error())));
+                    }
+                    ids.with_request_scope(helper.value());
                     const auto max_ids = query_.id_set_pagination->max_ids;
                     const auto limit = max_ids == UINT64_MAX ? max_ids : max_ids + 1;
                     ids.hard_limit_value = limit;
@@ -256,9 +277,10 @@ private:
                 ids.emplace_back(retained_.ids[i]);
             }
         }
-        query_.slice = Slice{.limit = std::uint64_t(size), .offset = 0};
+        query_.slice = Slice{.limit = ids.empty() ? 0 : std::uint64_t(size), .offset = 0};
         query_.id_set_pagination.reset();
-        query_.and_filter(Expr::in_list(r, "id", ids));
+        query_.and_filter(ids.empty() ? Expr::value(r, Value(r, false))
+                                      : Expr::in_list(r, "id", ids));
         return R::ok(r, IdSetPage(std::allocator_arg, Allocator(r), query_, retained_.ids.size()));
     }
 

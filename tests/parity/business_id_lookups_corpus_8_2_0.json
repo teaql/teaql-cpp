@@ -1,0 +1,4760 @@
+{
+  "schema": "teaql.cpp.business_id_lookup_cases.v1",
+  "historical_inputs_sha256": {
+    "tests/parity/business_id_lookups_5_0_6_cases.json.gz": "108218375dc40adc9fd0c82dcb7a72975e5b489199cfdb1cb6387a7c9fc466a0"
+  },
+  "cases": [
+    {
+      "id": "lookup_0000",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0001",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0002",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0003",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0004",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0005",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0006",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0007",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0008",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0009",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0010",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0011",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0012",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0013",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0014",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0015",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0016",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0017",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0018",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0019",
+      "input": {
+        "entity": "receipt",
+        "text": "match",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0020",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0021",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0022",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0023",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0024",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0025",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0026",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0027",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0028",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0029",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0030",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0031",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0032",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0033",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0034",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0035",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0036",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0037",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0038",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0039",
+      "input": {
+        "entity": "receipt",
+        "text": " miss ",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0040",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0041",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0042",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0043",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0044",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0045",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0046",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0047",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0048",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0049",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0050",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0051",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0052",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0053",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0054",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0055",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0056",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0057",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0058",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0059",
+      "input": {
+        "entity": "receipt",
+        "text": " match ",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0060",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0061",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0062",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0063",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0064",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0065",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0066",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0067",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0068",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0069",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0070",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0071",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0072",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0073",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0074",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0075",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0076",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0077",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0078",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0079",
+      "input": {
+        "entity": "receipt",
+        "text": "",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0080",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0081",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0082",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0083",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0084",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0085",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0086",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0087",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0088",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0089",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0090",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0091",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0092",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0093",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0094",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0095",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0096",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0097",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0098",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0099",
+      "input": {
+        "entity": "receipt",
+        "text": " \t",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0100",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0101",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0102",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0103",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0104",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0105",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0106",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0107",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0108",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0109",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0110",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0111",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0112",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0113",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0114",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0115",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0116",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0117",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0118",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0119",
+      "input": {
+        "entity": "receipt",
+        "text": " 　 ",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0120",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0121",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0122",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0123",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0124",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0125",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0126",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0127",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0128",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0129",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0130",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0131",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0132",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0133",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0134",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0135",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0136",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0137",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0138",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0139",
+      "input": {
+        "entity": "receipt",
+        "text": "quoted'ID",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0140",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0141",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0142",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0143",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0144",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0145",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0146",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0147",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0148",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0149",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0150",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0151",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0152",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0153",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0154",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0155",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0156",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0157",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0158",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0159",
+      "input": {
+        "entity": "receipt",
+        "text": "\"",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0160",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0161",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0162",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0163",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0164",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0165",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0166",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0167",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0168",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0169",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0170",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0171",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0172",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0173",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0174",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0175",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0176",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0177",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0178",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0179",
+      "input": {
+        "entity": "receipt",
+        "text": "长号码",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0180",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0181",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0182",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0183",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0184",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0185",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0186",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0187",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0188",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0189",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0190",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0191",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0192",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0193",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0194",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0195",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0196",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0197",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0198",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0199",
+      "input": {
+        "entity": "receipt",
+        "text": "NUL\u0000id",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0200",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0201",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0202",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0203",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0204",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0205",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0206",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0207",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0208",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0209",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0210",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0211",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0212",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0213",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0214",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0215",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0216",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0217",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0218",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0219",
+      "input": {
+        "entity": "receipt",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0220",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0221",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0222",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0223",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0224",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0225",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0226",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0227",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0228",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0229",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0230",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0231",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0232",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0233",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0234",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0235",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0236",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0237",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0238",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0239",
+      "input": {
+        "entity": "receipt",
+        "text": "match?",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0240",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0241",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0242",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0243",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0244",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0245",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0246",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0247",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0248",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0249",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0250",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0251",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0252",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0253",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0254",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0255",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0256",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0257",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0258",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0259",
+      "input": {
+        "entity": "ticket",
+        "text": "match",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0260",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0261",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0262",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0263",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0264",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0265",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0266",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0267",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0268",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0269",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0270",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0271",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0272",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0273",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0274",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0275",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0276",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0277",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0278",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0279",
+      "input": {
+        "entity": "ticket",
+        "text": " miss ",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0280",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0281",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0282",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0283",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0284",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0285",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0286",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0287",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0288",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0289",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0290",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0291",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0292",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0293",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0294",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0295",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0296",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0297",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0298",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0299",
+      "input": {
+        "entity": "ticket",
+        "text": " match ",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0300",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0301",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0302",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0303",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0304",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0305",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0306",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0307",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0308",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0309",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0310",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0311",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0312",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0313",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0314",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0315",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0316",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0317",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0318",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0319",
+      "input": {
+        "entity": "ticket",
+        "text": "",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0320",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0321",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0322",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0323",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0324",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0325",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0326",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0327",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0328",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0329",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0330",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0331",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0332",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0333",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0334",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0335",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0336",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0337",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0338",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0339",
+      "input": {
+        "entity": "ticket",
+        "text": " \t",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0340",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0341",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0342",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0343",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0344",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0345",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0346",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0347",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0348",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0349",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0350",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0351",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0352",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0353",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0354",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0355",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0356",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0357",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0358",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0359",
+      "input": {
+        "entity": "ticket",
+        "text": " 　 ",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0360",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0361",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0362",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0363",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0364",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0365",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0366",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0367",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0368",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0369",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0370",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0371",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0372",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0373",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0374",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0375",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0376",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0377",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0378",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0379",
+      "input": {
+        "entity": "ticket",
+        "text": "quoted'ID",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0380",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0381",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0382",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0383",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0384",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0385",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0386",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0387",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0388",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0389",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0390",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0391",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0392",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0393",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0394",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0395",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0396",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0397",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0398",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0399",
+      "input": {
+        "entity": "ticket",
+        "text": "\"",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0400",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0401",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0402",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0403",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0404",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0405",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0406",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0407",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0408",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0409",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0410",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0411",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0412",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0413",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0414",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0415",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0416",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0417",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0418",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0419",
+      "input": {
+        "entity": "ticket",
+        "text": "长号码",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0420",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0421",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0422",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0423",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0424",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0425",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0426",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0427",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0428",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0429",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0430",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0431",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0432",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0433",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0434",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0435",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0436",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0437",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0438",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0439",
+      "input": {
+        "entity": "ticket",
+        "text": "NUL\u0000id",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0440",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0441",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0442",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0443",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0444",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0445",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0446",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0447",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0448",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0449",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0450",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0451",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0452",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0453",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0454",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0455",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0456",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0457",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0458",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0459",
+      "input": {
+        "entity": "ticket",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0460",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0461",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "none",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0462",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "none",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0463",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "none",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0464",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "none",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0465",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0466",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "larger",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0467",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "larger",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0468",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "larger",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0469",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "larger",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0470",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0471",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "offset",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0472",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "offset",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0473",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "offset",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0474",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "offset",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0475",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0476",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "deleted",
+        "mode": "rows"
+      }
+    },
+    {
+      "id": "lookup_0477",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "deleted",
+        "mode": "list"
+      }
+    },
+    {
+      "id": "lookup_0478",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "deleted",
+        "mode": "count"
+      }
+    },
+    {
+      "id": "lookup_0479",
+      "input": {
+        "entity": "ticket",
+        "text": "match?",
+        "operation": "deleted",
+        "mode": "one"
+      }
+    },
+    {
+      "id": "lookup_0480",
+      "input": {
+        "entity": "document",
+        "text": "match",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0481",
+      "input": {
+        "entity": "document",
+        "text": "match",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0482",
+      "input": {
+        "entity": "document",
+        "text": "match",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0483",
+      "input": {
+        "entity": "document",
+        "text": "match",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0484",
+      "input": {
+        "entity": "document",
+        "text": " miss ",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0485",
+      "input": {
+        "entity": "document",
+        "text": " miss ",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0486",
+      "input": {
+        "entity": "document",
+        "text": " miss ",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0487",
+      "input": {
+        "entity": "document",
+        "text": " miss ",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0488",
+      "input": {
+        "entity": "document",
+        "text": " match ",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0489",
+      "input": {
+        "entity": "document",
+        "text": " match ",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0490",
+      "input": {
+        "entity": "document",
+        "text": " match ",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0491",
+      "input": {
+        "entity": "document",
+        "text": " match ",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0492",
+      "input": {
+        "entity": "document",
+        "text": "",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0493",
+      "input": {
+        "entity": "document",
+        "text": "",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0494",
+      "input": {
+        "entity": "document",
+        "text": "",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0495",
+      "input": {
+        "entity": "document",
+        "text": "",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0496",
+      "input": {
+        "entity": "document",
+        "text": " \t",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0497",
+      "input": {
+        "entity": "document",
+        "text": " \t",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0498",
+      "input": {
+        "entity": "document",
+        "text": " \t",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0499",
+      "input": {
+        "entity": "document",
+        "text": " \t",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0500",
+      "input": {
+        "entity": "document",
+        "text": " 　 ",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0501",
+      "input": {
+        "entity": "document",
+        "text": " 　 ",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0502",
+      "input": {
+        "entity": "document",
+        "text": " 　 ",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0503",
+      "input": {
+        "entity": "document",
+        "text": " 　 ",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0504",
+      "input": {
+        "entity": "document",
+        "text": "quoted'ID",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0505",
+      "input": {
+        "entity": "document",
+        "text": "quoted'ID",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0506",
+      "input": {
+        "entity": "document",
+        "text": "quoted'ID",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0507",
+      "input": {
+        "entity": "document",
+        "text": "quoted'ID",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0508",
+      "input": {
+        "entity": "document",
+        "text": "\"",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0509",
+      "input": {
+        "entity": "document",
+        "text": "\"",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0510",
+      "input": {
+        "entity": "document",
+        "text": "\"",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0511",
+      "input": {
+        "entity": "document",
+        "text": "\"",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0512",
+      "input": {
+        "entity": "document",
+        "text": "长号码",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0513",
+      "input": {
+        "entity": "document",
+        "text": "长号码",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0514",
+      "input": {
+        "entity": "document",
+        "text": "长号码",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0515",
+      "input": {
+        "entity": "document",
+        "text": "长号码",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0516",
+      "input": {
+        "entity": "document",
+        "text": "NUL\u0000id",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0517",
+      "input": {
+        "entity": "document",
+        "text": "NUL\u0000id",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0518",
+      "input": {
+        "entity": "document",
+        "text": "NUL\u0000id",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0519",
+      "input": {
+        "entity": "document",
+        "text": "NUL\u0000id",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0520",
+      "input": {
+        "entity": "document",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0521",
+      "input": {
+        "entity": "document",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0522",
+      "input": {
+        "entity": "document",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0523",
+      "input": {
+        "entity": "document",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0524",
+      "input": {
+        "entity": "document",
+        "text": "match?",
+        "operation": "none",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0525",
+      "input": {
+        "entity": "document",
+        "text": "match?",
+        "operation": "larger",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0526",
+      "input": {
+        "entity": "document",
+        "text": "match?",
+        "operation": "offset",
+        "mode": "construct"
+      }
+    },
+    {
+      "id": "lookup_0527",
+      "input": {
+        "entity": "document",
+        "text": "match?",
+        "operation": "deleted",
+        "mode": "construct"
+      }
+    }
+  ]
+}

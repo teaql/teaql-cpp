@@ -320,7 +320,7 @@ private:
         entities.aggregations = std::move(rows.aggregations);
         entities.summary = std::move(rows.summary);
         entities.facets = std::move(rows.facets);
-        graph.install_relation_list(owner, id, relation, std::move(entities));
+        graph.install_typed_relation_list(owner, id, relation, std::move(entities));
         return EntityGraphDecodeResult::ok(r, {});
     }
 
@@ -343,7 +343,7 @@ private:
             }
             value.emplace(std::move(entity).value());
         }
-        graph.install_relation_option(owner, id, relation, std::move(value));
+        graph.install_typed_relation_option(owner, id, relation, std::move(value));
         return EntityGraphDecodeResult::ok(r, {});
     }
 };

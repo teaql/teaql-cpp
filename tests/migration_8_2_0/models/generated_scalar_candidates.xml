@@ -1,0 +1,4 @@
+<root name="cpp_scalar_candidates_8_2_0" teaql_rs_version="8.2.0" teaql_rs_generated_symbols="true" org="teaql" data_service="sqlite">
+    <tenant name="string()" />
+    <document tenant="tenant(contextRoot=true)" name="string()" choice_text="string(candidates=red,blue,null)" choice_integer="integer(candidates=1,2,3)" choice_nullable_integer="integer(optional=true candidates=1,2,null)" choice_number="number(candidates=1.5,2.5)" choice_double="double(candidates=1.5,2.5)" choice_date="date(candidates=2026-10-01,2026-10-02)" choice_timestamp="dateTime(candidates=2026-10-01,2026-10-02)" choice_boolean="boolean(candidates=true,false)" />
+</root>

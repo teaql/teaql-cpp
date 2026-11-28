@@ -1,0 +1,15 @@
+{
+  "schema": "teaql.cpp.generated_inherited_scoped_projection_cases.v1",
+  "cases": [
+    {
+      "id": "en/partial_with_context_root",
+      "language": "en",
+      "mode": "partial"
+    },
+    {
+      "id": "fr/partial_with_context_root",
+      "language": "fr",
+      "mode": "partial"
+    }
+  ]
+}

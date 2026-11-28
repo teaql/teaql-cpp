@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = {
     "teaql_memory": set(),
     "teaql_async": {"teaql_memory"},
-    "teaql_core": {"teaql_memory"},
+    "teaql_core": {"teaql_memory", "teaql_async"},
     "teaql_data_service": {"teaql_core", "teaql_async"},
     "teaql_sql": {"teaql_data_service"},
     "teaql_runtime": {"teaql_sql"},

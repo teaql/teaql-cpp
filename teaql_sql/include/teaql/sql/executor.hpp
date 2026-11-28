@@ -70,7 +70,8 @@ public:
     SqlIntentRedactions query_log_intent(Memory r, const SelectQuery& query) const override {
         if (auto* entity = state.entity_descriptor(schema_provider, query.entity)) {
             try {
-                auto compiled = state.compile_select_cached(r, dialect, *entity, query);
+                auto compiled =
+                    state.compile_select_cached(r, dialect, schema_provider, *entity, query);
                 return SqlIntentRedactions::from_bindings(
                     r, compiled.log_context, compiled.params, compiled.sql);
             } catch (const SqlCompileError&) {

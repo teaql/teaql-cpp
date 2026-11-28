@@ -113,6 +113,8 @@ static void scopes_and_copies() {
     GlobalContext global;
     auto user = global.make_user_context();
     auto sibling = global.make_user_context();
+    auto& sibling_clock = sibling->make<FixedBusinessClock>(*UtcDateTime::from_timestamp(9, 0));
+    sibling->set_business_clock(*sibling, sibling_clock);
     GlobalContext foreign;
     auto unrelated = foreign.make_user_context();
     auto before = Timestamp::now();
@@ -130,13 +132,15 @@ static void scopes_and_copies() {
     auto& inner = user->make<detail::GraphFixState>(Timestamp(99));
     {
         detail::GraphFixActivation active(*user, outer);
-        check(sibling->fix_time() == Timestamp(-777),
-              "same-application synchronous calls inherit the Fix scope");
+        check(sibling->fix_time() == Timestamp(9000),
+              "Rust 8.2.0 scopes Fix time to the owning UserContext");
         unrelated->record_fix_evidence(evidence(unrelated->memory_resource()));
         check(outer.evidence.empty(), "another application does not inherit borrowed Fix state");
         sibling->record_fix_evidence(evidence(sibling->memory_resource()));
+        check(outer.evidence.empty(), "sibling evidence cannot enter the owning Fix scope");
+        user->record_fix_evidence(evidence(r));
         check(outer.evidence.size() == 1 && outer.evidence[0].memory_resource() == r,
-              "cross-User evidence is copied into the operation owner");
+              "owning Context evidence belongs to the operation owner");
         try {
             detail::GraphFixActivation nested(*user, inner);
             check(user->fix_time() == Timestamp(99), "nested time activates");
@@ -262,7 +266,8 @@ int main() {
         operations_and_close();
         payload_does_not_repeat_checker();
         failed_handoff();
-        check(nested_save_scope_fixture::verify(), "nested public saves isolate Fix evidence");
+        check(nested_save_scope_fixture::verify(true),
+              "all 8.2.0 public saves isolate Fix evidence");
         std::pmr::set_default_resource(old);
         std::cout << "Graph Fix scope/evidence/CREATE contracts passed\n";
     } catch (const std::exception& error) {

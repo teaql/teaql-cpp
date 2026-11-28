@@ -1,6 +1,7 @@
 #pragma once
 #include <teaql/runtime/entity_runtime.hpp>
 #include <teaql/runtime/context.hpp>
+#include <teaql/runtime/expression_evaluation.hpp>
 #include <teaql/core/eval.hpp>
 #include <teaql/core/debug.hpp>
 #include <teaql/memory/object_borrow.hpp>
@@ -376,6 +377,16 @@ private:
 };
 
 namespace detail {
+template <class T>
+inline constexpr std::string_view expression_null_message =
+    "Value was legitimately null in database!";
+template <class T>
+inline constexpr std::string_view expression_null_message<EntityBorrow<T>> =
+    "Relation was legitimately null in database!";
+template <class T>
+inline constexpr std::string_view expression_null_message<EntityListBorrow<T>> =
+    "List relation was legitimately null in database!";
+
 struct ExpressionRootProvenance {
     using allocator_type = Allocator;
     String description;
@@ -435,6 +446,16 @@ public:
     }
 
     static RuntimeExpression
+    from_result(eval::EvalResult<T> value,
+                ExpressionPath path,
+                JsonFieldNamingProfile profile = JsonFieldNamingProfile::CamelCase) {
+        if (value.memory_resource() != path.memory_resource()) {
+            throw std::invalid_argument("Expression paths require an explicit destination copy");
+        }
+        return from_result(std::move(value)).with_path(std::move(path), profile);
+    }
+
+    static RuntimeExpression
     from_result(eval::EvalResult<T> value, std::string_view root_desc, StaticString entry_name) {
         ExpressionScope scope(value.memory_resource());
         if constexpr (requires { value.get().memory_resource(); }) {
@@ -460,24 +481,83 @@ public:
     RuntimeExpression copyTo(UserContext& destination) const
         requires(!requires(const T& value) { value.get(); })
     {
-        return from_result(detail::clone_in(destination.memory_resource(), result()),
-                           rootDescription(),
-                           root_.get().entry_name);
+        auto copied = from_result(detail::clone_in(destination.memory_resource(), result()),
+                                  rootDescription(),
+                                  root_.get().entry_name);
+        if (path_) {
+            return copied.with_path(detail::clone_in(destination.memory_resource(), path_->get()),
+                                    profile_);
+        }
+        return copied;
     }
 
     std::optional<T> eval() const {
+        return resolve("eval()");
+    }
+
+    ExpressionEvaluation<T> tryEval() const {
         const auto& current = result();
-        require_loaded(current);
+        auto r = memory_resource();
+        using Output = typename ExpressionEvaluation<T>::result_type;
+        if (current.is_not_loaded()) {
+            return ExpressionEvaluation<T>::from_result(Output::err(r, diagnostic("tryEval()")));
+        }
         if (current.is_null()) {
-            return {};
+            return ExpressionEvaluation<T>::from_result(Output::ok(r, {}));
         }
         check_payload(current.get());
-        return detail::clone_in(memory_resource(), current.get());
+        return ExpressionEvaluation<T>::from_result(
+            Output::ok(r, std::optional<T>(detail::clone_in(r, current.get()))));
+    }
+
+    RuntimeExpression with_path(ExpressionPath path) const {
+        return with_path(std::move(path), profile_);
+    }
+
+    RuntimeExpression with_default_path(JsonFieldNamingProfile profile) const {
+        (void)result();
+        if (path_) {
+            return *this;
+        }
+        return with_path(ExpressionPath(std::allocator_arg, Allocator(memory_resource())), profile);
+    }
+
+    RuntimeExpression with_path(ExpressionPath path, JsonFieldNamingProfile profile) const {
+        (void)result();
+        if (profile != JsonFieldNamingProfile::CamelCase &&
+            profile != JsonFieldNamingProfile::SnakeCase &&
+            profile != JsonFieldNamingProfile::PascalCase) {
+            throw std::invalid_argument("Invalid expression JSON naming profile");
+        }
+        if (path.memory_resource() != memory_resource()) {
+            throw std::invalid_argument("Expression paths require an explicit destination copy");
+        }
+        if (result().is_not_loaded()) {
+            path.mark_missing();
+        }
+        auto& stored = scope_.get().template make<ExpressionPath>(std::move(path));
+        return RuntimeExpression(
+            scope_,
+            slot_,
+            root_,
+            ArenaBorrow<ExpressionPath>(std::allocator_arg, Allocator(memory_resource()), stored),
+            profile);
+    }
+
+    const ExpressionPath& path() const {
+        (void)result();
+        if (!path_) {
+            throw std::logic_error("Typed expression traversal requires a bound Core path");
+        }
+        return path_->get();
     }
 
     T unwrap() const {
-        auto current = eval();
+        auto current = resolve("unwrap()");
         if (!current) {
+            if (path_) {
+                throw std::logic_error(detail::expression_null_message<T>.data());
+            }
             throw std::logic_error("Expression value is legitimately null");
         }
         return std::move(*current);
@@ -485,7 +565,7 @@ public:
 
     bool isNull() const {
         const auto& current = result();
-        require_loaded(current);
+        require_loaded(current, "isNull()");
         if (current.is_value()) {
             check_payload(current.get());
         }
@@ -493,20 +573,28 @@ public:
     }
 
     bool isNotNull() const {
-        return !isNull();
+        const auto& current = result();
+        require_loaded(current, "isNotNull()");
+        if (current.is_value()) {
+            check_payload(current.get());
+        }
+        return !current.is_null();
     }
 
     T orIfNull(T fallback) const {
-        auto current = eval();
+        auto current = resolve("orIfNull(<fallback>)");
         return current ? std::move(*current)
                        : detail::move_in(memory_resource(), std::move(fallback));
     }
 
     template <class F>
     T orElseIfNull(F&& fallback) const {
-        auto current = eval();
-        return current ? std::move(*current)
-                       : detail::move_in(memory_resource(), std::invoke(std::forward<F>(fallback)));
+        auto current = resolve("orElseIfNull(<fallback>)");
+        if (current) {
+            return std::move(*current);
+        }
+        detail::ExpressionCallbackScope callback(scope_.get());
+        return detail::move_in(memory_resource(), std::invoke(std::forward<F>(fallback)));
     }
 
     T orDefaultIfNull() const
@@ -514,14 +602,14 @@ public:
                  std::is_constructible_v<T, std::allocator_arg_t, Allocator> ||
                  std::is_constructible_v<T, Allocator>)
     {
+        auto current = resolve("orDefaultIfNull()");
+        if (current) {
+            return std::move(*current);
+        }
         if constexpr (std::uses_allocator_v<T, Allocator>) {
-            return orElseIfNull([&] {
-                return std::make_obj_using_allocator<T>(Allocator(memory_resource()));
-            });
+            return std::make_obj_using_allocator<T>(Allocator(memory_resource()));
         } else {
-            return orElseIfNull([] {
-                return T{};
-            });
+            return T{};
         }
     }
 
@@ -532,22 +620,23 @@ public:
         const auto& current = result();
         auto r = memory_resource();
         if (current.is_null()) {
-            return RuntimeExpression<U>::from_result(
-                eval::EvalResult<U>::null(r), rootDescription(), root_.get().entry_name);
+            return inherit_path(RuntimeExpression<U>::from_result(
+                eval::EvalResult<U>::null(r), rootDescription(), root_.get().entry_name));
         }
         if (current.is_not_loaded()) {
-            return RuntimeExpression<U>::from_result(
+            return inherit_path(RuntimeExpression<U>::from_result(
                 eval::EvalResult<U>::not_loaded(
                     r, current.missing().failed_node, current.missing().attempted_path),
                 rootDescription(),
-                root_.get().entry_name);
+                root_.get().entry_name));
         }
         check_payload(current.get());
-        return RuntimeExpression<U>::from_result(
+        detail::ExpressionCallbackScope callback(scope_.get());
+        return inherit_path(RuntimeExpression<U>::from_result(
             eval::EvalResult<U>::value(
                 r, std::invoke(std::forward<F>(function), detail::clone_in(r, current.get()))),
             rootDescription(),
-            root_.get().entry_name);
+            root_.get().entry_name));
     }
 
     template <class F>
@@ -557,33 +646,70 @@ public:
         const auto& current = result();
         auto r = memory_resource();
         if (current.is_null()) {
-            return Output::from_result(eval::EvalResult<typename Output::payload_type>::null(r),
-                                       rootDescription(),
-                                       root_.get().entry_name);
+            return Output(inherit_path(
+                Output::from_result(eval::EvalResult<typename Output::payload_type>::null(r),
+                                    rootDescription(),
+                                    root_.get().entry_name)));
         }
         if (current.is_not_loaded()) {
-            return Output::from_result(
+            return Output(inherit_path(Output::from_result(
                 eval::EvalResult<typename Output::payload_type>::not_loaded(
                     r, current.missing().failed_node, current.missing().attempted_path),
                 rootDescription(),
-                root_.get().entry_name);
+                root_.get().entry_name)));
         }
         check_payload(current.get());
+        detail::ExpressionCallbackScope callback(scope_.get());
         auto output = std::invoke(std::forward<F>(function), detail::clone_in(r, current.get()));
         scope_.require_same(output.scope());
         const auto& next = output.result();
         if (!next.is_not_loaded() || next.missing().attempted_path == field) {
-            return output.with_root(root_);
+            return Output(inherit_path(output.with_root(root_)));
         }
         String path(field, r);
         if (!next.missing().attempted_path.empty()) {
             path += '.';
             path += next.missing().attempted_path;
         }
-        return Output::from_result(eval::EvalResult<typename Output::payload_type>::not_loaded(
-                                       r, next.missing().failed_node, path),
-                                   rootDescription(),
-                                   root_.get().entry_name);
+        return Output(inherit_path(
+            Output::from_result(eval::EvalResult<typename Output::payload_type>::not_loaded(
+                                    r, next.missing().failed_node, path),
+                                rootDescription(),
+                                root_.get().entry_name)));
+    }
+
+    template <class F>
+    auto andThen(StaticString canonical,
+                 StaticString native_method,
+                 F&& function) const -> std::remove_cvref_t<std::invoke_result_t<F, T>> {
+        using Output = std::remove_cvref_t<std::invoke_result_t<F, T>>;
+        auto next = path().member_as(canonical, native_method);
+        auto output = andThen(canonical.view(), std::forward<F>(function));
+        return Output(output.with_path(std::move(next), profile_));
+    }
+
+    template <class F>
+    auto andThenElement(std::size_t index,
+                        F&& function) const -> std::remove_cvref_t<std::invoke_result_t<F, T>> {
+        using Output = std::remove_cvref_t<std::invoke_result_t<F, T>>;
+        auto next = path().element(index);
+        auto output = andThen("get", std::forward<F>(function));
+        return Output(output.with_path(std::move(next), profile_));
+    }
+
+    template <class F>
+    auto andThenFirst(F&& function) const -> std::remove_cvref_t<std::invoke_result_t<F, T>> {
+        using Output = std::remove_cvref_t<std::invoke_result_t<F, T>>;
+        auto next = path().first();
+        auto output = andThen("first", std::forward<F>(function));
+        return Output(output.with_path(std::move(next), profile_));
+    }
+
+    template <class F>
+    auto mapOperation(StaticString call, F&& function) const
+        -> RuntimeExpression<std::remove_cvref_t<std::invoke_result_t<F, T>>> {
+        auto next = path().operation(call);
+        return map(std::forward<F>(function)).with_path(std::move(next), profile_);
     }
 
     const ExpressionScope& scope() const noexcept {
@@ -614,12 +740,45 @@ private:
 
     RuntimeExpression(ExpressionScope scope,
                       std::uint32_t slot,
-                      ArenaBorrow<detail::ExpressionRootProvenance> root)
-        : scope_(scope), slot_(slot), root_(root) {}
+                      ArenaBorrow<detail::ExpressionRootProvenance> root,
+                      std::optional<ArenaBorrow<ExpressionPath>> path = {},
+                      JsonFieldNamingProfile profile = JsonFieldNamingProfile::CamelCase)
+        : scope_(scope), slot_(slot), root_(root), path_(path), profile_(profile) {}
 
     RuntimeExpression with_root(ArenaBorrow<detail::ExpressionRootProvenance> root) const {
         ExpressionScope(root.memory_resource()).require_same(scope_);
-        return RuntimeExpression(scope_, slot_, root);
+        return RuntimeExpression(scope_, slot_, root, path_, profile_);
+    }
+
+    template <class U>
+    RuntimeExpression<U> inherit_path(RuntimeExpression<U> output) const {
+        scope_.require_same(output.scope_);
+        return RuntimeExpression<U>(output.scope_,
+                                    output.slot_,
+                                    output.root_,
+                                    output.path_ ? output.path_ : path_,
+                                    output.path_ ? output.profile_ : profile_);
+    }
+
+    std::optional<T> resolve(StaticString terminal) const {
+        const auto& current = result();
+        require_loaded(current, terminal);
+        if (current.is_null()) {
+            return {};
+        }
+        check_payload(current.get());
+        return detail::clone_in(memory_resource(), current.get());
+    }
+
+    NotLoadedDiagnostic diagnostic(StaticString terminal) const {
+        auto r = memory_resource();
+        const auto& missing = result().missing();
+        if (path_) {
+            return NotLoadedDiagnostic::from_path(r, path_->get(), missing.failed_node, terminal)
+                .with_profile(profile_);
+        }
+        ExpressionPath empty(std::allocator_arg, Allocator(r));
+        return NotLoadedDiagnostic::from_path(r, empty, missing.failed_node, terminal);
     }
 
     static void check_payload(const T& value) {
@@ -628,8 +787,11 @@ private:
         }
     }
 
-    void require_loaded(const eval::EvalResult<T>& value) const {
+    void require_loaded(const eval::EvalResult<T>& value, StaticString terminal) const {
         if (value.is_not_loaded()) {
+            if (path_) {
+                throw ExpressionLogicError(diagnostic(terminal));
+            }
             throw ExpressionNotLoadedError(value.memory_resource(),
                                            rootDescription(),
                                            value.missing(),
@@ -640,7 +802,21 @@ private:
     ExpressionScope scope_;
     std::uint32_t slot_;
     ArenaBorrow<detail::ExpressionRootProvenance> root_;
+    std::optional<ArenaBorrow<ExpressionPath>> path_;
+    JsonFieldNamingProfile profile_ = JsonFieldNamingProfile::CamelCase;
 };
+
+template <class T>
+RuntimeExpression<EntityBorrow<T>>
+entity_expression(const T& value,
+                  ExpressionPath path,
+                  JsonFieldNamingProfile profile = JsonFieldNamingProfile::CamelCase) {
+    auto r = value.memory_resource();
+    return RuntimeExpression<EntityBorrow<T>>::from_result(
+        eval::EvalResult<EntityBorrow<T>>::value(r, EntityBorrow<T>(value)),
+        std::move(path),
+        profile);
+}
 
 template <class T>
 RuntimeExpression<EntityBorrow<T>>
@@ -672,6 +848,12 @@ template <class T>
 RuntimeExpression<EntityBorrow<T>> entity_expression(const T& value) {
     return entity_expression(value, StaticString{""});
 }
+
+template <class T>
+    requires(!std::is_lvalue_reference_v<T>)
+auto entity_expression(T&&,
+                       ExpressionPath,
+                       JsonFieldNamingProfile = JsonFieldNamingProfile::CamelCase) = delete;
 
 template <class T>
     requires(!std::is_lvalue_reference_v<T>)

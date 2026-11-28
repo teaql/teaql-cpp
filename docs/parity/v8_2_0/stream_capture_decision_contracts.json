@@ -1,0 +1,86 @@
+{
+  "schema": "teaql.cpp.stream_capture_decision_contracts.v1",
+  "references": {
+    "runtime": {
+      "commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+      "source_sha256": {
+        "teaql-runtime/src/data_service/resolved.rs": "cac2027315da919758b27be93775fd60fab8364ea1a2963775925935735dbb72",
+        "teaql-runtime/src/data_service/types.rs": "c7829af9f1a8fc2b6a1663361637c87ca592a714460081f88bda25074efffea6",
+        "teaql-runtime/src/telemetry_sql.rs": "8f005b2ca61058d66a7a0996c8354c50b12fcf3dd9e6f6314060922b7ab7746d",
+        "teaql-data-service/src/lib.rs": "c57e7f63ec7c47b6ca3692fac5ac667ad5ab24fa3e3a1614893889f7497363dc",
+        "teaql-data-service/src/dynamic_fields.rs": "19cee0f360b71be990451d88c64ec6f0ef34fd49b77edbd870703f1c58afde8f",
+        "teaql-runtime/src/dynamic_fields.rs": "fa62cfa06a0d1c2dfa0fbc88c9d73931692fcc72abf0b99731b0518e974432cd"
+      }
+    },
+    "generator": {
+      "commit": "2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7",
+      "source_sha256": {}
+    }
+  },
+  "contracts": [
+    {
+      "id": "saved_stream_capture",
+      "responsibility": "The saved request capture decision determines observer presence for ordinary and dynamic-field stream dispatch.",
+      "cpp_contracts": [
+        "stream_capture_ordinary_differential",
+        "stream_capture_optimized_differential"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "independent_debug_capture",
+      "responsibility": "The SDK diagnostic callback can change between capture/debug reads without an extra observer capability read.",
+      "cpp_contracts": [
+        "stream_capture_ordinary_differential"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "empty_aggregate_short_circuit",
+      "responsibility": "Empty aggregate arguments do not cause diagnostic augmentation capability reads.",
+      "cpp_contracts": [
+        "stream_capture_ordinary_differential",
+        "diagnostic_capture_timing"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "first_poll_diagnostic_augmentation",
+      "responsibility": "Nonempty aggregate diagnostic augmentation/classification reads configuration during execution, not request construction.",
+      "cpp_contracts": [
+        "diagnostic_capture_timing"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "stream_lifecycle_boundary",
+      "responsibility": "Opened but unpolled, partial, exhausted and pending streams preserve observer ownership and close their provider once.",
+      "cpp_contracts": [
+        "stream_capture_ordinary_differential",
+        "generated_stream_lifecycle",
+        "generated_stream_close"
+      ],
+      "status": "focused_runtime_verified"
+    },
+    {
+      "id": "typed_acceptance_and_preflight",
+      "responsibility": "Exact-source receipts and canonical typed inputs reject corrupt evidence before candidate execution in ordinary and optimized Python.",
+      "cpp_contracts": [
+        "stream_capture_ordinary_controls",
+        "stream_capture_optimized_controls"
+      ],
+      "status": "focused_runtime_verified"
+    }
+  ],
+  "shared_corpus_cases": 256,
+  "initial_exact_matches": 128,
+  "corrected_shared_corpus_exact_matches": 256,
+  "comparison_scope": "Public runtime/provider stream capture, capability reads, observer presence and lifecycle; scripted provider does not perform SQLite or dynamic-value storage.",
+  "whole_stage_complete": false,
+  "whole_goal_complete": false,
+  "remaining": [
+    "Complete metadata/privacy and stream/transaction extension boundaries",
+    "Broader request/generated/physical observation corpora",
+    "Standalone logging, HTTP/storage, generator and M6/M7 delivery"
+  ]
+}

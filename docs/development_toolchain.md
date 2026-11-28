@@ -57,6 +57,15 @@ execution passes all fifteen source/C++ results. Preserve historical oracle
 profiles and receipts; this is guidance for new host probes, not a rewrite of
 their prior compiler evidence.
 
+## Qualified source baseline
+
+The agreed Rust 8.2.0 / Generator 4.3.0 migration is complete. The
+[handoff report](parity/v8_2_0/final_baseline_handoff.md) records source identities,
+precise compatibility exceptions and existing integration results. Header and
+module consumers use the C++ 0.2.0 candidate. Module compilation retains the
+serial `modules_native` build preset; parallel BMI reliability is not claimed.
+The 0.1.0 release and 5.0.6 evidence remain historical and unchanged.
+
 ## Install and use
 
 The native module frontend is qualified through the `modules_native`
@@ -74,10 +83,22 @@ headers:
 python3 scripts/toolchains/setup.py
 python3 scripts/toolchains/setup.py --check
 source scripts/toolchains/activate.sh
+python3 scripts/evidence_catalog.py verify --catalog docs/parity/v8_2_0/evidence_catalog.json
+python3 scripts/evidence_catalog.py prepare --catalog docs/parity/v8_2_0/evidence_catalog.json --root .
 cmake --preset native
 cmake --build --preset native
 ctest --preset native
 ```
+
+The repository's historical/current development gates use byte-exact retained
+evidence. Prepare it before configuration through the
+[qualified catalog](parity/v8_2_0/evidence_catalog.json). `verify` checks every
+snapshot payload; `prepare` restores a missing logical tree or verifies an
+existing one without overwriting it. The raw dated directory stays ignored by
+Git; compressed snapshots and their catalog are retained. Runtime installation
+and application consumers do not require these development artifacts. See the
+[delivery report](parity/v8_2_0/m7_portable_evidence_plan.md) for the actual cutoff
+and reconstruction results.
 
 Installation verifies archive hashes before extraction. The MIPS SQLite
 compilation and archiving run sequentially with checked exit statuses. LLVM's zstd archive

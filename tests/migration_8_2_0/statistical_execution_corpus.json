@@ -1,0 +1,4482 @@
+{
+  "schema": "teaql.cpp.statistical_execution_corpus.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "cases": [
+    {
+      "name": "list/layered",
+      "input": {
+        "mode": "layered",
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/layered",
+      "input": {
+        "mode": "layered",
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/layered",
+      "input": {
+        "mode": "layered",
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/layered",
+      "input": {
+        "mode": "layered",
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/layered/extra",
+      "input": {
+        "mode": "layered",
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/layered/extra",
+      "input": {
+        "mode": "layered",
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/layered/extra",
+      "input": {
+        "mode": "layered",
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/layered/extra",
+      "input": {
+        "mode": "layered",
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/layered/null",
+      "input": {
+        "mode": "layered",
+        "null_label": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/layered/null",
+      "input": {
+        "mode": "layered",
+        "null_label": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/layered/null",
+      "input": {
+        "mode": "layered",
+        "null_label": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/layered/null",
+      "input": {
+        "mode": "layered",
+        "null_label": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/layered/literal",
+      "input": {
+        "mode": "layered",
+        "literal_root": 3,
+        "literal_parent": 7,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/layered/literal",
+      "input": {
+        "mode": "layered",
+        "literal_root": 3,
+        "literal_parent": 7,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/layered/literal",
+      "input": {
+        "mode": "layered",
+        "literal_root": 3,
+        "literal_parent": 7,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/layered/literal",
+      "input": {
+        "mode": "layered",
+        "literal_root": 3,
+        "literal_parent": 7,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/global",
+      "input": {
+        "mode": "global",
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/global",
+      "input": {
+        "mode": "global",
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/global",
+      "input": {
+        "mode": "global",
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/global",
+      "input": {
+        "mode": "global",
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/global/extra",
+      "input": {
+        "mode": "global",
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/global/extra",
+      "input": {
+        "mode": "global",
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/global/extra",
+      "input": {
+        "mode": "global",
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/global/extra",
+      "input": {
+        "mode": "global",
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/global/null",
+      "input": {
+        "mode": "global",
+        "null_label": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/global/null",
+      "input": {
+        "mode": "global",
+        "null_label": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/global/null",
+      "input": {
+        "mode": "global",
+        "null_label": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/global/null",
+      "input": {
+        "mode": "global",
+        "null_label": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/global/literal",
+      "input": {
+        "mode": "global",
+        "literal_root": 3,
+        "literal_parent": 7,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/global/literal",
+      "input": {
+        "mode": "global",
+        "literal_root": 3,
+        "literal_parent": 7,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/global/literal",
+      "input": {
+        "mode": "global",
+        "literal_root": 3,
+        "literal_parent": 7,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/global/literal",
+      "input": {
+        "mode": "global",
+        "literal_root": 3,
+        "literal_parent": 7,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/multihop",
+      "input": {
+        "mode": "multihop",
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/multihop",
+      "input": {
+        "mode": "multihop",
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/multihop",
+      "input": {
+        "mode": "multihop",
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/multihop",
+      "input": {
+        "mode": "multihop",
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/multihop/extra",
+      "input": {
+        "mode": "multihop",
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/multihop/extra",
+      "input": {
+        "mode": "multihop",
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/multihop/extra",
+      "input": {
+        "mode": "multihop",
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/multihop/extra",
+      "input": {
+        "mode": "multihop",
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/multihop/null",
+      "input": {
+        "mode": "multihop",
+        "null_label": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/multihop/null",
+      "input": {
+        "mode": "multihop",
+        "null_label": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/multihop/null",
+      "input": {
+        "mode": "multihop",
+        "null_label": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/multihop/null",
+      "input": {
+        "mode": "multihop",
+        "null_label": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/multihop/literal",
+      "input": {
+        "mode": "multihop",
+        "literal_root": 3,
+        "literal_parent": 7,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/multihop/literal",
+      "input": {
+        "mode": "multihop",
+        "literal_root": 3,
+        "literal_parent": 7,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/multihop/literal",
+      "input": {
+        "mode": "multihop",
+        "literal_root": 3,
+        "literal_parent": 7,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/multihop/literal",
+      "input": {
+        "mode": "multihop",
+        "literal_root": 3,
+        "literal_parent": 7,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/ordinary",
+      "input": {
+        "mode": "ordinary",
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/ordinary",
+      "input": {
+        "mode": "ordinary",
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/ordinary",
+      "input": {
+        "mode": "ordinary",
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/ordinary",
+      "input": {
+        "mode": "ordinary",
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/ordinary/extra",
+      "input": {
+        "mode": "ordinary",
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/ordinary/extra",
+      "input": {
+        "mode": "ordinary",
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/ordinary/extra",
+      "input": {
+        "mode": "ordinary",
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/ordinary/extra",
+      "input": {
+        "mode": "ordinary",
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/ordinary/null",
+      "input": {
+        "mode": "ordinary",
+        "null_label": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/ordinary/null",
+      "input": {
+        "mode": "ordinary",
+        "null_label": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/ordinary/null",
+      "input": {
+        "mode": "ordinary",
+        "null_label": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/ordinary/null",
+      "input": {
+        "mode": "ordinary",
+        "null_label": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/ordinary/literal",
+      "input": {
+        "mode": "ordinary",
+        "literal_root": 3,
+        "literal_parent": 7,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/ordinary/literal",
+      "input": {
+        "mode": "ordinary",
+        "literal_root": 3,
+        "literal_parent": 7,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/ordinary/literal",
+      "input": {
+        "mode": "ordinary",
+        "literal_root": 3,
+        "literal_parent": 7,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/ordinary/literal",
+      "input": {
+        "mode": "ordinary",
+        "literal_root": 3,
+        "literal_parent": 7,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/-1/0/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/-1/0/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/-1/0/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/-1/0/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/-1/0/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/-1/0/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/-1/0/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/-1/0/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/-1/1/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/-1/1/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/-1/1/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/-1/1/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/-1/1/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/-1/1/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/-1/1/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/-1/1/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/-1/2/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/-1/2/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/-1/2/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/-1/2/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/-1/2/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/-1/2/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/-1/2/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/-1/2/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/-1/10/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/-1/10/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/-1/10/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/-1/10/False",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/-1/10/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/-1/10/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/-1/10/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/-1/10/True",
+      "input": {
+        "source_gt": -1,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/100/0/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/100/0/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/100/0/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/100/0/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/100/0/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/100/0/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/100/0/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/100/0/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/100/1/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/100/1/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/100/1/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/100/1/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/100/1/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/100/1/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/100/1/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/100/1/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/100/2/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/100/2/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/100/2/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/100/2/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/100/2/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/100/2/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/100/2/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/100/2/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/100/10/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/100/10/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/100/10/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/100/10/False",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/100/10/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/100/10/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/100/10/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/100/10/True",
+      "input": {
+        "source_gt": 100,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/799/0/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/799/0/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/799/0/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/799/0/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/799/0/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/799/0/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/799/0/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/799/0/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/799/1/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/799/1/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/799/1/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/799/1/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/799/1/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/799/1/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/799/1/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/799/1/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/799/2/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/799/2/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/799/2/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/799/2/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/799/2/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/799/2/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/799/2/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/799/2/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/799/10/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/799/10/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/799/10/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/799/10/False",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/799/10/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/799/10/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/799/10/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/799/10/True",
+      "input": {
+        "source_gt": 799,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/800/0/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/800/0/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/800/0/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/800/0/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/800/0/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/800/0/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/800/0/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/800/0/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/800/1/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/800/1/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/800/1/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/800/1/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/800/1/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/800/1/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/800/1/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/800/1/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/800/2/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/800/2/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/800/2/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/800/2/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/800/2/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/800/2/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/800/2/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/800/2/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/800/10/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/800/10/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/800/10/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/800/10/False",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/800/10/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/800/10/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/800/10/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/800/10/True",
+      "input": {
+        "source_gt": 800,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/1000/0/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/1000/0/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/1000/0/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/1000/0/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 0,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/1000/0/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/1000/0/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/1000/0/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/1000/0/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 0,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/1000/1/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/1000/1/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/1000/1/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/1000/1/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 1,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/1000/1/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/1000/1/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/1000/1/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/1000/1/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 1,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/1000/2/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/1000/2/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/1000/2/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/1000/2/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 2,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/1000/2/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/1000/2/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/1000/2/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/1000/2/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 2,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/1000/10/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/1000/10/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/1000/10/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/1000/10/False",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 10,
+        "extra": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/populations/1000/10/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/populations/1000/10/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/populations/1000/10/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/populations/1000/10/True",
+      "input": {
+        "source_gt": 1000,
+        "parent_gt": 10,
+        "extra": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/parent/label/-1",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": -1,
+        "parent_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/parent/label/-1",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": -1,
+        "parent_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/parent/label/-1",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": -1,
+        "parent_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/parent/label/-1",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": -1,
+        "parent_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/parent/label/0",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": 0,
+        "parent_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/parent/label/0",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": 0,
+        "parent_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/parent/label/0",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": 0,
+        "parent_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/parent/label/0",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": 0,
+        "parent_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/parent/label/1",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": 1,
+        "parent_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/parent/label/1",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": 1,
+        "parent_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/parent/label/1",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": 1,
+        "parent_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/parent/label/1",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": 1,
+        "parent_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/parent/label/2",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": 2,
+        "parent_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/parent/label/2",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": 2,
+        "parent_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/parent/label/2",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": 2,
+        "parent_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/parent/label/2",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_having": 2,
+        "parent_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/parent/ranks/-1",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": -1,
+        "parent_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/parent/ranks/-1",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": -1,
+        "parent_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/parent/ranks/-1",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": -1,
+        "parent_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/parent/ranks/-1",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": -1,
+        "parent_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/parent/ranks/0",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": 0,
+        "parent_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/parent/ranks/0",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": 0,
+        "parent_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/parent/ranks/0",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": 0,
+        "parent_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/parent/ranks/0",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": 0,
+        "parent_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/parent/ranks/1",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": 1,
+        "parent_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/parent/ranks/1",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": 1,
+        "parent_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/parent/ranks/1",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": 1,
+        "parent_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/parent/ranks/1",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": 1,
+        "parent_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/parent/ranks/2",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": 2,
+        "parent_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/parent/ranks/2",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": 2,
+        "parent_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/parent/ranks/2",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": 2,
+        "parent_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/parent/ranks/2",
+      "input": {
+        "extra": true,
+        "parent_order": "ranks",
+        "parent_having": 2,
+        "parent_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/parent/types/-1",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": -1,
+        "parent_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/parent/types/-1",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": -1,
+        "parent_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/parent/types/-1",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": -1,
+        "parent_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/parent/types/-1",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": -1,
+        "parent_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/parent/types/0",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": 0,
+        "parent_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/parent/types/0",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": 0,
+        "parent_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/parent/types/0",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": 0,
+        "parent_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/parent/types/0",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": 0,
+        "parent_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/parent/types/1",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": 1,
+        "parent_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/parent/types/1",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": 1,
+        "parent_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/parent/types/1",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": 1,
+        "parent_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/parent/types/1",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": 1,
+        "parent_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/parent/types/2",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": 2,
+        "parent_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/parent/types/2",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": 2,
+        "parent_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/parent/types/2",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": 2,
+        "parent_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/parent/types/2",
+      "input": {
+        "extra": true,
+        "parent_order": "types",
+        "parent_having": 2,
+        "parent_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/root/mean/0",
+      "input": {
+        "extra": true,
+        "root_order": "mean",
+        "root_offset": 0,
+        "root_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/root/mean/0",
+      "input": {
+        "extra": true,
+        "root_order": "mean",
+        "root_offset": 0,
+        "root_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/root/mean/0",
+      "input": {
+        "extra": true,
+        "root_order": "mean",
+        "root_offset": 0,
+        "root_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/root/mean/0",
+      "input": {
+        "extra": true,
+        "root_order": "mean",
+        "root_offset": 0,
+        "root_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/root/mean/1",
+      "input": {
+        "extra": true,
+        "root_order": "mean",
+        "root_offset": 1,
+        "root_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/root/mean/1",
+      "input": {
+        "extra": true,
+        "root_order": "mean",
+        "root_offset": 1,
+        "root_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/root/mean/1",
+      "input": {
+        "extra": true,
+        "root_order": "mean",
+        "root_offset": 1,
+        "root_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/root/mean/1",
+      "input": {
+        "extra": true,
+        "root_order": "mean",
+        "root_offset": 1,
+        "root_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/root/mean/2",
+      "input": {
+        "extra": true,
+        "root_order": "mean",
+        "root_offset": 2,
+        "root_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/root/mean/2",
+      "input": {
+        "extra": true,
+        "root_order": "mean",
+        "root_offset": 2,
+        "root_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/root/mean/2",
+      "input": {
+        "extra": true,
+        "root_order": "mean",
+        "root_offset": 2,
+        "root_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/root/mean/2",
+      "input": {
+        "extra": true,
+        "root_order": "mean",
+        "root_offset": 2,
+        "root_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/root/schools/0",
+      "input": {
+        "extra": true,
+        "root_order": "schools",
+        "root_offset": 0,
+        "root_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/root/schools/0",
+      "input": {
+        "extra": true,
+        "root_order": "schools",
+        "root_offset": 0,
+        "root_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/root/schools/0",
+      "input": {
+        "extra": true,
+        "root_order": "schools",
+        "root_offset": 0,
+        "root_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/root/schools/0",
+      "input": {
+        "extra": true,
+        "root_order": "schools",
+        "root_offset": 0,
+        "root_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/root/schools/1",
+      "input": {
+        "extra": true,
+        "root_order": "schools",
+        "root_offset": 1,
+        "root_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/root/schools/1",
+      "input": {
+        "extra": true,
+        "root_order": "schools",
+        "root_offset": 1,
+        "root_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/root/schools/1",
+      "input": {
+        "extra": true,
+        "root_order": "schools",
+        "root_offset": 1,
+        "root_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/root/schools/1",
+      "input": {
+        "extra": true,
+        "root_order": "schools",
+        "root_offset": 1,
+        "root_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/root/schools/2",
+      "input": {
+        "extra": true,
+        "root_order": "schools",
+        "root_offset": 2,
+        "root_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/root/schools/2",
+      "input": {
+        "extra": true,
+        "root_order": "schools",
+        "root_offset": 2,
+        "root_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/root/schools/2",
+      "input": {
+        "extra": true,
+        "root_order": "schools",
+        "root_offset": 2,
+        "root_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/root/schools/2",
+      "input": {
+        "extra": true,
+        "root_order": "schools",
+        "root_offset": 2,
+        "root_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/root/total/0",
+      "input": {
+        "extra": true,
+        "root_order": "total",
+        "root_offset": 0,
+        "root_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/root/total/0",
+      "input": {
+        "extra": true,
+        "root_order": "total",
+        "root_offset": 0,
+        "root_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/root/total/0",
+      "input": {
+        "extra": true,
+        "root_order": "total",
+        "root_offset": 0,
+        "root_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/root/total/0",
+      "input": {
+        "extra": true,
+        "root_order": "total",
+        "root_offset": 0,
+        "root_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/root/total/1",
+      "input": {
+        "extra": true,
+        "root_order": "total",
+        "root_offset": 1,
+        "root_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/root/total/1",
+      "input": {
+        "extra": true,
+        "root_order": "total",
+        "root_offset": 1,
+        "root_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/root/total/1",
+      "input": {
+        "extra": true,
+        "root_order": "total",
+        "root_offset": 1,
+        "root_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/root/total/1",
+      "input": {
+        "extra": true,
+        "root_order": "total",
+        "root_offset": 1,
+        "root_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/root/total/2",
+      "input": {
+        "extra": true,
+        "root_order": "total",
+        "root_offset": 2,
+        "root_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/root/total/2",
+      "input": {
+        "extra": true,
+        "root_order": "total",
+        "root_offset": 2,
+        "root_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/root/total/2",
+      "input": {
+        "extra": true,
+        "root_order": "total",
+        "root_offset": 2,
+        "root_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/root/total/2",
+      "input": {
+        "extra": true,
+        "root_order": "total",
+        "root_offset": 2,
+        "root_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/root/having/0",
+      "input": {
+        "extra": true,
+        "root_having": 0,
+        "root_order": "mean",
+        "root_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/root/having/0",
+      "input": {
+        "extra": true,
+        "root_having": 0,
+        "root_order": "mean",
+        "root_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/root/having/0",
+      "input": {
+        "extra": true,
+        "root_having": 0,
+        "root_order": "mean",
+        "root_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/root/having/0",
+      "input": {
+        "extra": true,
+        "root_having": 0,
+        "root_order": "mean",
+        "root_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/root/having/3",
+      "input": {
+        "extra": true,
+        "root_having": 3,
+        "root_order": "mean",
+        "root_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/root/having/3",
+      "input": {
+        "extra": true,
+        "root_having": 3,
+        "root_order": "mean",
+        "root_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/root/having/3",
+      "input": {
+        "extra": true,
+        "root_having": 3,
+        "root_order": "mean",
+        "root_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/root/having/3",
+      "input": {
+        "extra": true,
+        "root_having": 3,
+        "root_order": "mean",
+        "root_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/root/having/5",
+      "input": {
+        "extra": true,
+        "root_having": 5,
+        "root_order": "mean",
+        "root_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/root/having/5",
+      "input": {
+        "extra": true,
+        "root_having": 5,
+        "root_order": "mean",
+        "root_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/root/having/5",
+      "input": {
+        "extra": true,
+        "root_having": 5,
+        "root_order": "mean",
+        "root_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/root/having/5",
+      "input": {
+        "extra": true,
+        "root_having": 5,
+        "root_order": "mean",
+        "root_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/parent/limit/0",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_limit": 0,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/parent/limit/0",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_limit": 0,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/parent/limit/0",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_limit": 0,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/parent/limit/0",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_limit": 0,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/parent/limit/1",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_limit": 1,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/parent/limit/1",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_limit": 1,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/parent/limit/1",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_limit": 1,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/parent/limit/1",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_limit": 1,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/parent/limit/2",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_limit": 2,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/parent/limit/2",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_limit": 2,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/parent/limit/2",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_limit": 2,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/parent/limit/2",
+      "input": {
+        "extra": true,
+        "parent_order": "label",
+        "parent_limit": 2,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/membership/0/False",
+      "input": {
+        "nested": 0,
+        "negative": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/membership/0/False",
+      "input": {
+        "nested": 0,
+        "negative": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/membership/0/False",
+      "input": {
+        "nested": 0,
+        "negative": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/membership/0/False",
+      "input": {
+        "nested": 0,
+        "negative": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/membership/0/True",
+      "input": {
+        "nested": 0,
+        "negative": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/membership/0/True",
+      "input": {
+        "nested": 0,
+        "negative": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/membership/0/True",
+      "input": {
+        "nested": 0,
+        "negative": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/membership/0/True",
+      "input": {
+        "nested": 0,
+        "negative": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/membership/1/False",
+      "input": {
+        "nested": 1,
+        "negative": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/membership/1/False",
+      "input": {
+        "nested": 1,
+        "negative": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/membership/1/False",
+      "input": {
+        "nested": 1,
+        "negative": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/membership/1/False",
+      "input": {
+        "nested": 1,
+        "negative": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/membership/1/True",
+      "input": {
+        "nested": 1,
+        "negative": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/membership/1/True",
+      "input": {
+        "nested": 1,
+        "negative": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/membership/1/True",
+      "input": {
+        "nested": 1,
+        "negative": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/membership/1/True",
+      "input": {
+        "nested": 1,
+        "negative": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/membership/3/False",
+      "input": {
+        "nested": 3,
+        "negative": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/membership/3/False",
+      "input": {
+        "nested": 3,
+        "negative": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/membership/3/False",
+      "input": {
+        "nested": 3,
+        "negative": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/membership/3/False",
+      "input": {
+        "nested": 3,
+        "negative": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/membership/3/True",
+      "input": {
+        "nested": 3,
+        "negative": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/membership/3/True",
+      "input": {
+        "nested": 3,
+        "negative": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/membership/3/True",
+      "input": {
+        "nested": 3,
+        "negative": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/membership/3/True",
+      "input": {
+        "nested": 3,
+        "negative": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/membership/4/False",
+      "input": {
+        "nested": 4,
+        "negative": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/membership/4/False",
+      "input": {
+        "nested": 4,
+        "negative": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/membership/4/False",
+      "input": {
+        "nested": 4,
+        "negative": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/membership/4/False",
+      "input": {
+        "nested": 4,
+        "negative": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/membership/4/True",
+      "input": {
+        "nested": 4,
+        "negative": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/membership/4/True",
+      "input": {
+        "nested": 4,
+        "negative": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/membership/4/True",
+      "input": {
+        "nested": 4,
+        "negative": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/membership/4/True",
+      "input": {
+        "nested": 4,
+        "negative": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/membership/5/False",
+      "input": {
+        "nested": 5,
+        "negative": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/membership/5/False",
+      "input": {
+        "nested": 5,
+        "negative": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/membership/5/False",
+      "input": {
+        "nested": 5,
+        "negative": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/membership/5/False",
+      "input": {
+        "nested": 5,
+        "negative": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/membership/5/True",
+      "input": {
+        "nested": 5,
+        "negative": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/membership/5/True",
+      "input": {
+        "nested": 5,
+        "negative": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/membership/5/True",
+      "input": {
+        "nested": 5,
+        "negative": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/membership/5/True",
+      "input": {
+        "nested": 5,
+        "negative": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/membership/descriptor/False",
+      "input": {
+        "nested": 1,
+        "tampered": false,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/membership/descriptor/False",
+      "input": {
+        "nested": 1,
+        "tampered": false,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/membership/descriptor/False",
+      "input": {
+        "nested": 1,
+        "tampered": false,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/membership/descriptor/False",
+      "input": {
+        "nested": 1,
+        "tampered": false,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/membership/descriptor/True",
+      "input": {
+        "nested": 1,
+        "tampered": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/membership/descriptor/True",
+      "input": {
+        "nested": 1,
+        "tampered": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/membership/descriptor/True",
+      "input": {
+        "nested": 1,
+        "tampered": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/membership/descriptor/True",
+      "input": {
+        "nested": 1,
+        "tampered": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/layered/unselected_order",
+      "input": {
+        "mode": "layered",
+        "bad_order": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/layered/unselected_order",
+      "input": {
+        "mode": "layered",
+        "bad_order": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/layered/unselected_order",
+      "input": {
+        "mode": "layered",
+        "bad_order": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/layered/unselected_order",
+      "input": {
+        "mode": "layered",
+        "bad_order": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/layered/gbk",
+      "input": {
+        "mode": "layered",
+        "gbk": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/layered/gbk",
+      "input": {
+        "mode": "layered",
+        "gbk": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/layered/gbk",
+      "input": {
+        "mode": "layered",
+        "gbk": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/layered/gbk",
+      "input": {
+        "mode": "layered",
+        "gbk": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/ordinary/unselected_order",
+      "input": {
+        "mode": "ordinary",
+        "bad_order": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/ordinary/unselected_order",
+      "input": {
+        "mode": "ordinary",
+        "bad_order": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/ordinary/unselected_order",
+      "input": {
+        "mode": "ordinary",
+        "bad_order": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/ordinary/unselected_order",
+      "input": {
+        "mode": "ordinary",
+        "bad_order": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/ordinary/gbk",
+      "input": {
+        "mode": "ordinary",
+        "gbk": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/ordinary/gbk",
+      "input": {
+        "mode": "ordinary",
+        "gbk": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/ordinary/gbk",
+      "input": {
+        "mode": "ordinary",
+        "gbk": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/ordinary/gbk",
+      "input": {
+        "mode": "ordinary",
+        "gbk": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/shape/partition",
+      "input": {
+        "shape": "partition",
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/shape/partition",
+      "input": {
+        "shape": "partition",
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/shape/partition",
+      "input": {
+        "shape": "partition",
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/shape/partition",
+      "input": {
+        "shape": "partition",
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/shape/raw",
+      "input": {
+        "shape": "raw",
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/shape/raw",
+      "input": {
+        "shape": "raw",
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/shape/raw",
+      "input": {
+        "shape": "raw",
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/shape/raw",
+      "input": {
+        "shape": "raw",
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/shape/projection",
+      "input": {
+        "shape": "projection",
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/shape/projection",
+      "input": {
+        "shape": "projection",
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/shape/projection",
+      "input": {
+        "shape": "projection",
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/shape/projection",
+      "input": {
+        "shape": "projection",
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/ambiguous_order",
+      "input": {
+        "ambiguous": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/ambiguous_order",
+      "input": {
+        "ambiguous": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/ambiguous_order",
+      "input": {
+        "ambiguous": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/ambiguous_order",
+      "input": {
+        "ambiguous": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/named_dimension",
+      "input": {
+        "named_dimension": true,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/named_dimension",
+      "input": {
+        "named_dimension": true,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/named_dimension",
+      "input": {
+        "named_dimension": true,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/named_dimension",
+      "input": {
+        "named_dimension": true,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/literal_measure_order",
+      "input": {
+        "literal_root": 3,
+        "root_order": "literal",
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/literal_measure_order",
+      "input": {
+        "literal_root": 3,
+        "root_order": "literal",
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/literal_measure_order",
+      "input": {
+        "literal_root": 3,
+        "root_order": "literal",
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/literal_measure_order",
+      "input": {
+        "literal_root": 3,
+        "root_order": "literal",
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/source_mask",
+      "input": {
+        "mask_source": true,
+        "source_gt": 700,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/source_mask",
+      "input": {
+        "mask_source": true,
+        "source_gt": 700,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/source_mask",
+      "input": {
+        "mask_source": true,
+        "source_gt": 700,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/source_mask",
+      "input": {
+        "mask_source": true,
+        "source_gt": 700,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/parent_mask",
+      "input": {
+        "mask_parent": true,
+        "parent_gt": 0,
+        "execution": "list",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/parent_mask",
+      "input": {
+        "mask_parent": true,
+        "parent_gt": 0,
+        "execution": "stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/parent_mask",
+      "input": {
+        "mask_parent": true,
+        "parent_gt": 0,
+        "execution": "transaction",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/parent_mask",
+      "input": {
+        "mask_parent": true,
+        "parent_gt": 0,
+        "execution": "transaction_stream",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/uncaptured/layered",
+      "input": {
+        "execution": "list",
+        "mode": "layered"
+      }
+    },
+    {
+      "name": "list/uncaptured/global",
+      "input": {
+        "execution": "list",
+        "mode": "global"
+      }
+    },
+    {
+      "name": "list/uncaptured/multihop",
+      "input": {
+        "execution": "list",
+        "mode": "multihop"
+      }
+    },
+    {
+      "name": "list/uncaptured/ordinary",
+      "input": {
+        "execution": "list",
+        "mode": "ordinary"
+      }
+    },
+    {
+      "name": "list/route/'other'",
+      "input": {
+        "execution": "list",
+        "parent_route": "other",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/route/''",
+      "input": {
+        "execution": "list",
+        "parent_route": "",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/route/'default'",
+      "input": {
+        "execution": "list",
+        "parent_route": "default",
+        "capture": true
+      }
+    },
+    {
+      "name": "list/missing_population",
+      "input": {
+        "execution": "list",
+        "unknown_parent": true,
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/uncaptured/layered",
+      "input": {
+        "execution": "stream",
+        "mode": "layered"
+      }
+    },
+    {
+      "name": "stream/uncaptured/global",
+      "input": {
+        "execution": "stream",
+        "mode": "global"
+      }
+    },
+    {
+      "name": "stream/uncaptured/multihop",
+      "input": {
+        "execution": "stream",
+        "mode": "multihop"
+      }
+    },
+    {
+      "name": "stream/uncaptured/ordinary",
+      "input": {
+        "execution": "stream",
+        "mode": "ordinary"
+      }
+    },
+    {
+      "name": "stream/route/'other'",
+      "input": {
+        "execution": "stream",
+        "parent_route": "other",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/route/''",
+      "input": {
+        "execution": "stream",
+        "parent_route": "",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/route/'default'",
+      "input": {
+        "execution": "stream",
+        "parent_route": "default",
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/missing_population",
+      "input": {
+        "execution": "stream",
+        "unknown_parent": true,
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/uncaptured/layered",
+      "input": {
+        "execution": "transaction",
+        "mode": "layered"
+      }
+    },
+    {
+      "name": "transaction/uncaptured/global",
+      "input": {
+        "execution": "transaction",
+        "mode": "global"
+      }
+    },
+    {
+      "name": "transaction/uncaptured/multihop",
+      "input": {
+        "execution": "transaction",
+        "mode": "multihop"
+      }
+    },
+    {
+      "name": "transaction/uncaptured/ordinary",
+      "input": {
+        "execution": "transaction",
+        "mode": "ordinary"
+      }
+    },
+    {
+      "name": "transaction/route/'other'",
+      "input": {
+        "execution": "transaction",
+        "parent_route": "other",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/route/''",
+      "input": {
+        "execution": "transaction",
+        "parent_route": "",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/route/'default'",
+      "input": {
+        "execution": "transaction",
+        "parent_route": "default",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction/missing_population",
+      "input": {
+        "execution": "transaction",
+        "unknown_parent": true,
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/uncaptured/layered",
+      "input": {
+        "execution": "transaction_stream",
+        "mode": "layered"
+      }
+    },
+    {
+      "name": "transaction_stream/uncaptured/global",
+      "input": {
+        "execution": "transaction_stream",
+        "mode": "global"
+      }
+    },
+    {
+      "name": "transaction_stream/uncaptured/multihop",
+      "input": {
+        "execution": "transaction_stream",
+        "mode": "multihop"
+      }
+    },
+    {
+      "name": "transaction_stream/uncaptured/ordinary",
+      "input": {
+        "execution": "transaction_stream",
+        "mode": "ordinary"
+      }
+    },
+    {
+      "name": "transaction_stream/route/'other'",
+      "input": {
+        "execution": "transaction_stream",
+        "parent_route": "other",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/route/''",
+      "input": {
+        "execution": "transaction_stream",
+        "parent_route": "",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/route/'default'",
+      "input": {
+        "execution": "transaction_stream",
+        "parent_route": "default",
+        "capture": true
+      }
+    },
+    {
+      "name": "transaction_stream/missing_population",
+      "input": {
+        "execution": "transaction_stream",
+        "unknown_parent": true,
+        "capture": true
+      }
+    },
+    {
+      "name": "stream/early/layered",
+      "input": {
+        "execution": "stream",
+        "mode": "layered",
+        "extra": true,
+        "capture": true,
+        "early": true
+      }
+    },
+    {
+      "name": "stream/early/global",
+      "input": {
+        "execution": "stream",
+        "mode": "global",
+        "extra": true,
+        "capture": true,
+        "early": true
+      }
+    },
+    {
+      "name": "transaction_stream/early/layered",
+      "input": {
+        "execution": "transaction_stream",
+        "mode": "layered",
+        "extra": true,
+        "capture": true,
+        "early": true
+      }
+    },
+    {
+      "name": "transaction_stream/early/global",
+      "input": {
+        "execution": "transaction_stream",
+        "mode": "global",
+        "extra": true,
+        "capture": true,
+        "early": true
+      }
+    }
+  ]
+}

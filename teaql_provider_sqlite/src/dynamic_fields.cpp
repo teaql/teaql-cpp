@@ -54,8 +54,17 @@ void bind_text(Memory r, sqlite3_stmt* stmt, int index, std::string_view text) {
 }
 
 std::string_view type_name(DataType type) {
-    constexpr std::string_view names[]{
-        "Bool", "I64", "U64", "F64", "Decimal", "Text", "LargeText", "Json", "Date", "Timestamp"};
+    constexpr std::string_view names[]{"Bool",
+                                       "I64",
+                                       "U64",
+                                       "F64",
+                                       "Decimal",
+                                       "Text",
+                                       "LargeText",
+                                       "Json",
+                                       "Date",
+                                       "Timestamp",
+                                       "Binary"};
     auto i = std::size_t(type);
     if (i >= std::size(names)) {
         throw std::invalid_argument("Invalid dynamic DataType");
@@ -148,6 +157,13 @@ Value decode(Memory r,
     case DataType::LargeText:
         if (text) {
             return Value(r, *text);
+        }
+        break;
+    case DataType::Binary:
+        if (text) {
+            if (auto binary = Value::binary_from_base64(r, *text)) {
+                return std::move(*binary);
+            }
         }
         break;
     case DataType::Json:

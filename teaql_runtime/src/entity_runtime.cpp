@@ -1,4 +1,6 @@
 #include <limits>
+#include <algorithm>
+#include <deque>
 #include <teaql/runtime/entity_runtime.hpp>
 #include <teaql/runtime/entity_runtime_debug.hpp>
 #include <teaql/runtime/resources.hpp>
@@ -6,6 +8,7 @@
 #include <teaql/core/detail/debug.hpp>
 #include <teaql/runtime/graph_debug.hpp>
 #include <teaql/core/dynamic_fields_debug.hpp>
+#include <teaql/core/entity_debug.hpp>
 
 namespace teaql {
 namespace {
@@ -28,6 +31,55 @@ String conflict_id(Memory r, const Value& value) {
 }
 
 namespace detail {
+std::uint64_t entity_runtime_json_view(AnyRef value) {
+    const auto* state = value.get<EntityRuntimeState>();
+    return state ? state->json_view_id() : 0;
+}
+
+LoadedEntitySnapshot::LoadedEntitySnapshot(std::allocator_arg_t,
+                                           Allocator a,
+                                           std::string_view name,
+                                           const CompactRow& source)
+    : entity(name, a.resource()), row(std::allocator_arg, a, source) {}
+
+LoadedEntitySnapshot::LoadedEntitySnapshot(std::allocator_arg_t,
+                                           Allocator a,
+                                           std::string_view name,
+                                           CompactRow&& source)
+    : entity(name, a.resource()), row(std::allocator_arg, a, std::move(source)) {}
+
+LoadedEntitySnapshot::LoadedEntitySnapshot(std::allocator_arg_t,
+                                           Allocator a,
+                                           const LoadedEntitySnapshot& source)
+    : entity(source.entity, a.resource()), row(std::allocator_arg, a, source.row) {
+    if (source.materialized) {
+        materialized = &resource_arena(a.resource()).make<EntitySnapshot>(*source.materialized);
+    }
+}
+
+LoadedEntitySnapshot::LoadedEntitySnapshot(std::allocator_arg_t,
+                                           Allocator a,
+                                           LoadedEntitySnapshot&& source)
+    : entity(std::move(source.entity), a.resource()),
+      row(std::allocator_arg, a, std::move(source.row)) {
+    if (source.materialized) {
+        materialized =
+            a.resource() == source.materialized->memory_resource()
+                ? source.materialized
+                : &resource_arena(a.resource()).make<EntitySnapshot>(*source.materialized);
+    }
+}
+
+const EntitySnapshot& LoadedEntitySnapshot::values() const {
+    auto& arena = resource_arena(memory_resource());
+    if (!materialized) {
+        materialized = &arena.make<EntitySnapshot>(row.copy_map(memory_resource()));
+    }
+    return *materialized;
+}
+
+LoadedEntitySnapshot& clone_loaded_snapshot(Memory, const LoadedEntitySnapshot&);
+
 struct OriginalVersions {
     using allocator_type = Allocator;
     std::optional<std::pair<EntityKey, std::int64_t>> first;
@@ -75,20 +127,29 @@ struct OriginalVersions {
     }
 };
 
-// Keep the materialized and compact original-snapshot variants distinct even
-// while the public compact-row hydration fast path uses LoadedSnapshot instead.
-using OriginalSnapshot = std::variant<EntitySnapshot, CompactRow>;
+using CompactOriginalSnapshot = ArenaBorrow<LoadedEntitySnapshot>;
+using OriginalSnapshot = std::variant<EntitySnapshot, CompactOriginalSnapshot>;
+
+OriginalSnapshot clone_original(Memory r, const OriginalSnapshot& value) {
+    return std::visit(
+        [&](const auto& snapshot) -> OriginalSnapshot {
+            using T = std::remove_cvref_t<decltype(snapshot)>;
+            if constexpr (std::same_as<T, EntitySnapshot>) {
+                return clone_in(r, snapshot);
+            } else {
+                if (r == snapshot.memory_resource()) {
+                    return CompactOriginalSnapshot(std::allocator_arg, Allocator(r), snapshot);
+                }
+                return CompactOriginalSnapshot(
+                    std::allocator_arg, Allocator(r), clone_loaded_snapshot(r, snapshot.get()));
+            }
+        },
+        value);
+}
 
 std::optional<OriginalSnapshot> clone_snapshot(Memory r,
                                                const std::optional<OriginalSnapshot>& value) {
-    if (!value) {
-        return {};
-    }
-    return std::visit(
-        [&](const auto& snapshot) -> OriginalSnapshot {
-            return clone_in(r, snapshot);
-        },
-        *value);
+    return value ? std::optional<OriginalSnapshot>(clone_original(r, *value)) : std::nullopt;
 }
 
 struct EntityMutationLedger {
@@ -96,7 +157,7 @@ struct EntityMutationLedger {
     ChangeSetStack change_sets;
     std::optional<String> comment;
     std::pmr::map<EntityKey, String> entity_comments;
-    EntityRuntimeState::Keys deleted_keys, new_keys;
+    EntityRuntimeState::Keys deleted_keys, new_keys, recovered_keys;
     std::optional<OriginalSnapshot> original_snapshot;
     std::pmr::map<EntityKey, OriginalSnapshot> original_snapshots;
     EntityRuntimeAccess::TraceScopes trace_chains, unassigned_trace_scopes;
@@ -106,15 +167,17 @@ struct EntityMutationLedger {
 
     EntityMutationLedger(std::allocator_arg_t, Allocator a)
         : change_sets(std::allocator_arg, a), entity_comments(a.resource()),
-          deleted_keys(a.resource()), new_keys(a.resource()), original_snapshots(a.resource()),
-          trace_chains(a.resource()), unassigned_trace_scopes(a.resource()),
-          original_versions(std::allocator_arg, a), composition_errors(a.resource()) {}
+          deleted_keys(a.resource()), new_keys(a.resource()), recovered_keys(a.resource()),
+          original_snapshots(a.resource()), trace_chains(a.resource()),
+          unassigned_trace_scopes(a.resource()), original_versions(std::allocator_arg, a),
+          composition_errors(a.resource()) {}
 
     EntityMutationLedger(std::allocator_arg_t, Allocator a, const EntityMutationLedger& other)
         : change_sets(std::allocator_arg, a, other.change_sets),
           comment(clone_in(a.resource(), other.comment)),
           entity_comments(other.entity_comments, a.resource()),
           deleted_keys(other.deleted_keys, a.resource()), new_keys(other.new_keys, a.resource()),
+          recovered_keys(other.recovered_keys, a.resource()),
           original_snapshot(clone_snapshot(a.resource(), other.original_snapshot)),
           original_snapshots(a.resource()), trace_chains(a.resource()),
           unassigned_trace_scopes(a.resource()),
@@ -131,11 +194,7 @@ struct EntityMutationLedger {
         }
         for (const auto& [key, snapshot] : other.original_snapshots) {
             original_snapshots.emplace(clone_in(a.resource(), key),
-                                       std::visit(
-                                           [&](const auto& value) -> OriginalSnapshot {
-                                               return clone_in(a.resource(), value);
-                                           },
-                                           snapshot));
+                                       clone_original(a.resource(), snapshot));
         }
     }
 };
@@ -143,6 +202,7 @@ struct EntityMutationLedger {
 struct EntityLedgerSlot {
     using allocator_type = Allocator;
     ScopedBox<EntityMutationLedger> value;
+    std::size_t active_preflight_views = 0;
 
     EntityLedgerSlot(std::allocator_arg_t, Allocator a)
         : value(nullptr, ScopedDelete<EntityMutationLedger>{a.resource()}) {}
@@ -173,8 +233,19 @@ struct EntityRuntimeClone {
     Memory resource;
     std::pmr::unordered_map<const EntityLedgerSlot*, EntityLedgerSlot*> ledgers;
     std::pmr::unordered_map<const EntityGraphSlot*, EntityGraphSlot*> graphs;
+    std::pmr::unordered_map<const LoadedEntitySnapshot*, LoadedEntitySnapshot*> snapshots;
 
-    explicit EntityRuntimeClone(Memory r) : resource(r), ledgers(r), graphs(r) {}
+    explicit EntityRuntimeClone(Memory r) : resource(r), ledgers(r), graphs(r), snapshots(r) {}
+
+    LoadedEntitySnapshot& snapshot(const LoadedEntitySnapshot& source) {
+        auto found = snapshots.find(&source);
+        if (found != snapshots.end()) {
+            return *found->second;
+        }
+        auto& target = resource_arena(resource).make<LoadedEntitySnapshot>(source);
+        snapshots.emplace(&source, &target);
+        return target;
+    }
 
     EntityLedgerSlot* ledger(const EntityLedgerSlot* source) {
         if (auto it = ledgers.find(source); it != ledgers.end()) {
@@ -224,6 +295,11 @@ struct EntityCloneScope {
         return *arena.entity_runtime_clone;
     }
 };
+
+LoadedEntitySnapshot& clone_loaded_snapshot(Memory r, const LoadedEntitySnapshot& source) {
+    EntityCloneScope scope(r);
+    return scope.get().snapshot(source);
+}
 
 void with_entity_runtime_copy(Memory r, FunctionRef<void()> copy) {
     EntityCloneScope scope(r);
@@ -422,9 +498,77 @@ void EntityChangeSet::clear_entity(const EntityKey& key) {
 }
 
 void EntityChangeSet::set(const EntityKey& key, std::string_view field, const Value& value) {
-    auto [found, _] = changes_.try_emplace(key);
-    found->second.fields.insert_or_assign(String(field, memory_resource()),
-                                          Value(memory_resource(), value));
+    auto found = changes_.find(key);
+    if (found == changes_.end()) {
+        found = changes_
+                    .try_emplace(key,
+                                 key.symbols()
+                                     ? MutationValues::indexed(memory_resource(), *key.symbols())
+                                     : MutationValues(memory_resource()))
+                    .first;
+    }
+    if (key.symbols()) {
+        found->second.bind_symbols(*key.symbols());
+    }
+    found->second.insert_named(field, Value(memory_resource(), value));
+}
+
+void EntityChangeSet::set_slot(const EntityKey& key,
+                               const EntitySymbols& symbols,
+                               FieldSlot slot,
+                               const Value& value) {
+    auto r = memory_resource();
+    if (symbols.name() != std::optional<std::string_view>(key.entity)) {
+        String message("assertion `left == right` failed: field owner mismatch\n  left: ", r);
+        if (auto name = symbols.name()) {
+            message += "Some(";
+            message += detail::debug_text(r, *name);
+            message += ')';
+        } else {
+            message += "None";
+        }
+        message += "\n right: Some(";
+        message += detail::debug_text(r, key.entity);
+        message += ')';
+        throw std::invalid_argument(std::string(message));
+    }
+    if (key.symbols() && !key.symbols()->same_layout(symbols)) {
+        throw std::invalid_argument("field owner belongs to a different generated model");
+    }
+    if (!symbols.field(slot)) {
+        throw std::out_of_range("field slot outside generated layout");
+    }
+    auto found = changes_.find(key);
+    if (found == changes_.end()) {
+        EntityKey bound(std::allocator_arg, Allocator(r), key);
+        bound.symbols_ = &symbols;
+        found = changes_.try_emplace(std::move(bound), MutationValues::indexed(r, symbols)).first;
+    }
+    found->second.bind_symbols(symbols);
+    found->second.insert_slot(symbols, slot, Value(r, value));
+}
+
+void EntityChangeSet::visit_scoped_keys(
+    FunctionRef<void(const EntityKey&, const EntitySymbols*)> visitor) const {
+    for (const auto& [key, values] : changes_) {
+        visitor(key, values.symbols() ? values.symbols() : key.symbols());
+    }
+    if (dynamic_) {
+        for (const auto& [key, values] : dynamic_->changes) {
+            visitor(key, key.symbols());
+        }
+    }
+}
+
+void EntityChangeSet::clear_field(const EntityKey& key, std::string_view field) {
+    auto found = changes_.find(key);
+    if (found == changes_.end()) {
+        return;
+    }
+    found->second.remove(field);
+    if (found->second.is_empty()) {
+        changes_.erase(found);
+    }
 }
 
 const Value* EntityChangeSet::get(const EntityKey& key, std::string_view field) const {
@@ -432,14 +576,13 @@ const Value* EntityChangeSet::get(const EntityKey& key, std::string_view field) 
     if (found == changes_.end()) {
         return nullptr;
     }
-    auto v = found->second.fields.find(field);
-    return v == found->second.fields.end() ? nullptr : &v->second;
+    return found->second.get(field);
 }
 
 FieldSet EntityChangeSet::field_names(const EntityKey& key) const {
     FieldSet fields(memory_resource());
     if (auto found = changes_.find(key); found != changes_.end()) {
-        for (const auto& [name, _] : found->second.fields) {
+        for (const auto& [name, _] : found->second.named_entries()) {
             fields.emplace(name);
         }
     }
@@ -533,6 +676,11 @@ String LedgerCompositionError::to_string(Memory r) const {
         error += entity;
         return error;
     }
+    if (kind == Kind::ConflictingSymbolLayout) {
+        String error("cannot compose incompatible generated symbol layouts for ", r);
+        error += entity;
+        return error;
+    }
     String s("cannot compose ", r);
     s += entity;
     s += '#';
@@ -558,8 +706,8 @@ EntityRuntimeState::EntityRuntimeState(std::allocator_arg_t,
       graph_{&other.shared_graph_slot(), false}, lifetime_(resource_) {
     detail::resource_arena(other.resource_);
     detail::resource_arena(resource_);
+    detail::EntityCloneScope scope(resource_);
     if (resource_ != other.resource_) {
-        detail::EntityCloneScope scope(resource_);
         inner_ = scope.get().ledger(inner_);
         graph_.slot = scope.get().graph(other.graph_.slot);
     }
@@ -612,6 +760,7 @@ EntityRuntimeState EntityRuntimeState::with_shared_graph(const EntityRuntimeStat
 
 void EntityRuntimeState::copy_loaded_view_from(const EntityRuntimeState& other) {
     json_view_ = other.json_view_;
+    view_subtype_ = other.view_subtype_;
     dynamic_fields_.reset();
     if (const auto* fields = other.loaded_dynamic_fields()) {
         install_loaded_dynamic_fields(*fields);
@@ -620,13 +769,10 @@ void EntityRuntimeState::copy_loaded_view_from(const EntityRuntimeState& other) 
     shared_snapshot_.reset();
     if (const auto* snapshot = other.loaded_snapshot()) {
         if (resource_ == other.resource_) {
-            if (!other.shared_snapshot_) {
-                auto& shared = detail::resource_arena(resource_).make<LoadedSnapshot>(
-                    std::move(*other.loaded_snapshot_));
-                other.shared_snapshot_.emplace(std::allocator_arg, Allocator(resource_), shared);
-                other.loaded_snapshot_.reset();
-            }
-            shared_snapshot_ = other.shared_snapshot_;
+            shared_snapshot_ = other.shared_loaded_snapshot();
+        } else if (other.shared_snapshot_) {
+            auto& copied = detail::clone_loaded_snapshot(resource_, *snapshot);
+            shared_snapshot_.emplace(std::allocator_arg, Allocator(resource_), copied);
         } else {
             loaded_snapshot_.emplace(std::allocator_arg, Allocator(resource_), *snapshot);
         }
@@ -649,6 +795,7 @@ EntityRuntimeState EntityRuntimeState::with_loaded_view_from(const EntityRuntime
 }
 
 detail::EntityGraphSlot& EntityRuntimeState::shared_graph_slot() const {
+    lifetime_.check();
     auto& arena = detail::resource_arena(resource_);
     if (!graph_.slot) {
         graph_.slot = &arena.make<detail::EntityGraphSlot>();
@@ -657,6 +804,7 @@ detail::EntityGraphSlot& EntityRuntimeState::shared_graph_slot() const {
 }
 
 detail::EntityLedgerSlot& EntityRuntimeState::shared_ledger_slot() const {
+    lifetime_.check();
     auto& arena = detail::resource_arena(resource_);
     if (!inner_) {
         inner_ = &arena.make<detail::EntityLedgerSlot>();
@@ -665,14 +813,15 @@ detail::EntityLedgerSlot& EntityRuntimeState::shared_ledger_slot() const {
 }
 
 detail::EntityMutationLedger& EntityRuntimeState::context() const {
+    check_ledger_write();
     shared_ledger_slot();
     if (!inner_ || !inner_->value) {
         auto ledger = detail::make_box<detail::EntityMutationLedger>(resource_);
         if (const auto* snapshot = loaded_snapshot()) {
             if (const auto* id = snapshot->row.get("id")) {
-                ledger->original_snapshots.emplace(
-                    EntityKey(std::allocator_arg, Allocator(resource_), snapshot->entity, *id),
-                    detail::clone_in(resource_, snapshot->row));
+                EntityKey key(std::allocator_arg, Allocator(resource_), snapshot->entity, *id);
+                const auto& shared = shared_loaded_snapshot();
+                ledger->original_snapshots.emplace(std::move(key), shared);
             }
         }
         inner_->value = std::move(ledger);
@@ -680,13 +829,104 @@ detail::EntityMutationLedger& EntityRuntimeState::context() const {
     return *inner_->value;
 }
 
+void EntityRuntimeState::check_ledger_write() const {
+    lifetime_.check();
+    if (inner_ && inner_->active_preflight_views != 0) {
+        throw std::logic_error("Cannot mutate the ledger during a borrowed preflight view");
+    }
+}
+
+void EntityRuntimeState::with_preflight_view(
+    FunctionRef<void(const detail::LedgerPreflightView&)> callback) const {
+    lifetime_.check();
+    auto& arena = detail::resource_arena(resource_);
+    auto& slot = shared_ledger_slot();
+    if (slot.active_preflight_views == std::numeric_limits<std::size_t>::max()) {
+        throw std::overflow_error("Too many borrowed preflight views");
+    }
+    Arena::Quiescence active;
+    active.attach(arena, &slot, [](void*) noexcept {
+        std::terminate();
+    });
+
+    struct Guard {
+        detail::EntityLedgerSlot& slot;
+
+        ~Guard() {
+            --slot.active_preflight_views;
+        }
+    } guard{slot};
+
+    ++slot.active_preflight_views;
+    EntityChangeSet empty(std::allocator_arg, Allocator(resource_));
+    const auto* changes = slot.value ? slot.value->change_sets.current() : nullptr;
+    const detail::LedgerPreflightView view(*this, changes ? *changes : empty);
+    callback(view);
+}
+
+const EntityChangeSet& detail::LedgerPreflightView::changes() const {
+    state_.lifetime_.check();
+    return changes_;
+}
+
+EntityRuntimeState::Keys detail::LedgerPreflightView::pending_keys() const {
+    state_.lifetime_.check();
+    EntityRuntimeState::Keys pending(state_.resource_);
+    for (const auto& [key, values] : changes_.changes()) {
+        pending.emplace(key);
+    }
+    if (const auto* dynamic = changes_.dynamic_changes()) {
+        for (const auto& [key, values] : *dynamic) {
+            pending.emplace(key);
+        }
+    }
+    if (state_.inner_ && state_.inner_->value) {
+        const auto& ledger = *state_.inner_->value;
+        for (const auto* keys : {&ledger.deleted_keys, &ledger.recovered_keys, &ledger.new_keys}) {
+            pending.insert(keys->begin(), keys->end());
+        }
+    }
+    return pending;
+}
+
+const EntitySnapshot* detail::LedgerPreflightView::original_values(const EntityKey& key) const {
+    return state_.original_values_borrow(key);
+}
+
+std::optional<std::int64_t>
+detail::LedgerPreflightView::original_version(const EntityKey& key) const {
+    return state_.get_original_version(key);
+}
+
+bool detail::LedgerPreflightView::is_deleted(const EntityKey& key) const {
+    return state_.is_marked_as_delete(key);
+}
+
+bool detail::LedgerPreflightView::is_new(const EntityKey& key) const {
+    return state_.is_new(key);
+}
+
+bool detail::LedgerPreflightView::is_recovered(const EntityKey& key) const {
+    return state_.is_marked_as_recover(key);
+}
+
+std::optional<String> detail::LedgerPreflightView::comment(const EntityKey& key) const {
+    return state_.get_entity_comment(key);
+}
+
+FieldSet detail::LedgerPreflightView::dirty_fields(const EntityKey& key) const {
+    return state_.changed_field_names(key);
+}
+
 const EntityGraphBuilder* EntityRuntimeState::frozen() const {
+    lifetime_.check();
     detail::resource_arena(resource_);
     return graph_.slot && graph_.slot->value ? &graph_.slot->value->contents : nullptr;
 }
 
 Result<std::monostate, EntityGraphBuilder>
 EntityRuntimeState::freeze_graph(EntityGraphBuilder builder) const {
+    lifetime_.check();
     using R = Result<std::monostate, EntityGraphBuilder>;
     detail::resource_arena(resource_);
     if (graph_.is_weak || (graph_.slot && graph_.slot->value)) {
@@ -715,7 +955,7 @@ const SmartList<CompactRow>* EntityRuntimeState::relation_facet(std::string_view
     return result == found->second.end() ? nullptr : &result->second;
 }
 
-const detail::EntityGraphValue* EntityRuntimeState::relation_value(
+const detail::EntityRelationValue* EntityRuntimeState::relation_value(
     std::string_view owner, std::uint64_t id, std::string_view relation) const {
     auto* graph = frozen();
     if (!graph) {
@@ -730,6 +970,7 @@ const detail::EntityGraphValue* EntityRuntimeState::relation_value(
 void EntityRuntimeState::relation_type_mismatch(std::string_view owner,
                                                 std::uint64_t id,
                                                 std::string_view relation) const {
+    lifetime_.check();
     String s("relation view type mismatch: owner=", resource_);
     s += owner;
     s += " id=";
@@ -746,16 +987,19 @@ void EntityRuntimeState::push_change_set() const {
 }
 
 std::optional<EntityChangeSet> EntityRuntimeState::pop_change_set() const {
+    lifetime_.check();
     return inner_ && inner_->value ? context().change_sets.pop() : std::nullopt;
 }
 
 void EntityRuntimeState::clear_current_change_set() const {
+    lifetime_.check();
     if (inner_ && inner_->value) {
         context().change_sets.clear_current();
     }
 }
 
 void EntityRuntimeState::clear_committed() const {
+    lifetime_.check();
     if (!inner_ || !inner_->value) {
         return;
     }
@@ -763,6 +1007,7 @@ void EntityRuntimeState::clear_committed() const {
     c.change_sets = ChangeSetStack(std::allocator_arg, Allocator(resource_));
     c.deleted_keys.clear();
     c.new_keys.clear();
+    c.recovered_keys.clear();
     c.original_versions.clear();
     c.trace_chains.clear();
     c.unassigned_trace_scopes.clear();
@@ -780,36 +1025,131 @@ void EntityRuntimeState::set(const EntityKey& key,
     context().change_sets.set(key, field, value);
 }
 
+void EntityRuntimeState::set_slot(const EntityKey& key,
+                                  const EntitySymbols& symbols,
+                                  FieldSlot slot,
+                                  const Value& value) const {
+    context().change_sets.current_mut().set_slot(key, symbols, slot, value);
+}
+
+std::optional<Value> EntityRuntimeState::get_slot(const EntityKey& key,
+                                                  const EntitySymbols& symbols,
+                                                  FieldSlot slot) const {
+    lifetime_.check();
+    if (inner_ && inner_->value) {
+        for (auto set = inner_->value->change_sets.stack_.rbegin();
+             set != inner_->value->change_sets.stack_.rend();
+             ++set) {
+            auto found = set->changes_.find(key);
+            if (found != set->changes_.end()) {
+                if (const auto* value = found->second.get_slot(symbols, slot)) {
+                    return Value(resource_, *value);
+                }
+            }
+        }
+    }
+    return std::nullopt;
+}
+
 std::optional<Value> EntityRuntimeState::get(const EntityKey& key, std::string_view field) const {
+    lifetime_.check();
     return inner_ && inner_->value ? inner_->value->change_sets.get(key, field) : std::nullopt;
 }
 
+void EntityRuntimeState::discard_restored_field(const EntityKey& key,
+                                                std::string_view field) const {
+    check_ledger_write();
+    detail::resource_arena(resource_);
+    if (inner_ && inner_->value) {
+        inner_->value->change_sets.clear_field(key, field);
+    }
+}
+
 EntityChangeSet EntityRuntimeState::current_change_set() const {
+    return current_change_set(resource_);
+}
+
+EntityChangeSet EntityRuntimeState::current_change_set(Memory destination) const {
+    lifetime_.check();
     if (inner_ && inner_->value) {
         if (auto* set = inner_->value->change_sets.current()) {
-            return detail::clone_in(resource_, *set);
+            return detail::clone_in(destination, *set);
         }
     }
-    return EntityChangeSet(std::allocator_arg, Allocator(resource_));
+    return EntityChangeSet(std::allocator_arg, Allocator(destination));
+}
+
+std::optional<MutationValues>
+EntityRuntimeState::native_mutation_values_for(const EntityKey& key) const {
+    lifetime_.check();
+    detail::resource_arena(resource_);
+    std::optional<MutationValues> values;
+    if (inner_ && inner_->value) {
+        for (const auto& layer : inner_->value->change_sets.stack_) {
+            auto found = layer.changes().find(key);
+            if (found == layer.changes().end()) {
+                continue;
+            }
+            if (!values) {
+                values.emplace(resource_);
+            }
+            for (const auto& [field, value] : found->second.fields) {
+                values->fields.insert_or_assign(String(field, resource_), Value(resource_, value));
+            }
+        }
+    }
+    return values;
+}
+
+bool EntityRuntimeState::has_dynamic_mutation_for(const EntityKey& key) const {
+    lifetime_.check();
+    detail::resource_arena(resource_);
+    if (inner_ && inner_->value) {
+        if (const auto* layer = inner_->value->change_sets.current()) {
+            if (const auto* changes = layer->dynamic_changes()) {
+                return changes->contains(key);
+            }
+        }
+    }
+    return false;
 }
 
 bool EntityRuntimeState::operator==(const EntityRuntimeState& other) const {
+    const bool same_subtype =
+        view_subtype_ == other.view_subtype_ ||
+        (view_subtype_ && other.view_subtype_ && *view_subtype_ == *other.view_subtype_);
     const auto* left = loaded_dynamic_fields();
     const auto* right = other.loaded_dynamic_fields();
-    return ((!left && !right) || (left && right && *left == *right)) &&
+    return same_subtype && ((!left && !right) || (left && right && *left == *right)) &&
            (this == &other || (inner_ && inner_ == other.inner_));
 }
 
+void EntityRuntimeState::set_loaded_runtime_type(const RuntimeSubtypeIdentity& identity) {
+    lifetime_.check();
+    detail::resource_arena(resource_);
+    view_subtype_ = &identity;
+}
+
+std::optional<std::string_view>
+EntityRuntimeState::loaded_runtime_type(std::string_view view) const {
+    lifetime_.check();
+    detail::resource_arena(resource_);
+    return view_subtype_ ? view_subtype_->for_view(view) : std::nullopt;
+}
+
 const DynamicFieldValues* EntityRuntimeState::loaded_dynamic_fields() const {
+    lifetime_.check();
     return dynamic_fields_ ? &dynamic_fields_->get() : nullptr;
 }
 
 void EntityRuntimeState::install_loaded_dynamic_fields(const DynamicFieldValues& values) {
+    lifetime_.check();
     auto& copy = detail::resource_arena(resource_).make<DynamicFieldValues>(values);
     dynamic_fields_.emplace(std::allocator_arg, Allocator(resource_), copy);
 }
 
 bool EntityRuntimeState::has_pending_dynamic_mutations() const {
+    lifetime_.check();
     detail::resource_arena(resource_);
     if (!inner_ || !inner_->value) {
         return false;
@@ -825,6 +1165,7 @@ bool EntityRuntimeState::has_pending_dynamic_mutations() const {
 Result<bool, DynamicFieldError> EntityRuntimeState::update_dynamic_field(const EntityKey& key,
                                                                          std::string_view code,
                                                                          const Value& value) {
+    lifetime_.check();
     using Output = Result<bool, DynamicFieldError>;
     if (!dynamic_fields_) {
         return Output::err(resource_,
@@ -859,6 +1200,7 @@ Result<bool, DynamicFieldError> EntityRuntimeState::update_dynamic_field(const E
 
 Result<bool, DynamicFieldError> EntityRuntimeState::delete_dynamic_field(const EntityKey& key,
                                                                          std::string_view code) {
+    lifetime_.check();
     using Output = Result<bool, DynamicFieldError>;
     if (!dynamic_fields_) {
         return Output::err(resource_,
@@ -896,6 +1238,7 @@ void EntityRuntimeState::set_comment(std::string_view comment) const {
 }
 
 std::optional<String> EntityRuntimeState::get_comment() const {
+    lifetime_.check();
     return inner_ && inner_->value ? detail::clone_in(resource_, inner_->value->comment)
                                    : std::nullopt;
 }
@@ -906,6 +1249,7 @@ void EntityRuntimeState::set_entity_comment(const EntityKey& key, std::string_vi
 }
 
 std::optional<String> EntityRuntimeState::get_entity_comment(const EntityKey& key) const {
+    lifetime_.check();
     if (inner_ && inner_->value) {
         auto found = inner_->value->entity_comments.find(key);
         if (found != inner_->value->entity_comments.end()) {
@@ -920,6 +1264,7 @@ void EntityRuntimeState::mark_as_new(const EntityKey& key) const {
 }
 
 bool EntityRuntimeState::is_new(const EntityKey& key) const {
+    lifetime_.check();
     return inner_ && inner_->value && inner_->value->new_keys.contains(key);
 }
 
@@ -928,6 +1273,7 @@ void EntityRuntimeState::set_original_snapshot(const EntitySnapshot& snapshot) c
 }
 
 void EntityRuntimeState::set_original_compact_row(std::string_view entity, const CompactRow& row) {
+    check_ledger_write();
     CompactRow stripped(
         std::allocator_arg, Allocator(resource_), *row.shared_columns(), row.values());
     loaded_snapshot_.emplace(std::allocator_arg, Allocator(resource_), entity, std::move(stripped));
@@ -935,6 +1281,7 @@ void EntityRuntimeState::set_original_compact_row(std::string_view entity, const
 }
 
 void EntityRuntimeState::set_original_compact_row(std::string_view entity, CompactRow&& row) {
+    check_ledger_write();
     CompactRow stripped(std::allocator_arg, Allocator(resource_), std::move(row));
     stripped.clear_loaded_relations();
     loaded_snapshot_.emplace(std::allocator_arg, Allocator(resource_), entity, std::move(stripped));
@@ -942,24 +1289,123 @@ void EntityRuntimeState::set_original_compact_row(std::string_view entity, Compa
 }
 
 const EntityRuntimeState::LoadedSnapshot* EntityRuntimeState::loaded_snapshot() const {
+    lifetime_.check();
     return shared_snapshot_   ? &shared_snapshot_->get()
            : loaded_snapshot_ ? &*loaded_snapshot_
                               : nullptr;
 }
 
+const ArenaBorrow<EntityRuntimeState::LoadedSnapshot>&
+EntityRuntimeState::shared_loaded_snapshot() const {
+    lifetime_.check();
+    if (!shared_snapshot_) {
+        if (!loaded_snapshot_) {
+            throw std::logic_error("Cannot share an absent loaded snapshot");
+        }
+        auto& shared =
+            detail::resource_arena(resource_).make<LoadedSnapshot>(std::move(*loaded_snapshot_));
+        shared_snapshot_.emplace(std::allocator_arg, Allocator(resource_), shared);
+        loaded_snapshot_.reset();
+    }
+    return *shared_snapshot_;
+}
+
+std::pmr::map<EntityKey, ObjectLocation>
+EntityRuntimeState::loaded_object_locations(const EntityKey& origin, const Keys& wanted) const {
+    std::pmr::map<EntityKey, ObjectLocation> result(resource_);
+    const auto* graph = frozen();
+    auto id = origin.id.try_u64();
+    if (!graph || !id || wanted.empty()) {
+        return result;
+    }
+    Arena::Quiescence callbacks;
+    callbacks.attach(detail::resource_arena(resource_), nullptr, [](void*) noexcept {
+        std::terminate();
+    });
+    using Edge = decltype(graph->relations_)::value_type;
+    using Coordinate = std::tuple<std::string_view, std::uint64_t, std::uint64_t>;
+    std::pmr::map<Coordinate, Vector<const Edge*>> by_owner(resource_);
+    for (const auto& edge : graph->relations_) {
+        if (edge.second.has_identity_visitor()) {
+            by_owner
+                .try_emplace(
+                    Coordinate(edge.first.owner_entity, edge.first.owner_id, edge.first.view_id))
+                .first->second.push_back(&edge);
+        }
+    }
+    for (auto& [owner, edges] : by_owner) {
+        std::ranges::sort(edges, [](const Edge* left, const Edge* right) {
+            return left->first.relation < right->first.relation;
+        });
+    }
+
+    struct Pending {
+        String entity;
+        std::uint64_t id, view;
+        ObjectLocation location;
+    };
+
+    std::pmr::deque<Pending> pending(resource_);
+    pending.push_back(
+        {String(origin.entity, resource_), *id, json_view_, ObjectLocation::root(resource_)});
+    std::pmr::set<std::tuple<String, std::uint64_t, std::uint64_t>> visited(resource_);
+    while (!pending.empty()) {
+        auto current = std::move(pending.front());
+        pending.pop_front();
+        if (!visited.emplace(String(current.entity, resource_), current.id, current.view).second) {
+            continue;
+        }
+        EntityKey key(
+            std::allocator_arg, Allocator(resource_), current.entity, Value(resource_, current.id));
+        if (wanted.contains(key)) {
+            result.try_emplace(key, current.location);
+            if (result.size() == wanted.size()) {
+                break;
+            }
+        }
+        auto canonical = canonical_id_space_entity(resource_, current.entity);
+        auto edges = by_owner.find(Coordinate(canonical, current.id, current.view));
+        if (edges == by_owner.end()) {
+            continue;
+        }
+        for (const auto* edge : edges->second) {
+            auto field = detail::clone_in(resource_, current.location);
+            field.member(edge->first.relation);
+            auto visit = [&](std::string_view entity,
+                             std::uint64_t child_id,
+                             std::uint64_t view,
+                             std::optional<std::size_t> index) {
+                auto path = detail::clone_in(resource_, field);
+                if (index) {
+                    path.element(*index);
+                }
+                pending.push_back({String(entity, resource_), child_id, view, std::move(path)});
+            };
+            edge->second.visit_identities(visit);
+        }
+    }
+    return result;
+}
+
 std::optional<EntitySnapshot> EntityRuntimeState::original_values_for(const EntityKey& key) const {
+    if (const auto* snapshot = original_values_borrow(key)) {
+        return detail::clone_in(resource_, *snapshot);
+    }
+    return {};
+}
+
+const EntitySnapshot* EntityRuntimeState::original_values_borrow(const EntityKey& key) const {
+    lifetime_.check();
     if (inner_ && inner_->value) {
         auto found = inner_->value->original_snapshots.find(key);
         if (found != inner_->value->original_snapshots.end()) {
             return std::visit(
-                [&](const auto& value) -> EntitySnapshot {
+                [&](const auto& value) -> const EntitySnapshot* {
                     using T = std::remove_cvref_t<decltype(value)>;
                     if constexpr (std::same_as<T, EntitySnapshot>) {
-                        return detail::clone_in(resource_, value);
+                        return &value;
                     } else {
-                        EntitySnapshot out(resource_);
-                        out.fields = value.copy_map(resource_);
-                        return out;
+                        return &value.get().values();
                     }
                 },
                 found->second);
@@ -968,20 +1414,17 @@ std::optional<EntitySnapshot> EntityRuntimeState::original_values_for(const Enti
     const auto* snapshot = loaded_snapshot();
     if (snapshot && snapshot->entity == key.entity) {
         const auto* id = snapshot->row.get("id");
-        if (id && id->try_u64() == key.id.try_u64()) {
-            EntitySnapshot out(resource_);
-            out.fields = snapshot->row.copy_map(resource_);
-            return out;
+        if (id &&
+            EntityKey(std::allocator_arg, Allocator(resource_), snapshot->entity, *id) == key) {
+            return &snapshot->values();
         }
     }
     return {};
 }
 
 std::optional<EntitySnapshot> EntityRuntimeState::original_snapshot() const {
-    if (loaded_snapshot()) {
-        EntitySnapshot out(resource_);
-        out.fields = loaded_snapshot()->row.into_map(resource_);
-        return out;
+    if (const auto* snapshot = loaded_snapshot()) {
+        return detail::clone_in(resource_, snapshot->values());
     }
     if (!inner_ || !inner_->value || !inner_->value->original_snapshot) {
         return {};
@@ -991,9 +1434,7 @@ std::optional<EntitySnapshot> EntityRuntimeState::original_snapshot() const {
             if constexpr (std::same_as<std::decay_t<decltype(value)>, EntitySnapshot>) {
                 return detail::clone_in(resource_, value);
             } else {
-                EntitySnapshot out(resource_);
-                out.fields = value.into_map(resource_);
-                return out;
+                return detail::clone_in(resource_, value.get().values());
             }
         },
         *inner_->value->original_snapshot);
@@ -1002,27 +1443,50 @@ std::optional<EntitySnapshot> EntityRuntimeState::original_snapshot() const {
 void EntityRuntimeState::mark_as_delete(const EntityKey& key) const {
     auto& c = context();
     c.change_sets.clear_entity(key);
+    c.recovered_keys.erase(key);
     c.deleted_keys.emplace(key);
 }
 
 bool EntityRuntimeState::is_marked_as_delete(const EntityKey& key) const {
+    lifetime_.check();
     return inner_ && inner_->value && inner_->value->deleted_keys.contains(key);
 }
 
+void EntityRuntimeState::mark_as_recover(const EntityKey& key) const {
+    auto& ledger = context();
+    ledger.deleted_keys.erase(key);
+    ledger.recovered_keys.emplace(key);
+}
+
+bool EntityRuntimeState::is_marked_as_recover(const EntityKey& key) const {
+    lifetime_.check();
+    return inner_ && inner_->value && inner_->value->recovered_keys.contains(key);
+}
+
 FieldSet EntityRuntimeState::changed_field_names(const EntityKey& key) const {
+    lifetime_.check();
     return inner_ && inner_->value ? inner_->value->change_sets.changed_field_names(key)
                                    : FieldSet(resource_);
 }
 
 EntityRuntimeState::Keys EntityRuntimeState::deleted_keys() const {
+    lifetime_.check();
     return inner_ && inner_->value ? Keys(inner_->value->deleted_keys, resource_) : Keys(resource_);
 }
 
 EntityRuntimeState::Keys EntityRuntimeState::new_keys() const {
+    lifetime_.check();
     return inner_ && inner_->value ? Keys(inner_->value->new_keys, resource_) : Keys(resource_);
 }
 
+EntityRuntimeState::Keys EntityRuntimeState::recovered_keys() const {
+    lifetime_.check();
+    return inner_ && inner_->value ? Keys(inner_->value->recovered_keys, resource_)
+                                   : Keys(resource_);
+}
+
 std::optional<std::int64_t> EntityRuntimeState::get_original_version(const EntityKey& key) const {
+    lifetime_.check();
     if (inner_ && inner_->value) {
         if (auto version = inner_->value->original_versions.get(key)) {
             return version;
@@ -1040,6 +1504,7 @@ std::optional<std::int64_t> EntityRuntimeState::get_original_version(const Entit
 }
 
 TraceChain EntityRuntimeState::get_trace_chain(const EntityKey& key) const {
+    lifetime_.check();
     if (inner_ && inner_->value) {
         auto found = inner_->value->trace_chains.find(key);
         if (found != inner_->value->trace_chains.end()) {
@@ -1051,6 +1516,7 @@ TraceChain EntityRuntimeState::get_trace_chain(const EntityKey& key) const {
 
 const TraceScopeToken* EntityRuntimeState::trace_scope_for(const EntityKey& key,
                                                            bool unassigned) const {
+    lifetime_.check();
     if (!inner_ || !inner_->value) {
         return nullptr;
     }
@@ -1062,6 +1528,7 @@ const TraceScopeToken* EntityRuntimeState::trace_scope_for(const EntityKey& key,
 
 void EntityRuntimeState::replace_trace_scopes(const TraceScopes& scopes,
                                               const TraceScopes& unassigned) const {
+    lifetime_.check();
     TraceScopes copied(resource_), copied_unassigned(resource_);
     detail::TraceScopeCopyCache cache(resource_);
     auto copy = [&](const TraceScopes& source, TraceScopes& destination) {
@@ -1082,6 +1549,7 @@ void EntityRuntimeState::replace_trace_scopes(const TraceScopes& scopes,
 
 void EntityRuntimeState::enrich_allocated_trace_scopes(
     const std::pmr::map<EntityKey, Value>& assigned) const {
+    lifetime_.check();
     if (assigned.empty()) {
         return;
     }
@@ -1138,6 +1606,8 @@ void EntityRuntimeState::set_original_version(const EntityKey& key, std::int64_t
 
 LedgerCompositionResult
 EntityRuntimeState::adopt_mutations_from_checked(const EntityRuntimeState& source) const {
+    lifetime_.check();
+    source.lifetime_.check();
     using R = LedgerCompositionResult;
     auto r = resource_;
     if (!source.inner_ || !source.inner_->value || inner_ == source.inner_) {
@@ -1158,6 +1628,37 @@ EntityRuntimeState::adopt_mutations_from_checked(const EntityRuntimeState& sourc
         }
     }
     auto& target = context();
+    auto visit_owners = [](const auto& ledger, auto& visitor) {
+        for (const auto& set : ledger.change_sets.stack_) {
+            set.visit_scoped_keys(visitor);
+        }
+        for (const auto& key : ledger.new_keys) {
+            visitor(key, key.symbols());
+        }
+        for (const auto& key : ledger.deleted_keys) {
+            visitor(key, key.symbols());
+        }
+    };
+    std::optional<std::string_view> conflicting_entity;
+    auto inspect_source = [&](const EntityKey& key, const EntitySymbols* symbols) {
+        if (!symbols || conflicting_entity) {
+            return;
+        }
+        auto inspect_target = [&](const EntityKey& other, const EntitySymbols* owner) {
+            if (other.entity == key.entity && owner && !owner->same_layout(*symbols)) {
+                conflicting_entity = key.entity;
+            }
+        };
+        visit_owners(target, inspect_target);
+    };
+    visit_owners(snapshot, inspect_source);
+    if (conflicting_entity) {
+        return R::err(r,
+                      LedgerCompositionError(std::allocator_arg,
+                                             Allocator(r),
+                                             LedgerCompositionError::Kind::ConflictingSymbolLayout,
+                                             *conflicting_entity));
+    }
     auto conflict = [&](const EntityKey& key,
                         std::int64_t version) -> std::optional<LedgerCompositionError> {
         auto expected = target.original_versions.get(key);
@@ -1215,11 +1716,11 @@ EntityRuntimeState::adopt_mutations_from_checked(const EntityRuntimeState& sourc
             }
         }
     }
-    for (const auto& set : snapshot.change_sets.stack_) {
+    for (auto& set : snapshot.change_sets.stack_) {
         for (const auto& [key, values] : set.changes()) {
-            for (const auto& [field, value] : values.fields) {
-                target.change_sets.set(key, field, value);
-            }
+            auto& receiving =
+                target.change_sets.current_mut().changes_.try_emplace(key).first->second;
+            receiving.merge(MutationValues(r, values));
         }
         if (const auto* dynamic = set.dynamic_changes()) {
             for (const auto& [key, changes] : *dynamic) {
@@ -1245,6 +1746,9 @@ EntityRuntimeState::adopt_mutations_from_checked(const EntityRuntimeState& sourc
     for (const auto& key : snapshot.new_keys) {
         target.new_keys.emplace(key);
     }
+    for (const auto& key : snapshot.recovered_keys) {
+        target.recovered_keys.emplace(key);
+    }
     target.original_versions.merge_from(snapshot.original_versions);
     if (loaded_version) {
         target.original_versions.insert(loaded_version->first, loaded_version->second);
@@ -1259,13 +1763,8 @@ EntityRuntimeState::adopt_mutations_from_checked(const EntityRuntimeState& sourc
     }
     for (const auto& [key, original] : snapshot.original_snapshots) {
         if (!target.original_snapshots.contains(key)) {
-            target.original_snapshots.emplace(
-                detail::clone_in(r, key),
-                std::visit(
-                    [&](const auto& value) -> detail::OriginalSnapshot {
-                        return detail::clone_in(r, value);
-                    },
-                    original));
+            target.original_snapshots.emplace(detail::clone_in(r, key),
+                                              detail::clone_original(r, original));
         }
     }
     if (!target.original_snapshot) {
@@ -1286,6 +1785,7 @@ void EntityRuntimeState::adopt_mutations_from(const EntityRuntimeState& source) 
 }
 
 void EntityRuntimeState::attach_runtime_state(const EntityRuntimeState& target) {
+    lifetime_.check();
     if (resource_ != target.resource_) {
         throw std::invalid_argument(
             "Runtime attachment requires the same Context allocation domain");
@@ -1350,6 +1850,34 @@ void write_runtime_versions(DebugWriter& writer, const detail::OriginalVersions&
     });
 }
 
+void write_runtime_loaded_snapshot(DebugWriter& writer, const detail::LoadedEntitySnapshot& value) {
+    writer.structure("LoadedEntitySnapshot", [&](auto& fields) {
+        fields.field("entity", [&](auto& out) {
+            out.text(value.entity);
+        });
+        fields.field("row", [&](auto& out) {
+            write_debug(out, value.row);
+        });
+        fields.field("materialized", [&](auto& out) {
+            out.tuple("OnceLock", [&](auto& item) {
+                if (value.materialized) {
+                    write_debug(item, *value.materialized);
+                } else {
+                    item.raw("<uninit>");
+                }
+            });
+        });
+    });
+}
+
+void write_runtime_original(DebugWriter& writer, const EntitySnapshot& value) {
+    write_debug(writer, value);
+}
+
+void write_runtime_original(DebugWriter& writer, const detail::CompactOriginalSnapshot& value) {
+    write_runtime_loaded_snapshot(writer, value.get());
+}
+
 void write_runtime_ledger(DebugWriter& writer, const detail::EntityMutationLedger& value) {
     writer.structure("EntityMutationLedger", [&](auto& fields) {
         fields.field("change_sets", [&](auto& out) {
@@ -1366,6 +1894,15 @@ void write_runtime_ledger(DebugWriter& writer, const detail::EntityMutationLedge
         fields.field("deleted_keys", [&](auto& out) {
             out.sequence(
                 value.deleted_keys,
+                [](auto& inner, const auto& key) {
+                    write_debug(inner, key);
+                },
+                "{",
+                "}");
+        });
+        fields.field("recovered_keys", [&](auto& out) {
+            out.sequence(
+                value.recovered_keys,
                 [](auto& inner, const auto& key) {
                     write_debug(inner, key);
                 },
@@ -1390,7 +1927,7 @@ void write_runtime_ledger(DebugWriter& writer, const detail::EntityMutationLedge
                             inner.tuple(std::same_as<T, EntitySnapshot> ? "Materialized"
                                                                         : "Compact",
                                         [&](auto& item) {
-                                            write_debug(item, snapshot);
+                                            write_runtime_original(item, snapshot);
                                         });
                         },
                         *value.original_snapshot);
@@ -1417,7 +1954,7 @@ void write_runtime_ledger(DebugWriter& writer, const detail::EntityMutationLedge
                         using T = std::decay_t<decltype(item)>;
                         inner.tuple(std::same_as<T, EntitySnapshot> ? "Materialized" : "Compact",
                                     [&](auto& payload) {
-                                        write_debug(payload, item);
+                                        write_runtime_original(payload, item);
                                     });
                     },
                     snapshot);
@@ -1553,7 +2090,7 @@ void write_debug(DebugWriter& writer, const ChangeSetStack& value) {
 }
 
 void write_debug(DebugWriter& writer, const EntityRuntimeState& value) {
-    detail::resource_arena(value.resource_);
+    value.lifetime_.check();
     writer.structure("EntityRuntimeState", [&](auto& fields) {
         fields.field("inner", [&](auto& out) {
             out.structure("LazyLedgerSlot", [&](auto& slot) {
@@ -1606,17 +2143,10 @@ void write_debug(DebugWriter& writer, const EntityRuntimeState& value) {
                                     data.raw("Empty");
                                     return;
                                 }
-                                data.tuple(
-                                    value.shared_snapshot_ ? "Shared" : "Inline", [&](auto& inner) {
-                                        inner.structure("LoadedEntitySnapshot", [&](auto& loaded) {
-                                            loaded.field("entity", [&](auto& item) {
-                                                item.text(snapshot->entity);
-                                            });
-                                            loaded.field("row", [&](auto& item) {
-                                                write_debug(item, snapshot->row);
-                                            });
-                                        });
-                                    });
+                                data.tuple(value.shared_snapshot_ ? "Shared" : "Inline",
+                                           [&](auto& inner) {
+                                               write_runtime_loaded_snapshot(inner, *snapshot);
+                                           });
                             });
                             mutex.field("poisoned", [&](auto& data) {
                                 data.boolean(false);
@@ -1630,6 +2160,15 @@ void write_debug(DebugWriter& writer, const EntityRuntimeState& value) {
             if (const auto* dynamic = value.loaded_dynamic_fields()) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *dynamic);
+                });
+            } else {
+                out.raw("None");
+            }
+        });
+        fields.field("view_subtype", [&](auto& out) {
+            if (value.view_subtype_) {
+                out.tuple("Some", [&](auto& tag) {
+                    write_debug(tag, *value.view_subtype_);
                 });
             } else {
                 out.raw("None");

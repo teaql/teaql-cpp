@@ -10,8 +10,41 @@ module;
 export module teaql_core;
 
 export import teaql_memory;
+export import teaql_async;
 
 export namespace teaql {
+using ::teaql::ExpressionPath;
+using ::teaql::PreloadGuidance;
+using ::teaql::WireNotLoadedDiagnostic;
+using ::teaql::NotLoadedDiagnostic;
+using ::teaql::JsonFieldNamingProfile;
+using ::teaql::LocationSegment;
+using ::teaql::WireLocationSegment;
+using ::teaql::ObjectLocation;
+using ::teaql::json_field_name;
+using ::teaql::json_field_naming_from_model_value;
+using ::teaql::RuntimeSubtypeIdentity;
+using ::teaql::decode_runtime_subtype;
+using ::teaql::EntityTypeId;
+using ::teaql::FieldSlot;
+using ::teaql::RelationSlot;
+using ::teaql::ModelSymbols;
+using ::teaql::EntitySymbols;
+using ::teaql::SymbolNames;
+using ::teaql::QueryOperationKind;
+using ::teaql::QueryOperation;
+using ::teaql::QueryRequestScope;
+using ::teaql::QueryRequestTraceNode;
+using ::teaql::StatisticalPlan;
+using ::teaql::StatisticalLayer;
+using ::teaql::RollupEdge;
+using ::teaql::DimensionBinding;
+using ::teaql::MeasureBinding;
+using ::teaql::StatisticalPlanError;
+using ::teaql::GroupingExpressionSource;
+using ::teaql::statistical_query_graph;
+using ::teaql::has_nested_statistics;
+using ::teaql::grouping_expression_source;
 using ::teaql::ACTION_LIST_KEY;
 using ::teaql::Aggregate;
 using ::teaql::AggregateFunction;
@@ -82,9 +115,12 @@ using ::teaql::DynamicFieldMergeShapes;
 using ::teaql::DynamicFieldValues;
 
 using ::teaql::EntityDescriptor;
+using ::teaql::EntityDescriptorData;
+using ::teaql::InheritanceChild;
 using ::teaql::EntityDescriptorStore;
 using ::teaql::EntityError;
 using ::teaql::EntityJsonTraversal;
+using ::teaql::EntityJsonTraversalError;
 using ::teaql::EntityGraph;
 using ::teaql::EntityGraphNode;
 using ::teaql::EntityGraphOperation;
@@ -103,7 +139,19 @@ using ::teaql::LEGACY_DAILY_SEQUENCE_PROFILE;
 using ::teaql::ModelDecodeError;
 using ::teaql::ModelResult;
 using ::teaql::MutationKind;
+using ::teaql::MutationVersionError;
+
+namespace mutation_version {
+using ::teaql::mutation_version::Transition;
+using ::teaql::mutation_version::updated;
+using ::teaql::mutation_version::deleted;
+using ::teaql::mutation_version::recovered;
+}
+
 using ::teaql::MutationValues;
+using ::teaql::MutationField;
+using ::teaql::NamedEntries;
+using ::teaql::FieldEntries;
 using ::teaql::NamedExpr;
 using ::teaql::ObjectGroupBy;
 using ::teaql::OrderBy;
@@ -235,6 +283,36 @@ using ::teaql::dynamic_search::write_debug;
 }
 
 export namespace teaql::core {
+using ::teaql::core::ExpressionPath;
+using ::teaql::core::PreloadGuidance;
+using ::teaql::core::WireNotLoadedDiagnostic;
+using ::teaql::core::NotLoadedDiagnostic;
+using ::teaql::core::JsonFieldNamingProfile;
+using ::teaql::core::LocationSegment;
+using ::teaql::core::WireLocationSegment;
+using ::teaql::core::ObjectLocation;
+using ::teaql::core::json_field_name;
+using ::teaql::core::json_field_naming_from_model_value;
+using ::teaql::core::EntityTypeId;
+using ::teaql::core::FieldSlot;
+using ::teaql::core::RelationSlot;
+using ::teaql::core::ModelSymbols;
+using ::teaql::core::EntitySymbols;
+using ::teaql::core::SymbolNames;
+using ::teaql::core::QueryOperationKind;
+using ::teaql::core::QueryOperation;
+using ::teaql::core::QueryRequestScope;
+using ::teaql::core::QueryRequestTraceNode;
+using ::teaql::core::StatisticalPlan;
+using ::teaql::core::StatisticalLayer;
+using ::teaql::core::RollupEdge;
+using ::teaql::core::DimensionBinding;
+using ::teaql::core::MeasureBinding;
+using ::teaql::core::StatisticalPlanError;
+using ::teaql::core::GroupingExpressionSource;
+using ::teaql::core::statistical_query_graph;
+using ::teaql::core::has_nested_statistics;
+using ::teaql::core::grouping_expression_source;
 using ::teaql::core::ACTION_LIST_KEY;
 using ::teaql::core::Aggregate;
 using ::teaql::core::AggregateFunction;
@@ -277,9 +355,12 @@ using ::teaql::core::DynamicFieldMergeShapes;
 using ::teaql::core::DynamicFieldValues;
 
 using ::teaql::core::EntityDescriptor;
+using ::teaql::core::EntityDescriptorData;
+using ::teaql::core::InheritanceChild;
 using ::teaql::core::EntityDescriptorStore;
 using ::teaql::core::EntityError;
 using ::teaql::core::EntityJsonTraversal;
+using ::teaql::core::EntityJsonTraversalError;
 using ::teaql::core::EntityGraph;
 using ::teaql::core::EntityGraphBuilder;
 using ::teaql::core::EntityGraphNode;
@@ -293,6 +374,9 @@ using ::teaql::core::IdentifiableEntity;
 using ::teaql::core::InsertCommand;
 using ::teaql::core::MutationKind;
 using ::teaql::core::MutationValues;
+using ::teaql::core::MutationField;
+using ::teaql::core::NamedEntries;
+using ::teaql::core::FieldEntries;
 using ::teaql::core::NamedExpr;
 using ::teaql::core::ObjectGroupBy;
 using ::teaql::core::OrderBy;
@@ -362,6 +446,7 @@ using ::teaql::request::UnsafeRawSqlSegment;
 using ::teaql::request::apply_relation_selections;
 using ::teaql::request::apply_runtime_metadata;
 using ::teaql::request::attach_facets;
+using ::teaql::request::clear_rollup_navigation;
 using ::teaql::request::dynamic_json_filter_expr;
 using ::teaql::request::dynamic_json_operator;
 using ::teaql::request::dynamic_json_u64_field;
@@ -375,6 +460,7 @@ using ::teaql::request::remove_default_live_filter;
 using ::teaql::request::remove_filter_expr;
 using ::teaql::request::required_text;
 using ::teaql::request::required_value;
+using ::teaql::request::rollup_navigation_membership;
 using ::teaql::request::runtime_relation_aggregates;
 using ::teaql::request::write_debug;
 }
@@ -420,6 +506,7 @@ using ::teaql::core::business_id::LEGACY_DAILY_SEQUENCE_PROFILE;
 }
 
 export namespace teaql::core {
+namespace aggregation_plan = ::teaql::aggregation_plan;
 namespace dynamic_search = ::teaql::dynamic_search;
 namespace eval = ::teaql::eval;
 namespace request = ::teaql::request;
@@ -454,4 +541,78 @@ using ::teaql::core::dynamic_fields::DynamicFieldMutation;
 using ::teaql::core::dynamic_fields::DynamicFieldValue;
 using ::teaql::core::dynamic_fields::DynamicFieldMergeShapes;
 using ::teaql::core::dynamic_fields::DynamicFieldValues;
+}
+
+export namespace teaql::aggregation_plan {
+using ::teaql::aggregation_plan::StatisticalPlan;
+using ::teaql::aggregation_plan::StatisticalLayer;
+using ::teaql::aggregation_plan::RollupEdge;
+using ::teaql::aggregation_plan::DimensionBinding;
+using ::teaql::aggregation_plan::MeasureBinding;
+using ::teaql::aggregation_plan::StatisticalPlanError;
+using ::teaql::aggregation_plan::GroupingExpressionSource;
+using ::teaql::aggregation_plan::statistical_query_graph;
+using ::teaql::aggregation_plan::has_nested_statistics;
+using ::teaql::aggregation_plan::grouping_expression_source;
+}
+
+export namespace teaql::request_tree {
+using ::teaql::request_tree::QueryOperationKind;
+using ::teaql::request_tree::QueryOperation;
+using ::teaql::request_tree::QueryRequestScope;
+using ::teaql::request_tree::QueryRequestTraceNode;
+}
+
+export namespace teaql::core {
+namespace object_storage = ::teaql::object_storage;
+}
+
+export namespace teaql {
+using ::teaql::MAX_PUT_SIZE;
+using ::teaql::StorageErrorCode;
+using ::teaql::StorageError;
+using ::teaql::WriteMode;
+using ::teaql::Disposition;
+using ::teaql::StorageBytes;
+using ::teaql::StorageMetadata;
+using ::teaql::StorageChunk;
+using ::teaql::ObjectKey;
+using ::teaql::PutOptions;
+using ::teaql::ObjectMetadata;
+using ::teaql::ContentStream;
+using ::teaql::ObjectContent;
+using ::teaql::ReadUrlOptions;
+using ::teaql::ObjectReadUrl;
+using ::teaql::as_str;
+using ::teaql::display_string;
+}
+
+export namespace teaql::core {
+using ::teaql::core::ContentStream;
+using ::teaql::core::ObjectKey;
+using ::teaql::core::PutOptions;
+using ::teaql::core::ObjectMetadata;
+using ::teaql::core::ObjectContent;
+using ::teaql::core::ReadUrlOptions;
+using ::teaql::core::ObjectReadUrl;
+using ::teaql::core::StorageError;
+using ::teaql::core::StorageErrorCode;
+using ::teaql::core::WriteMode;
+using ::teaql::core::Disposition;
+}
+
+export namespace teaql::object_storage {
+using ::teaql::object_storage::Bytes;
+using ::teaql::object_storage::ContentStream;
+using ::teaql::object_storage::Disposition;
+using ::teaql::object_storage::MAX_PUT_SIZE;
+using ::teaql::object_storage::ObjectContent;
+using ::teaql::object_storage::ObjectKey;
+using ::teaql::object_storage::ObjectMetadata;
+using ::teaql::object_storage::ObjectReadUrl;
+using ::teaql::object_storage::PutOptions;
+using ::teaql::object_storage::ReadUrlOptions;
+using ::teaql::object_storage::StorageError;
+using ::teaql::object_storage::StorageErrorCode;
+using ::teaql::object_storage::WriteMode;
 }

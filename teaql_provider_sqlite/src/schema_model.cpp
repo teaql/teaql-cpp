@@ -138,9 +138,14 @@ void ensure_sqlite_column_compatibility(Memory r,
     case DataType::F64:
         compatible = family == "real";
         break;
-    case DataType::Decimal:
-        compatible = family == "numeric";
+    case DataType::Binary:
+        compatible = family == "blob";
         break;
+    case DataType::Decimal: {
+        auto base = actual.substr(0, actual.find('('));
+        trim(base);
+        compatible = sqlite_identifier_lower(r, base) == "decimal_text";
+    } break;
     case DataType::Text:
     case DataType::LargeText:
         compatible = family == "text";
@@ -165,7 +170,8 @@ void ensure_sqlite_column_compatibility(Memory r,
                                            "LargeText",
                                            "Json",
                                            "Date",
-                                           "Timestamp"};
+                                           "Timestamp",
+                                           "Binary"};
         auto message = location(r, "ensure schema incompatible column type: ", e, p);
         message += ", expected=";
         message += types[unsigned(p.data_type)];

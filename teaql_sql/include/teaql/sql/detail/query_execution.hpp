@@ -14,6 +14,7 @@ inline ExecutionMetadata query_diagnostic_metadata(Memory r,
     ExecutionMetadata metadata(
         std::allocator_arg, Allocator(r), DataServiceOperation::Query, now, now);
     metadata.sql_log = clone_in(r, compiled.log_context);
+    metadata.sql_log.request_trace_chain = request.business_trace_chain();
     switch (dialect.kind()) {
     case DatabaseKind::Sqlite:
         metadata.backend = "sqlite";
@@ -63,7 +64,7 @@ public:
             if (!initialized_) {
                 request_.require_valid_intent();
                 try {
-                    initialize();
+                    initialize(wake);
                 } catch (const SqlCompileError& e) {
                     return Output::err(resource_,
                                        Error::compile(resource_, clone_in(resource_, e)));
@@ -78,7 +79,10 @@ public:
                 }
             }
             forwarding_.attach(pending_->wake_signal(), wake);
-            auto* result = pending_->poll();
+            auto* result = diagnostic_ ? diagnostic_->poll_with_context([&] {
+                return pending_->poll();
+            })
+                                       : pending_->poll();
             if (!result) {
                 return {};
             }
@@ -93,6 +97,26 @@ public:
                     Error::transport(resource_, copy_or_take_error(*completed, *result)));
             }
             Vector<CompactRow> rows(result->value(), resource_);
+            if (statistical_plan_) {
+                auto decoded =
+                    decode_statistical_rows(resource_, *statistical_plan_, std::move(rows));
+                if (!decoded) {
+                    if (diagnostic_) {
+                        diagnostic_->fail();
+                    }
+                    return Output::err(resource_,
+                                       Error::persisted_record(resource_, decoded.error()));
+                }
+                rows = std::move(decoded).value();
+            } else if (dialect_.kind() == DatabaseKind::Sqlite) {
+                if (auto error = normalize_exact_decimal_aggregates(
+                        resource_, *entity_, request_.query, rows)) {
+                    if (diagnostic_) {
+                        diagnostic_->fail();
+                    }
+                    return Output::err(resource_, Error::persisted_record(resource_, *error));
+                }
+            }
             auto metadata =
                 diagnostic_ ? diagnostic_->success() : std::optional<ExecutionMetadata>{};
             if (!metadata) {
@@ -114,6 +138,7 @@ public:
     void finish_and_wait() noexcept {
         forwarding_.reset();
         compiled_.reset();
+        statistical_plan_.reset();
     }
 
     void cancel_and_wait() noexcept {
@@ -122,6 +147,7 @@ public:
             diagnostic_->cancel();
         }
         compiled_.reset();
+        statistical_plan_.reset();
     }
 
 private:
@@ -133,7 +159,7 @@ private:
         pending_ = nullptr;
     }
 
-    void initialize() {
+    void initialize(WakeSignal& wake) {
         auto* entity = cache_.entity_descriptor(schema_, request_.query.entity);
         if (!entity) {
             throw SqlCompileError(std::allocator_arg,
@@ -141,16 +167,22 @@ private:
                                   SqlCompileError::Code::UnknownEntity,
                                   request_.query.entity);
         }
-        if (allow_probes_ && !request_.capture_execution_metadata &&
-            dialect_.prefers_small_parent_relation_probes() &&
-            !request_.query.top_n_probe_parent_threshold_value) {
+        entity_ = entity;
+        if (request_.query.requires_statistical_plan()) {
+            auto [plan, compiled] = cache_.compile_select_for_execution(
+                resource_, dialect_, schema_, *entity, request_.query);
+            statistical_plan_ = std::move(plan);
+            compiled_.emplace(std::move(compiled));
+        } else if (allow_probes_ && !request_.capture_execution_metadata &&
+                   dialect_.prefers_small_parent_relation_probes() &&
+                   !request_.query.top_n_probe_parent_threshold_value) {
             if (auto* values = partition_probe_values(request_.query);
                 values && values->size() >= 2) {
                 auto first = scalar_partition_probe_query(resource_, request_.query, (*values)[0]);
                 auto second = scalar_partition_probe_query(resource_, request_.query, (*values)[1]);
                 if (first && second) {
                     auto compiled =
-                        cache_.compile_select_cached(resource_, dialect_, *entity, *first);
+                        cache_.compile_select_cached(resource_, dialect_, schema_, *entity, *first);
                     auto params = collect_select_params(
                         resource_, *entity, *second, dialect_.large_in_uses_array_param());
                     for (std::size_t i = 0; i < std::min(compiled.params.size(), params.size());
@@ -166,14 +198,16 @@ private:
                 }
             }
         }
-        compiled_.emplace(
-            cache_.compile_select_cached(resource_, dialect_, *entity, request_.query));
+        if (!compiled_) {
+            compiled_.emplace(cache_.compile_select_cached(
+                resource_, dialect_, schema_, *entity, request_.query));
+        }
         std::optional<ExecutionMetadata> metadata;
         if (request_.capture_execution_metadata) {
             metadata.emplace(query_diagnostic_metadata(resource_, dialect_, *compiled_, request_));
         }
         diagnostic_.emplace(
-            std::allocator_arg, Allocator(resource_), std::move(metadata), observer_);
+            std::allocator_arg, Allocator(resource_), std::move(metadata), observer_, &wake);
     }
 
     Memory resource_;
@@ -186,6 +220,8 @@ private:
     std::optional<ExecutionObserver> observer_;
     bool initialized_ = false, repeated_ = false;
     std::optional<CompiledQuery> compiled_;
+    ScopedBox<StatisticalPlan> statistical_plan_;
+    const EntityDescriptor* entity_ = nullptr;
     std::size_t param_index_ = 0;
     std::span<const Value> probe_values_;
     DataServiceOperationResult<Vector<CompactRow>, E>* pending_ = nullptr;

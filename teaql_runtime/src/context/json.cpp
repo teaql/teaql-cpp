@@ -79,7 +79,8 @@ Value scalar(Memory r,
         }
         break;
     case DataType::I64:
-        if (auto v = signed_number(value)) {
+        if (auto v = signed_number(value);
+            v && (!field.is_int32 || (*v >= INT32_MIN && *v <= INT32_MAX))) {
             return Value(r, *v);
         }
         break;
@@ -120,6 +121,13 @@ Value scalar(Memory r,
     case DataType::LargeText:
         if (text) {
             return Value(r, *text);
+        }
+        break;
+    case DataType::Binary:
+        if (text) {
+            if (auto binary = Value::binary_from_base64(r, *text)) {
+                return std::move(*binary);
+            }
         }
         break;
     case DataType::Json:

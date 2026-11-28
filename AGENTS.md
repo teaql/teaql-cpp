@@ -12,13 +12,20 @@
   Add braces explicitly in macros and around preprocessor-dependent bodies, which
   clang-format cannot always rewrite. Review brace insertion and run relevant tests.
 
-- Baseline: Rust v5.0.6 at the exact commit in `upstream.lock.json`. The source
-  repository's active branch is not the reference. Use `scripts/verify_upstream.py`.
+- Qualified source baseline: Rust 8.2.0 and Generator 4.3.0 at the exact commits in
+  `migration_targets.lock.json`. Follow `docs/migration_8_2_0_plan.md` for scope,
+  runtime-first stages and complete acceptance. Preserve the 5.0.6 reference in
+  `upstream.lock.json` and its existing gates as historical evidence during the
+  source history; `scripts/verify_upstream.py` verifies that retained reference.
+  The complete handoff is recorded in `docs/parity/v8_2_0/final_baseline_handoff.md`.
+  Preserve all seven explicit compatibility exceptions, including common inherited
+  family IDs and cleared committed child intent after audit delivery failure.
+  A source repository's active branch is never the reference.
 - Edge runtime, kernel first. SQLite only. Do not add PostgreSQL/MySQL, cloud,
   web, cache, or unrelated Rust ecosystem integrations to the migration scope.
 - Keep the implementation compact. Prefer C++20 standard facilities. SQLite is
   the planned database dependency; justify any additional dependency before adding it.
-- Preserve every Rust 5.0.6 core concept, responsibility, and abstraction. Compact
+- Preserve every in-scope Rust core concept, responsibility, and abstraction. Compact
   means few dependencies, not fewer design elements. Follow docs/design_parity.md
   and the six-stage docs/migration_plan.md; the source inventory is not proof of parity.
 - Do not merge data-service, SQL executor, transport, provider, or runtime layers.
@@ -66,7 +73,7 @@
 - SQLite/system/GPU resources need actual cleanup before arena reclamation;
   asynchronous work must complete before freeing its referenced host memory.
 - Preserve Rust core query/mutation/trace semantics, including distinct mutation,
-  snapshot, and generated-value types. Preserve 5.0.6 log provenance/privacy when
+  snapshot, and generated-value types. Preserve the locked source's log provenance/privacy when
   implementing logs. Do not claim unsupported features or ordinary CRUD as graph save.
 - Follow docs/cpp_generator_parity_plan.md for remaining Rust generator alignment.
   Keep a locked-source capability ledger and qualify runtime mechanics before
@@ -87,8 +94,9 @@
   historical move ledger hashes and replay their fixed C++ checkpoint with
   `python3 scripts/verify_module_paths.py --historical-checkpoint` when auditing
   the original unchanged-function M1a move.
-- Update migration status honestly. The six-stage 5.0.5 qualification is historical. The active baseline is 5.0.6;
-  follow docs/baseline_5_0_6_upgrade.md and requalify changed source contracts,
+- Update migration status honestly. The 5.0.5 and completed 5.0.6 qualifications
+  are historical checkpoints. Follow `docs/migration_8_2_0_plan.md` for 8.2.0 and
+  retain `docs/baseline_5_0_6_upgrade.md` for its recorded history. Requalify changed source contracts,
   ledgers and oracle corpora without relabeling old evidence. Preserve graph/
   ledger, governance and audit abstractions; do not claim new baseline acceptance
   before evidence, GPU adapters, external integrations or physical-router execution.

@@ -139,6 +139,7 @@ public:
                     continue;
                 }
                 auto query = clone_in(r, aggregate.query);
+                query.clear_request_scope();
                 query.entity = plan_->target_entity;
                 if (!query.aggregation_cache && cache_ && cache_->propagate) {
                     query.aggregation_cache = AggregationCacheOptions{
@@ -161,8 +162,14 @@ public:
                 query.and_filter(Expr::in_list(r, plan_->foreign_key, ids));
                 auto parent = EntityDataServiceAccess::scoped(service_, service_.entity());
                 parent.with_trace_context(trace_);
-                auto& repo = context().template make<EntityDataService<E>>(
-                    EntityDataServiceAccess::relation_child(parent, *plan_));
+                auto scoped = EntityDataServiceAccess::aggregate_child(parent, *plan_, aggregate);
+                if (!scoped) {
+                    return R::err(
+                        r,
+                        DataServiceError<typename E::Error>::runtime(r, std::move(scoped).error()));
+                }
+                auto& repo =
+                    context().template make<EntityDataService<E>>(std::move(scoped).value());
                 auto& child = fetch_(repo, std::move(query));
                 if (child.memory_resource() != r) {
                     child.cancel();

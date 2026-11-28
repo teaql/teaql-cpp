@@ -114,7 +114,7 @@ static void mutation_entry(bool pending) {
                         std::allocator_arg, Allocator(r), "Parent", std::uint64_t{7});
                 } else if constexpr (Kind == 3) {
                     return RecoverCommand(
-                        std::allocator_arg, Allocator(r), "Parent", std::uint64_t{7}, 3);
+                        std::allocator_arg, Allocator(r), "Parent", std::uint64_t{7}, -3);
                 } else if constexpr (Kind == 4) {
                     BatchInsertCommand value(std::allocator_arg, Allocator(r), "Parent");
                     auto& fields = value.batch_values.emplace_back();

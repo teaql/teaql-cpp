@@ -35,7 +35,7 @@ static void safe_target_source_contracts(UserContext& user_context) {
         RawAuditEvent::created(r, "OrderItem", values),
         RawAuditEvent::updated_with_old_values(r, "OrderItem", values, {}, values, names),
         RawAuditEvent::deleted_with_old_values(r, "OrderItem", id, 1, old),
-        RawAuditEvent::recovered_with_old_values(r, "OrderItem", id, -1, old)};
+        std::move(RawAuditEvent::recovered_with_old_values(r, "OrderItem", id, -1, old)).value()};
     for (auto& raw : events) {
         root_only(raw);
         auto safe = raw.build_safe_event(r, names, 3);

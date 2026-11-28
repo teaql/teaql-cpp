@@ -1,0 +1,3454 @@
+{
+  "schema": "teaql.cpp.runtime_logging_reconfiguration_corpus.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "cases": [
+    {
+      "name": "name/json/0",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "Next"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/json/1",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": ""
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/json/2",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "CON"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/json/3",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "a/b"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/json/4",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "a\nb"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/json/5",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "a\tb"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/json/6",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "a\u0000b"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/json/7",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "业务"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/json/8",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "a b"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/json/9",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "size/json/0",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 0
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "size/json/1",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 1
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "size/json/2",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 100
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "size/json/3",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 1024
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "size/json/4",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 9223372036854775807
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "size/json/5",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 9223372036854775808
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "size/json/6",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 18446744073709551615
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "files/json/0",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 1
+          },
+          {
+            "op": "files",
+            "value": 0
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "files/json/1",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 1
+          },
+          {
+            "op": "files",
+            "value": 1
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "files/json/2",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 1
+          },
+          {
+            "op": "files",
+            "value": 2
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "files/json/3",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 1
+          },
+          {
+            "op": "files",
+            "value": 7
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "files/json/4",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 1
+          },
+          {
+            "op": "files",
+            "value": 2147483647
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "files/json/5",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 1
+          },
+          {
+            "op": "files",
+            "value": 2147483648
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "files/json/6",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 1
+          },
+          {
+            "op": "files",
+            "value": 4294967295
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "format/json/0",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "format",
+            "value": "json"
+          },
+          {
+            "op": "files",
+            "value": 0
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/fresh.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log.3",
+          "content": "Existing archive\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "format/json/1",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "format",
+            "value": "human"
+          },
+          {
+            "op": "files",
+            "value": 0
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/fresh.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log.3",
+          "content": "Existing archive\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "format/json/2",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "format",
+            "value": ""
+          },
+          {
+            "op": "files",
+            "value": 0
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/fresh.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log.3",
+          "content": "Existing archive\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "format/json/3",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "format",
+            "value": "JSON"
+          },
+          {
+            "op": "files",
+            "value": 0
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/fresh.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log.3",
+          "content": "Existing archive\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "format/json/4",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "format",
+            "value": "other"
+          },
+          {
+            "op": "files",
+            "value": 0
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/fresh.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log.3",
+          "content": "Existing archive\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "format/json/5",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "format",
+            "value": "human\n"
+          },
+          {
+            "op": "files",
+            "value": 0
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/fresh.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log.3",
+          "content": "Existing archive\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "path/json/0",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": "$ROOT/next.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/recovered.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "victim",
+          "content": "Do not truncate this file\n"
+        },
+        {
+          "kind": "directory",
+          "path": "directory"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "path/json/1",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": "relative.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/recovered.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "victim",
+          "content": "Do not truncate this file\n"
+        },
+        {
+          "kind": "directory",
+          "path": "directory"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "path/json/2",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": "$ROOT/missing/next.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/recovered.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "victim",
+          "content": "Do not truncate this file\n"
+        },
+        {
+          "kind": "directory",
+          "path": "directory"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "path/json/3",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": "$ROOT/victim\u0000suffix"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/recovered.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "victim",
+          "content": "Do not truncate this file\n"
+        },
+        {
+          "kind": "directory",
+          "path": "directory"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "path/json/4",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": "victim\u0000suffix"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/recovered.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "victim",
+          "content": "Do not truncate this file\n"
+        },
+        {
+          "kind": "directory",
+          "path": "directory"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "path/json/5",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": "$ROOT/directory"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/recovered.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "victim",
+          "content": "Do not truncate this file\n"
+        },
+        {
+          "kind": "directory",
+          "path": "directory"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "path/json/6",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": "file:$ROOT/literal.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/recovered.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "victim",
+          "content": "Do not truncate this file\n"
+        },
+        {
+          "kind": "directory",
+          "path": "directory"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "console/json/events.log",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": null
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/temporary.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": null
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "console/json/stdout",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "stdout"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": null
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/temporary.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": null
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "console/json/stderr",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "stderr"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": null
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/temporary.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": null
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "console/json/-",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "-"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": null
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/temporary.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": null
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "combined/json",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "json",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "Next"
+          },
+          {
+            "op": "size",
+            "value": 0
+          },
+          {
+            "op": "files",
+            "value": 1
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/other.log"
+          },
+          {
+            "op": "format",
+            "value": "human"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "files",
+            "value": 0
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "name",
+            "value": "Final"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/human/0",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "Next"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/human/1",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": ""
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/human/2",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "CON"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/human/3",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "a/b"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/human/4",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "a\nb"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/human/5",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "a\tb"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/human/6",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "a\u0000b"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/human/7",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "业务"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/human/8",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "a b"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "name/human/9",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "size/human/0",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 0
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "size/human/1",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 1
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "size/human/2",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 100
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "size/human/3",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 1024
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "size/human/4",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 9223372036854775807
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "size/human/5",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 9223372036854775808
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "size/human/6",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 18446744073709551615
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "files/human/0",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 1
+          },
+          {
+            "op": "files",
+            "value": 0
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "files/human/1",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 1
+          },
+          {
+            "op": "files",
+            "value": 1
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "files/human/2",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 1
+          },
+          {
+            "op": "files",
+            "value": 2
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "files/human/3",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 1
+          },
+          {
+            "op": "files",
+            "value": 7
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "files/human/4",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 1
+          },
+          {
+            "op": "files",
+            "value": 2147483647
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "files/human/5",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 1
+          },
+          {
+            "op": "files",
+            "value": 2147483648
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "files/human/6",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "size",
+            "value": 1
+          },
+          {
+            "op": "files",
+            "value": 4294967295
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "format/human/0",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "format",
+            "value": "json"
+          },
+          {
+            "op": "files",
+            "value": 0
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/fresh.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log.3",
+          "content": "Existing archive\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "format/human/1",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "format",
+            "value": "human"
+          },
+          {
+            "op": "files",
+            "value": 0
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/fresh.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log.3",
+          "content": "Existing archive\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "format/human/2",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "format",
+            "value": ""
+          },
+          {
+            "op": "files",
+            "value": 0
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/fresh.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log.3",
+          "content": "Existing archive\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "format/human/3",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "format",
+            "value": "JSON"
+          },
+          {
+            "op": "files",
+            "value": 0
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/fresh.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log.3",
+          "content": "Existing archive\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "format/human/4",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "format",
+            "value": "other"
+          },
+          {
+            "op": "files",
+            "value": 0
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/fresh.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log.3",
+          "content": "Existing archive\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "format/human/5",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "format",
+            "value": "human\n"
+          },
+          {
+            "op": "files",
+            "value": 0
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/fresh.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "events.log.3",
+          "content": "Existing archive\n"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "path/human/0",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": "$ROOT/next.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/recovered.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "victim",
+          "content": "Do not truncate this file\n"
+        },
+        {
+          "kind": "directory",
+          "path": "directory"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "path/human/1",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": "relative.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/recovered.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "victim",
+          "content": "Do not truncate this file\n"
+        },
+        {
+          "kind": "directory",
+          "path": "directory"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "path/human/2",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": "$ROOT/missing/next.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/recovered.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "victim",
+          "content": "Do not truncate this file\n"
+        },
+        {
+          "kind": "directory",
+          "path": "directory"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "path/human/3",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": "$ROOT/victim\u0000suffix"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/recovered.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "victim",
+          "content": "Do not truncate this file\n"
+        },
+        {
+          "kind": "directory",
+          "path": "directory"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "path/human/4",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": "victim\u0000suffix"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/recovered.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "victim",
+          "content": "Do not truncate this file\n"
+        },
+        {
+          "kind": "directory",
+          "path": "directory"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "path/human/5",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": "$ROOT/directory"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/recovered.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "victim",
+          "content": "Do not truncate this file\n"
+        },
+        {
+          "kind": "directory",
+          "path": "directory"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "path/human/6",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": "file:$ROOT/literal.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "snapshot"
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/recovered.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [
+        {
+          "kind": "file",
+          "path": "victim",
+          "content": "Do not truncate this file\n"
+        },
+        {
+          "kind": "directory",
+          "path": "directory"
+        }
+      ],
+      "process_environment": {}
+    },
+    {
+      "name": "console/human/events.log",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": null
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/temporary.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": null
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "console/human/stdout",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "stdout"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": null
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/temporary.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": null
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "console/human/stderr",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "stderr"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": null
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/temporary.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": null
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "console/human/-",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "-"
+        },
+        "actions": [
+          {
+            "op": "path",
+            "value": null
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/temporary.log"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": null
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    },
+    {
+      "name": "combined/human",
+      "input": {
+        "working_directory": "$ROOT",
+        "log_format": "human",
+        "environment": {
+          "TEAQL_LOG_ENDPOINT": "events.log"
+        },
+        "actions": [
+          {
+            "op": "name",
+            "value": "Next"
+          },
+          {
+            "op": "size",
+            "value": 0
+          },
+          {
+            "op": "files",
+            "value": 1
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "path",
+            "value": "$ROOT/other.log"
+          },
+          {
+            "op": "format",
+            "value": "json"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "files",
+            "value": 0
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          },
+          {
+            "op": "name",
+            "value": "Final"
+          },
+          {
+            "op": "write",
+            "fields": {
+              "category": "QUERY",
+              "outcome": "success"
+            }
+          }
+        ]
+      },
+      "setup": [],
+      "process_environment": {}
+    }
+  ]
+}

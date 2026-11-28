@@ -1,0 +1,85 @@
+{
+  "schema": "teaql.cpp.historical_logging_replay.v1",
+  "cpp": {
+    "tag": "0.1.0",
+    "commit": "77652acb641c07a42546b4d90240b38bafd92e61"
+  },
+  "runtime": {
+    "version": "5.0.6",
+    "reference": ".reference/teaql-rs",
+    "commit": "fe82a18982415f1746df9a2cf7c42f5e9abdc6d3"
+  },
+  "generator": {
+    "reference": ".reference/teaql_code_gen",
+    "commit": "45e1572c4956ca963410d8ea436ead3c8857087a"
+  },
+  "toolchains_lock_sha256": "cb872117610ef3606215c9ac92f40382fd21321aedf731249175b8f4ff53c102",
+  "utility_sha256": "931cad42a14d6edfda22b57eae21f02f9c8d7635083c732ca59c326d457305ad",
+  "profiles": [
+    {
+      "preset": "native",
+      "targets": [
+        "teaql_log_manager_tests",
+        "teaql_log_formatter_tests",
+        "teaql_log_manager_probe",
+        "teaql_log_formatter_probe",
+        "teaql_audit_event_probe",
+        "teaql_runtime_log_probe"
+      ],
+      "tests": [
+        "log_manager_contracts",
+        "log_formatter_contracts",
+        "log_manager_rust_parity",
+        "log_formatter_rust_parity",
+        "audit_event_rust_parity",
+        "parity_logging_cli_source_contracts",
+        "parity_logging_cli_source_controls",
+        "logging_cli_source_rust_parity",
+        "parity_profile_public_cli_source_controls",
+        "parity_profile_case_admission"
+      ],
+      "fixture_closure": [
+        "audit_event_rust_parity",
+        "log_formatter_contracts",
+        "log_formatter_rust_parity",
+        "log_manager_contracts",
+        "log_manager_rust_parity",
+        "logging_cli_source_rust_parity",
+        "parity_logging_cli_source_contracts",
+        "parity_logging_cli_source_controls",
+        "parity_profile_case_admission",
+        "parity_profile_public_cli_source_contracts",
+        "parity_profile_public_cli_source_controls"
+      ]
+    },
+    {
+      "preset": "modules_native",
+      "targets": [
+        "teaql_module_log_manager_tests",
+        "teaql_module_log_formatter_tests",
+        "teaql_module_log_manager_probe",
+        "teaql_module_log_formatter_probe",
+        "teaql_module_audit_event_probe",
+        "teaql_module_runtime_log_probe"
+      ],
+      "tests": [
+        "module_log_manager_contracts",
+        "module_log_formatter_contracts",
+        "module_log_manager_rust_parity",
+        "module_log_formatter_rust_parity",
+        "module_audit_event_rust_parity"
+      ],
+      "fixture_closure": [
+        "module_audit_event_rust_parity",
+        "module_log_formatter_contracts",
+        "module_log_formatter_rust_parity",
+        "module_log_manager_contracts",
+        "module_log_manager_rust_parity",
+        "module_parity_logging_cli_source_contracts",
+        "module_parity_profile_public_cli_source_contracts",
+        "module_source_contract_bindings"
+      ]
+    }
+  ],
+  "scope": "Unchanged C++ 0.1.0 / Rust 5.0.6 LogManager, formatter, audit-event and complete logging CLI fixture execution. Separate from current 8.2.0 runtime acceptance and from full other-domain profile CLI execution."
+}

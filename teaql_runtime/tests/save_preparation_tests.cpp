@@ -23,10 +23,13 @@ static void install(UserContext& user) {
     auto parent = descriptor(r, "Parent");
     parent.relation("kids", "Child").local("id").foreign("parent_id");
     auto child = descriptor(r, "Child");
+    child.property("parent_id", DataType::U64);
     child.relation("leaves", "Leaf").local("id").foreign("parent_id");
+    auto leaf = descriptor(r, "Leaf");
+    leaf.property("parent_id", DataType::U64);
     module.descriptor(std::move(parent))
         .descriptor(std::move(child))
-        .descriptor(descriptor(r, "Leaf"))
+        .descriptor(std::move(leaf))
         .apply_to(user);
 }
 
@@ -138,13 +141,13 @@ static void ledger_discovery_and_merge() {
     found.dirty_fields->emplace("name");
     found.original_values.emplace(r);
     found.original_values->fields.emplace(String("version", r), Value(r, std::int64_t{5}));
-    check(bool(detail::merge_relation_mutations_into_root(target, graph)) &&
+    check(bool(detail::merge_relation_mutations_into_root(*user, target, graph)) &&
               target.get(child, "name") && target.is_new(leaf) &&
               target.get_original_version(child) == 5,
           "relation merge preserves dirty fields, versions and create roles");
     GraphNode broken(std::allocator_arg, Allocator(r), "Child");
     graph.relation("z", broken);
-    auto error = detail::merge_relation_mutations_into_root(target, graph);
+    auto error = detail::merge_relation_mutations_into_root(*user, target, graph);
     check(!error && target.get(child, "name"),
           "later malformed child does not roll back already merged ledger state");
 }
@@ -278,6 +281,51 @@ static void saved_dynamic_installation_errors() {
     }
 }
 
+static void restored_view_geometry() {
+    GlobalContext global;
+    auto user_context = global.make_user_context();
+    auto r = user_context->memory_resource();
+    for (bool selected_null : {false, true}) {
+        Record fields(r);
+        fields.emplace(String("id", r), Value(r, std::uint64_t(7)));
+        fields.emplace(String("version", r), Value(r, std::int64_t(1)));
+        if (selected_null) {
+            fields.emplace(String("name", r), Value(r, TypedNull{DataType::Text}));
+        }
+        auto original = IndexedSavedModel::from_compact_row(
+            r, CompactRow(std::allocator_arg, Allocator(r), fields));
+        check(bool(original), "Original indexed view decodes");
+        auto state = original.value().loaded_state_snapshot();
+        check(state.has_value(), "The original view owns a value-free indexed snapshot");
+        GraphNode node(std::allocator_arg, Allocator(r), "Order");
+        node.values.fields = clone_record(r, fields);
+        Value::List hints(r);
+        hints.emplace_back("name");
+        node.values.fields.emplace(String("_loaded_fields", r), Value(r, hints));
+        auto& root = user_context->make<EntityRuntimeState>();
+        auto result = detail::decode_unchanged_ledger_entity<IndexedSavedModel>(
+            r, std::move(node), root, state, {});
+        check(bool(result) &&
+                  result.value().loaded_state_snapshot()->identity() == state->identity() &&
+                  result.value().loaded_state_snapshot()->get().is_loaded("name") == selected_null,
+              "No-op decoding restores the complete original availability rather than row hints");
+        check(!result.value().row.get("_loaded_fields") &&
+                  (!selected_null || result.value().row.get("name")->is_null()),
+              "No-op keeps selected NULL distinct from omission and removes internal markers");
+        auto other_context = global.make_user_context();
+        auto other_resource = other_context->memory_resource();
+        Record other_fields(other_resource);
+        auto foreign = IndexedSavedModel::from_compact_row(
+            other_resource,
+            CompactRow(std::allocator_arg, Allocator(other_resource), other_fields));
+        check(bool(foreign), "An independently owned view can be constructed");
+        auto rejected =
+            result.value().install_loaded_state_snapshot(*foreign.value().loaded_state_snapshot());
+        check(!rejected && result.value().loaded_state_snapshot()->identity() == state->identity(),
+              "A foreign Context snapshot cannot replace the no-op view's original state");
+    }
+}
+
 static void saved_dynamic_snapshot_precondition() {
     GlobalContext global;
     auto user_context = global.make_user_context();
@@ -303,6 +351,7 @@ int main() {
     auto* old = std::pmr::set_default_resource(std::pmr::null_memory_resource());
     try {
         saved_dynamic_snapshot_precondition();
+        restored_view_geometry();
         saved_dynamic_installation_errors();
         extraction_and_retention();
         preflight_and_partial_failure();

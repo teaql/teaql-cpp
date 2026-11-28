@@ -1,0 +1,1201 @@
+{
+  "schema": "teaql.cpp.sqlite_decimal_kernels_corpus.v1",
+  "runtime_commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "cases": [
+    {
+      "name": "valid_0",
+      "sql": "SELECT teaql_decimal_valid('0')",
+      "setup": []
+    },
+    {
+      "name": "singleton_0",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '0' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_1",
+      "sql": "SELECT teaql_decimal_valid('-0')",
+      "setup": []
+    },
+    {
+      "name": "singleton_1",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-0' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_2",
+      "sql": "SELECT teaql_decimal_valid('0.00')",
+      "setup": []
+    },
+    {
+      "name": "singleton_2",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '0.00' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_3",
+      "sql": "SELECT teaql_decimal_valid('-0.00')",
+      "setup": []
+    },
+    {
+      "name": "singleton_3",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-0.00' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_4",
+      "sql": "SELECT teaql_decimal_valid('1')",
+      "setup": []
+    },
+    {
+      "name": "singleton_4",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '1' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_5",
+      "sql": "SELECT teaql_decimal_valid('+1')",
+      "setup": []
+    },
+    {
+      "name": "singleton_5",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '+1' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_6",
+      "sql": "SELECT teaql_decimal_valid('01')",
+      "setup": []
+    },
+    {
+      "name": "singleton_6",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '01' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_7",
+      "sql": "SELECT teaql_decimal_valid('1.')",
+      "setup": []
+    },
+    {
+      "name": "singleton_7",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '1.' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_8",
+      "sql": "SELECT teaql_decimal_valid('.1')",
+      "setup": []
+    },
+    {
+      "name": "singleton_8",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '.1' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_9",
+      "sql": "SELECT teaql_decimal_valid('-.1')",
+      "setup": []
+    },
+    {
+      "name": "singleton_9",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-.1' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_10",
+      "sql": "SELECT teaql_decimal_valid('1.00')",
+      "setup": []
+    },
+    {
+      "name": "singleton_10",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '1.00' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_11",
+      "sql": "SELECT teaql_decimal_valid('-1.00')",
+      "setup": []
+    },
+    {
+      "name": "singleton_11",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-1.00' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_12",
+      "sql": "SELECT teaql_decimal_valid('1_000')",
+      "setup": []
+    },
+    {
+      "name": "singleton_12",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '1_000' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_13",
+      "sql": "SELECT teaql_decimal_valid('1_._0')",
+      "setup": []
+    },
+    {
+      "name": "singleton_13",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '1_._0' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_14",
+      "sql": "SELECT teaql_decimal_valid('1e2')",
+      "setup": []
+    },
+    {
+      "name": "singleton_14",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '1e2' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_15",
+      "sql": "SELECT teaql_decimal_valid('1E-28')",
+      "setup": []
+    },
+    {
+      "name": "singleton_15",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '1E-28' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_16",
+      "sql": "SELECT teaql_decimal_valid(' 1')",
+      "setup": []
+    },
+    {
+      "name": "singleton_16",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT ' 1' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_17",
+      "sql": "SELECT teaql_decimal_valid('1 ')",
+      "setup": []
+    },
+    {
+      "name": "singleton_17",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '1 ' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_18",
+      "sql": "SELECT teaql_decimal_valid('')",
+      "setup": []
+    },
+    {
+      "name": "singleton_18",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_19",
+      "sql": "SELECT teaql_decimal_valid('.')",
+      "setup": []
+    },
+    {
+      "name": "singleton_19",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '.' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_20",
+      "sql": "SELECT teaql_decimal_valid('+')",
+      "setup": []
+    },
+    {
+      "name": "singleton_20",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '+' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_21",
+      "sql": "SELECT teaql_decimal_valid('--1')",
+      "setup": []
+    },
+    {
+      "name": "singleton_21",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '--1' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_22",
+      "sql": "SELECT teaql_decimal_valid('NaN')",
+      "setup": []
+    },
+    {
+      "name": "singleton_22",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT 'NaN' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_23",
+      "sql": "SELECT teaql_decimal_valid('Infinity')",
+      "setup": []
+    },
+    {
+      "name": "singleton_23",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT 'Infinity' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_24",
+      "sql": "SELECT teaql_decimal_valid('79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "singleton_24",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_25",
+      "sql": "SELECT teaql_decimal_valid('-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "singleton_25",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_26",
+      "sql": "SELECT teaql_decimal_valid('79228162514264337593543950335.0')",
+      "setup": []
+    },
+    {
+      "name": "singleton_26",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335.0' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_27",
+      "sql": "SELECT teaql_decimal_valid('792281625142643375935439503350')",
+      "setup": []
+    },
+    {
+      "name": "singleton_27",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '792281625142643375935439503350' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_28",
+      "sql": "SELECT teaql_decimal_valid('0.0000000000000000000000000001')",
+      "setup": []
+    },
+    {
+      "name": "singleton_28",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '0.0000000000000000000000000001' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_29",
+      "sql": "SELECT teaql_decimal_valid('0.00000000000000000000000000001')",
+      "setup": []
+    },
+    {
+      "name": "singleton_29",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '0.00000000000000000000000000001' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_30",
+      "sql": "SELECT teaql_decimal_valid('1.00000000000000000000000000000')",
+      "setup": []
+    },
+    {
+      "name": "singleton_30",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '1.00000000000000000000000000000' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_31",
+      "sql": "SELECT teaql_decimal_valid('0.1111111111111111111111111111')",
+      "setup": []
+    },
+    {
+      "name": "singleton_31",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '0.1111111111111111111111111111' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_32",
+      "sql": "SELECT teaql_decimal_valid('0.11111111111111111111111111111')",
+      "setup": []
+    },
+    {
+      "name": "singleton_32",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '0.11111111111111111111111111111' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_33",
+      "sql": "SELECT teaql_decimal_valid('123456789012.3456789')",
+      "setup": []
+    },
+    {
+      "name": "singleton_33",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '123456789012.3456789' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_34",
+      "sql": "SELECT teaql_decimal_valid('3.50')",
+      "setup": []
+    },
+    {
+      "name": "singleton_34",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '3.50' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_35",
+      "sql": "SELECT teaql_decimal_valid('3.5')",
+      "setup": []
+    },
+    {
+      "name": "singleton_35",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '3.5' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_36",
+      "sql": "SELECT teaql_decimal_valid('12_')",
+      "setup": []
+    },
+    {
+      "name": "singleton_36",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '12_' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_37",
+      "sql": "SELECT teaql_decimal_valid('1..2')",
+      "setup": []
+    },
+    {
+      "name": "singleton_37",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '1..2' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_38",
+      "sql": "SELECT teaql_decimal_valid('KERNEL_PRIVATE_CANARY')",
+      "setup": []
+    },
+    {
+      "name": "singleton_38",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT 'KERNEL_PRIVATE_CANARY' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_39",
+      "sql": "SELECT teaql_decimal_valid('中文')",
+      "setup": []
+    },
+    {
+      "name": "singleton_39",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '中文' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_40",
+      "sql": "SELECT teaql_decimal_valid('1 ')",
+      "setup": []
+    },
+    {
+      "name": "singleton_40",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '1 ' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_41",
+      "sql": "SELECT teaql_decimal_valid('1_2.3_4')",
+      "setup": []
+    },
+    {
+      "name": "singleton_41",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '1_2.3_4' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_42",
+      "sql": "SELECT teaql_decimal_valid('1\t')",
+      "setup": []
+    },
+    {
+      "name": "singleton_42",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '1\t' v)",
+      "setup": []
+    },
+    {
+      "name": "valid_43",
+      "sql": "SELECT teaql_decimal_valid('1\n')",
+      "setup": []
+    },
+    {
+      "name": "singleton_43",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '1\n' v)",
+      "setup": []
+    },
+    {
+      "name": "storage_valid_0",
+      "sql": "SELECT teaql_decimal_valid(NULL)",
+      "setup": []
+    },
+    {
+      "name": "storage_sum_0",
+      "sql": "SELECT teaql_decimal_sum(NULL)",
+      "setup": []
+    },
+    {
+      "name": "storage_valid_1",
+      "sql": "SELECT teaql_decimal_valid(1)",
+      "setup": []
+    },
+    {
+      "name": "storage_sum_1",
+      "sql": "SELECT teaql_decimal_sum(1)",
+      "setup": []
+    },
+    {
+      "name": "storage_valid_2",
+      "sql": "SELECT teaql_decimal_valid(1.5)",
+      "setup": []
+    },
+    {
+      "name": "storage_sum_2",
+      "sql": "SELECT teaql_decimal_sum(1.5)",
+      "setup": []
+    },
+    {
+      "name": "storage_valid_3",
+      "sql": "SELECT teaql_decimal_valid(x'3132')",
+      "setup": []
+    },
+    {
+      "name": "storage_sum_3",
+      "sql": "SELECT teaql_decimal_sum(x'3132')",
+      "setup": []
+    },
+    {
+      "name": "storage_valid_4",
+      "sql": "SELECT teaql_decimal_valid(x'')",
+      "setup": []
+    },
+    {
+      "name": "storage_sum_4",
+      "sql": "SELECT teaql_decimal_sum(x'')",
+      "setup": []
+    },
+    {
+      "name": "storage_valid_5",
+      "sql": "SELECT teaql_decimal_valid(CAST(x'ff' AS TEXT))",
+      "setup": []
+    },
+    {
+      "name": "storage_sum_5",
+      "sql": "SELECT teaql_decimal_sum(CAST(x'ff' AS TEXT))",
+      "setup": []
+    },
+    {
+      "name": "storage_valid_6",
+      "sql": "SELECT teaql_decimal_valid(CAST(x'31c2' AS TEXT))",
+      "setup": []
+    },
+    {
+      "name": "storage_sum_6",
+      "sql": "SELECT teaql_decimal_sum(CAST(x'31c2' AS TEXT))",
+      "setup": []
+    },
+    {
+      "name": "storage_valid_7",
+      "sql": "SELECT teaql_decimal_valid(CAST(x'31e228' AS TEXT))",
+      "setup": []
+    },
+    {
+      "name": "storage_sum_7",
+      "sql": "SELECT teaql_decimal_sum(CAST(x'31e228' AS TEXT))",
+      "setup": []
+    },
+    {
+      "name": "storage_valid_8",
+      "sql": "SELECT teaql_decimal_valid(CAST(x'310032' AS TEXT))",
+      "setup": []
+    },
+    {
+      "name": "storage_sum_8",
+      "sql": "SELECT teaql_decimal_sum(CAST(x'310032' AS TEXT))",
+      "setup": []
+    },
+    {
+      "name": "empty",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '1' v WHERE 0)",
+      "setup": []
+    },
+    {
+      "name": "all_null",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT NULL v UNION ALL SELECT NULL)",
+      "setup": []
+    },
+    {
+      "name": "known",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '3.50' v UNION ALL SELECT '2' UNION ALL SELECT '10' UNION ALL SELECT '123456789012.3456789' UNION ALL SELECT '-0.1')",
+      "setup": []
+    },
+    {
+      "name": "overflow_positive",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '1')",
+      "setup": []
+    },
+    {
+      "name": "overflow_negative",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '-1')",
+      "setup": []
+    },
+    {
+      "name": "fractional_positive",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '0.1')",
+      "setup": []
+    },
+    {
+      "name": "fractional_negative",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '-0.1')",
+      "setup": []
+    },
+    {
+      "name": "exact_trim",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '792281625142643375935439503.35' v UNION ALL SELECT '792281625142643375935439503.35')",
+      "setup": []
+    },
+    {
+      "name": "negative_fraction",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-0.05' v UNION ALL SELECT '0.01')",
+      "setup": []
+    },
+    {
+      "name": "zero_scale",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '0.0000')",
+      "setup": []
+    },
+    {
+      "name": "zero_tiny_scale",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '-0.0000000000000000000000000001')",
+      "setup": []
+    },
+    {
+      "name": "growing_intermediate",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "late_invalid",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT 'KERNEL_PRIVATE_CANARY')",
+      "setup": []
+    },
+    {
+      "name": "permutation_0_0",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '1' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_0_1",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '1')",
+      "setup": []
+    },
+    {
+      "name": "permutation_0_2",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '1' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_0_3",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '1' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_0_4",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '1')",
+      "setup": []
+    },
+    {
+      "name": "permutation_0_5",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '1' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_1_0",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '0.1' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_1_1",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '0.1')",
+      "setup": []
+    },
+    {
+      "name": "permutation_1_2",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '0.1' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_1_3",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '0.1' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_1_4",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '0.1')",
+      "setup": []
+    },
+    {
+      "name": "permutation_1_5",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '0.1' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_2_0",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_2_1",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001')",
+      "setup": []
+    },
+    {
+      "name": "permutation_2_2",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '0.0000000000000000000000000001' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_2_3",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '0.0000000000000000000000000001' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_2_4",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001')",
+      "setup": []
+    },
+    {
+      "name": "permutation_2_5",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_3_0",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-1' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_3_1",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-1' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_3_2",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '-1' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_3_3",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-1')",
+      "setup": []
+    },
+    {
+      "name": "permutation_3_4",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '-1' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_3_5",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '-1')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_0",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_1",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_2",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_3",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_4",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_5",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_6",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_7",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_8",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_9",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_10",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_11",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '-79228162514264337593543950335' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_12",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '0.0000000000000000000000000001' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_13",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '0.0000000000000000000000000001' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_14",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '0.0000000000000000000000000001' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_15",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '0.0000000000000000000000000001' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_16",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '0.0000000000000000000000000001' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_17",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '0.0000000000000000000000000001' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_18",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_19",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_20",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_21",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_22",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_23",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_24",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_25",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_26",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_27",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_28",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "permutation_4_29",
+      "sql": "SELECT teaql_decimal_sum(v) FROM (SELECT '79228162514264337593543950335' v UNION ALL SELECT '79228162514264337593543950335' UNION ALL SELECT '0.0000000000000000000000000001' UNION ALL SELECT '-79228162514264337593543950335' UNION ALL SELECT '-79228162514264337593543950335')",
+      "setup": []
+    },
+    {
+      "name": "compare_0",
+      "sql": "SELECT ('-10' COLLATE TEAQL_DECIMAL)<'-2', ('-10' COLLATE TEAQL_DECIMAL)='-2', ('-10' COLLATE TEAQL_DECIMAL)>'-2'",
+      "setup": []
+    },
+    {
+      "name": "compare_1",
+      "sql": "SELECT ('-10' COLLATE TEAQL_DECIMAL)<'0.00', ('-10' COLLATE TEAQL_DECIMAL)='0.00', ('-10' COLLATE TEAQL_DECIMAL)>'0.00'",
+      "setup": []
+    },
+    {
+      "name": "compare_2",
+      "sql": "SELECT ('-10' COLLATE TEAQL_DECIMAL)<'1.0', ('-10' COLLATE TEAQL_DECIMAL)='1.0', ('-10' COLLATE TEAQL_DECIMAL)>'1.0'",
+      "setup": []
+    },
+    {
+      "name": "compare_3",
+      "sql": "SELECT ('-10' COLLATE TEAQL_DECIMAL)<'10', ('-10' COLLATE TEAQL_DECIMAL)='10', ('-10' COLLATE TEAQL_DECIMAL)>'10'",
+      "setup": []
+    },
+    {
+      "name": "compare_4",
+      "sql": "SELECT ('-10' COLLATE TEAQL_DECIMAL)<'79228162514264337593543950335', ('-10' COLLATE TEAQL_DECIMAL)='79228162514264337593543950335', ('-10' COLLATE TEAQL_DECIMAL)>'79228162514264337593543950335'",
+      "setup": []
+    },
+    {
+      "name": "compare_5",
+      "sql": "SELECT ('-10' COLLATE TEAQL_DECIMAL)<'z', ('-10' COLLATE TEAQL_DECIMAL)='z', ('-10' COLLATE TEAQL_DECIMAL)>'z'",
+      "setup": []
+    },
+    {
+      "name": "compare_6",
+      "sql": "SELECT ('0' COLLATE TEAQL_DECIMAL)<'-2', ('0' COLLATE TEAQL_DECIMAL)='-2', ('0' COLLATE TEAQL_DECIMAL)>'-2'",
+      "setup": []
+    },
+    {
+      "name": "compare_7",
+      "sql": "SELECT ('0' COLLATE TEAQL_DECIMAL)<'0.00', ('0' COLLATE TEAQL_DECIMAL)='0.00', ('0' COLLATE TEAQL_DECIMAL)>'0.00'",
+      "setup": []
+    },
+    {
+      "name": "compare_8",
+      "sql": "SELECT ('0' COLLATE TEAQL_DECIMAL)<'1.0', ('0' COLLATE TEAQL_DECIMAL)='1.0', ('0' COLLATE TEAQL_DECIMAL)>'1.0'",
+      "setup": []
+    },
+    {
+      "name": "compare_9",
+      "sql": "SELECT ('0' COLLATE TEAQL_DECIMAL)<'10', ('0' COLLATE TEAQL_DECIMAL)='10', ('0' COLLATE TEAQL_DECIMAL)>'10'",
+      "setup": []
+    },
+    {
+      "name": "compare_10",
+      "sql": "SELECT ('0' COLLATE TEAQL_DECIMAL)<'79228162514264337593543950335', ('0' COLLATE TEAQL_DECIMAL)='79228162514264337593543950335', ('0' COLLATE TEAQL_DECIMAL)>'79228162514264337593543950335'",
+      "setup": []
+    },
+    {
+      "name": "compare_11",
+      "sql": "SELECT ('0' COLLATE TEAQL_DECIMAL)<'z', ('0' COLLATE TEAQL_DECIMAL)='z', ('0' COLLATE TEAQL_DECIMAL)>'z'",
+      "setup": []
+    },
+    {
+      "name": "compare_12",
+      "sql": "SELECT ('1' COLLATE TEAQL_DECIMAL)<'-2', ('1' COLLATE TEAQL_DECIMAL)='-2', ('1' COLLATE TEAQL_DECIMAL)>'-2'",
+      "setup": []
+    },
+    {
+      "name": "compare_13",
+      "sql": "SELECT ('1' COLLATE TEAQL_DECIMAL)<'0.00', ('1' COLLATE TEAQL_DECIMAL)='0.00', ('1' COLLATE TEAQL_DECIMAL)>'0.00'",
+      "setup": []
+    },
+    {
+      "name": "compare_14",
+      "sql": "SELECT ('1' COLLATE TEAQL_DECIMAL)<'1.0', ('1' COLLATE TEAQL_DECIMAL)='1.0', ('1' COLLATE TEAQL_DECIMAL)>'1.0'",
+      "setup": []
+    },
+    {
+      "name": "compare_15",
+      "sql": "SELECT ('1' COLLATE TEAQL_DECIMAL)<'10', ('1' COLLATE TEAQL_DECIMAL)='10', ('1' COLLATE TEAQL_DECIMAL)>'10'",
+      "setup": []
+    },
+    {
+      "name": "compare_16",
+      "sql": "SELECT ('1' COLLATE TEAQL_DECIMAL)<'79228162514264337593543950335', ('1' COLLATE TEAQL_DECIMAL)='79228162514264337593543950335', ('1' COLLATE TEAQL_DECIMAL)>'79228162514264337593543950335'",
+      "setup": []
+    },
+    {
+      "name": "compare_17",
+      "sql": "SELECT ('1' COLLATE TEAQL_DECIMAL)<'z', ('1' COLLATE TEAQL_DECIMAL)='z', ('1' COLLATE TEAQL_DECIMAL)>'z'",
+      "setup": []
+    },
+    {
+      "name": "compare_18",
+      "sql": "SELECT ('1.00' COLLATE TEAQL_DECIMAL)<'-2', ('1.00' COLLATE TEAQL_DECIMAL)='-2', ('1.00' COLLATE TEAQL_DECIMAL)>'-2'",
+      "setup": []
+    },
+    {
+      "name": "compare_19",
+      "sql": "SELECT ('1.00' COLLATE TEAQL_DECIMAL)<'0.00', ('1.00' COLLATE TEAQL_DECIMAL)='0.00', ('1.00' COLLATE TEAQL_DECIMAL)>'0.00'",
+      "setup": []
+    },
+    {
+      "name": "compare_20",
+      "sql": "SELECT ('1.00' COLLATE TEAQL_DECIMAL)<'1.0', ('1.00' COLLATE TEAQL_DECIMAL)='1.0', ('1.00' COLLATE TEAQL_DECIMAL)>'1.0'",
+      "setup": []
+    },
+    {
+      "name": "compare_21",
+      "sql": "SELECT ('1.00' COLLATE TEAQL_DECIMAL)<'10', ('1.00' COLLATE TEAQL_DECIMAL)='10', ('1.00' COLLATE TEAQL_DECIMAL)>'10'",
+      "setup": []
+    },
+    {
+      "name": "compare_22",
+      "sql": "SELECT ('1.00' COLLATE TEAQL_DECIMAL)<'79228162514264337593543950335', ('1.00' COLLATE TEAQL_DECIMAL)='79228162514264337593543950335', ('1.00' COLLATE TEAQL_DECIMAL)>'79228162514264337593543950335'",
+      "setup": []
+    },
+    {
+      "name": "compare_23",
+      "sql": "SELECT ('1.00' COLLATE TEAQL_DECIMAL)<'z', ('1.00' COLLATE TEAQL_DECIMAL)='z', ('1.00' COLLATE TEAQL_DECIMAL)>'z'",
+      "setup": []
+    },
+    {
+      "name": "compare_24",
+      "sql": "SELECT ('79228162514264337593543950335' COLLATE TEAQL_DECIMAL)<'-2', ('79228162514264337593543950335' COLLATE TEAQL_DECIMAL)='-2', ('79228162514264337593543950335' COLLATE TEAQL_DECIMAL)>'-2'",
+      "setup": []
+    },
+    {
+      "name": "compare_25",
+      "sql": "SELECT ('79228162514264337593543950335' COLLATE TEAQL_DECIMAL)<'0.00', ('79228162514264337593543950335' COLLATE TEAQL_DECIMAL)='0.00', ('79228162514264337593543950335' COLLATE TEAQL_DECIMAL)>'0.00'",
+      "setup": []
+    },
+    {
+      "name": "compare_26",
+      "sql": "SELECT ('79228162514264337593543950335' COLLATE TEAQL_DECIMAL)<'1.0', ('79228162514264337593543950335' COLLATE TEAQL_DECIMAL)='1.0', ('79228162514264337593543950335' COLLATE TEAQL_DECIMAL)>'1.0'",
+      "setup": []
+    },
+    {
+      "name": "compare_27",
+      "sql": "SELECT ('79228162514264337593543950335' COLLATE TEAQL_DECIMAL)<'10', ('79228162514264337593543950335' COLLATE TEAQL_DECIMAL)='10', ('79228162514264337593543950335' COLLATE TEAQL_DECIMAL)>'10'",
+      "setup": []
+    },
+    {
+      "name": "compare_28",
+      "sql": "SELECT ('79228162514264337593543950335' COLLATE TEAQL_DECIMAL)<'79228162514264337593543950335', ('79228162514264337593543950335' COLLATE TEAQL_DECIMAL)='79228162514264337593543950335', ('79228162514264337593543950335' COLLATE TEAQL_DECIMAL)>'79228162514264337593543950335'",
+      "setup": []
+    },
+    {
+      "name": "compare_29",
+      "sql": "SELECT ('79228162514264337593543950335' COLLATE TEAQL_DECIMAL)<'z', ('79228162514264337593543950335' COLLATE TEAQL_DECIMAL)='z', ('79228162514264337593543950335' COLLATE TEAQL_DECIMAL)>'z'",
+      "setup": []
+    },
+    {
+      "name": "compare_30",
+      "sql": "SELECT ('bad' COLLATE TEAQL_DECIMAL)<'-2', ('bad' COLLATE TEAQL_DECIMAL)='-2', ('bad' COLLATE TEAQL_DECIMAL)>'-2'",
+      "setup": []
+    },
+    {
+      "name": "compare_31",
+      "sql": "SELECT ('bad' COLLATE TEAQL_DECIMAL)<'0.00', ('bad' COLLATE TEAQL_DECIMAL)='0.00', ('bad' COLLATE TEAQL_DECIMAL)>'0.00'",
+      "setup": []
+    },
+    {
+      "name": "compare_32",
+      "sql": "SELECT ('bad' COLLATE TEAQL_DECIMAL)<'1.0', ('bad' COLLATE TEAQL_DECIMAL)='1.0', ('bad' COLLATE TEAQL_DECIMAL)>'1.0'",
+      "setup": []
+    },
+    {
+      "name": "compare_33",
+      "sql": "SELECT ('bad' COLLATE TEAQL_DECIMAL)<'10', ('bad' COLLATE TEAQL_DECIMAL)='10', ('bad' COLLATE TEAQL_DECIMAL)>'10'",
+      "setup": []
+    },
+    {
+      "name": "compare_34",
+      "sql": "SELECT ('bad' COLLATE TEAQL_DECIMAL)<'79228162514264337593543950335', ('bad' COLLATE TEAQL_DECIMAL)='79228162514264337593543950335', ('bad' COLLATE TEAQL_DECIMAL)>'79228162514264337593543950335'",
+      "setup": []
+    },
+    {
+      "name": "compare_35",
+      "sql": "SELECT ('bad' COLLATE TEAQL_DECIMAL)<'z', ('bad' COLLATE TEAQL_DECIMAL)='z', ('bad' COLLATE TEAQL_DECIMAL)>'z'",
+      "setup": []
+    },
+    {
+      "name": "compare_36",
+      "sql": "SELECT ('中文' COLLATE TEAQL_DECIMAL)<'-2', ('中文' COLLATE TEAQL_DECIMAL)='-2', ('中文' COLLATE TEAQL_DECIMAL)>'-2'",
+      "setup": []
+    },
+    {
+      "name": "compare_37",
+      "sql": "SELECT ('中文' COLLATE TEAQL_DECIMAL)<'0.00', ('中文' COLLATE TEAQL_DECIMAL)='0.00', ('中文' COLLATE TEAQL_DECIMAL)>'0.00'",
+      "setup": []
+    },
+    {
+      "name": "compare_38",
+      "sql": "SELECT ('中文' COLLATE TEAQL_DECIMAL)<'1.0', ('中文' COLLATE TEAQL_DECIMAL)='1.0', ('中文' COLLATE TEAQL_DECIMAL)>'1.0'",
+      "setup": []
+    },
+    {
+      "name": "compare_39",
+      "sql": "SELECT ('中文' COLLATE TEAQL_DECIMAL)<'10', ('中文' COLLATE TEAQL_DECIMAL)='10', ('中文' COLLATE TEAQL_DECIMAL)>'10'",
+      "setup": []
+    },
+    {
+      "name": "compare_40",
+      "sql": "SELECT ('中文' COLLATE TEAQL_DECIMAL)<'79228162514264337593543950335', ('中文' COLLATE TEAQL_DECIMAL)='79228162514264337593543950335', ('中文' COLLATE TEAQL_DECIMAL)>'79228162514264337593543950335'",
+      "setup": []
+    },
+    {
+      "name": "compare_41",
+      "sql": "SELECT ('中文' COLLATE TEAQL_DECIMAL)<'z', ('中文' COLLATE TEAQL_DECIMAL)='z', ('中文' COLLATE TEAQL_DECIMAL)>'z'",
+      "setup": []
+    },
+    {
+      "name": "grouped",
+      "sql": "SELECT g,teaql_decimal_sum(v) FROM (SELECT 1 g,'1.20' v UNION ALL SELECT 1,'2.3' UNION ALL SELECT 2,NULL UNION ALL SELECT 3,'-0.1') GROUP BY g ORDER BY g",
+      "setup": []
+    },
+    {
+      "name": "collated_groups",
+      "sql": "SELECT count(*) FROM (SELECT '1.0' v UNION ALL SELECT '1.00' UNION ALL SELECT '2') GROUP BY v COLLATE TEAQL_DECIMAL ORDER BY v COLLATE TEAQL_DECIMAL",
+      "setup": []
+    },
+    {
+      "name": "distinct",
+      "sql": "SELECT teaql_decimal_sum(DISTINCT v) FROM (SELECT '1.20' v UNION ALL SELECT '1.20' UNION ALL SELECT '2.3')",
+      "setup": []
+    },
+    {
+      "name": "filtered",
+      "sql": "SELECT teaql_decimal_sum(v) FILTER(WHERE k=1) FROM (SELECT 1 k,'1.00' v UNION ALL SELECT 2,'KERNEL_PRIVATE_CANARY')",
+      "setup": []
+    },
+    {
+      "name": "independent",
+      "sql": "SELECT teaql_decimal_sum(v),teaql_decimal_sum(v) FROM (SELECT '1.20' v UNION ALL SELECT '2.3')",
+      "setup": []
+    },
+    {
+      "name": "many_rows",
+      "sql": "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM n WHERE i<10000) SELECT teaql_decimal_sum('0.0000000000000000000000000001') FROM n",
+      "setup": []
+    },
+    {
+      "name": "schema_order",
+      "sql": "SELECT typeof(value),value FROM amounts ORDER BY value,id",
+      "setup": [
+        "CREATE TABLE amounts(id INTEGER PRIMARY KEY, value DECIMAL_TEXT COLLATE TEAQL_DECIMAL CHECK(value IS NULL OR teaql_decimal_valid(value)))",
+        "INSERT INTO amounts(value) VALUES('3.50'),('2'),('10'),('123456789012.3456789'),('-0.1'),(NULL)"
+      ]
+    },
+    {
+      "name": "schema_equal",
+      "sql": "SELECT value FROM amounts WHERE value='3.5'",
+      "setup": [
+        "CREATE TABLE amounts(id INTEGER PRIMARY KEY, value DECIMAL_TEXT COLLATE TEAQL_DECIMAL CHECK(value IS NULL OR teaql_decimal_valid(value)))",
+        "INSERT INTO amounts(value) VALUES('3.50'),('2'),('10'),('123456789012.3456789'),('-0.1'),(NULL)"
+      ]
+    },
+    {
+      "name": "schema_sum",
+      "sql": "SELECT teaql_decimal_sum(value),typeof(sum(value)) FROM amounts",
+      "setup": [
+        "CREATE TABLE amounts(id INTEGER PRIMARY KEY, value DECIMAL_TEXT COLLATE TEAQL_DECIMAL CHECK(value IS NULL OR teaql_decimal_valid(value)))",
+        "INSERT INTO amounts(value) VALUES('3.50'),('2'),('10'),('123456789012.3456789'),('-0.1'),(NULL)"
+      ]
+    },
+    {
+      "name": "schema_check_0",
+      "sql": "SELECT value FROM amounts",
+      "setup": [
+        "CREATE TABLE amounts(id INTEGER PRIMARY KEY, value DECIMAL_TEXT COLLATE TEAQL_DECIMAL CHECK(value IS NULL OR teaql_decimal_valid(value)))",
+        "INSERT INTO amounts(value) VALUES('+1')"
+      ]
+    },
+    {
+      "name": "schema_check_1",
+      "sql": "SELECT value FROM amounts",
+      "setup": [
+        "CREATE TABLE amounts(id INTEGER PRIMARY KEY, value DECIMAL_TEXT COLLATE TEAQL_DECIMAL CHECK(value IS NULL OR teaql_decimal_valid(value)))",
+        "INSERT INTO amounts(value) VALUES('01')"
+      ]
+    },
+    {
+      "name": "schema_check_2",
+      "sql": "SELECT value FROM amounts",
+      "setup": [
+        "CREATE TABLE amounts(id INTEGER PRIMARY KEY, value DECIMAL_TEXT COLLATE TEAQL_DECIMAL CHECK(value IS NULL OR teaql_decimal_valid(value)))",
+        "INSERT INTO amounts(value) VALUES('1.')"
+      ]
+    },
+    {
+      "name": "schema_check_3",
+      "sql": "SELECT value FROM amounts",
+      "setup": [
+        "CREATE TABLE amounts(id INTEGER PRIMARY KEY, value DECIMAL_TEXT COLLATE TEAQL_DECIMAL CHECK(value IS NULL OR teaql_decimal_valid(value)))",
+        "INSERT INTO amounts(value) VALUES('KERNEL_PRIVATE_CANARY')"
+      ]
+    },
+    {
+      "name": "schema_check_4",
+      "sql": "SELECT value FROM amounts",
+      "setup": [
+        "CREATE TABLE amounts(id INTEGER PRIMARY KEY, value DECIMAL_TEXT COLLATE TEAQL_DECIMAL CHECK(value IS NULL OR teaql_decimal_valid(value)))",
+        "INSERT INTO amounts(value) VALUES('1')"
+      ]
+    },
+    {
+      "name": "schema_check_5",
+      "sql": "SELECT value FROM amounts",
+      "setup": [
+        "CREATE TABLE amounts(id INTEGER PRIMARY KEY, value DECIMAL_TEXT COLLATE TEAQL_DECIMAL CHECK(value IS NULL OR teaql_decimal_valid(value)))",
+        "INSERT INTO amounts(value) VALUES('1.20')"
+      ]
+    },
+    {
+      "name": "numeric_affinity_rejected",
+      "sql": "SELECT teaql_decimal_sum(value) FROM amounts",
+      "setup": [
+        "CREATE TABLE amounts(value NUMERIC)",
+        "INSERT INTO amounts VALUES('123456789012.3456789')"
+      ]
+    },
+    {
+      "name": "wrong_arity",
+      "sql": "SELECT teaql_decimal_sum(1,2)",
+      "setup": []
+    },
+    {
+      "name": "unsupported_window",
+      "sql": "SELECT teaql_decimal_sum('1') OVER ()",
+      "setup": []
+    }
+  ]
+}

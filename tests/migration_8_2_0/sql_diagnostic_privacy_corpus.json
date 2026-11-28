@@ -1,0 +1,1733 @@
+{
+  "schema": "teaql.cpp.sql_diagnostic_privacy_corpus.v1",
+  "cases": [
+    {
+      "name": "baseline_l0_d0_c0",
+      "input": {
+        "scenario": "baseline",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "baseline_l0_d0_c1",
+      "input": {
+        "scenario": "baseline",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "baseline_l0_d1_c0",
+      "input": {
+        "scenario": "baseline",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "baseline_l0_d1_c1",
+      "input": {
+        "scenario": "baseline",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "baseline_l1_d0_c0",
+      "input": {
+        "scenario": "baseline",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "baseline_l1_d0_c1",
+      "input": {
+        "scenario": "baseline",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "baseline_l1_d1_c0",
+      "input": {
+        "scenario": "baseline",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "baseline_l1_d1_c1",
+      "input": {
+        "scenario": "baseline",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "unknown_policy_l0_d0_c0",
+      "input": {
+        "scenario": "unknown_policy",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "unknown_policy_l0_d0_c1",
+      "input": {
+        "scenario": "unknown_policy",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "unknown_policy_l0_d1_c0",
+      "input": {
+        "scenario": "unknown_policy",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "unknown_policy_l0_d1_c1",
+      "input": {
+        "scenario": "unknown_policy",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "unknown_policy_l1_d0_c0",
+      "input": {
+        "scenario": "unknown_policy",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "unknown_policy_l1_d0_c1",
+      "input": {
+        "scenario": "unknown_policy",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "unknown_policy_l1_d1_c0",
+      "input": {
+        "scenario": "unknown_policy",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "unknown_policy_l1_d1_c1",
+      "input": {
+        "scenario": "unknown_policy",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "short_policy_l0_d0_c0",
+      "input": {
+        "scenario": "short_policy",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "short_policy_l0_d0_c1",
+      "input": {
+        "scenario": "short_policy",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "short_policy_l0_d1_c0",
+      "input": {
+        "scenario": "short_policy",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "short_policy_l0_d1_c1",
+      "input": {
+        "scenario": "short_policy",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "short_policy_l1_d0_c0",
+      "input": {
+        "scenario": "short_policy",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "short_policy_l1_d0_c1",
+      "input": {
+        "scenario": "short_policy",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "short_policy_l1_d1_c0",
+      "input": {
+        "scenario": "short_policy",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "short_policy_l1_d1_c1",
+      "input": {
+        "scenario": "short_policy",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "long_policy_l0_d0_c0",
+      "input": {
+        "scenario": "long_policy",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "long_policy_l0_d0_c1",
+      "input": {
+        "scenario": "long_policy",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "long_policy_l0_d1_c0",
+      "input": {
+        "scenario": "long_policy",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "long_policy_l0_d1_c1",
+      "input": {
+        "scenario": "long_policy",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "long_policy_l1_d0_c0",
+      "input": {
+        "scenario": "long_policy",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "long_policy_l1_d0_c1",
+      "input": {
+        "scenario": "long_policy",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "long_policy_l1_d1_c0",
+      "input": {
+        "scenario": "long_policy",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "long_policy_l1_d1_c1",
+      "input": {
+        "scenario": "long_policy",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "short_mask_l0_d0_c0",
+      "input": {
+        "scenario": "short_mask",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "short_mask_l0_d0_c1",
+      "input": {
+        "scenario": "short_mask",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "short_mask_l0_d1_c0",
+      "input": {
+        "scenario": "short_mask",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "short_mask_l0_d1_c1",
+      "input": {
+        "scenario": "short_mask",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "short_mask_l1_d0_c0",
+      "input": {
+        "scenario": "short_mask",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "short_mask_l1_d0_c1",
+      "input": {
+        "scenario": "short_mask",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "short_mask_l1_d1_c0",
+      "input": {
+        "scenario": "short_mask",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "short_mask_l1_d1_c1",
+      "input": {
+        "scenario": "short_mask",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "raw_safe_l0_d0_c0",
+      "input": {
+        "scenario": "raw_safe",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "raw_safe_l0_d0_c1",
+      "input": {
+        "scenario": "raw_safe",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "raw_safe_l0_d1_c0",
+      "input": {
+        "scenario": "raw_safe",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "raw_safe_l0_d1_c1",
+      "input": {
+        "scenario": "raw_safe",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "raw_safe_l1_d0_c0",
+      "input": {
+        "scenario": "raw_safe",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "raw_safe_l1_d0_c1",
+      "input": {
+        "scenario": "raw_safe",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "raw_safe_l1_d1_c0",
+      "input": {
+        "scenario": "raw_safe",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "raw_safe_l1_d1_c1",
+      "input": {
+        "scenario": "raw_safe",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "raw_literal_l0_d0_c0",
+      "input": {
+        "scenario": "raw_literal",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "raw_literal_l0_d0_c1",
+      "input": {
+        "scenario": "raw_literal",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "raw_literal_l0_d1_c0",
+      "input": {
+        "scenario": "raw_literal",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "raw_literal_l0_d1_c1",
+      "input": {
+        "scenario": "raw_literal",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "raw_literal_l1_d0_c0",
+      "input": {
+        "scenario": "raw_literal",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "raw_literal_l1_d0_c1",
+      "input": {
+        "scenario": "raw_literal",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "raw_literal_l1_d1_c0",
+      "input": {
+        "scenario": "raw_literal",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "raw_literal_l1_d1_c1",
+      "input": {
+        "scenario": "raw_literal",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "previous_omission_l0_d0_c0",
+      "input": {
+        "scenario": "previous_omission",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "previous_omission_l0_d0_c1",
+      "input": {
+        "scenario": "previous_omission",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "previous_omission_l0_d1_c0",
+      "input": {
+        "scenario": "previous_omission",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "previous_omission_l0_d1_c1",
+      "input": {
+        "scenario": "previous_omission",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "previous_omission_l1_d0_c0",
+      "input": {
+        "scenario": "previous_omission",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "previous_omission_l1_d0_c1",
+      "input": {
+        "scenario": "previous_omission",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "previous_omission_l1_d1_c0",
+      "input": {
+        "scenario": "previous_omission",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "previous_omission_l1_d1_c1",
+      "input": {
+        "scenario": "previous_omission",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "missing_bind_l0_d0_c0",
+      "input": {
+        "scenario": "missing_bind",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "missing_bind_l0_d0_c1",
+      "input": {
+        "scenario": "missing_bind",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "missing_bind_l0_d1_c0",
+      "input": {
+        "scenario": "missing_bind",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "missing_bind_l0_d1_c1",
+      "input": {
+        "scenario": "missing_bind",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "missing_bind_l1_d0_c0",
+      "input": {
+        "scenario": "missing_bind",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "missing_bind_l1_d0_c1",
+      "input": {
+        "scenario": "missing_bind",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "missing_bind_l1_d1_c0",
+      "input": {
+        "scenario": "missing_bind",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "missing_bind_l1_d1_c1",
+      "input": {
+        "scenario": "missing_bind",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "unused_bind_l0_d0_c0",
+      "input": {
+        "scenario": "unused_bind",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "unused_bind_l0_d0_c1",
+      "input": {
+        "scenario": "unused_bind",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "unused_bind_l0_d1_c0",
+      "input": {
+        "scenario": "unused_bind",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "unused_bind_l0_d1_c1",
+      "input": {
+        "scenario": "unused_bind",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "unused_bind_l1_d0_c0",
+      "input": {
+        "scenario": "unused_bind",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "unused_bind_l1_d0_c1",
+      "input": {
+        "scenario": "unused_bind",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "unused_bind_l1_d1_c0",
+      "input": {
+        "scenario": "unused_bind",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "unused_bind_l1_d1_c1",
+      "input": {
+        "scenario": "unused_bind",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "unknown_dialect_l0_d0_c0",
+      "input": {
+        "scenario": "unknown_dialect",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "unknown_dialect_l0_d0_c1",
+      "input": {
+        "scenario": "unknown_dialect",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "unknown_dialect_l0_d1_c0",
+      "input": {
+        "scenario": "unknown_dialect",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "unknown_dialect_l0_d1_c1",
+      "input": {
+        "scenario": "unknown_dialect",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "unknown_dialect_l1_d0_c0",
+      "input": {
+        "scenario": "unknown_dialect",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "unknown_dialect_l1_d0_c1",
+      "input": {
+        "scenario": "unknown_dialect",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "unknown_dialect_l1_d1_c0",
+      "input": {
+        "scenario": "unknown_dialect",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "unknown_dialect_l1_d1_c1",
+      "input": {
+        "scenario": "unknown_dialect",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "unicode_l0_d0_c0",
+      "input": {
+        "scenario": "unicode",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "unicode_l0_d0_c1",
+      "input": {
+        "scenario": "unicode",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "unicode_l0_d1_c0",
+      "input": {
+        "scenario": "unicode",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "unicode_l0_d1_c1",
+      "input": {
+        "scenario": "unicode",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "unicode_l1_d0_c0",
+      "input": {
+        "scenario": "unicode",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "unicode_l1_d0_c1",
+      "input": {
+        "scenario": "unicode",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "unicode_l1_d1_c0",
+      "input": {
+        "scenario": "unicode",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "unicode_l1_d1_c1",
+      "input": {
+        "scenario": "unicode",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "nested_credential_l0_d0_c0",
+      "input": {
+        "scenario": "nested_credential",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "nested_credential_l0_d0_c1",
+      "input": {
+        "scenario": "nested_credential",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "nested_credential_l0_d1_c0",
+      "input": {
+        "scenario": "nested_credential",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "nested_credential_l0_d1_c1",
+      "input": {
+        "scenario": "nested_credential",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "nested_credential_l1_d0_c0",
+      "input": {
+        "scenario": "nested_credential",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "nested_credential_l1_d0_c1",
+      "input": {
+        "scenario": "nested_credential",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "nested_credential_l1_d1_c0",
+      "input": {
+        "scenario": "nested_credential",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "nested_credential_l1_d1_c1",
+      "input": {
+        "scenario": "nested_credential",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "reverse_time_l0_d0_c0",
+      "input": {
+        "scenario": "reverse_time",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "reverse_time_l0_d0_c1",
+      "input": {
+        "scenario": "reverse_time",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "reverse_time_l0_d1_c0",
+      "input": {
+        "scenario": "reverse_time",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "reverse_time_l0_d1_c1",
+      "input": {
+        "scenario": "reverse_time",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "reverse_time_l1_d0_c0",
+      "input": {
+        "scenario": "reverse_time",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "reverse_time_l1_d0_c1",
+      "input": {
+        "scenario": "reverse_time",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "reverse_time_l1_d1_c0",
+      "input": {
+        "scenario": "reverse_time",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "reverse_time_l1_d1_c1",
+      "input": {
+        "scenario": "reverse_time",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "huge_time_l0_d0_c0",
+      "input": {
+        "scenario": "huge_time",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "huge_time_l0_d0_c1",
+      "input": {
+        "scenario": "huge_time",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "huge_time_l0_d1_c0",
+      "input": {
+        "scenario": "huge_time",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "huge_time_l0_d1_c1",
+      "input": {
+        "scenario": "huge_time",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "huge_time_l1_d0_c0",
+      "input": {
+        "scenario": "huge_time",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "huge_time_l1_d0_c1",
+      "input": {
+        "scenario": "huge_time",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "huge_time_l1_d1_c0",
+      "input": {
+        "scenario": "huge_time",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "huge_time_l1_d1_c1",
+      "input": {
+        "scenario": "huge_time",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "result_max_l0_d0_c0",
+      "input": {
+        "scenario": "result_max",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "result_max_l0_d0_c1",
+      "input": {
+        "scenario": "result_max",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "result_max_l0_d1_c0",
+      "input": {
+        "scenario": "result_max",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "result_max_l0_d1_c1",
+      "input": {
+        "scenario": "result_max",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "result_max_l1_d0_c0",
+      "input": {
+        "scenario": "result_max",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "result_max_l1_d0_c1",
+      "input": {
+        "scenario": "result_max",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "result_max_l1_d1_c0",
+      "input": {
+        "scenario": "result_max",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "result_max_l1_d1_c1",
+      "input": {
+        "scenario": "result_max",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "affected_max_l0_d0_c0",
+      "input": {
+        "scenario": "affected_max",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "affected_max_l0_d0_c1",
+      "input": {
+        "scenario": "affected_max",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "affected_max_l0_d1_c0",
+      "input": {
+        "scenario": "affected_max",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "affected_max_l0_d1_c1",
+      "input": {
+        "scenario": "affected_max",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "affected_max_l1_d0_c0",
+      "input": {
+        "scenario": "affected_max",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "affected_max_l1_d0_c1",
+      "input": {
+        "scenario": "affected_max",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "affected_max_l1_d1_c0",
+      "input": {
+        "scenario": "affected_max",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "affected_max_l1_d1_c1",
+      "input": {
+        "scenario": "affected_max",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "failure_l0_d0_c0",
+      "input": {
+        "scenario": "failure",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "failure_l0_d0_c1",
+      "input": {
+        "scenario": "failure",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "failure_l0_d1_c0",
+      "input": {
+        "scenario": "failure",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "failure_l0_d1_c1",
+      "input": {
+        "scenario": "failure",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "failure_l1_d0_c0",
+      "input": {
+        "scenario": "failure",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "failure_l1_d0_c1",
+      "input": {
+        "scenario": "failure",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "failure_l1_d1_c0",
+      "input": {
+        "scenario": "failure",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "failure_l1_d1_c1",
+      "input": {
+        "scenario": "failure",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "cancelled_l0_d0_c0",
+      "input": {
+        "scenario": "cancelled",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "cancelled_l0_d0_c1",
+      "input": {
+        "scenario": "cancelled",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "cancelled_l0_d1_c0",
+      "input": {
+        "scenario": "cancelled",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "cancelled_l0_d1_c1",
+      "input": {
+        "scenario": "cancelled",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "cancelled_l1_d0_c0",
+      "input": {
+        "scenario": "cancelled",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "cancelled_l1_d0_c1",
+      "input": {
+        "scenario": "cancelled",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "cancelled_l1_d1_c0",
+      "input": {
+        "scenario": "cancelled",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "cancelled_l1_d1_c1",
+      "input": {
+        "scenario": "cancelled",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "batch_children_l0_d0_c0",
+      "input": {
+        "scenario": "batch_children",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "batch_children_l0_d0_c1",
+      "input": {
+        "scenario": "batch_children",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "batch_children_l0_d1_c0",
+      "input": {
+        "scenario": "batch_children",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "batch_children_l0_d1_c1",
+      "input": {
+        "scenario": "batch_children",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "batch_children_l1_d0_c0",
+      "input": {
+        "scenario": "batch_children",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "batch_children_l1_d0_c1",
+      "input": {
+        "scenario": "batch_children",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "batch_children_l1_d1_c0",
+      "input": {
+        "scenario": "batch_children",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "batch_children_l1_d1_c1",
+      "input": {
+        "scenario": "batch_children",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "no_metadata_l0_d0_c0",
+      "input": {
+        "scenario": "no_metadata",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "no_metadata_l0_d0_c1",
+      "input": {
+        "scenario": "no_metadata",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "no_metadata_l0_d1_c0",
+      "input": {
+        "scenario": "no_metadata",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "no_metadata_l0_d1_c1",
+      "input": {
+        "scenario": "no_metadata",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "no_metadata_l1_d0_c0",
+      "input": {
+        "scenario": "no_metadata",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "no_metadata_l1_d0_c1",
+      "input": {
+        "scenario": "no_metadata",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "no_metadata_l1_d1_c0",
+      "input": {
+        "scenario": "no_metadata",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "no_metadata_l1_d1_c1",
+      "input": {
+        "scenario": "no_metadata",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "debug_opt_in_l0_d0_c0",
+      "input": {
+        "scenario": "debug_opt_in",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "debug_opt_in_l0_d0_c1",
+      "input": {
+        "scenario": "debug_opt_in",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "debug_opt_in_l0_d1_c0",
+      "input": {
+        "scenario": "debug_opt_in",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "debug_opt_in_l0_d1_c1",
+      "input": {
+        "scenario": "debug_opt_in",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "debug_opt_in_l1_d0_c0",
+      "input": {
+        "scenario": "debug_opt_in",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "debug_opt_in_l1_d0_c1",
+      "input": {
+        "scenario": "debug_opt_in",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "debug_opt_in_l1_d1_c0",
+      "input": {
+        "scenario": "debug_opt_in",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "debug_opt_in_l1_d1_c1",
+      "input": {
+        "scenario": "debug_opt_in",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "capability_fault_l0_d0_c0",
+      "input": {
+        "scenario": "capability_fault",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "capability_fault_l0_d0_c1",
+      "input": {
+        "scenario": "capability_fault",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "capability_fault_l0_d1_c0",
+      "input": {
+        "scenario": "capability_fault",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "capability_fault_l0_d1_c1",
+      "input": {
+        "scenario": "capability_fault",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "capability_fault_l1_d0_c0",
+      "input": {
+        "scenario": "capability_fault",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "capability_fault_l1_d0_c1",
+      "input": {
+        "scenario": "capability_fault",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "capability_fault_l1_d1_c0",
+      "input": {
+        "scenario": "capability_fault",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "capability_fault_l1_d1_c1",
+      "input": {
+        "scenario": "capability_fault",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "sink_fault_l0_d0_c0",
+      "input": {
+        "scenario": "sink_fault",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "sink_fault_l0_d0_c1",
+      "input": {
+        "scenario": "sink_fault",
+        "logging": false,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "sink_fault_l0_d1_c0",
+      "input": {
+        "scenario": "sink_fault",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "sink_fault_l0_d1_c1",
+      "input": {
+        "scenario": "sink_fault",
+        "logging": false,
+        "diagnostics": true,
+        "correlation": true
+      }
+    },
+    {
+      "name": "sink_fault_l1_d0_c0",
+      "input": {
+        "scenario": "sink_fault",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": false
+      }
+    },
+    {
+      "name": "sink_fault_l1_d0_c1",
+      "input": {
+        "scenario": "sink_fault",
+        "logging": true,
+        "diagnostics": false,
+        "correlation": true
+      }
+    },
+    {
+      "name": "sink_fault_l1_d1_c0",
+      "input": {
+        "scenario": "sink_fault",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": false
+      }
+    },
+    {
+      "name": "sink_fault_l1_d1_c1",
+      "input": {
+        "scenario": "sink_fault",
+        "logging": true,
+        "diagnostics": true,
+        "correlation": true
+      }
+    }
+  ]
+}

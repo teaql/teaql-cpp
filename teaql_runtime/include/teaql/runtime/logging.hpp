@@ -64,7 +64,7 @@ struct SqlLogEntry {
     SqlLogContext log_context;
     SqlLogOperation operation;
     std::optional<String> comment, purpose, audit_reason;
-    TraceChain trace_path;
+    TraceChain trace_path, trace_chain;
     String sql;
     Vector<Value> params;
     String debug_sql, pretty_sql;
@@ -79,18 +79,19 @@ struct SqlLogEntry {
                 Allocator a,
                 SqlLogOperation operation = SqlLogOperation::Select)
         : log_context(a.resource()), operation(operation), trace_path(a.resource()),
-          sql(a.resource()), params(a.resource()), debug_sql(a.resource()),
-          pretty_sql(a.resource()), result_summary(a.resource()) {}
+          trace_chain(a.resource()), sql(a.resource()), params(a.resource()),
+          debug_sql(a.resource()), pretty_sql(a.resource()), result_summary(a.resource()) {}
 
     SqlLogEntry(std::allocator_arg_t, Allocator a, const SqlLogEntry& other)
         : log_context(std::allocator_arg, a, other.log_context), operation(other.operation),
           comment(detail::clone_in(a.resource(), other.comment)),
           purpose(detail::clone_in(a.resource(), other.purpose)),
           audit_reason(detail::clone_in(a.resource(), other.audit_reason)),
-          trace_path(other.trace_path, a.resource()), sql(other.sql, a.resource()),
-          params(other.params, a.resource()), debug_sql(other.debug_sql, a.resource()),
-          pretty_sql(other.pretty_sql, a.resource()), started_at(other.started_at),
-          ended_at(other.ended_at), elapsed(other.elapsed), result_count(other.result_count),
+          trace_path(other.trace_path, a.resource()), trace_chain(other.trace_chain, a.resource()),
+          sql(other.sql, a.resource()), params(other.params, a.resource()),
+          debug_sql(other.debug_sql, a.resource()), pretty_sql(other.pretty_sql, a.resource()),
+          started_at(other.started_at), ended_at(other.ended_at), elapsed(other.elapsed),
+          result_count(other.result_count),
           result_type(detail::clone_in(a.resource(), other.result_type)),
           affected_rows(other.affected_rows), result_summary(other.result_summary, a.resource()) {}
 

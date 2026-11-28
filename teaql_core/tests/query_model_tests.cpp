@@ -337,21 +337,25 @@ static void pagination_contracts() {
         .child_enhancement(child)
         .object_group_by("owner", "owner_id", child);
     auto prepared = query.prepare_for_list();
-    check(prepared.slice->limit == 20'000 && prepared.relations[1].query->slice->limit == 10'000,
-          "relation ceiling stays 10000 independently of overrides");
+    check(prepared.slice->limit == 20'000 && !prepared.relations[1].query->slice->limit,
+          "root list ceiling must not invent a nested page");
     check(prepared.relations[1].query->slice->offset == 7 &&
-              prepared.child_enhancements[0].slice->limit == 10'000,
-          "nested offset and enhancement limit");
+              !prepared.child_enhancements[0].slice->limit,
+          "nested offsets and unbounded enhancement populations are preserved");
     check(!prepared.relations[0].query && !prepared.object_group_bys[0].query.slice->limit,
           "preparation touches only Rust-defined nested query branches");
     check(!query.slice && !query.relations[1].query->slice->limit,
           "list preparation never mutates source");
     query.relations[1].query->limit(10'001);
+    check(query.prepare_for_list().relations[1].query->slice->limit == 10'001,
+          "explicit nested limits remain independent of the outer ceiling");
+    query.limit(20'001);
     rejects(
         [&] {
             query.prepare_for_list();
         },
-        "nested hard-limit violation");
+        "outer hard-limit violation");
+    query.limit(20'000);
     query.relations[1].query->limit(0);
     check(query.prepare_for_list().relations[1].query->slice->limit == 0,
           "nested zero limit retained");

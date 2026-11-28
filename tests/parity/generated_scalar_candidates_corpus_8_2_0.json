@@ -1,0 +1,5448 @@
+{
+  "schema": "teaql.cpp.generated_scalar_candidates_cases.v1",
+  "historical_expected_results_used": false,
+  "groups": [
+    {
+      "kind": "text",
+      "field": "choice_text",
+      "source_model": "tests/generator/parity/scalar_candidate_contracts/text/model.xml",
+      "source_model_sha256": "6dfd37218ab73bb9a75b7c2c0df73f9178e746c7b573dda6fd8e8a508a9e28a8",
+      "historical_input_artifact": "tests/parity/scalar_candidate_execution_text_5_0_6_cases.json.gz",
+      "historical_input_sha256": "c2c962ef53250c62fcf835c2c912644d26f6c4c5e327e2c545a69a5057fdf8ec",
+      "historical_sql_sha256": "9c42cf2a4eb16407eb4d7ff0f0966d3d6223783f9ec11f1dd66f66afc44a25d6",
+      "sql": "CREATE TABLE tenant_data(id INTEGER PRIMARY KEY,name TEXT,version INTEGER);INSERT INTO tenant_data VALUES(1,'Tenant',1);CREATE TABLE document_data(id INTEGER PRIMARY KEY,tenant INTEGER,name TEXT,choice_text TEXT, choice_integer INTEGER, choice_nullable_integer INTEGER, choice_number NUMERIC, choice_double REAL, choice_date TEXT, choice_timestamp INTEGER, choice_boolean TEXT,version INTEGER);INSERT INTO document_data VALUES(10,1,'row-0','red',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(11,1,'row-1','blue',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(12,1,'row-2','null',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(13,1,'row-3','other',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(99,1,'deleted','red',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',-1);"
+    },
+    {
+      "kind": "integer",
+      "field": "choice_integer",
+      "source_model": "tests/generator/parity/scalar_candidate_contracts/integer/model.xml",
+      "source_model_sha256": "5973ec8caf72e51ff2e1422463af644091d31970e82b8cb7ec7715aea6b576a9",
+      "historical_input_artifact": "tests/parity/scalar_candidate_execution_integer_5_0_6_cases.json.gz",
+      "historical_input_sha256": "bf856f55677d1dd498ab8c2ae62ae3456a3c943bc7730a636f1a0138ea6dea17",
+      "historical_sql_sha256": "b60c03280ce4a9be7c7d2586fcd3e2d7a15c322521e45de468cf40cfe6defcfa",
+      "sql": "CREATE TABLE tenant_data(id INTEGER PRIMARY KEY,name TEXT,version INTEGER);INSERT INTO tenant_data VALUES(1,'Tenant',1);CREATE TABLE document_data(id INTEGER PRIMARY KEY,tenant INTEGER,name TEXT,choice_text TEXT, choice_integer INTEGER, choice_nullable_integer INTEGER, choice_number NUMERIC, choice_double REAL, choice_date TEXT, choice_timestamp INTEGER, choice_boolean TEXT,version INTEGER);INSERT INTO document_data VALUES(10,1,'row-0','red',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(11,1,'row-1','red',2,1,1.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(12,1,'row-2','red',3,1,1.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(13,1,'row-3','red',9,1,1.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(99,1,'deleted','red',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',-1);"
+    },
+    {
+      "kind": "nullable_integer",
+      "field": "choice_nullable_integer",
+      "source_model": "tests/generator/parity/scalar_candidate_contracts/nullable_integer/model.xml",
+      "source_model_sha256": "61d19f2dc47bcc03d295908d89ffc9abc85af9077a200993e54e4309b9185f3a",
+      "historical_input_artifact": "tests/parity/scalar_candidate_execution_nullable_integer_5_0_6_cases.json.gz",
+      "historical_input_sha256": "22d8d82bc207f9e13ee8df71c52d71d51480fadd9176ba89f03660678fece731",
+      "historical_sql_sha256": "4d586acf69ba0671a526e9a7ad9380a449e6c4b268bfd97d860ae081824013e4",
+      "sql": "CREATE TABLE tenant_data(id INTEGER PRIMARY KEY,name TEXT,version INTEGER);INSERT INTO tenant_data VALUES(1,'Tenant',1);CREATE TABLE document_data(id INTEGER PRIMARY KEY,tenant INTEGER,name TEXT,choice_text TEXT, choice_integer INTEGER, choice_nullable_integer INTEGER, choice_number NUMERIC, choice_double REAL, choice_date TEXT, choice_timestamp INTEGER, choice_boolean TEXT,version INTEGER);INSERT INTO document_data VALUES(10,1,'row-0','red',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(11,1,'row-1','red',1,2,1.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(12,1,'row-2','red',1,NULL,1.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(13,1,'row-3','red',1,9,1.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(99,1,'deleted','red',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',-1);"
+    },
+    {
+      "kind": "number",
+      "field": "choice_number",
+      "source_model": "tests/generator/parity/scalar_candidate_contracts/number/model.xml",
+      "source_model_sha256": "7707b5a98cf9f9db23659c0916ed25e16677420acdb11ba828396f7ddc273408",
+      "historical_input_artifact": "tests/parity/scalar_candidate_execution_number_5_0_6_cases.json.gz",
+      "historical_input_sha256": "e6aaab1ce63ed0ca9d64a31c0bdc16d8122b1c571111d98a15c218a10d1a5fb3",
+      "historical_sql_sha256": "769b8d83309156b65fc3926c113f315f421a4aa33f906c191026cf199a5befbf",
+      "sql": "CREATE TABLE tenant_data(id INTEGER PRIMARY KEY,name TEXT,version INTEGER);INSERT INTO tenant_data VALUES(1,'Tenant',1);CREATE TABLE document_data(id INTEGER PRIMARY KEY,tenant INTEGER,name TEXT,choice_text TEXT, choice_integer INTEGER, choice_nullable_integer INTEGER, choice_number NUMERIC, choice_double REAL, choice_date TEXT, choice_timestamp INTEGER, choice_boolean TEXT,version INTEGER);INSERT INTO document_data VALUES(10,1,'row-0','red',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(11,1,'row-1','red',1,1,2.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(12,1,'row-2','red',1,1,9.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(99,1,'deleted','red',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',-1);"
+    },
+    {
+      "kind": "double",
+      "field": "choice_double",
+      "source_model": "tests/generator/parity/scalar_candidate_contracts/double/model.xml",
+      "source_model_sha256": "0e5a0a210b5c247fb9db9b44a98a91064ef67f796732ca040c5897b6ef99c931",
+      "historical_input_artifact": "tests/parity/scalar_candidate_execution_double_5_0_6_cases.json.gz",
+      "historical_input_sha256": "c087b4b764f451686381858004b76a1bef0e9ddd0186b114290d3f69844bd684",
+      "historical_sql_sha256": "3b3228f19ddbce3472d8925494c847c37abd56ba93acc26028376988dad34d3e",
+      "sql": "CREATE TABLE tenant_data(id INTEGER PRIMARY KEY,name TEXT,version INTEGER);INSERT INTO tenant_data VALUES(1,'Tenant',1);CREATE TABLE document_data(id INTEGER PRIMARY KEY,tenant INTEGER,name TEXT,choice_text TEXT, choice_integer INTEGER, choice_nullable_integer INTEGER, choice_number NUMERIC, choice_double REAL, choice_date TEXT, choice_timestamp INTEGER, choice_boolean TEXT,version INTEGER);INSERT INTO document_data VALUES(10,1,'row-0','red',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(11,1,'row-1','red',1,1,1.5,2.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(12,1,'row-2','red',1,1,1.5,9.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(99,1,'deleted','red',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',-1);"
+    },
+    {
+      "kind": "date",
+      "field": "choice_date",
+      "source_model": "tests/generator/parity/scalar_candidate_contracts/date/model.xml",
+      "source_model_sha256": "ed39af7e319b283f41a0245bf0497a317e6223065e78ce86056ada81f26713f7",
+      "historical_input_artifact": "tests/parity/scalar_candidate_execution_date_5_0_6_cases.json.gz",
+      "historical_input_sha256": "60f572c2718de32fcdfbd6a92b0c25535710c779dd09961b01400ab0e49d3e5c",
+      "historical_sql_sha256": "229b51c431bbbfcd9f8d5ad70ae4086d2c0d04cbc6dcde7c86664b54289e6d43",
+      "sql": "CREATE TABLE tenant_data(id INTEGER PRIMARY KEY,name TEXT,version INTEGER);INSERT INTO tenant_data VALUES(1,'Tenant',1);CREATE TABLE document_data(id INTEGER PRIMARY KEY,tenant INTEGER,name TEXT,choice_text TEXT, choice_integer INTEGER, choice_nullable_integer INTEGER, choice_number NUMERIC, choice_double REAL, choice_date TEXT, choice_timestamp INTEGER, choice_boolean TEXT,version INTEGER);INSERT INTO document_data VALUES(10,1,'row-0','red',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(11,1,'row-1','red',1,1,1.5,1.5,'2026-10-02',1790812800000,'true',1);INSERT INTO document_data VALUES(12,1,'row-2','red',1,1,1.5,1.5,'2026-10-03',1790812800000,'true',1);INSERT INTO document_data VALUES(99,1,'deleted','red',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',-1);"
+    },
+    {
+      "kind": "timestamp",
+      "field": "choice_timestamp",
+      "source_model": "tests/generator/parity/scalar_candidate_contracts/timestamp/model.xml",
+      "source_model_sha256": "f892676f3099448902f75b463482cbc1f19fd2be3809fddc96d36251d80ddb85",
+      "historical_input_artifact": "tests/parity/scalar_candidate_execution_timestamp_5_0_6_cases.json.gz",
+      "historical_input_sha256": "e1d1284dbb64065c09a8185a056283130b97c0485292cd99faa379e557b96b7b",
+      "historical_sql_sha256": "2f626648201d037b5b6b499e583cd8d29a1530e62c19728e30d9b70cfc89506b",
+      "sql": "CREATE TABLE tenant_data(id INTEGER PRIMARY KEY,name TEXT,version INTEGER);INSERT INTO tenant_data VALUES(1,'Tenant',1);CREATE TABLE document_data(id INTEGER PRIMARY KEY,tenant INTEGER,name TEXT,choice_text TEXT, choice_integer INTEGER, choice_nullable_integer INTEGER, choice_number NUMERIC, choice_double REAL, choice_date TEXT, choice_timestamp INTEGER, choice_boolean TEXT,version INTEGER);INSERT INTO document_data VALUES(10,1,'row-0','red',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(11,1,'row-1','red',1,1,1.5,1.5,'2026-10-01',1790899200000,'true',1);INSERT INTO document_data VALUES(12,1,'row-2','red',1,1,1.5,1.5,'2026-10-01',1790985600000,'true',1);INSERT INTO document_data VALUES(99,1,'deleted','red',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',-1);"
+    },
+    {
+      "kind": "boolean",
+      "field": "choice_boolean",
+      "source_model": "tests/generator/parity/scalar_candidate_contracts/boolean/model.xml",
+      "source_model_sha256": "a8a09b04ff9b938c4985cf9411b9503c4d8754dab5f5195dc4bcf52d14d75a8f",
+      "historical_input_artifact": "tests/parity/scalar_candidate_execution_boolean_5_0_6_cases.json.gz",
+      "historical_input_sha256": "c9e3f18dc51b4a270b0df95afd24633cc94ea6017d9ade87fcc1a85a639360e1",
+      "historical_sql_sha256": "18dea3070e3c4ee2a85efa3940ec0a89b0b5c419c08c46ab075438357a78551b",
+      "sql": "CREATE TABLE tenant_data(id INTEGER PRIMARY KEY,name TEXT,version INTEGER);INSERT INTO tenant_data VALUES(1,'Tenant',1);CREATE TABLE document_data(id INTEGER PRIMARY KEY,tenant INTEGER,name TEXT,choice_text TEXT, choice_integer INTEGER, choice_nullable_integer INTEGER, choice_number NUMERIC, choice_double REAL, choice_date TEXT, choice_timestamp INTEGER, choice_boolean TEXT,version INTEGER);INSERT INTO document_data VALUES(10,1,'row-0','red',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',1);INSERT INTO document_data VALUES(11,1,'row-1','red',1,1,1.5,1.5,'2026-10-01',1790812800000,'false',1);INSERT INTO document_data VALUES(12,1,'row-2','red',1,1,1.5,1.5,'2026-10-01',1790812800000,'other',1);INSERT INTO document_data VALUES(99,1,'deleted','red',1,1,1.5,1.5,'2026-10-01',1790812800000,'true',-1);"
+    }
+  ],
+  "cases": [
+    {
+      "id": "text/000",
+      "kind": "text",
+      "input": {
+        "steps": [],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/001",
+      "kind": "text",
+      "input": {
+        "steps": [],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/002",
+      "kind": "text",
+      "input": {
+        "steps": [],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/003",
+      "kind": "text",
+      "input": {
+        "steps": [],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/004",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/005",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/006",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/007",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/008",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/009",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/010",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/011",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/012",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/013",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/014",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/015",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/016",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/017",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/018",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/019",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/020",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/021",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/022",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/023",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/024",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/025",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/026",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/027",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/028",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/029",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/030",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/031",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/032",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/033",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/034",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/035",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/036",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/037",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/038",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/039",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/040",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/041",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/042",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/043",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/044",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/045",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/046",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/047",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/048",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/049",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "text/050",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "text/051",
+      "kind": "text",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/000",
+      "kind": "integer",
+      "input": {
+        "steps": [],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/001",
+      "kind": "integer",
+      "input": {
+        "steps": [],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/002",
+      "kind": "integer",
+      "input": {
+        "steps": [],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/003",
+      "kind": "integer",
+      "input": {
+        "steps": [],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/004",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/005",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/006",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/007",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/008",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/009",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/010",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/011",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/012",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/013",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/014",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/015",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/016",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/017",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/018",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/019",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/020",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/021",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/022",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/023",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/024",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/025",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/026",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/027",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/028",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/029",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/030",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/031",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/032",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/033",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/034",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/035",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/036",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/037",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/038",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/039",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/040",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/041",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/042",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/043",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/044",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/045",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/046",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/047",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/048",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/049",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "integer/050",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "integer/051",
+      "kind": "integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/000",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/001",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/002",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/003",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/004",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/005",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/006",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/007",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/008",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/009",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/010",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/011",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/012",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/013",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/014",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/015",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/016",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/017",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/018",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/019",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/020",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/021",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/022",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/023",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/024",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/025",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/026",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/027",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/028",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/029",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/030",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/031",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/032",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/033",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/034",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/035",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/036",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/037",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/038",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/039",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/040",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/041",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/042",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/043",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 4,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/044",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/045",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/046",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/047",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/048",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/049",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "nullable_integer/050",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "nullable_integer/051",
+      "kind": "nullable_integer",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/000",
+      "kind": "number",
+      "input": {
+        "steps": [],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/001",
+      "kind": "number",
+      "input": {
+        "steps": [],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/002",
+      "kind": "number",
+      "input": {
+        "steps": [],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/003",
+      "kind": "number",
+      "input": {
+        "steps": [],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/004",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/005",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/006",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/007",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/008",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/009",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/010",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/011",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/012",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/013",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/014",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/015",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/016",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/017",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/018",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/019",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/020",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/021",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/022",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/023",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/024",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/025",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/026",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/027",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/028",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/029",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/030",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/031",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/032",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/033",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/034",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/035",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/036",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/037",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/038",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/039",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/040",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/041",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "number/042",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "number/043",
+      "kind": "number",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/000",
+      "kind": "double",
+      "input": {
+        "steps": [],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/001",
+      "kind": "double",
+      "input": {
+        "steps": [],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/002",
+      "kind": "double",
+      "input": {
+        "steps": [],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/003",
+      "kind": "double",
+      "input": {
+        "steps": [],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/004",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/005",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/006",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/007",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/008",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/009",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/010",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/011",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/012",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/013",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/014",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/015",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/016",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/017",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/018",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/019",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/020",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/021",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/022",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/023",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/024",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/025",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/026",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/027",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/028",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/029",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/030",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/031",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/032",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/033",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/034",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/035",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/036",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/037",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/038",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/039",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/040",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/041",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "double/042",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "double/043",
+      "kind": "double",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/000",
+      "kind": "date",
+      "input": {
+        "steps": [],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/001",
+      "kind": "date",
+      "input": {
+        "steps": [],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/002",
+      "kind": "date",
+      "input": {
+        "steps": [],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/003",
+      "kind": "date",
+      "input": {
+        "steps": [],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/004",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/005",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/006",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/007",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/008",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/009",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/010",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/011",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/012",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/013",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/014",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/015",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/016",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/017",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/018",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/019",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/020",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/021",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/022",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/023",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/024",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/025",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/026",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/027",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/028",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/029",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/030",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/031",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/032",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/033",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/034",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/035",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/036",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/037",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/038",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/039",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/040",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/041",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "date/042",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "date/043",
+      "kind": "date",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/000",
+      "kind": "timestamp",
+      "input": {
+        "steps": [],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/001",
+      "kind": "timestamp",
+      "input": {
+        "steps": [],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/002",
+      "kind": "timestamp",
+      "input": {
+        "steps": [],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/003",
+      "kind": "timestamp",
+      "input": {
+        "steps": [],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/004",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/005",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/006",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/007",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/008",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/009",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/010",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/011",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/012",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/013",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/014",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/015",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/016",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/017",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/018",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/019",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/020",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/021",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/022",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/023",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/024",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/025",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/026",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/027",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/028",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/029",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/030",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/031",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/032",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/033",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/034",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/035",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/036",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/037",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/038",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/039",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/040",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/041",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "timestamp/042",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "timestamp/043",
+      "kind": "timestamp",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/000",
+      "kind": "boolean",
+      "input": {
+        "steps": [],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/001",
+      "kind": "boolean",
+      "input": {
+        "steps": [],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/002",
+      "kind": "boolean",
+      "input": {
+        "steps": [],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/003",
+      "kind": "boolean",
+      "input": {
+        "steps": [],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/004",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/005",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/006",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/007",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/008",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/009",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/010",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/011",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/012",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/013",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/014",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/015",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/016",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/017",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/018",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/019",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/020",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/021",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/022",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/023",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/024",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/025",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/026",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/027",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 2,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/028",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/029",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/030",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/031",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": false
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/032",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/033",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/034",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/035",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 3,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/036",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/037",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/038",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/039",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": false
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/040",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/041",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": false,
+        "logging": true
+      }
+    },
+    {
+      "id": "boolean/042",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": false
+      }
+    },
+    {
+      "id": "boolean/043",
+      "kind": "boolean",
+      "input": {
+        "steps": [
+          {
+            "index": 0,
+            "negative": true
+          },
+          {
+            "index": 1,
+            "negative": true
+          }
+        ],
+        "minimal": true,
+        "logging": true
+      }
+    }
+  ]
+}

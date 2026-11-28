@@ -4,12 +4,15 @@
 #include <teaql/runtime/purposed_query.hpp>
 #include <teaql/runtime/entity_status.hpp>
 #include <teaql/runtime/detail/ledger_execution_outcome.hpp>
+#include <teaql/runtime/detail/mutation_version.hpp>
 
 namespace teaql::detail {
 Result<SqlIntentRedactions, RuntimeError> graph_plan_privacy(const UserContext&,
                                                              const GraphMutationPlan&);
 Result<SqlIntentRedactions, RuntimeError> entity_ledger_privacy(const UserContext&,
                                                                 const EntityRuntimeState&);
+Result<SqlIntentRedactions, RuntimeError>
+entity_ledger_privacy_from(const UserContext&, const EntityRuntimeState&, const EntityChangeSet&);
 }
 
 namespace teaql {
@@ -52,6 +55,7 @@ public:
           data_service_(std::allocator_arg, a, other.data_service_),
           trace_context_(other.trace_context_, a.resource()),
           query_intent_(detail::clone_in(a.resource(), other.query_intent_)),
+          request_scope_(detail::clone_in(a.resource(), other.request_scope_)),
           query_log_intent_(other.query_log_intent_) {}
 
     EntityDataService(const EntityDataService&) = delete;
@@ -197,6 +201,11 @@ public:
     Result<UpdateCommand, RuntimeError> prepare_update_command(const UpdateCommand& source) const {
         auto r = memory_resource();
         using R = Result<UpdateCommand, RuntimeError>;
+        auto admitted =
+            detail::mutation_version::updated(r, source.entity, source.expected_version_value);
+        if (!admitted) {
+            return R::err(r, std::move(admitted).error());
+        }
         Arena::Quiescence active;
         active.attach(detail::resource_arena(r), nullptr, [](void*) noexcept {
             std::terminate();
@@ -208,11 +217,21 @@ public:
                 return R::err(r, std::move(result).error());
             }
         }
+        admitted =
+            detail::mutation_version::updated(r, command.entity, command.expected_version_value);
+        if (!admitted) {
+            return R::err(r, std::move(admitted).error());
+        }
         if (auto* policy = detail::ContextEntityAccess::request_policy(context())) {
             auto result = policy->enforce_update(r, context(), command);
             if (!result) {
                 return R::err(r, std::move(result).error());
             }
+        }
+        admitted =
+            detail::mutation_version::updated(r, command.entity, command.expected_version_value);
+        if (!admitted) {
+            return R::err(r, std::move(admitted).error());
         }
         return R::ok(r, std::move(command));
     }
@@ -253,6 +272,7 @@ private:
     detail::ContextDataService<E> data_service_;
     TraceChain trace_context_;
     std::optional<QueryIntent> query_intent_;
+    std::optional<QueryRequestScope> request_scope_;
     // Present only on a private query tree, never on UserContext or a wire query.
     SqlIntentRedactions* query_log_intent_ = nullptr;
 
@@ -271,6 +291,11 @@ private:
         intent.require_valid();
         query_intent_.emplace(std::allocator_arg, Allocator(memory_resource()), intent);
         return *this;
+    }
+
+    EntityDataService& with_request_scope(const QueryRequestScope& scope) & {
+        request_scope_.emplace(std::allocator_arg, Allocator(memory_resource()), scope);
+        return with_query_intent(request_scope_->intent());
     }
 
     Result<QueryIntent, RuntimeError> request_intent_for(const SelectQuery& query) const {
@@ -298,6 +323,10 @@ private:
             return Result<SelectQuery, RuntimeError>::err(r, std::move(intent).error());
         }
         auto copied = detail::clone_in(r, query);
+        auto scope = copied.request_scope() ? detail::clone_in(r, *copied.request_scope())
+                     : request_scope_       ? detail::clone_in(r, *request_scope_)
+                                      : QueryRequestScope::root(r, copied.entity, intent.value());
+        copied.with_request_scope(scope);
         copied.comment_text.emplace(intent.value().comment(), r);
         copied.purpose_text.emplace(intent.value().purpose(), r);
         return detail::prepare_select_query(context(), trace_context_, copied);
@@ -313,6 +342,7 @@ private:
         if (query_intent_) {
             scoped.with_query_intent(*query_intent_);
         }
+        scoped.request_scope_ = detail::clone_in(r, request_scope_);
         if (query_log_intent_) {
             scoped.query_log_intent_ =
                 &context().template make<SqlIntentRedactions>(*query_log_intent_);
@@ -332,6 +362,12 @@ private:
         return scoped;
     }
 
+    Result<SelectQuery, RuntimeError> prepare_statistical_layers(SelectQuery) const;
+    Result<SelectQuery, RuntimeError> prepare_nested_statistical_layers(SelectQuery) const;
+    RuntimeHookResult prepare_statistical_children(SelectQuery&, std::size_t&) const;
+    RuntimeHookResult prepare_statistical_memberships(
+        Expr&, const EntityDescriptor&, const QueryRequestScope&, std::size_t&, std::size_t) const;
+
     void record_query_metadata(const ExecutionMetadata& value) const {
         detail::record_query_metadata(context(), query_log_intent_, value);
     }
@@ -340,6 +376,10 @@ private:
         if (!data_service_.metadata.capture_execution_metadata()) {
             return {};
         }
+        return query_diagnostic_observer_for_captured_request();
+    }
+
+    std::optional<ExecutionObserver> query_diagnostic_observer_for_captured_request() const {
         const UserContext* owner = &context();
         auto* intent = query_log_intent_;
         return ExecutionObserver(std::allocator_arg,
@@ -434,6 +474,13 @@ struct EntityDataServiceAccess {
     static auto execute_ledger_plan_internal(const EntityDataService<E>&,
                                              const EntityRuntimeState&,
                                              const std::pmr::map<EntityKey, ObjectLocation>&)
+        -> AsyncOperation<Result<LedgerExecutionOutcome, DataServiceError<typename E::Error>>>&;
+    template <class E>
+    static auto
+    execute_ledger_plan_internal_with_changes(const EntityDataService<E>&,
+                                              const EntityRuntimeState&,
+                                              const std::pmr::map<EntityKey, ObjectLocation>&,
+                                              Ref<const EntityChangeSet>)
         -> AsyncOperation<Result<LedgerExecutionOutcome, DataServiceError<typename E::Error>>>&;
     template <class E>
     static Result<Vector<EntityKey>, RuntimeError>
@@ -600,7 +647,15 @@ struct EntityDataServiceAccess {
     template <class E>
     static RuntimeHookResult bind_ledger_privacy(EntityDataService<E>& service,
                                                  const EntityRuntimeState& root) {
-        auto collected = entity_ledger_privacy(service.context(), root);
+        auto changes = root.current_change_set(service.memory_resource());
+        return bind_ledger_privacy(service, root, changes);
+    }
+
+    template <class E>
+    static RuntimeHookResult bind_ledger_privacy(EntityDataService<E>& service,
+                                                 const EntityRuntimeState& root,
+                                                 const EntityChangeSet& changes) {
+        auto collected = entity_ledger_privacy_from(service.context(), root, changes);
         if (!collected) {
             return RuntimeHookResult::err(service.memory_resource(), std::move(collected).error());
         }
@@ -618,6 +673,13 @@ struct EntityDataServiceAccess {
     }
 
     template <class E>
+    static auto
+    prepare_statistics(const EntityDataService<E>& service, SelectQuery query, bool layered) {
+        return layered ? service.prepare_statistical_layers(std::move(query))
+                       : service.prepare_nested_statistical_layers(std::move(query));
+    }
+
+    template <class E>
     static auto scoped(const EntityDataService<E>& service, std::string_view entity) {
         return service.scoped_data_service(entity);
     }
@@ -632,6 +694,11 @@ struct EntityDataServiceAccess {
     }
 
     template <class E>
+    static const QueryRequestScope* request_scope(const EntityDataService<E>& service) {
+        return service.request_scope_ ? &*service.request_scope_ : nullptr;
+    }
+
+    template <class E>
     static auto query_scoped(const EntityDataService<E>& service, const SelectQuery& source) {
         auto r = service.memory_resource();
         using R = Result<EntityDataService<E>, RuntimeError>;
@@ -641,6 +708,11 @@ struct EntityDataServiceAccess {
         }
         auto scoped = service.query_scoped_service();
         scoped.with_query_intent(intent.value());
+        auto scope = source.request_scope() ? clone_in(r, *source.request_scope())
+                     : service.request_scope_
+                         ? clone_in(r, *service.request_scope_)
+                         : QueryRequestScope::root(r, source.entity, intent.value());
+        scoped.request_scope_.emplace(std::move(scope));
         if (scoped.data_service_.metadata.capture_execution_metadata()) {
             auto tree = clone_in(r, source);
             expand_query_facet_diagnostics(tree);
@@ -671,6 +743,28 @@ struct EntityDataServiceAccess {
     }
 
     template <class E>
+    static auto query_scoped(const EntityDataService<E>& service,
+                             const SelectQuery& query,
+                             const SelectQuery& diagnostic_source) {
+        auto r = service.memory_resource();
+        using Output = Result<EntityDataService<E>, RuntimeError>;
+        auto intent = service.request_intent_for(query);
+        if (!intent) {
+            return Output::err(r, std::move(intent).error());
+        }
+        auto scope = query.request_scope() ? clone_in(r, *query.request_scope())
+                     : service.request_scope_
+                         ? clone_in(r, *service.request_scope_)
+                         : QueryRequestScope::root(r, query.entity, intent.value());
+        auto scoped = query_scoped(service, diagnostic_source);
+        if (!scoped) {
+            return scoped;
+        }
+        scoped.value().with_request_scope(scope);
+        return scoped;
+    }
+
+    template <class E>
     static void record(const EntityDataService<E>& service, const ExecutionMetadata& metadata) {
         service.record_query_metadata(metadata);
     }
@@ -678,6 +772,11 @@ struct EntityDataServiceAccess {
     template <class E>
     static auto observer(const EntityDataService<E>& service) {
         return service.query_diagnostic_observer();
+    }
+
+    template <class E>
+    static auto observer_for_captured_request(const EntityDataService<E>& service) {
+        return service.query_diagnostic_observer_for_captured_request();
     }
 
     template <class E>
@@ -707,9 +806,10 @@ struct EntityDataServiceAccess {
     }
 
     template <class E>
-    static EntityDataService<E> relation_child(const EntityDataService<E>& service,
-                                               const RelationLoadPlan& plan) {
+    static Result<EntityDataService<E>, RuntimeError>
+    relation_child(const EntityDataService<E>& service, const RelationLoadPlan& plan) {
         auto r = service.memory_resource();
+        using Output = Result<EntityDataService<E>, RuntimeError>;
         TraceChain trace(service.trace_context_, r);
         String comment(plan.parent_entity, r);
         comment += '.';
@@ -717,7 +817,85 @@ struct EntityDataServiceAccess {
         trace.emplace_back(TraceKind::Relation, plan.relation_name, comment);
         auto child = service.scoped_data_service(plan.target_entity);
         child.with_trace_context(trace);
-        return child;
+        if (service.request_scope_) {
+            auto operation = plan.operation
+                                 ? clone_in(r, *plan.operation)
+                                 : QueryOperation::framework(r, QueryOperationKind::RelationSelect);
+            if (!plan.operation) {
+                operation.with_relation(plan.relation_name);
+            }
+            auto parent = service.request_scope_->derive_operation(plan.parent_entity, operation);
+            std::optional<std::string_view> comment;
+            if (plan.query) {
+                comment =
+                    plan.query->request_scope()
+                        ? std::optional<std::string_view>(plan.query->request_scope()->comment())
+                    : plan.query->comment_text
+                        ? std::optional<std::string_view>(*plan.query->comment_text)
+                        : std::nullopt;
+            }
+            auto scope = parent.derive_child(plan.target_entity, comment);
+            if (!scope) {
+                return Output::err(r, RuntimeError::request_intent(r, scope.error()));
+            }
+            child.with_request_scope(scope.value());
+        }
+        return Output::ok(r, std::move(child));
+    }
+
+    template <class E>
+    static Result<EntityDataService<E>, RuntimeError>
+    aggregate_child(const EntityDataService<E>& service,
+                    const RelationLoadPlan& plan,
+                    const RelationAggregate& aggregate) {
+        auto r = service.memory_resource();
+        using Output = Result<EntityDataService<E>, RuntimeError>;
+        TraceChain trace(service.trace_context_, r);
+        String edge(plan.parent_entity, r);
+        edge += '.';
+        edge += plan.relation_name;
+        trace.emplace_back(TraceKind::Relation, plan.relation_name, edge);
+        auto child = service.scoped_data_service(plan.target_entity);
+        child.with_trace_context(trace);
+        if (service.request_scope_) {
+            const auto& parent = *service.request_scope_;
+            auto* facet = parent.parent_request();
+            auto operation_scope = [&]() -> Result<QueryRequestScope, RequestIntentError> {
+                if (facet && facet->operation() &&
+                    facet->operation()->kind() == QueryOperationKind::Facet) {
+                    String comment("aggregate ", r);
+                    comment += facet->operation()->relation().value_or(plan.relation_name);
+                    return facet->derive_helper(plan.target_entity, comment);
+                }
+                auto operation = aggregate.operation
+                                     ? clone_in(r, *aggregate.operation)
+                                     : QueryOperation::framework(r, QueryOperationKind::Aggregate);
+                if (!aggregate.operation) {
+                    operation.with_alias(aggregate.alias).with_relation(aggregate.relation_name);
+                }
+                return Result<QueryRequestScope, RequestIntentError>::ok(
+                    r, parent.derive_operation(plan.target_entity, operation));
+            }();
+            if (!operation_scope) {
+                return Output::err(r, RuntimeError::request_intent(r, operation_scope.error()));
+            }
+            auto scope = std::move(operation_scope).value();
+            auto comment =
+                aggregate.query.request_scope()
+                    ? std::optional<std::string_view>(aggregate.query.request_scope()->comment())
+                : aggregate.query.comment_text
+                    ? std::optional<std::string_view>(*aggregate.query.comment_text)
+                    : std::nullopt;
+            if (comment) {
+                auto local = scope.derive_child(plan.target_entity, comment);
+                if (!local) {
+                    return Output::err(r, RuntimeError::request_intent(r, local.error()));
+                }
+                scope = std::move(local).value();
+            }
+            child.with_request_scope(scope);
+        }
+        return Output::ok(r, std::move(child));
     }
 
     template <class E>

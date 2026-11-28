@@ -47,7 +47,9 @@ static void sample(std::size_t size) {
     }
     // Before the source-aligned first-view representation, these requests were
     // 96, 791 and 70253: one extra vector allocation per root/child identity.
-    const auto ceiling = size == 1 ? 94u : size == 100 ? 690u : 60252u;
+    // The current shared-metadata checkpoint adds one fixed request per decode.
+    // Preserve the bound that excludes an additional-view vector per identity.
+    const auto ceiling = size == 1 ? 95u : size == 100 ? 691u : 60253u;
     check(measured.requests <= ceiling, "unique identities allocate no additional-view vector");
     std::cout << "JSON_GRAPH_UNIQUE children=" << size << " requests=" << measured.requests
               << " bytes=" << measured.bytes << " heap_calls=" << measured.heap_calls << '\n';

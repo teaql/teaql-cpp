@@ -10,7 +10,10 @@
 #include <exception>
 
 namespace teaql {
+class DebugWriter;
 using FieldSet = std::pmr::set<String, std::less<>>;
+
+enum class EntityJsonTraversalError { Cycle, Limit, DynamicPropertyCollision };
 
 // A presentation path guard; entity ledgers and identity registries are untouched.
 class EntityJsonTraversal {
@@ -22,14 +25,21 @@ public:
     EntityJsonTraversal(const EntityJsonTraversal&) = delete;
     EntityJsonTraversal& operator=(const EntityJsonTraversal&) = delete;
 
-    bool enter(std::string_view entity, std::uintptr_t address) {
-        const bool expand =
-            path_.size() < 128 && std::ranges::none_of(path_, [&](const auto& entry) {
-                return entry.first == entity && entry.second == address;
-            });
-        path_.emplace_back(String(entity, memory_resource()), address);
-        return expand;
+    static EntityJsonTraversal
+    for_strict_wire(Memory resource, std::size_t max_depth, std::size_t max_nodes) {
+        return EntityJsonTraversal(resource, max_depth, max_nodes);
     }
+
+    std::optional<EntityJsonTraversalError> failure() const noexcept {
+        return failure_;
+    }
+
+    bool is_strict_wire() const noexcept {
+        return strict_limits_.has_value();
+    }
+
+    void reject_dynamic_property_collision() noexcept;
+    bool enter(std::string_view entity, std::uintptr_t address);
 
     void leave() {
         if (!path_.empty()) {
@@ -42,7 +52,13 @@ public:
     }
 
 private:
+    EntityJsonTraversal(Memory resource, std::size_t max_depth, std::size_t max_nodes)
+        : path_(resource), strict_limits_(std::pair(max_depth, max_nodes)) {}
+
     Vector<std::pair<String, std::uintptr_t>> path_;
+    std::size_t visited_ = 0;
+    std::optional<std::pair<std::size_t, std::size_t>> strict_limits_;
+    std::optional<EntityJsonTraversalError> failure_;
 };
 
 // Type-erased context borrow: equivalent to &dyn Any, never owns or copies context.
@@ -101,6 +117,60 @@ struct EntityError {
     }
 };
 
+namespace detail {
+template <std::size_t N>
+struct SubtypeLiteral {
+    char text[N];
+
+    consteval SubtypeLiteral(const char (&value)[N]) {
+        for (std::size_t index = 0; index < N; ++index) {
+            text[index] = value[index];
+        }
+    }
+
+    constexpr std::string_view view() const noexcept {
+        return {text, N - 1};
+    }
+};
+}
+
+// Shared presentation metadata. Only program-lifetime literals can create an
+// identity; a runtime view stores one pointer, without owning row strings.
+class RuntimeSubtypeIdentity {
+public:
+    template <detail::SubtypeLiteral Owner, detail::SubtypeLiteral Name>
+    static const RuntimeSubtypeIdentity& literal() noexcept {
+        static constexpr RuntimeSubtypeIdentity identity(Owner.view(), Name.view());
+        return identity;
+    }
+
+    RuntimeSubtypeIdentity(const RuntimeSubtypeIdentity&) = delete;
+    RuntimeSubtypeIdentity& operator=(const RuntimeSubtypeIdentity&) = delete;
+
+    std::optional<std::string_view> for_view(std::string_view owner) const noexcept {
+        return owner == owner_ ? std::optional(name_) : std::nullopt;
+    }
+
+    bool operator==(const RuntimeSubtypeIdentity&) const = default;
+
+private:
+    friend void write_debug(DebugWriter&, const RuntimeSubtypeIdentity&);
+
+    constexpr RuntimeSubtypeIdentity(std::string_view owner, std::string_view name)
+        : owner_(owner), name_(name) {}
+
+    std::string_view owner_;
+    std::string_view name_;
+};
+
+// Generated/handwritten typed decoders call this before other row validation.
+// The supplied literals are the native view and its declared direct subtypes.
+Result<const RuntimeSubtypeIdentity*, EntityError>
+decode_runtime_subtype(Memory,
+                       const CompactRow&,
+                       std::string_view owner,
+                       std::span<const RuntimeSubtypeIdentity* const> identities);
+
 class EntityDescriptorStore {
 public:
     virtual ~EntityDescriptorStore() = default;
@@ -131,6 +201,10 @@ class Audited;
 template <class Derived>
 class TeaqlEntityDefaults {
 public:
+    static constexpr const EntitySymbols* symbols() noexcept {
+        return nullptr;
+    }
+
     static Result<std::optional<ArenaBorrow<FieldLayout>>, EntityError> field_layout(Memory r) {
         return Result<std::optional<ArenaBorrow<FieldLayout>>, EntityError>::ok(r, std::nullopt);
     }
@@ -145,6 +219,16 @@ public:
 template <class Derived>
 class EntityDefaults : public TeaqlEntityDefaults<Derived> {
 public:
+    std::string_view runtime_type() const {
+        const auto& model = static_cast<const Derived&>(*this);
+        if (const auto* value = model.dynamic_property("_type_")) {
+            if (const auto* name = std::get_if<String>(&value->data)) {
+                return *name;
+            }
+        }
+        return Derived::ENTITY_NAME;
+    }
+
     std::optional<DataType> dynamic_property_type(std::string_view key) const {
         const auto& model = static_cast<const Derived&>(*this);
         auto state = model.loaded_state_snapshot();
@@ -187,6 +271,11 @@ public:
     }
 
     std::optional<Json> borrowed_json(Memory, EntityJsonTraversal&) const {
+        return std::nullopt;
+    }
+
+    // Strict wire serialization needs original scalar carriers, not presentation JSON.
+    std::optional<Record> borrowed_json_values(Memory, EntityJsonTraversal&) const {
         return std::nullopt;
     }
 
@@ -235,6 +324,37 @@ public:
         return {};
     }
 
+    Result<std::monostate, EntityError>
+    install_loaded_state_snapshot(LoadedSnapshot::Borrow state) {
+        auto resource = derived().memory_resource();
+        // The retained C++ indexed carrier already exposes this mechanical
+        // bridge. The new generator can delegate the same runtime owner.
+        if constexpr (requires {
+                          Derived::field_layout(resource);
+                          derived().load_state;
+                      }) {
+            if (state.memory_resource() != resource ||
+                &state.get().layout() != &Derived::field_layout(resource)) {
+                return Result<std::monostate, EntityError>::err(
+                    resource,
+                    EntityError(std::allocator_arg,
+                                Allocator(resource),
+                                Derived::ENTITY_NAME,
+                                "loaded snapshot layout does not match the entity"));
+            }
+            using State = std::remove_cvref_t<decltype(derived().load_state)>;
+            derived().load_state = State::indexed(resource, state);
+            return Result<std::monostate, EntityError>::ok(resource, {});
+        } else {
+            return Result<std::monostate, EntityError>::err(
+                resource,
+                EntityError(std::allocator_arg,
+                            Allocator(resource),
+                            Derived::ENTITY_NAME,
+                            "entity lacks a runtime-owned indexed loaded-state carrier"));
+        }
+    }
+
     void set_checker_loaded_fields(FieldSet) {}
 
     void set_checker_dirty_fields(FieldSet, const MutationValues&) {}
@@ -244,6 +364,10 @@ public:
     }
 
     bool is_marked_as_delete() const {
+        return false;
+    }
+
+    bool is_marked_as_recover() const {
         return false;
     }
 
@@ -286,8 +410,12 @@ public:
             }
         }
         auto values = std::move(derived()).into_json_values();
-        for (std::string_view name :
-             {"_comment", "_dirty_fields", "_original_values", "_is_new", "_is_deleted"}) {
+        for (std::string_view name : {"_comment",
+                                      "_dirty_fields",
+                                      "_original_values",
+                                      "_is_new",
+                                      "_is_deleted",
+                                      "_is_recovered"}) {
             auto found = values.find(name);
             if (found != values.end()) {
                 values.erase(found);

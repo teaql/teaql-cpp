@@ -1,0 +1,1445 @@
+{
+  "schema": "teaql.cpp.query_metadata_observer_cases.v1",
+  "cases": [
+    {
+      "id": "metadata_000",
+      "input": {
+        "mode": "list",
+        "logging": false,
+        "callback": "none",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_001",
+      "input": {
+        "mode": "list",
+        "logging": false,
+        "callback": "none",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_002",
+      "input": {
+        "mode": "list",
+        "logging": false,
+        "callback": "none",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_003",
+      "input": {
+        "mode": "list",
+        "logging": false,
+        "callback": "none",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_004",
+      "input": {
+        "mode": "list",
+        "logging": false,
+        "callback": "none",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_005",
+      "input": {
+        "mode": "list",
+        "logging": false,
+        "callback": "none",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_006",
+      "input": {
+        "mode": "list",
+        "logging": false,
+        "callback": "record",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_007",
+      "input": {
+        "mode": "list",
+        "logging": false,
+        "callback": "record",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_008",
+      "input": {
+        "mode": "list",
+        "logging": false,
+        "callback": "record",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_009",
+      "input": {
+        "mode": "list",
+        "logging": false,
+        "callback": "record",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_010",
+      "input": {
+        "mode": "list",
+        "logging": false,
+        "callback": "record",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_011",
+      "input": {
+        "mode": "list",
+        "logging": false,
+        "callback": "record",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_012",
+      "input": {
+        "mode": "list",
+        "logging": false,
+        "callback": "panic",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_013",
+      "input": {
+        "mode": "list",
+        "logging": false,
+        "callback": "panic",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_014",
+      "input": {
+        "mode": "list",
+        "logging": false,
+        "callback": "panic",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_015",
+      "input": {
+        "mode": "list",
+        "logging": false,
+        "callback": "panic",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_016",
+      "input": {
+        "mode": "list",
+        "logging": false,
+        "callback": "panic",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_017",
+      "input": {
+        "mode": "list",
+        "logging": false,
+        "callback": "panic",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_018",
+      "input": {
+        "mode": "list",
+        "logging": true,
+        "callback": "none",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_019",
+      "input": {
+        "mode": "list",
+        "logging": true,
+        "callback": "none",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_020",
+      "input": {
+        "mode": "list",
+        "logging": true,
+        "callback": "none",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_021",
+      "input": {
+        "mode": "list",
+        "logging": true,
+        "callback": "none",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_022",
+      "input": {
+        "mode": "list",
+        "logging": true,
+        "callback": "none",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_023",
+      "input": {
+        "mode": "list",
+        "logging": true,
+        "callback": "none",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_024",
+      "input": {
+        "mode": "list",
+        "logging": true,
+        "callback": "record",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_025",
+      "input": {
+        "mode": "list",
+        "logging": true,
+        "callback": "record",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_026",
+      "input": {
+        "mode": "list",
+        "logging": true,
+        "callback": "record",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_027",
+      "input": {
+        "mode": "list",
+        "logging": true,
+        "callback": "record",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_028",
+      "input": {
+        "mode": "list",
+        "logging": true,
+        "callback": "record",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_029",
+      "input": {
+        "mode": "list",
+        "logging": true,
+        "callback": "record",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_030",
+      "input": {
+        "mode": "list",
+        "logging": true,
+        "callback": "panic",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_031",
+      "input": {
+        "mode": "list",
+        "logging": true,
+        "callback": "panic",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_032",
+      "input": {
+        "mode": "list",
+        "logging": true,
+        "callback": "panic",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_033",
+      "input": {
+        "mode": "list",
+        "logging": true,
+        "callback": "panic",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_034",
+      "input": {
+        "mode": "list",
+        "logging": true,
+        "callback": "panic",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_035",
+      "input": {
+        "mode": "list",
+        "logging": true,
+        "callback": "panic",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_036",
+      "input": {
+        "mode": "count",
+        "logging": false,
+        "callback": "none",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_037",
+      "input": {
+        "mode": "count",
+        "logging": false,
+        "callback": "none",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_038",
+      "input": {
+        "mode": "count",
+        "logging": false,
+        "callback": "none",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_039",
+      "input": {
+        "mode": "count",
+        "logging": false,
+        "callback": "none",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_040",
+      "input": {
+        "mode": "count",
+        "logging": false,
+        "callback": "none",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_041",
+      "input": {
+        "mode": "count",
+        "logging": false,
+        "callback": "none",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_042",
+      "input": {
+        "mode": "count",
+        "logging": false,
+        "callback": "record",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_043",
+      "input": {
+        "mode": "count",
+        "logging": false,
+        "callback": "record",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_044",
+      "input": {
+        "mode": "count",
+        "logging": false,
+        "callback": "record",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_045",
+      "input": {
+        "mode": "count",
+        "logging": false,
+        "callback": "record",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_046",
+      "input": {
+        "mode": "count",
+        "logging": false,
+        "callback": "record",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_047",
+      "input": {
+        "mode": "count",
+        "logging": false,
+        "callback": "record",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_048",
+      "input": {
+        "mode": "count",
+        "logging": false,
+        "callback": "panic",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_049",
+      "input": {
+        "mode": "count",
+        "logging": false,
+        "callback": "panic",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_050",
+      "input": {
+        "mode": "count",
+        "logging": false,
+        "callback": "panic",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_051",
+      "input": {
+        "mode": "count",
+        "logging": false,
+        "callback": "panic",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_052",
+      "input": {
+        "mode": "count",
+        "logging": false,
+        "callback": "panic",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_053",
+      "input": {
+        "mode": "count",
+        "logging": false,
+        "callback": "panic",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_054",
+      "input": {
+        "mode": "count",
+        "logging": true,
+        "callback": "none",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_055",
+      "input": {
+        "mode": "count",
+        "logging": true,
+        "callback": "none",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_056",
+      "input": {
+        "mode": "count",
+        "logging": true,
+        "callback": "none",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_057",
+      "input": {
+        "mode": "count",
+        "logging": true,
+        "callback": "none",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_058",
+      "input": {
+        "mode": "count",
+        "logging": true,
+        "callback": "none",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_059",
+      "input": {
+        "mode": "count",
+        "logging": true,
+        "callback": "none",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_060",
+      "input": {
+        "mode": "count",
+        "logging": true,
+        "callback": "record",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_061",
+      "input": {
+        "mode": "count",
+        "logging": true,
+        "callback": "record",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_062",
+      "input": {
+        "mode": "count",
+        "logging": true,
+        "callback": "record",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_063",
+      "input": {
+        "mode": "count",
+        "logging": true,
+        "callback": "record",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_064",
+      "input": {
+        "mode": "count",
+        "logging": true,
+        "callback": "record",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_065",
+      "input": {
+        "mode": "count",
+        "logging": true,
+        "callback": "record",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_066",
+      "input": {
+        "mode": "count",
+        "logging": true,
+        "callback": "panic",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_067",
+      "input": {
+        "mode": "count",
+        "logging": true,
+        "callback": "panic",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_068",
+      "input": {
+        "mode": "count",
+        "logging": true,
+        "callback": "panic",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_069",
+      "input": {
+        "mode": "count",
+        "logging": true,
+        "callback": "panic",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_070",
+      "input": {
+        "mode": "count",
+        "logging": true,
+        "callback": "panic",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_071",
+      "input": {
+        "mode": "count",
+        "logging": true,
+        "callback": "panic",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_072",
+      "input": {
+        "mode": "stream_full",
+        "logging": false,
+        "callback": "none",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_073",
+      "input": {
+        "mode": "stream_full",
+        "logging": false,
+        "callback": "none",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_074",
+      "input": {
+        "mode": "stream_full",
+        "logging": false,
+        "callback": "none",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_075",
+      "input": {
+        "mode": "stream_full",
+        "logging": false,
+        "callback": "none",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_076",
+      "input": {
+        "mode": "stream_full",
+        "logging": false,
+        "callback": "none",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_077",
+      "input": {
+        "mode": "stream_full",
+        "logging": false,
+        "callback": "none",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_078",
+      "input": {
+        "mode": "stream_full",
+        "logging": false,
+        "callback": "record",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_079",
+      "input": {
+        "mode": "stream_full",
+        "logging": false,
+        "callback": "record",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_080",
+      "input": {
+        "mode": "stream_full",
+        "logging": false,
+        "callback": "record",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_081",
+      "input": {
+        "mode": "stream_full",
+        "logging": false,
+        "callback": "record",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_082",
+      "input": {
+        "mode": "stream_full",
+        "logging": false,
+        "callback": "record",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_083",
+      "input": {
+        "mode": "stream_full",
+        "logging": false,
+        "callback": "record",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_084",
+      "input": {
+        "mode": "stream_full",
+        "logging": false,
+        "callback": "panic",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_085",
+      "input": {
+        "mode": "stream_full",
+        "logging": false,
+        "callback": "panic",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_086",
+      "input": {
+        "mode": "stream_full",
+        "logging": false,
+        "callback": "panic",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_087",
+      "input": {
+        "mode": "stream_full",
+        "logging": false,
+        "callback": "panic",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_088",
+      "input": {
+        "mode": "stream_full",
+        "logging": false,
+        "callback": "panic",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_089",
+      "input": {
+        "mode": "stream_full",
+        "logging": false,
+        "callback": "panic",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_090",
+      "input": {
+        "mode": "stream_full",
+        "logging": true,
+        "callback": "none",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_091",
+      "input": {
+        "mode": "stream_full",
+        "logging": true,
+        "callback": "none",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_092",
+      "input": {
+        "mode": "stream_full",
+        "logging": true,
+        "callback": "none",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_093",
+      "input": {
+        "mode": "stream_full",
+        "logging": true,
+        "callback": "none",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_094",
+      "input": {
+        "mode": "stream_full",
+        "logging": true,
+        "callback": "none",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_095",
+      "input": {
+        "mode": "stream_full",
+        "logging": true,
+        "callback": "none",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_096",
+      "input": {
+        "mode": "stream_full",
+        "logging": true,
+        "callback": "record",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_097",
+      "input": {
+        "mode": "stream_full",
+        "logging": true,
+        "callback": "record",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_098",
+      "input": {
+        "mode": "stream_full",
+        "logging": true,
+        "callback": "record",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_099",
+      "input": {
+        "mode": "stream_full",
+        "logging": true,
+        "callback": "record",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_100",
+      "input": {
+        "mode": "stream_full",
+        "logging": true,
+        "callback": "record",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_101",
+      "input": {
+        "mode": "stream_full",
+        "logging": true,
+        "callback": "record",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_102",
+      "input": {
+        "mode": "stream_full",
+        "logging": true,
+        "callback": "panic",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_103",
+      "input": {
+        "mode": "stream_full",
+        "logging": true,
+        "callback": "panic",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_104",
+      "input": {
+        "mode": "stream_full",
+        "logging": true,
+        "callback": "panic",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_105",
+      "input": {
+        "mode": "stream_full",
+        "logging": true,
+        "callback": "panic",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_106",
+      "input": {
+        "mode": "stream_full",
+        "logging": true,
+        "callback": "panic",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_107",
+      "input": {
+        "mode": "stream_full",
+        "logging": true,
+        "callback": "panic",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_108",
+      "input": {
+        "mode": "stream_one",
+        "logging": false,
+        "callback": "none",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_109",
+      "input": {
+        "mode": "stream_one",
+        "logging": false,
+        "callback": "none",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_110",
+      "input": {
+        "mode": "stream_one",
+        "logging": false,
+        "callback": "none",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_111",
+      "input": {
+        "mode": "stream_one",
+        "logging": false,
+        "callback": "none",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_112",
+      "input": {
+        "mode": "stream_one",
+        "logging": false,
+        "callback": "none",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_113",
+      "input": {
+        "mode": "stream_one",
+        "logging": false,
+        "callback": "none",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_114",
+      "input": {
+        "mode": "stream_one",
+        "logging": false,
+        "callback": "record",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_115",
+      "input": {
+        "mode": "stream_one",
+        "logging": false,
+        "callback": "record",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_116",
+      "input": {
+        "mode": "stream_one",
+        "logging": false,
+        "callback": "record",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_117",
+      "input": {
+        "mode": "stream_one",
+        "logging": false,
+        "callback": "record",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_118",
+      "input": {
+        "mode": "stream_one",
+        "logging": false,
+        "callback": "record",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_119",
+      "input": {
+        "mode": "stream_one",
+        "logging": false,
+        "callback": "record",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_120",
+      "input": {
+        "mode": "stream_one",
+        "logging": false,
+        "callback": "panic",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_121",
+      "input": {
+        "mode": "stream_one",
+        "logging": false,
+        "callback": "panic",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_122",
+      "input": {
+        "mode": "stream_one",
+        "logging": false,
+        "callback": "panic",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_123",
+      "input": {
+        "mode": "stream_one",
+        "logging": false,
+        "callback": "panic",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_124",
+      "input": {
+        "mode": "stream_one",
+        "logging": false,
+        "callback": "panic",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_125",
+      "input": {
+        "mode": "stream_one",
+        "logging": false,
+        "callback": "panic",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_126",
+      "input": {
+        "mode": "stream_one",
+        "logging": true,
+        "callback": "none",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_127",
+      "input": {
+        "mode": "stream_one",
+        "logging": true,
+        "callback": "none",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_128",
+      "input": {
+        "mode": "stream_one",
+        "logging": true,
+        "callback": "none",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_129",
+      "input": {
+        "mode": "stream_one",
+        "logging": true,
+        "callback": "none",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_130",
+      "input": {
+        "mode": "stream_one",
+        "logging": true,
+        "callback": "none",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_131",
+      "input": {
+        "mode": "stream_one",
+        "logging": true,
+        "callback": "none",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_132",
+      "input": {
+        "mode": "stream_one",
+        "logging": true,
+        "callback": "record",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_133",
+      "input": {
+        "mode": "stream_one",
+        "logging": true,
+        "callback": "record",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_134",
+      "input": {
+        "mode": "stream_one",
+        "logging": true,
+        "callback": "record",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_135",
+      "input": {
+        "mode": "stream_one",
+        "logging": true,
+        "callback": "record",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_136",
+      "input": {
+        "mode": "stream_one",
+        "logging": true,
+        "callback": "record",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_137",
+      "input": {
+        "mode": "stream_one",
+        "logging": true,
+        "callback": "record",
+        "population": "missing",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_138",
+      "input": {
+        "mode": "stream_one",
+        "logging": true,
+        "callback": "panic",
+        "population": "normal",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_139",
+      "input": {
+        "mode": "stream_one",
+        "logging": true,
+        "callback": "panic",
+        "population": "normal",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_140",
+      "input": {
+        "mode": "stream_one",
+        "logging": true,
+        "callback": "panic",
+        "population": "empty",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_141",
+      "input": {
+        "mode": "stream_one",
+        "logging": true,
+        "callback": "panic",
+        "population": "empty",
+        "second_clone": true
+      }
+    },
+    {
+      "id": "metadata_142",
+      "input": {
+        "mode": "stream_one",
+        "logging": true,
+        "callback": "panic",
+        "population": "missing",
+        "second_clone": false
+      }
+    },
+    {
+      "id": "metadata_143",
+      "input": {
+        "mode": "stream_one",
+        "logging": true,
+        "callback": "panic",
+        "population": "missing",
+        "second_clone": true
+      }
+    }
+  ]
+}

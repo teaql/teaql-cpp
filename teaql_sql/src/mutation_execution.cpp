@@ -45,7 +45,10 @@ SqlIntentRedactions batch_mutation_redactions(Memory r,
         redactions.extend(*own);
     }
     if (!std::holds_alternative<MutationRequest::Batch>(request.data)) {
-        return redactions;
+        const auto* entity = cache.entity_descriptor(schema, mutation_entity_name(request));
+        if (!entity || !entity->joined_parent) {
+            return redactions;
+        }
     }
     auto capture = [&](const EntityDescriptor* entity, const Record& values) {
         Vector<Value> params(r);
@@ -75,7 +78,8 @@ SqlIntentRedactions batch_mutation_redactions(Memory r,
                         pending.push_back(&child);
                     }
                 } else if constexpr (std::same_as<T, InsertCommand> ||
-                                     std::same_as<T, UpdateCommand>) {
+                                     std::same_as<T, UpdateCommand> ||
+                                     std::same_as<T, RecoverCommand>) {
                     auto* entity = cache.entity_descriptor(schema, command.entity);
                     capture(entity, command.values.fields);
                     if constexpr (std::same_as<T, UpdateCommand>) {

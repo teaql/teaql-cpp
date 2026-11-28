@@ -147,19 +147,12 @@ static void counters_and_threads() {
     }
     auto r = owner.memory_resource();
     check(bool(counter.ensure_floor(r, "x", UINT64_MAX)), "full u64 floor is accepted");
-#ifndef NDEBUG
-    bool overflow = false;
-    try {
-        counter.generate_id(r, "x");
-    } catch (const std::overflow_error&) {
-        overflow = true;
+    for (unsigned attempt = 0; attempt < 2; ++attempt) {
+        auto exhausted = counter.generate_id(r, "x");
+        check(!exhausted && exhausted.error().kind() == RuntimeError::Kind::IdGeneration &&
+                  exhausted.error().message() == "internal ID counter exhausted",
+              "counter exhaustion remains fallible without wrapping or reusing identities");
     }
-    check(overflow, "debug checked addition mirrors Rust panic");
-#else
-    check(counter.generate_id(r, "x").value() == 0, "release addition wraps like Rust release");
-#endif
-    check(counter.generate_id(r, "x").value() == 1,
-          "atomic state wraps before checked return addition");
 }
 
 static void snowflake_transitions() {

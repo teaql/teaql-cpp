@@ -1,0 +1,44 @@
+{
+  "schema": "teaql.cpp.m7.continuation_readiness.v1",
+  "verified_at_utc": "2026-11-28T10:11:10.027230+00:00",
+  "complete": true,
+  "scope": "Fresh read-only identity checks against completed execution; no new runtime test or semantic exception acceptance.",
+  "source_checkpoint": "measurements/migration/2026_11_23_rust_8_2_0/m7_complete_modules_current_selection.json",
+  "source_checkpoint_sha256": "b077be0dac7403ba43ef8e0e18e257c41103ea910d7e27fc765a23b622cb798a",
+  "source_candidate_sha256": "ee0f93be5bd03699f6eded1a66259f7f1f9d39310c82a461dc2b5d7406cdc9dd",
+  "current_source_comparison": {
+    "production": {
+      "files": 497,
+      "differences": [],
+      "exact_match": true
+    },
+    "acceptance": {
+      "files": 716,
+      "differences": [],
+      "exact_match": true
+    },
+    "project": {
+      "files": 11509,
+      "differences": [],
+      "exact_match": true
+    }
+  },
+  "upstream_submission_receipt_sha256": "f77c32034173ec8db5f82152b10350a84dde71e7d426bfb45e817da728dd1ed6",
+  "evidence_catalog_sha256": "80040f678260ab97221f61222724d4aa09fd395fa9635e734071b0551dde9ec4",
+  "finalization_receipt_sha256": "5f7f546b3e064363cef86ada2059577b025dc19752d38edbcadffc5c292f28ea",
+  "evidence_handoff_receipt_sha256": "8d80c0f89fd8c820f530fee7a25673963adcf0f3d0396f7f38c1cd0982554ef7",
+  "pending_dispositions": [
+    "D1",
+    "D2"
+  ],
+  "baseline_promotion_applied": false,
+  "whole_goal_complete": false,
+  "documentation_before_sha256": {
+    "docs/migration_8_2_0_plan.md": "5051f7c18b30f9e0356a6a9894bb7534c12fd00d08eade6d815ebf02652bf22f",
+    "docs/parity/v8_2_0/migration_status.json": "86e6a24562237dbeb845b5ef2e2494efebaf0bf3b21cb2904a30bdb30edef7c3",
+    "docs/parity/v8_2_0/m6_sample_progress_disposition.md": "d5719f6e964396c229c5e969ea9e55773daa6cb1da321d1bbb0a8090d66630b5",
+    "docs/parity/v8_2_0/m6_generated_inherited_graph_report.md": "d77e664394dcf8bc7992c03fcb67547ca67be2f5b84fe2b15879b2c4bc61d6aa",
+    "docs/parity/v8_2_0/m6_exit_reconciliation.md": "d3058d575a0b42e9d6ec755074768aca3bb35d18fb5c463fb160ce96f8bdfada",
+    "docs/parity/v8_2_0/m7_test_execution_plan.md": "d9a1ace9136f3d325c382dffd5801f7b20bcbc0ba9ca2e8c86e61b863ca9f99b"
+  }
+}
