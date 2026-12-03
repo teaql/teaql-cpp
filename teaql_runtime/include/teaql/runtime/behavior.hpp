@@ -4,15 +4,27 @@
 #include <teaql/core/query.hpp>
 #include <teaql/core/mutation.hpp>
 
+#define TEAQL_RUNTIME_HAS_MUTATION_GUARD 1
+
 namespace teaql {
 class UserContext;
+struct MutationRequest;
 using RuntimeHookResult = Result<std::monostate, RuntimeError>;
+using MutationGuardResult = Result<std::optional<Expr>, RuntimeError>;
 
 // The source defaults are intentionally permissive. These are independent SPI
 // contracts; the entity runtime controls when each hook and policy is invoked.
 class RequestPolicy {
 public:
     virtual ~RequestPolicy() = default;
+
+    // Explicit provider-write/readback scope. Query policy is not implicitly
+    // reused as write authority. The runtime applies this per leaf mutation;
+    // the default retains the existing unguarded execution contract.
+    virtual MutationGuardResult
+    mutation_guard(Memory r, const UserContext&, const MutationRequest&) const {
+        return MutationGuardResult::ok(r, std::optional<Expr>{});
+    }
 
     virtual RuntimeHookResult enforce_select(Memory r, const UserContext&, SelectQuery&) const {
         return RuntimeHookResult::ok(r, {});

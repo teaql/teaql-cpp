@@ -1,0 +1,17 @@
+CMake Error at .tools/toolchains/cmake-4.4.4/share/cmake-4.4/Modules/FindSQLite3.cmake:99 (file):
+  file STRINGS file
+  "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/sqlite-3.53.2/include/sqlite3.h"
+  cannot be read.
+Call Stack (most recent call first):
+  CMakeLists.txt:33 (find_package)
+
+
+CMake Error at .tools/toolchains/cmake-4.4.4/share/cmake-4.4/Modules/FindPackageHandleStandardArgs.cmake:290 (message):
+  Could NOT find SQLite3: (Required is at least version "3.37") (found
+  /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/sqlite-3.53.2/lib_native/libsqlite3.a)
+Call Stack (most recent call first):
+  .tools/toolchains/cmake-4.4.4/share/cmake-4.4/Modules/FindPackageHandleStandardArgs.cmake:652 (_FPHSA_FAILURE_MESSAGE)
+  .tools/toolchains/cmake-4.4.4/share/cmake-4.4/Modules/FindSQLite3.cmake:108 (find_package_handle_standard_args)
+  CMakeLists.txt:33 (find_package)
+
+

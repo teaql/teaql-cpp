@@ -270,6 +270,7 @@ using ::teaql::RuntimeAttributes;
 using ::teaql::RuntimeContextCarrier;
 using ::teaql::RuntimeError;
 using ::teaql::RuntimeHookResult;
+using ::teaql::MutationGuardResult;
 using ::teaql::RuntimeMissingRelation;
 using ::teaql::RuntimeModule;
 using ::teaql::RuntimeOperation;

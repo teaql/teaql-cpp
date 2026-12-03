@@ -1,0 +1,55 @@
+Test project /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/build_native_current
+      Start  287: runtime_foreign_query_cleanup
+ 1/19 Test  #287: runtime_foreign_query_cleanup ...................................   Passed    0.03 sec
+      Start  288: runtime_foreign_mutation_cleanup
+ 2/19 Test  #288: runtime_foreign_mutation_cleanup ................................   Passed    0.03 sec
+      Start 1164: migration_8_2_0_joined_mutation_async_unpolled
+ 3/19 Test #1164: migration_8_2_0_joined_mutation_async_unpolled ..................   Passed    0.06 sec
+      Start 1165: migration_8_2_0_joined_mutation_async_resume
+ 4/19 Test #1165: migration_8_2_0_joined_mutation_async_resume ....................   Passed    0.43 sec
+      Start 1166: migration_8_2_0_joined_mutation_async_cancel
+ 5/19 Test #1166: migration_8_2_0_joined_mutation_async_cancel ....................   Passed    0.39 sec
+      Start 1167: migration_8_2_0_joined_mutation_async_transaction_cancel
+ 6/19 Test #1167: migration_8_2_0_joined_mutation_async_transaction_cancel ........   Passed    0.39 sec
+      Start 1168: migration_8_2_0_joined_mutation_async_context_close
+ 7/19 Test #1168: migration_8_2_0_joined_mutation_async_context_close .............   Passed    0.39 sec
+      Start 1169: migration_8_2_0_joined_mutation_async_failure
+ 8/19 Test #1169: migration_8_2_0_joined_mutation_async_failure ...................   Passed    0.41 sec
+      Start 1170: migration_8_2_0_joined_mutation_async_exception
+ 9/19 Test #1170: migration_8_2_0_joined_mutation_async_exception .................   Passed    0.40 sec
+      Start 1171: migration_8_2_0_joined_mutation_async_throwing_sink
+10/19 Test #1171: migration_8_2_0_joined_mutation_async_throwing_sink .............   Passed    0.39 sec
+      Start 1172: migration_8_2_0_joined_mutation_async_native_waiter
+11/19 Test #1172: migration_8_2_0_joined_mutation_async_native_waiter .............   Passed    0.06 sec
+      Start 1253: migration_8_2_0_metadata_statement_factory_metadata
+12/19 Test #1253: migration_8_2_0_metadata_statement_factory_metadata .............   Passed    0.03 sec
+      Start 1254: migration_8_2_0_metadata_statement_factory_mutation
+13/19 Test #1254: migration_8_2_0_metadata_statement_factory_mutation .............   Passed    0.03 sec
+      Start 1255: migration_8_2_0_metadata_statement_factory_batch
+14/19 Test #1255: migration_8_2_0_metadata_statement_factory_batch ................   Passed    0.03 sec
+      Start 1256: migration_8_2_0_metadata_statement_factory_lifecycle
+15/19 Test #1256: migration_8_2_0_metadata_statement_factory_lifecycle ............   Passed    0.03 sec
+      Start 1257: migration_8_2_0_metadata_statement_factory_sqlite
+16/19 Test #1257: migration_8_2_0_metadata_statement_factory_sqlite ...............   Passed    0.03 sec
+      Start 1258: migration_8_2_0_metadata_statement_factory_ordinary_controls
+17/19 Test #1258: migration_8_2_0_metadata_statement_factory_ordinary_controls ....   Passed    0.04 sec
+      Start 1259: migration_8_2_0_metadata_statement_factory_optimized_controls
+18/19 Test #1259: migration_8_2_0_metadata_statement_factory_optimized_controls ...   Passed    0.06 sec
+      Start 1723: native_mutation_policy_guard
+19/19 Test #1723: native_mutation_policy_guard ....................................   Passed    0.04 sec
+
+100% tests passed out of 19
+
+Label Time Summary:
+async              =   2.95 sec*proc (9 tests)
+gate_controls      =   0.10 sec*proc (2 tests)
+inheritance        =   2.95 sec*proc (9 tests)
+lifetime           =   3.11 sec*proc (14 tests)
+metadata           =   0.26 sec*proc (7 tests)
+migration_8_2_0    =   3.21 sec*proc (16 tests)
+mutation           =   2.95 sec*proc (9 tests)
+runtime            =   0.26 sec*proc (7 tests)
+sqlite             =   2.95 sec*proc (9 tests)
+telemetry          =   0.26 sec*proc (7 tests)
+
+Total Test time (real) =   3.37 sec

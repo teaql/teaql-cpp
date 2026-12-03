@@ -150,10 +150,54 @@ public:
                 request_.emplace(
                     std::allocator_arg, Allocator(resource_), std::move(command), *intent_);
                 request_->with_diagnostic_redactions(privacy_ ? &*privacy_ : nullptr);
-                auto& work = executor_.get().mutate_observed(
-                    resource_,
-                    clone_in(resource_, *request_),
-                    metadata_.get().mutation_diagnostic_observer(resource_));
+                std::optional<Expr> guard;
+                if constexpr (requires { metadata_.get().context(); }) {
+                    const auto& user_context = metadata_.get().context();
+                    if (auto* policy = ContextEntityAccess::request_policy(user_context)) {
+                        Arena::Quiescence active;
+                        active.attach(resource_arena(resource_), nullptr, [](void*) noexcept {
+                            std::terminate();
+                        });
+                        auto prepared = policy->mutation_guard(resource_, user_context, *request_);
+                        if (!prepared) {
+                            return R::err(resource_,
+                                          DataServiceError<Error>::runtime(
+                                              resource_, std::move(prepared).error()));
+                        }
+                        guard = std::move(prepared).value();
+                    }
+                }
+                auto observer = metadata_.get().mutation_diagnostic_observer(resource_);
+                if constexpr (!requires(E& executor, GuardedMutationRequest request) {
+                                  executor.mutate_guarded_observed(
+                                      resource_, std::move(request), observer);
+                              }) {
+                    if (guard) {
+                        return R::err(
+                            resource_,
+                            DataServiceError<Error>::runtime(
+                                resource_,
+                                RuntimeError::policy(
+                                    resource_,
+                                    "executor does not support trusted mutation guards")));
+                    }
+                }
+                auto& work = [&]() -> DataServiceOperationResult<MutationResult, Error>& {
+                    if constexpr (requires(E& executor, GuardedMutationRequest request) {
+                                      executor.mutate_guarded_observed(
+                                          resource_, std::move(request), observer);
+                                  }) {
+                        if (guard) {
+                            return executor_.get().mutate_guarded_observed(
+                                resource_,
+                                GuardedMutationRequest(
+                                    std::allocator_arg, Allocator(resource_), *request_, *guard),
+                                std::move(observer));
+                        }
+                    }
+                    return executor_.get().mutate_observed(
+                        resource_, clone_in(resource_, *request_), std::move(observer));
+                }();
                 if (work.memory_resource() != resource_) {
                     work.cancel();
                     throw std::invalid_argument(

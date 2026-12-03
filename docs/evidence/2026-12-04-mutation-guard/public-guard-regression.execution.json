@@ -1,0 +1,10 @@
+{
+  "exitCode": 1,
+  "binarySha256": "6495348f7d1435af4f484f34fa4497a2c99dca748cb534abbf606a78231cc9da",
+  "sourceSha256": "eed91ba1dd65cb0d79027d0fa808e6b40eea7ce8b403d7723968c95fa79c9e3a",
+  "runtimeSelection": {
+    "mode": "published-package",
+    "runtime_version": "0.2.0",
+    "package_directory": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/cmake/teaql_cpp"
+  }
+}

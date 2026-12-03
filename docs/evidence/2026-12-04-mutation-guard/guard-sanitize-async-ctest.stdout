@@ -1,0 +1,33 @@
+Test project /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/build_sanitize_current
+      Start 1164: migration_8_2_0_joined_mutation_async_unpolled
+ 1/10 Test #1164: migration_8_2_0_joined_mutation_async_unpolled .............   Passed    0.14 sec
+      Start 1165: migration_8_2_0_joined_mutation_async_resume
+ 2/10 Test #1165: migration_8_2_0_joined_mutation_async_resume ...............   Passed    1.29 sec
+      Start 1166: migration_8_2_0_joined_mutation_async_cancel
+ 3/10 Test #1166: migration_8_2_0_joined_mutation_async_cancel ...............   Passed    1.20 sec
+      Start 1167: migration_8_2_0_joined_mutation_async_transaction_cancel
+ 4/10 Test #1167: migration_8_2_0_joined_mutation_async_transaction_cancel ...   Passed    1.20 sec
+      Start 1168: migration_8_2_0_joined_mutation_async_context_close
+ 5/10 Test #1168: migration_8_2_0_joined_mutation_async_context_close ........   Passed    1.19 sec
+      Start 1169: migration_8_2_0_joined_mutation_async_failure
+ 6/10 Test #1169: migration_8_2_0_joined_mutation_async_failure ..............   Passed    1.29 sec
+      Start 1170: migration_8_2_0_joined_mutation_async_exception
+ 7/10 Test #1170: migration_8_2_0_joined_mutation_async_exception ............   Passed    1.19 sec
+      Start 1171: migration_8_2_0_joined_mutation_async_throwing_sink
+ 8/10 Test #1171: migration_8_2_0_joined_mutation_async_throwing_sink ........   Passed    1.24 sec
+      Start 1172: migration_8_2_0_joined_mutation_async_native_waiter
+ 9/10 Test #1172: migration_8_2_0_joined_mutation_async_native_waiter ........   Passed    0.15 sec
+      Start 1723: native_mutation_policy_guard
+10/10 Test #1723: native_mutation_policy_guard ...............................   Passed    0.07 sec
+
+100% tests passed out of 10
+
+Label Time Summary:
+async              =   8.90 sec*proc (9 tests)
+inheritance        =   8.90 sec*proc (9 tests)
+lifetime           =   8.90 sec*proc (9 tests)
+migration_8_2_0    =   8.90 sec*proc (9 tests)
+mutation           =   8.90 sec*proc (9 tests)
+sqlite             =   8.90 sec*proc (9 tests)
+
+Total Test time (real) =   9.03 sec

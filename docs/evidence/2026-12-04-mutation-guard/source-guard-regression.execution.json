@@ -1,0 +1,8 @@
+{
+  "exitCode": 0,
+  "sourceSha256": "eed91ba1dd65cb0d79027d0fa808e6b40eea7ce8b403d7723968c95fa79c9e3a",
+  "binarySha256": "76cff9c5482a95683d7da7ebd436783dc01c4550cf81ac4838e84c54e7f4b036",
+  "sourceCommit": "a4e98490ce663bd5a47818fc5c35d67002e34e81",
+  "sourceTreeDirty": true,
+  "qualification": "initial dirty-source native regression, not a published package or final clean-source qualification"
+}

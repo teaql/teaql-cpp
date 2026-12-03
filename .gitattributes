@@ -7,3 +7,6 @@ measurements/**/*.json whitespace=-blank-at-eol,-blank-at-eof
 
 # Exact native JSON type-hint correction diagnostics.
 /docs/evidence/2026-12-04-json-type-hint/** -whitespace
+
+# Keep exact current mutation guard diagnostics and failed public consumer evidence.
+/docs/evidence/2026-12-04-mutation-guard/** -whitespace

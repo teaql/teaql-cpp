@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 4.4)
+project(native_policy_guard_public LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+find_package(teaql_cpp 0.2.0 EXACT CONFIG REQUIRED)
+add_executable(native_policy_guard /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/tests/native_mutation_policy_guard.cpp)
+target_link_libraries(native_policy_guard PRIVATE teaql::runtime)
+file(WRITE "${CMAKE_BINARY_DIR}/runtime_selection.json" "{\"mode\":\"published-package\",\"runtime_version\":\"0.2.0\",\"package_directory\":\"${teaql_cpp_DIR}\"}\n")

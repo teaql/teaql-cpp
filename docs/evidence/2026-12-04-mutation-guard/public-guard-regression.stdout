@@ -1,0 +1,3 @@
+PASS nonempty audit intent
+PASS plain intent retained
+PASS synthetic executor/policy error remains a failure

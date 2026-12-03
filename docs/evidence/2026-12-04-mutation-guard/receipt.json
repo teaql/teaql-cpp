@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_NATIVE_BRIDGE_QUALIFIED_APPLICATION_PENDING",
+  "baseSourceCommit": "a4e98490ce663bd5a47818fc5c35d67002e34e81",
+  "publicRuntimeCommit": "d0730d124d4f3a0970e137df7eea25c63730c033",
+  "publicApplication": "FAIL 45/46; provider verification lacks the installed trusted row predicate",
+  "kernelRegression": {
+    "public": "RED",
+    "source": "GREEN",
+    "paths": 5
+  },
+  "nativeChecks": {
+    "relevantCtests": 19,
+    "currentNativeEntries": 17,
+    "pythonGateControls": 2,
+    "sanitizedNativeEntries": 10,
+    "asanOptions": "detect_leaks=0:halt_on_error=1",
+    "ubsanOptions": "halt_on_error=1:print_stacktrace=1",
+    "sanitizedAsyncContracts": 9
+  },
+  "sourceFiles": {
+    "teaql_runtime/include/teaql/runtime/behavior.hpp": "fb40830fea383b3c9e30613d5981c51c676fe231c465d05e1204d1c9ab3beebb",
+    "teaql_runtime/include/teaql/runtime/detail/data_service/base_mutation.hpp": "17ca3ddff4025a0b766ce346c47043cf6ec61a51ff8f186ac99250eb53525de4",
+    "teaql_runtime/src/lib.cppm": "348886b6cb5fd817de09c5be0ab53bb2309938bc9a179d8443cad8a5df641da1",
+    "tests/native_mutation_policy_guard.cpp": "eed91ba1dd65cb0d79027d0fa808e6b40eea7ce8b403d7723968c95fa79c9e3a",
+    "tests/CMakeLists.txt": "fc22f0b39bc13ff242cf2b097df6ed7d5b4107f31411aab7d9f66b667d950b9f"
+  },
+  "files": {
+    "public-guard-regression.execution.json": "534254fa7b73a35d65e3f299125d662f473a9dcd8ec5375825a0ac91cf235e86",
+    "public-guard-regression.stdout": "a168e8a68441f1decf6cba8215558d59b846a3afad949adc313561d7c905779e",
+    "public-guard-regression.stderr": "b5999269d955379c0f863313db7a03f9c0104fbd786457804e2ad4e0dc4d7040",
+    "public-guard-CMakeLists.txt": "6676052a9ae48493dd613c82a26758a5fd350bc39a425b649f55d8e19026237c",
+    "public-guard-configure.stdout": "8eb15d867f3296c150b68bb85112fcec32b9d2bbc51976de2b8535fc5a962cdc",
+    "public-guard-configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "public-guard-build-1.stdout": "70a7fcac1e11b8fdb0aa265f962ecef5455958753fa61c9efd60008b4ade9775",
+    "public-guard-build-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "public-guard-cleanup.json": "07415946fe3b637918089af56f295e1197c8dd5455dbcb50929d0ece790826cf",
+    "source-guard-regression.execution.json": "8eb85844a8cabd26562301bed2275a7728c35040cb5ba1e7fe9df20f1b109106",
+    "source-guard-regression.stdout": "6cff630ed98bfcbf02c66d3b3ab696d97da95569d90cd813ea64ef852fa40237",
+    "source-guard-regression.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-guard-ctest.stdout": "6e0e21d4366f99a819c8b91a56e086c81505957b59e70c95aa07e4740aa0c55f",
+    "runtime-guard-ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard-related-ctest.stdout": "ce9af0c2056b365ce68db0349bf55310f6480ce83e1f38f15d836783762d2f02",
+    "guard-related-ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard-sanitize-configure.stdout": "7cdecd2dea73f82f51f23587570d148f29b607967b4ef494aafcc538087c38c6",
+    "guard-sanitize-configure.stderr": "88d21a11a4357c9ca875b55b029bc9afd5dafb47386a371151f3432dd5ce946e",
+    "guard-sanitize-configure-2.stdout": "499b6cf9765aeb5322fd50ba113f53f2961881e14e0d71a0a4a78b93a0f3de0c",
+    "guard-sanitize-configure-2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard-sanitize-ctest.stdout": "09686167f521cf5a90e23dea6100e3d3f685cf82128dac18b2f282245e6ebd20",
+    "guard-sanitize-ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard-format-check.stdout": "e42f7693449d32bf0bfdbc226956c9cfa7ba311d3a6c796e69e329ebde4a0a01",
+    "guard-format-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard-source-paths.stdout": "7f4525f646464e2cf8b83f8409398dc6aa59075f116c8dd2ccf9ca492f46ec48",
+    "guard-source-paths.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard-default-runtime-starts.log": "b929bbaf00a74f50d0af90f4afe04d531eb62f4a8cd1aa2c127b531e2acd53bb",
+    "public-full-1/receipt.json": "8fcff8e76713f4b4129cca969e6dbbf14da424a02400c9119a560db584476c35",
+    "public-full-1/authorized-note-write.log": "42d5cbbc9a46e60ffca7e096571d22afd09fd56fae934d3ebf3ebb4360f14959",
+    "public-full-2/receipt.json": "94f67cb653519bb9cef9c0db5f6d852c5edd7e3561e893e28190837ec3e50840",
+    "public-full-2/authorized-note-write.log": "7577f12f0f13957fff12edec8d25ae2fe54a29811388ffcd60f3fc2e88a7694c",
+    "guard-sanitize-async-ctest.stdout": "448a6133558d67e055dee9c6865ca47ccf622e3cecf77abc653cd4f3d3e9b1e6",
+    "guard-sanitize-async-ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "remaining": [
+    "clean-source installed full Order consumer",
+    "source-only field/ownership guard controls",
+    "producer runtime Assist supplement"
+  ],
+  "limits": [
+    "no package publication",
+    "source API requires matching runtime archives",
+    "per-leaf opt-in guard; not whole-plan governance or transaction authority",
+    "no module/MIPS/provider/exporter/full-baseline requalification"
+  ]
+}

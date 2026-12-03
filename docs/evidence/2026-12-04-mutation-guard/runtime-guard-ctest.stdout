@@ -1,0 +1,7 @@
+Test project /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/build_native_current
+    Start 1723: native_mutation_policy_guard
+1/1 Test #1723: native_mutation_policy_guard .....   Passed    0.03 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.08 sec

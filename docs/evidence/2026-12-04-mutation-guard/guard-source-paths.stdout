@@ -1,0 +1,3 @@
+Verified v5.0.6 @ fe82a18982415f1746df9a2cf7c42f5e9abdc6d3
+Verified 124 Rust source files, 378 declarations, 693 source tests; source inventory only (not parity acceptance)
+Verified 7 active packages, 172 source units, 124 source ownership/disposition links and 769 retained move destinations; structure/provenance only, not unchanged-body or semantic acceptance

@@ -1,0 +1,32 @@
+PASS nonempty audit intent
+PASS guard callback receives actual trusted Context
+PASS guarded intent retained
+PASS exact trusted predicate reaches executor
+PASS synthetic executor/policy error remains a failure
+PASS explicit policy guard is reviewed exactly once
+PASS explicit guard never falls back to an unguarded mutation
+PASS guarded executor error is preserved
+PASS nonempty audit intent
+PASS guard callback receives actual trusted Context
+PASS plain intent retained
+PASS synthetic executor/policy error remains a failure
+PASS explicit policy guard is reviewed exactly once
+PASS explicit no-guard decision retains plain execution
+PASS nonempty audit intent
+PASS guard callback receives actual trusted Context
+PASS synthetic executor/policy error remains a failure
+PASS explicit policy guard is reviewed exactly once
+PASS denial and unsupported guard reject before executor construction
+PASS guard failure preserves typed Runtime Policy error
+PASS nonempty audit intent
+PASS guard callback receives actual trusted Context
+PASS synthetic executor/policy error remains a failure
+PASS explicit policy guard is reviewed exactly once
+PASS denial and unsupported guard reject before executor construction
+PASS guard failure preserves typed Runtime Policy error
+PASS nonempty audit intent
+PASS guard callback receives actual trusted Context
+PASS synthetic executor/policy error remains a failure
+PASS explicit policy guard is reviewed exactly once
+PASS explicit no-guard decision retains plain execution
+NATIVE_MUTATION_POLICY_GUARD_OK
