@@ -1,0 +1,67 @@
+[0/2] Re-checking globbed directories...
+[1/8] Building CXX object teaql_runtime/CMakeFiles/teaql_runtime.dir/src/data_service/mod.cpp.o
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/src/data_service/mod.cpp:1:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/data_service/data_service.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/data_service/declarations.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/context/entity.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/context.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/context/declarations.hpp:4:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/resources.hpp:3:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_core/include/teaql/core/value.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_core/include/teaql/core/decimal.hpp:3:
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_core/include/teaql/core/decimal_error.hpp:49:79: warning: missing field 'precision' initializer [-Wmissing-designated-field-initializers]
+   49 |                   DecimalFormat options = {.alignment = DecimalAlignment::Left}) const;
+      |                                                                               ^
+1 warning generated.
+[2/8] Building CXX object teaql_runtime/CMakeFiles/teaql_runtime.dir/src/data_service/mutation_privacy.cpp.o
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/src/data_service/mutation_privacy.cpp:1:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/data_service/entity_service.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/data_service/data_service.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/data_service/declarations.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/context/entity.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/context.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/context/declarations.hpp:4:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/resources.hpp:3:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_core/include/teaql/core/value.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_core/include/teaql/core/decimal.hpp:3:
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_core/include/teaql/core/decimal_error.hpp:49:79: warning: missing field 'precision' initializer [-Wmissing-designated-field-initializers]
+   49 |                   DecimalFormat options = {.alignment = DecimalAlignment::Left}) const;
+      |                                                                               ^
+1 warning generated.
+[3/8] Building CXX object teaql_runtime/CMakeFiles/teaql_runtime.dir/src/data_service/relation_enhancement.cpp.o
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/src/data_service/relation_enhancement.cpp:1:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/data_service/relation_enhancement.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/data_service/relation_hydration.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/data_service/entity_service.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/data_service/data_service.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/data_service/declarations.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/context/entity.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/context.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/context/declarations.hpp:4:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/resources.hpp:3:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_core/include/teaql/core/value.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_core/include/teaql/core/decimal.hpp:3:
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_core/include/teaql/core/decimal_error.hpp:49:79: warning: missing field 'precision' initializer [-Wmissing-designated-field-initializers]
+   49 |                   DecimalFormat options = {.alignment = DecimalAlignment::Left}) const;
+      |                                                                               ^
+1 warning generated.
+[4/8] Building CXX object teaql_runtime/CMakeFiles/teaql_runtime.dir/src/generated_support.cpp.o
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/src/generated_support.cpp:1:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/generated_support.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/data_service.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/data_service/entity_service.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/data_service/data_service.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/data_service/declarations.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/context/entity.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/context.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/detail/context/declarations.hpp:4:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_runtime/include/teaql/runtime/resources.hpp:3:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_core/include/teaql/core/value.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_core/include/teaql/core/decimal.hpp:3:
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/teaql_core/include/teaql/core/decimal_error.hpp:49:79: warning: missing field 'precision' initializer [-Wmissing-designated-field-initializers]
+   49 |                   DecimalFormat options = {.alignment = DecimalAlignment::Left}) const;
+      |                                                                               ^
+1 warning generated.
+[5/8] Linking CXX static library teaql_runtime/libteaql_runtime.a
+[6/8] Building CXX object CMakeFiles/teaql_native_mutation_policy_guard.dir/tests/native_mutation_policy_guard.cpp.o
+[7/8] Linking CXX executable teaql_native_mutation_policy_guard

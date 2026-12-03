@@ -168,11 +168,17 @@ public:
                     }
                 }
                 auto observer = metadata_.get().mutation_diagnostic_observer(resource_);
-                if constexpr (!requires(E& executor, GuardedMutationRequest request) {
-                                  executor.mutate_guarded_observed(
-                                      resource_, std::move(request), observer);
-                              }) {
-                    if (guard) {
+                // Transactions expose an erased DataServiceTransaction borrow;
+                // recover the provider's existing guarded SPI rather than losing
+                // it through the static executor type. Unsupported providers fail
+                // before mutation work and never fall back to a plain write.
+                GuardedMutationExecutor<Error>* guarded_executor = nullptr;
+                if (guard) {
+                    if constexpr (std::is_polymorphic_v<E>) {
+                        guarded_executor =
+                            dynamic_cast<GuardedMutationExecutor<Error>*>(&executor_.get());
+                    }
+                    if (!guarded_executor) {
                         return R::err(
                             resource_,
                             DataServiceError<Error>::runtime(
@@ -183,17 +189,12 @@ public:
                     }
                 }
                 auto& work = [&]() -> DataServiceOperationResult<MutationResult, Error>& {
-                    if constexpr (requires(E& executor, GuardedMutationRequest request) {
-                                      executor.mutate_guarded_observed(
-                                          resource_, std::move(request), observer);
-                                  }) {
-                        if (guard) {
-                            return executor_.get().mutate_guarded_observed(
-                                resource_,
-                                GuardedMutationRequest(
-                                    std::allocator_arg, Allocator(resource_), *request_, *guard),
-                                std::move(observer));
-                        }
+                    if (guarded_executor) {
+                        return guarded_executor->mutate_guarded_observed(
+                            resource_,
+                            GuardedMutationRequest(
+                                std::allocator_arg, Allocator(resource_), *request_, *guard),
+                            std::move(observer));
                     }
                     return executor_.get().mutate_observed(
                         resource_, clone_in(resource_, *request_), std::move(observer));

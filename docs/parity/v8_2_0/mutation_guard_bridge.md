@@ -81,3 +81,24 @@ is added. All historical driver bytes, expected results, release markers and
 seven explicit compatibility exceptions remain unchanged. Consumers of this
 source API must use a matching complete source install; it is not ABI permission
 to mix the new headers with the published 0.2.0 runtime archives.
+
+
+## Follow-up: erased transaction capability
+
+The first clean installed application reached the callback but rejected the two
+authorized writes: its transaction is borrowed as DataServiceTransaction, while
+the concrete SQLite transaction also implements GuardedMutationExecutor. Static
+method detection loses this separate SPI. The bridge now recovers the existing
+guarded capability by checked RTTI, matching TransactionHandle::get_as; it does
+not advertise guarded support on arbitrary transactions. Missing support still
+returns typed Policy failure before leaf mutation work. No plain-write fallback
+was added. All common Context/result/observer handling remains unchanged.
+
+The extended regression is RED on the preceding source and GREEN after this
+correction. Nine paths include erased guard/none/deny and erased unsupported
+executors. Rebuilt relevant native checks (19 CTests) and ASan/UBSan checks (10
+CTest entries) pass again, under the same qualification limits stated above.
+The exact evidence is [a separate follow-up receipt](../../evidence/2026-12-04-mutation-guard-erasure/receipt.json).
+The earlier five-path receipt is unchanged. Full clean installed SQLite business
+acceptance remains pending at this source commit; neither kernel receipt is that
+acceptance.

@@ -107,7 +107,7 @@ public:
     }
 };
 
-template <class Executor>
+template <class Executor, bool erased = false>
 void exercise(Mode mode) {
     GlobalContext global;
     Counters counts;
@@ -120,11 +120,14 @@ void exercise(Mode mode) {
     user_context.set_request_policy(user_context, policy);
     auto& metadata = user_context.make<detail::UserContextMetadata>(user_context);
     auto& executor = user_context.make_resource<Executor>(counts);
-    ResourceBorrow<Executor> borrow(
+    // Runtime transactions expose the base executor while retaining the
+    // guarded capability on the concrete provider transaction.
+    using Bound = std::conditional_t<erased, MutationExecutor<int>, Executor>;
+    ResourceBorrow<Bound> borrow(
         std::allocator_arg, Allocator(memory), executor, detail::resource_arena(memory));
     auto& service =
-        user_context.make<detail::RuntimeDataService<detail::UserContextMetadata, Executor>>(
-            metadata, borrow);
+        user_context.make<detail::RuntimeDataService<detail::UserContextMetadata, Bound>>(metadata,
+                                                                                          borrow);
     auto intent = MutationIntent::create(memory, "Guard bridge regression");
     check(bool(intent), "nonempty audit intent");
     service.with_mutation_intent(intent.value());
@@ -159,6 +162,10 @@ int main() {
         exercise<Guarded>(Mode::Deny);
         exercise<Plain>(Mode::Guard);
         exercise<Plain>(Mode::None);
+        exercise<Guarded, true>(Mode::Guard);
+        exercise<Guarded, true>(Mode::None);
+        exercise<Guarded, true>(Mode::Deny);
+        exercise<Plain, true>(Mode::Guard);
         std::cout << "NATIVE_MUTATION_POLICY_GUARD_OK\n";
         return 0;
     } catch (const std::exception& error) {

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_ERASED_CAPABILITY_QUALIFIED_APPLICATION_PENDING",
+  "baseSourceCommit": "8a0790b54d2d7bbe5f823f6bf5c9cbba0fa069a5",
+  "failure": "Clean source installed Order consumer FAIL44/46: actual transaction is erased to DataServiceTransaction; static detection rejects its existing guarded capability. Application allowlist was separately corrected to validate audited-ledger internal id/next-version headers. No full application PASS yet.",
+  "regression": {
+    "base": "RED exit8",
+    "corrected": "GREEN exit0",
+    "paths": 9,
+    "addedPaths": [
+      "erased-guard",
+      "erased-none",
+      "erased-deny",
+      "erased-unsupported"
+    ]
+  },
+  "checks": {
+    "nativeCtests": 19,
+    "currentNativeEntries": 17,
+    "pythonControls": 2,
+    "sanitizedNativeCtests": 10,
+    "sanitizedAsyncContracts": 9,
+    "asanOptions": "detect_leaks=0:halt_on_error=1",
+    "ubsanOptions": "halt_on_error=1:print_stacktrace=1",
+    "formatFiles": 2237,
+    "formatVersion": "18.1.8",
+    "modulePaths": "structural/source provenance only"
+  },
+  "sourceFiles": {
+    "teaql_runtime/include/teaql/runtime/detail/data_service/base_mutation.hpp": "aed954ff28f9e240dee7b7fd280608955fca9bb8702017161b888a8c9bcbc421",
+    "tests/native_mutation_policy_guard.cpp": "e024d441a599005e79abcdeb51502739fd6e3c7aa7e6c219bd0a9424dbbcff39"
+  },
+  "files": {
+    "guard-erased-format-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard-erased-format-check.stdout": "e42f7693449d32bf0bfdbc226956c9cfa7ba311d3a6c796e69e329ebde4a0a01",
+    "guard-erased-format.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard-erased-format.stdout": "b78ef94a06e5a9be33903d021371158193d0498e1571013a432f110c81a5b577",
+    "guard-erased-green-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard-erased-green-build.stdout": "123bd7f2dd8ceb74555cd0ae3769117d256acf3528ece3b559bae3723273bdda",
+    "guard-erased-green-ctest.log": "266c82a4344f25e69ed391d31bb812f3d415dfd6a49bb7a65c3b7d7da0adeae7",
+    "guard-erased-red-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard-erased-red-build.stdout": "450c3c75d84d06d3b84c1950b58e30a341d46092b0698b4a7192ed6d31bf288d",
+    "guard-erased-red-ctest.log": "53674bd24758dca3ea162afc995f510c986a1c7eb7a7a366f118f1288115864d",
+    "guard-erased-related-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard-erased-related-build.stdout": "02659690717a37870bf760ade187a719b587fc7eb32150f1c81aa4d84c7aca87",
+    "guard-erased-related-ctest.log": "0ea67bbd0ef347ea091b619bb208032a109ea5a5df59e70f9b0b7beb489375cf",
+    "guard-erased-sanitize-async-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard-erased-sanitize-async-build.stdout": "6b13eca9ed030478952cf44a7ff7ad596421d0dc35938a681ec3c2a4d1c705fc",
+    "guard-erased-sanitize-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard-erased-sanitize-build.stdout": "123bd7f2dd8ceb74555cd0ae3769117d256acf3528ece3b559bae3723273bdda",
+    "guard-erased-sanitize-ctest.log": "be2d62a8d2eb2c58ed54f05acc944079835d6aa1152a77902185c308397c8753",
+    "guard-erased-sanitize-final-ctest.log": "512dfb8ac177a3e723daa3e89516cfcd1582bb5681acce49f200d2dc1dbc27fa",
+    "guard-erased-source-paths.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard-erased-source-paths.stdout": "7f4525f646464e2cf8b83f8409398dc6aa59075f116c8dd2ccf9ca492f46ec48"
+  },
+  "commands": [
+    {
+      "command": "cmake --build build_native_current --target teaql_native_mutation_policy_guard -j 4",
+      "exitCode": 0
+    },
+    {
+      "command": "ctest --test-dir build_native_current -R '^native_mutation_policy_guard$' --output-on-failure (before fix)",
+      "exitCode": 8
+    },
+    {
+      "command": "ctest --test-dir build_native_current -R '^native_mutation_policy_guard$' --output-on-failure (after fix)",
+      "exitCode": 0
+    },
+    {
+      "command": "cmake --build build_native_current --target teaql_runtime_foreign_work_tests teaql_joined_mutation_async_8_2_0_tests teaql_metadata_statement_factory_8_2_0_tests -j 4",
+      "exitCode": 0
+    },
+    {
+      "command": "ctest --test-dir build_native_current -R '^native_mutation_policy_guard$|^runtime_foreign_(query|mutation)_cleanup$|^migration_8_2_0_joined_mutation_async_|^migration_8_2_0_metadata_statement_factory_' --output-on-failure",
+      "exitCode": 0
+    },
+    {
+      "command": "cmake --build build_sanitize_current --target teaql_native_mutation_policy_guard -j 4; then rebuild teaql_joined_mutation_async_8_2_0_tests -j 3",
+      "exitCode": 0
+    },
+    {
+      "command": "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 ctest --test-dir build_sanitize_current -R '^native_mutation_policy_guard$|^migration_8_2_0_joined_mutation_async_' --output-on-failure",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 scripts/format_cpp.py; python3 scripts/format_cpp.py --check; python3 scripts/verify_module_paths.py",
+      "exitCode": 0
+    }
+  ],
+  "launcherCorrection": "First format launcher used an incorrect report relative path and exited1 before formatting; rerun used absolute report path. No source/test failure or gate override."
+}

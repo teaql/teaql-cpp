@@ -1,0 +1,6 @@
+[0/2] Re-checking globbed directories...
+[1/6] Linking CXX executable teaql_joined_mutation_async_8_2_0_tests
+[2/6] Building CXX object CMakeFiles/teaql_runtime_foreign_work_tests.dir/teaql_runtime/tests/runtime_foreign_work_tests.cpp.o
+[3/6] Linking CXX executable teaql_runtime_foreign_work_tests
+[4/6] Building CXX object CMakeFiles/teaql_metadata_statement_factory_8_2_0_tests.dir/teaql_runtime/tests/metadata_statement_factory_8_2_0_tests.cpp.o
+[5/6] Linking CXX executable teaql_metadata_statement_factory_8_2_0_tests
