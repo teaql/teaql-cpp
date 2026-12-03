@@ -1,0 +1,443 @@
+{
+  "backtraceGraph" : 
+  {
+    "commands" : 
+    [
+      "add_test",
+      "teaql_query_add_test",
+      "include",
+      "cmake_language",
+      "teaql_query_forward_builtin",
+      "teaql_finalize_historical_query"
+    ],
+    "files" : 
+    [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/cmake/historical_query.cmake",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/tests/CMakeLists.txt",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/CMakeLists.txt",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/cmake/historical_query.cmake:54:EVAL",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/tests/migration_8_2_0/CMakeLists.txt"
+    ],
+    "nodes" : 
+    [
+      {
+        "file" : 2
+      },
+      {
+        "command" : 2,
+        "file" : 2,
+        "line" : 107,
+        "parent" : 0
+      },
+      {
+        "file" : 1,
+        "parent" : 1
+      },
+      {
+        "command" : 1,
+        "file" : 1,
+        "line" : 2066,
+        "parent" : 2
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 124,
+        "parent" : 3
+      },
+      {
+        "file" : 2
+      },
+      {
+        "command" : 2,
+        "file" : 2,
+        "line" : 107,
+        "parent" : 5
+      },
+      {
+        "file" : 1,
+        "parent" : 6
+      },
+      {
+        "command" : 1,
+        "file" : 1,
+        "line" : 2074,
+        "parent" : 7
+      },
+      {
+        "command" : 4,
+        "file" : 0,
+        "line" : 137,
+        "parent" : 8
+      },
+      {
+        "command" : 3,
+        "file" : 0,
+        "line" : 54,
+        "parent" : 9
+      },
+      {
+        "file" : 3,
+        "parent" : 10
+      },
+      {
+        "command" : 0,
+        "file" : 3,
+        "line" : 1,
+        "parent" : 11
+      },
+      {
+        "file" : 2
+      },
+      {
+        "command" : 2,
+        "file" : 2,
+        "line" : 107,
+        "parent" : 13
+      },
+      {
+        "file" : 1,
+        "parent" : 14
+      },
+      {
+        "command" : 1,
+        "file" : 1,
+        "line" : 2077,
+        "parent" : 15
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 124,
+        "parent" : 16
+      },
+      {
+        "file" : 2
+      },
+      {
+        "command" : 2,
+        "file" : 2,
+        "line" : 107,
+        "parent" : 18
+      },
+      {
+        "file" : 1,
+        "parent" : 19
+      },
+      {
+        "command" : 1,
+        "file" : 1,
+        "line" : 2081,
+        "parent" : 20
+      },
+      {
+        "command" : 4,
+        "file" : 0,
+        "line" : 137,
+        "parent" : 21
+      },
+      {
+        "command" : 3,
+        "file" : 0,
+        "line" : 54,
+        "parent" : 22
+      },
+      {
+        "file" : 3,
+        "parent" : 23
+      },
+      {
+        "command" : 0,
+        "file" : 3,
+        "line" : 1,
+        "parent" : 24
+      },
+      {
+        "file" : 2
+      },
+      {
+        "command" : 2,
+        "file" : 2,
+        "line" : 107,
+        "parent" : 26
+      },
+      {
+        "file" : 1,
+        "parent" : 27
+      },
+      {
+        "command" : 2,
+        "file" : 1,
+        "line" : 6214,
+        "parent" : 28
+      },
+      {
+        "file" : 4,
+        "parent" : 29
+      },
+      {
+        "command" : 0,
+        "file" : 4,
+        "line" : 1226,
+        "parent" : 30
+      },
+      {
+        "file" : 2
+      },
+      {
+        "file" : 2,
+        "line" : -1,
+        "parent" : 32
+      },
+      {
+        "command" : 5,
+        "file" : 0,
+        "line" : 266,
+        "parent" : 33
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 243,
+        "parent" : 34
+      }
+    ]
+  },
+  "kind" : "ctestInfo",
+  "tests" : 
+  [
+    {
+      "backtrace" : 4,
+      "command" : 
+      [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-B",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/tests/migration_8_2_0/historical_query_native_admission.py",
+        "--check-test",
+        "generated_json_hydration_rust_parity"
+      ],
+      "name" : "generated_json_hydration_rust_parity",
+      "properties" : 
+      [
+        {
+          "name" : "DEPENDS",
+          "value" : 
+          [
+            "historical_5_0_6_query_checkpoint"
+          ]
+        },
+        {
+          "name" : "ENVIRONMENT",
+          "value" : 
+          [
+            "TEAQL_LOG_ENDPOINT=off"
+          ]
+        },
+        {
+          "name" : "FIXTURES_REQUIRED",
+          "value" : 
+          [
+            "historical_query_5_0_6"
+          ]
+        },
+        {
+          "name" : "LABELS",
+          "value" : 
+          [
+            "historical_5_0_6",
+            "historical_native64",
+            "query_observers"
+          ]
+        },
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/build_native_current"
+        }
+      ]
+    },
+    {
+      "backtrace" : 12,
+      "command" : 
+      [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-B",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/scripts/run_isolated_test.py",
+        "--",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/build_native_current/teaql_generated_json_hydration_probe",
+        "--self-test"
+      ],
+      "name" : "generated_json_hydration_context_contracts",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/build_native_current"
+        }
+      ]
+    },
+    {
+      "backtrace" : 17,
+      "command" : 
+      [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-B",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/tests/migration_8_2_0/historical_query_native_admission.py",
+        "--check-test",
+        "json_hydration_rust_parity"
+      ],
+      "name" : "json_hydration_rust_parity",
+      "properties" : 
+      [
+        {
+          "name" : "DEPENDS",
+          "value" : 
+          [
+            "historical_5_0_6_query_checkpoint"
+          ]
+        },
+        {
+          "name" : "ENVIRONMENT",
+          "value" : 
+          [
+            "TEAQL_LOG_ENDPOINT=off"
+          ]
+        },
+        {
+          "name" : "FIXTURES_REQUIRED",
+          "value" : 
+          [
+            "historical_query_5_0_6"
+          ]
+        },
+        {
+          "name" : "LABELS",
+          "value" : 
+          [
+            "historical_5_0_6",
+            "historical_native64",
+            "query_observers"
+          ]
+        },
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/build_native_current"
+        }
+      ]
+    },
+    {
+      "backtrace" : 25,
+      "command" : 
+      [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-B",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/scripts/run_isolated_test.py",
+        "--",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/build_native_current/teaql_json_hydration_probe",
+        "--self-test"
+      ],
+      "name" : "json_hydration_context_contracts",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/build_native_current"
+        }
+      ]
+    },
+    {
+      "backtrace" : 31,
+      "command" : 
+      [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-B",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/scripts/run_isolated_test.py",
+        "--",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/build_native_current/teaql_entity_json_traversal_8_2_0_tests",
+        "identity"
+      ],
+      "name" : "migration_8_2_0_json_traversal_identity",
+      "properties" : 
+      [
+        {
+          "name" : "ENVIRONMENT",
+          "value" : 
+          [
+            "TEAQL_LOG_ENDPOINT=off"
+          ]
+        },
+        {
+          "name" : "LABELS",
+          "value" : 
+          [
+            "json",
+            "migration_8_2_0",
+            "traversal"
+          ]
+        },
+        {
+          "name" : "TIMEOUT",
+          "value" : 30.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/build_native_current"
+        }
+      ]
+    },
+    {
+      "backtrace" : 35,
+      "command" : 
+      [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-B",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/tests/migration_8_2_0/historical_query_native_admission.py"
+      ],
+      "name" : "historical_5_0_6_query_checkpoint",
+      "properties" : 
+      [
+        {
+          "name" : "FIXTURES_SETUP",
+          "value" : 
+          [
+            "historical_query_5_0_6"
+          ]
+        },
+        {
+          "name" : "LABELS",
+          "value" : 
+          [
+            "checked_receipt",
+            "historical_5_0_6",
+            "historical_native64",
+            "query_observers"
+          ]
+        },
+        {
+          "name" : "RUN_SERIAL",
+          "value" : true
+        },
+        {
+          "name" : "TIMEOUT",
+          "value" : 60.0
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/build_native_current"
+        }
+      ]
+    }
+  ],
+  "version" : 
+  {
+    "major" : 1,
+    "minor" : 0
+  }
+}

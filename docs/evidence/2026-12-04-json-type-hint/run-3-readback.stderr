@@ -1,0 +1,7 @@
+TYPE_CANDIDATE ScalarTypeProbe accepted=0 error=ScalarTypeProbe: invalid or ambiguous subtype metadata for typed view
+TYPE_CANDIDATE ScalarSubtype accepted=0 error=ScalarTypeProbe: invalid or ambiguous subtype metadata for typed view
+TYPE_CANDIDATE scalar_type_probe accepted=0 error=ScalarTypeProbe: invalid or ambiguous subtype metadata for typed view
+TYPE_CANDIDATE scalar_subtype accepted=0 error=ScalarTypeProbe: invalid or ambiguous subtype metadata for typed view
+INHERITED_VIEW_ERROR ScalarTypeProbe: invalid or ambiguous subtype metadata for typed view
+INHERITED_VIEW_INPUT {"_type_":"ScalarSubtype","large_text":"line one\nline two","optional_boolean":false,"optional_date":null,"optional_datetime":null,"optional_decimal":null,"optional_double":null,"optional_float":-0.5,"optional_integer":null,"optional_json":null,"optional_long":-9223372036854775808,"optional_string":null,"optional_time":null,"required_boolean":true,"required_date":"2024-02-29","required_datetime":1709251199123,"required_decimal":"12345678901234567890.12345678","required_double":1.125,"required_float":1.25,"required_integer":2147483647,"required_json":{"items":[true,null,3],"message":"类型 🌱"},"required_long":9223372036854775807,"required_string":"TeaQL 类型 🌱","required_time":"23:59:59.123456789"}
+SCALAR_CPP_TYPES_FAILED declared direct child admits a native parent view

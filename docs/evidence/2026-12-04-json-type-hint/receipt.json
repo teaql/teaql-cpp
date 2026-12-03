@@ -1,0 +1,39 @@
+{
+  "status": "KERNEL_CORRECTION_QUALIFIED_FULL_CONSUMER_PENDING",
+  "publicRuntimeCommit": "d0730d124d4f3a0970e137df7eea25c63730c033",
+  "baseTaskCommit": "433047598d54c4131b20eec122a3daff5e4ae94c",
+  "publicRegressionExitCode": 1,
+  "sourceCTest": {
+    "passed": 7,
+    "failed": 0,
+    "nativeExecutions": 4,
+    "historicalReceiptChecks": 3
+  },
+  "runtimePackagePublished": false,
+  "scope": "Text discriminator hydration only; ordinary readonly dynamic JSON, dynamic capability, absent/NULL, invalid/unknown identities and forbidden runtime-state controls remain enforced. Separate source correction; not a renewed full Rust parity/module/MIPS/sanitizer qualification.",
+  "sourceHashes": {
+    "teaql_runtime/src/context/json.cpp": "c0946035dbae6ebdf46f9a6941b1cfaba0f6ff5d1914f49e0a9e86bfa5d66572",
+    "tests/CMakeLists.txt": "50624c83c92a82e132171093ea5ddd59de205dab84b08b1262849e99d7b5ae4a",
+    "tests/native_json_type_hint.cpp": "0132376357e47e007fa06250e68dbbabee9f11e10288f6fef03aaf6352a57001"
+  },
+  "files": {
+    "framework-inspection.execution.json": "f7bf21925eb8d5369ec543d7cbcd36daf4a76a221605529f41ab0e35295f8a63",
+    "subtype-runtime-inspection.gdb": "adbf5745a1dd83e5b61ae87d52db3232f2562ab9f9754fb84b6ae972d622958b",
+    "public-type-regression-red.stdout": "96026c0a5a3090f5fd5e5cd2f3acc49cf9dc0874c5b281011986da1a9922e092",
+    "public-regression-build.log": "f7a9518ebd2e1abe0dfb94565eaab979d7f00b5986cff4bd8550895fa7f90408",
+    "runtime-format.log": "b9c97c6fd5daaf62e8d9025770b77f5b0d446ae177841e2b04e3342d5528f737",
+    "source-related-json-build.log": "cfe5a847e620c741331859713224e65aadcd6fc78f3c9f9549457c83363233b6",
+    "run-3-readback.stderr": "936e6ea0c475ff028defba67db722b891ab65ca4a32024bec7f7ee07214888ca",
+    "runtime-module-paths.log": "7f4525f646464e2cf8b83f8409398dc6aa59075f116c8dd2ccf9ca492f46ec48",
+    "source-type-regression-ctest.log": "2c9378c9303abfc5b30ce50cfdc14b359b349b4ec37f658841844cc9bc7c32e5",
+    "public-regression-configure.log": "9a0d9a8c8904b620d76bb528f9dedad5f4f2382e1d9dcaf9be5c7c841c92ecde",
+    "public-type-regression-red.json": "1332388b78d354c2cd93e6da46af5dec6d2c62dfebca091032040d69d133f96d",
+    "relevant-json-test-commands.json": "097101b284108b212813d20f5a84705c706ade1744b7e15c08475c60585a0665",
+    "runtime-format-check.log": "4ef98da1c7b3aadef5713d58440ecf5260b2367daf4d3de6fb191b1a4a108c35",
+    "public-type-regression-red.stderr": "cc995d363916c36ac881b07a0c809d34d13288be42ba2716d6ec5251e6f2bb25",
+    "run-3-seed.stderr": "93832fad30d6d1b172bd9715ea946e1841577f95b360de3fb6e5f605d01a3ca9",
+    "source-runtime-build.log": "eec688274e0918f3ce319aaf91bf1e67c43d9d8d61af80d3da912b9e37857c5d",
+    "source-related-json-ctest.log": "47233fa797398aaf3d5d35eebbfad636636945b89fcafe00b45f0423ab25305f",
+    "source-runtime-configure.log": "a1c01e5382d030b16b4c4b6f405b6ae83d596c3b5dd4998ac40de5e87cb58bf4"
+  }
+}

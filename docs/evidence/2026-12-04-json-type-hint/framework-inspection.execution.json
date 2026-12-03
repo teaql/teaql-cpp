@@ -1,0 +1,16 @@
+{
+  "exitCode": 0,
+  "args": [
+    "gdb",
+    "-q",
+    "--batch",
+    "-x",
+    "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/types/subtype-runtime-inspection.gdb",
+    "--args",
+    "/home/philip/workspace/align-teaql-cpp/.alignment/cache/type-probe/complete/workspace/build/cpp_app_console/teaql_scalar_types",
+    "readback",
+    "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/types/fixture.json",
+    "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/types/run-3.sqlite"
+  ],
+  "scope": "Inspect owner and literal identity arguments at the public framework decode_runtime_subtype function; no generated domain source opened or searched; diagnostic only, not acceptance"
+}

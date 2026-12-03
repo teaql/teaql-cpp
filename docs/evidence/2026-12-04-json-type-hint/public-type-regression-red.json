@@ -1,0 +1,13 @@
+{
+  "args": [
+    "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/build/cpp_app_console/teaql_native_json_type_hint"
+  ],
+  "exitCode": 1,
+  "binarySha256": "ec27452e294b5fb8a65b9483985a8e16ca049075285186a75200a480ca37932a",
+  "sourceSha256": "0132376357e47e007fa06250e68dbbabee9f11e10288f6fef03aaf6352a57001",
+  "runtimeSelection": {
+    "mode": "release",
+    "package_directory": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/cmake/teaql_cpp",
+    "runtime_version": "0.2.0"
+  }
+}

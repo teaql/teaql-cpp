@@ -214,6 +214,14 @@ CompactRow JsonReadSession::scalar_row(const EntityDescriptor& descriptor,
             if (name.size() == 1 || !dynamic) {
                 fail("entity lacks a readonly dynamic-property carrier");
             }
+            // The typed decoder consumes the reserved discriminator as native
+            // text. Ordinary readonly dynamic properties remain opaque JSON.
+            if (name == "_type_") {
+                if (const auto* text = std::get_if<String>(&value.data)) {
+                    values.emplace_back(name, Value(resource_, *text));
+                    continue;
+                }
+            }
             values.emplace_back(name, null(value) ? Value(resource_) : Value(resource_, value));
             continue;
         }
