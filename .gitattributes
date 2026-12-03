@@ -1,3 +1,6 @@
 # Preserve exact compiler output and CTest JSON snapshots in measurement artifacts.
 measurements/**/*.txt whitespace=-blank-at-eol,-blank-at-eof
 measurements/**/*.json whitespace=-blank-at-eol,-blank-at-eof
+
+# Preserve exact task-qualified compiler/CTest diagnostics.
+/docs/evidence/2026-12-04-page-observation/*.log -whitespace

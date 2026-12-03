@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "stage": "transaction",
+  "cases": [
+    {
+      "case": "transaction-commit",
+      "status": "PASS",
+      "differences": [],
+      "actual": {
+        "rejected": false
+      },
+      "expected": {
+        "rejected": false
+      }
+    },
+    {
+      "case": "transaction-rollback",
+      "status": "PASS",
+      "differences": [],
+      "actual": {
+        "rejected": true
+      },
+      "expected": {
+        "rejected": true
+      }
+    },
+    {
+      "case": "concurrent-same",
+      "status": "PASS",
+      "differences": [],
+      "actual": {
+        "committed": 1,
+        "conflicts": 1,
+        "observedVersions": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "committed": 1,
+        "conflicts": 1,
+        "observedVersions": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": "concurrent-distinct",
+      "status": "PASS",
+      "differences": [],
+      "actual": {
+        "committed": 2,
+        "conflicts": 0,
+        "observedVersions": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "committed": 2,
+        "conflicts": 0,
+        "observedVersions": [
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

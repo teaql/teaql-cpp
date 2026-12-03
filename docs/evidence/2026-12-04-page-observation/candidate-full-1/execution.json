@@ -1,0 +1,375 @@
+{
+  "status": "PASS",
+  "binarySha256": "8b4e45d778adb14b535de9b7f234a51d0f354d0c78e630b4954cfbf081e3a82e",
+  "commands": [
+    {
+      "name": "bootstrap",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-school-page-candidate/cpp_app_console/teaql_school_oracle",
+        "bootstrap",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/advanced.sqlite"
+      ],
+      "pid": 650998,
+      "exitCode": 0,
+      "elapsedSeconds": 0.064
+    },
+    {
+      "name": "seed",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-school-page-candidate/cpp_app_console/teaql_school_oracle",
+        "seed",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/advanced.sqlite"
+      ],
+      "pid": 651001,
+      "exitCode": 0,
+      "elapsedSeconds": 0.114
+    },
+    {
+      "name": "query",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-school-page-candidate/cpp_app_console/teaql_school_oracle",
+        "query",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/advanced.sqlite"
+      ],
+      "pid": 651002,
+      "exitCode": 0,
+      "elapsedSeconds": 0.164
+    },
+    {
+      "name": "pagination",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-school-page-candidate/cpp_app_console/teaql_school_oracle",
+        "pagination",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/advanced.sqlite"
+      ],
+      "pid": 651005,
+      "exitCode": 0,
+      "elapsedSeconds": 0.114
+    },
+    {
+      "name": "update",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-school-page-candidate/cpp_app_console/teaql_school_oracle",
+        "update",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/advanced.sqlite"
+      ],
+      "pid": 651008,
+      "exitCode": 0,
+      "elapsedSeconds": 0.064
+    },
+    {
+      "name": "read-update",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-school-page-candidate/cpp_app_console/teaql_school_oracle",
+        "read-update",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/advanced.sqlite"
+      ],
+      "pid": 651009,
+      "exitCode": 0,
+      "elapsedSeconds": 0.032
+    },
+    {
+      "name": "delete",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-school-page-candidate/cpp_app_console/teaql_school_oracle",
+        "delete",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/advanced.sqlite"
+      ],
+      "pid": 651012,
+      "exitCode": 0,
+      "elapsedSeconds": 0.032
+    },
+    {
+      "name": "read-delete",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-school-page-candidate/cpp_app_console/teaql_school_oracle",
+        "read-delete",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/advanced.sqlite"
+      ],
+      "pid": 651013,
+      "exitCode": 0,
+      "elapsedSeconds": 0.114
+    },
+    {
+      "name": "checker-controls",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/test_school_oracle.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/advanced.sqlite",
+        "read-delete",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/school/advanced/fixture.json"
+      ],
+      "pid": 651014,
+      "exitCode": 0,
+      "elapsedSeconds": 0.114
+    },
+    {
+      "name": "checker-controls-optimized",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/test_school_oracle.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/advanced.sqlite",
+        "read-delete",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/school/advanced/fixture.json"
+      ],
+      "pid": 651015,
+      "exitCode": 0,
+      "elapsedSeconds": 0.214
+    },
+    {
+      "name": "transaction-commit-seed",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-school-page-candidate/cpp_app_console/teaql_school_oracle",
+        "seed",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/transaction-commit.sqlite"
+      ],
+      "pid": 651018,
+      "exitCode": 0,
+      "elapsedSeconds": 0.164
+    },
+    {
+      "name": "transaction-commit",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-school-page-candidate/cpp_app_console/teaql_school_oracle",
+        "transaction-commit",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/transaction-commit.sqlite"
+      ],
+      "pid": 651021,
+      "exitCode": 0,
+      "elapsedSeconds": 0.064
+    },
+    {
+      "name": "transaction-rollback-seed",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-school-page-candidate/cpp_app_console/teaql_school_oracle",
+        "seed",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/transaction-rollback.sqlite"
+      ],
+      "pid": 651022,
+      "exitCode": 0,
+      "elapsedSeconds": 0.164
+    },
+    {
+      "name": "transaction-rollback",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-school-page-candidate/cpp_app_console/teaql_school_oracle",
+        "transaction-rollback",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/transaction-rollback.sqlite"
+      ],
+      "pid": 651023,
+      "exitCode": 0,
+      "elapsedSeconds": 0.064
+    },
+    {
+      "name": "concurrent-same-seed",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-school-page-candidate/cpp_app_console/teaql_school_oracle",
+        "seed",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/concurrent-same.sqlite"
+      ],
+      "pid": 651024,
+      "exitCode": 0,
+      "elapsedSeconds": 0.164
+    },
+    {
+      "name": "concurrent-same-a",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-school-page-candidate/cpp_app_console/teaql_school_oracle",
+        "worker",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/concurrent-same.sqlite"
+      ],
+      "pid": 651027,
+      "exitCode": 0,
+      "elapsedSeconds": 0.042
+    },
+    {
+      "name": "concurrent-same-b",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-school-page-candidate/cpp_app_console/teaql_school_oracle",
+        "worker",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/concurrent-same.sqlite"
+      ],
+      "pid": 651028,
+      "exitCode": 0,
+      "elapsedSeconds": 0.042
+    },
+    {
+      "name": "concurrent-distinct-seed",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-school-page-candidate/cpp_app_console/teaql_school_oracle",
+        "seed",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/concurrent-distinct.sqlite"
+      ],
+      "pid": 651029,
+      "exitCode": 0,
+      "elapsedSeconds": 0.164
+    },
+    {
+      "name": "concurrent-distinct-a",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-school-page-candidate/cpp_app_console/teaql_school_oracle",
+        "worker",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/concurrent-distinct.sqlite"
+      ],
+      "pid": 651030,
+      "exitCode": 0,
+      "elapsedSeconds": 0.043
+    },
+    {
+      "name": "concurrent-distinct-b",
+      "argv": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-school-page-candidate/cpp_app_console/teaql_school_oracle",
+        "worker",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/candidate-full-1/concurrent-distinct.sqlite"
+      ],
+      "pid": 651031,
+      "exitCode": 0,
+      "elapsedSeconds": 0.043
+    }
+  ],
+  "comparisons": [
+    {
+      "stage": "query",
+      "status": "PASS",
+      "passed": 13,
+      "total": 13
+    },
+    {
+      "stage": "pagination",
+      "status": "PASS",
+      "passed": 7,
+      "total": 7
+    },
+    {
+      "stage": "update",
+      "status": "PASS",
+      "passed": 2,
+      "total": 2
+    },
+    {
+      "stage": "read-update",
+      "status": "PASS",
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "stage": "delete",
+      "status": "PASS",
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "stage": "read-delete",
+      "status": "PASS",
+      "passed": 6,
+      "total": 6
+    },
+    {
+      "stage": "transaction",
+      "status": "PASS",
+      "passed": 4,
+      "total": 4
+    }
+  ],
+  "databaseChecks": [
+    {
+      "name": "bootstrap",
+      "phase": "bootstrap",
+      "status": "PASS",
+      "snapshotSha256": "4fa0c998bf6fb2d4f2430d5213d213652de04f847bbc886df17d3aef8da3092a"
+    },
+    {
+      "name": "seed",
+      "phase": "seed",
+      "status": "PASS",
+      "snapshotSha256": "967643a7b38fc178e5129728e710576cc3bea919daf34ef519912dda60dcf201"
+    },
+    {
+      "name": "query",
+      "phase": "query",
+      "status": "PASS",
+      "snapshotSha256": "967643a7b38fc178e5129728e710576cc3bea919daf34ef519912dda60dcf201"
+    },
+    {
+      "name": "pagination",
+      "phase": "pagination",
+      "status": "PASS",
+      "snapshotSha256": "967643a7b38fc178e5129728e710576cc3bea919daf34ef519912dda60dcf201"
+    },
+    {
+      "name": "update",
+      "phase": "update",
+      "status": "PASS",
+      "snapshotSha256": "d0e5b2b634243ef14f5cff4d37894b5411913a54224d07b601039c5b1768fc1d"
+    },
+    {
+      "name": "read-update",
+      "phase": "read-update",
+      "status": "PASS",
+      "snapshotSha256": "d0e5b2b634243ef14f5cff4d37894b5411913a54224d07b601039c5b1768fc1d"
+    },
+    {
+      "name": "delete",
+      "phase": "delete",
+      "status": "PASS",
+      "snapshotSha256": "583309991bb532baddac32038156f1e9ff27fa0e3c897b486cfc2ee8017ddded"
+    },
+    {
+      "name": "read-delete",
+      "phase": "read-delete",
+      "status": "PASS",
+      "snapshotSha256": "583309991bb532baddac32038156f1e9ff27fa0e3c897b486cfc2ee8017ddded"
+    },
+    {
+      "name": "transaction-commit-before",
+      "phase": "seed",
+      "status": "PASS",
+      "snapshotSha256": "1fbff6ca23416202f5283a325cd2a9cbe7e69c4cd72c82ddfa501cc4579049ad"
+    },
+    {
+      "name": "transaction-commit-after",
+      "phase": "transaction-commit",
+      "status": "PASS",
+      "snapshotSha256": "5f2060789b53e9bac330bb34f5f45ecf9e7f996c1324d29e0ee2c44fe36eafaf"
+    },
+    {
+      "name": "transaction-rollback-before",
+      "phase": "seed",
+      "status": "PASS",
+      "snapshotSha256": "1db4e8f086bbe44bdb0cdfa09e74279254e1528855aa28919d2cf862e28c3ec5"
+    },
+    {
+      "name": "transaction-rollback-after",
+      "phase": "transaction-rollback",
+      "status": "PASS",
+      "snapshotSha256": "022426cc0db763b2bee05419899a9ba19ba496047689da8e065eebc5abecb900"
+    },
+    {
+      "name": "concurrent-same-before",
+      "phase": "seed",
+      "status": "PASS",
+      "snapshotSha256": "b930be7fbf1b51137a45209cee919296b0c8d4306aedbfef0437f9e9befd45e6"
+    },
+    {
+      "name": "concurrent-same-after",
+      "phase": "concurrent-same",
+      "status": "PASS",
+      "snapshotSha256": "923c25ef253f7b8a7c6d121fcd67e3053553685809c77c0ccada9c43b56c2332"
+    },
+    {
+      "name": "concurrent-distinct-before",
+      "phase": "seed",
+      "status": "PASS",
+      "snapshotSha256": "c4b2452a7b85c5984448bf9c41934d395bfb32ea5512d390c3b7a11cd7b8ecae"
+    },
+    {
+      "name": "concurrent-distinct-after",
+      "phase": "concurrent-distinct",
+      "status": "PASS",
+      "snapshotSha256": "c6e24dde8a34ba1fb29e5eeb9e303b945f7ad19bebc372494a83d522ff833735"
+    }
+  ],
+  "passedCases": 34,
+  "totalCases": 34
+}

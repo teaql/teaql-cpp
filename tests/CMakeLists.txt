@@ -6212,3 +6212,10 @@ if(BUILD_TESTING AND Python3_Interpreter_FOUND AND NOT CMAKE_CROSSCOMPILING
 endif()
 
 include(tests/migration_8_2_0/CMakeLists.txt)
+
+# Current diagnostic correction; preserve all historical driver bytes/receipts.
+if(NOT CMAKE_CROSSCOMPILING)
+    add_executable(teaql_native_page_observation tests/native_continuous_page_observation.cpp)
+    target_link_libraries(teaql_native_page_observation PRIVATE teaql::provider_sqlite)
+    add_test(NAME native_continuous_page_observation COMMAND teaql_native_page_observation)
+endif()

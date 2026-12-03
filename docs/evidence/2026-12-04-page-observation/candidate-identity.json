@@ -1,0 +1,36 @@
+{
+  "kind": "source-built-cmake-install; NOT a published Conan binary",
+  "baseRuntimeCommit": "d0730d124d4f3a0970e137df7eea25c63730c033",
+  "packageVersionLabel": "0.2.0",
+  "changedRuntimeHeader": {
+    "path": "teaql_runtime/include/teaql/runtime/detail/data_service/entity_query.hpp",
+    "sha256": "e8c59c61a48d69402b514527f8c9629a45642ccba253744f5219786a59482083"
+  },
+  "regressionSourceSha256": "7ab8c22043ed9526a5ffbcc920baa0aa224485db4d90ef9f82b227ccb7574e47",
+  "libraries": {
+    "lib/libteaql_core.a": "c267c85846fa9e627476c7da30ce6aaea04313cafa765d266d40ad9cf54a8772",
+    "lib/libteaql_data_service.a": "9a7aff0381ae5e651bd44789cca94bc2a2630d2db817c6b7290d537751dc1bd5",
+    "lib/libteaql_memory.a": "91aea74384abdd8f0e0c3a132c6fbbe9fae510cf0ae8fa57419ca65c5a514f35",
+    "lib/libteaql_provider_sqlite.a": "a34722170d7dc7a8d264667cb8011795761889bd9a5ec67f59ca31f4b2ced642",
+    "lib/libteaql_runtime.a": "98573265a3b507e174d14ef880d08db5749b3ccdac30744de0c3dde1c4c9d389",
+    "lib/libteaql_sql.a": "b0500b0d27d524a7b386ce1b108c5b49075f4994eabeb5c00d6e4468e5472b28"
+  },
+  "runtimeSelection": {
+    "mode": "release",
+    "package_directory": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cpp-installed-page-candidate/lib/cmake/teaql_cpp",
+    "runtime_version": "0.2.0"
+  },
+  "publicResult": {
+    "status": "FAIL",
+    "matchedCases": 33,
+    "totalCases": 34,
+    "receipt": "full-1/execution.json"
+  },
+  "candidateResult": {
+    "status": "PASS",
+    "matchedCases": 34,
+    "totalCases": 34,
+    "receipt": "candidate-full-1/execution.json"
+  },
+  "toolchainLockSha256": "cb872117610ef3606215c9ac92f40382fd21321aedf731249175b8f4ff53c102"
+}

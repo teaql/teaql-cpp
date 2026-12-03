@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "publicRuntime": "teaql-cpp/0.2.0@d0730d124d4f3a0970e137df7eea25c63730c033",
+  "unchangedCanonicalOracle": "static/examples/school/advanced/expectations.json",
+  "matchedCases": 33,
+  "totalCases": 34,
+  "failure": "continuous-cache-miss $.plans[0] expected OFFSET_FALLBACK:CACHE_MISS, actual OFFSET_FALLBACK:FIRST_PAGE",
+  "businessRowsCountsAndFollowingSeek": "match the unchanged oracle",
+  "sourceCause": "A successful cursor put overwrites the earlier read-miss observation with FIRST_PAGE.",
+  "lockedRustReference": "teaql-rs v8.2.0@ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+  "referenceSource": "teaql-runtime/src/data_service/resolved.rs:651-762 has the same overwrite",
+  "candidatePolicy": "Keep the public-package FAIL and reference unchanged. Qualify a separate C++ source diagnostic correction; never present it as a published 0.2.0 binary result."
+}

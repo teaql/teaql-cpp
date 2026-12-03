@@ -517,7 +517,7 @@ public:
                     if (!*result) {
                         observe("OFFSET_FALLBACK:STORE_UNAVAILABLE");
                     } else {
-                        observe(optimized_ ? "CURSOR_SEEK" : "OFFSET_FALLBACK:FIRST_PAGE",
+                        observe(optimized_ ? "CURSOR_SEEK" : cursor_plan_,
                                 optimized_ ? std::optional<std::string_view>(cursor_id_)
                                            : std::nullopt);
                     }
@@ -596,6 +596,9 @@ private:
     }
 
     void observe(std::string_view plan, std::optional<std::string_view> id = {}) {
+        // Plans are static literals owned by this operation, so nested work or
+        // successful cursor warmup cannot erase the original fallback reason.
+        cursor_plan_ = plan;
         ContextPaginationAccess::observe_continuous_page(context(), plan, id);
     }
 
@@ -686,6 +689,7 @@ private:
     Vector<CompactRow> rows_;
     Vector<CompactRow> aggregate_keys_;
     String cursor_key_, cursor_id_;
+    std::string_view cursor_plan_ = "DISABLED";
     EntityRelationFetch<E> fetch_;
     std::optional<ResourceBorrow<ContinuousPageCursorStore>> cursor_store_;
     AsyncOperation<PaginationResult<std::optional<ContinuousPageCursor>>>* cursor_read_ = nullptr;

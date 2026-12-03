@@ -1,0 +1,3 @@
+[0/2] Re-checking globbed directories...
+[1/3] Building CXX object CMakeFiles/teaql_native_page_observation.dir/tests/native_continuous_page_observation.cpp.o
+[2/3] Linking CXX executable teaql_native_page_observation
