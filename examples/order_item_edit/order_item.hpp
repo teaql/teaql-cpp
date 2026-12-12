@@ -4,9 +4,8 @@
 #include <teaql/runtime/generated_entity_json.hpp>
 #include <teaql/runtime/detail/read_hydration.hpp>
 
-// Native KSML fixture for the interop process. The ordinary and protected
-// bindings hydrate and serialize the very same TeaQL entity.
-namespace object_reference_test {
+// Native model for the order line served by the demo.
+namespace order_item_edit {
 using namespace teaql;
 
 struct OrderItem : EntityDefaults<OrderItem> {

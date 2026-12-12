@@ -9,9 +9,11 @@ install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 install(EXPORT teaql_object_reference_targets NAMESPACE teaql:: DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/teaql_cpp)
 if(TEAQL_BUILD_OBJECT_REFERENCE_TESTS)
     add_executable(teaql_object_reference_peer tests/peer.cpp)
+    target_include_directories(teaql_object_reference_peer PRIVATE ${PROJECT_SOURCE_DIR}/examples/order_item_edit)
     target_link_libraries(teaql_object_reference_peer PRIVATE teaql::object_reference)
     add_executable(teaql_object_reference_test tests/object_reference_test.cpp tests/generated.cpp)
     target_include_directories(teaql_object_reference_test PRIVATE
+        ${PROJECT_SOURCE_DIR}/examples/order_item_edit
         ${PROJECT_SOURCE_DIR}/examples/graph_save_console/cpp_lib_core/lib/include
         ${PROJECT_SOURCE_DIR}/teaql_provider_sqlite/include)
     target_link_libraries(teaql_object_reference_test PRIVATE teaql::object_reference)

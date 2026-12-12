@@ -17,6 +17,7 @@ Automatic execution logs connect business intent to SQL, timing and outcomes
 without adding logging statements to every business method.
 
 [Run the local example](#run-the-local-example) ·
+[Edit an order line with a protected reference](examples/order_item_edit/README.md) ·
 [Explore capabilities](#business-capabilities) ·
 [Memory lifetimes](#explicit-memory-and-resource-lifetimes) ·
 [Customize the runtime](#customize-the-runtime-for-your-application) ·

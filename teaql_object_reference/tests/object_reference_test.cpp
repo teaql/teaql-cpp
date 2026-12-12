@@ -5,7 +5,7 @@
 namespace {
 using namespace teaql;
 namespace ref = object_reference;
-using object_reference_test::OrderItem;
+using order_item_edit::OrderItem;
 constexpr const char* key = "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=";
 constexpr std::string_view vector =
     "tsr1.8PHy8_T19vf4-fr76QZDAHw60nTgCAhlcbWdSWjcDqGnUXUWqz3eO19VtUE";
@@ -87,7 +87,7 @@ void codec() {
     GlobalContext disabled;
     ref::Configuration(disabled).install();
     UserContext disabled_user_context(disabled);
-    object_reference_test::install(disabled_user_context);
+    order_item_edit::install(disabled_user_context);
     rejected(ref::read<OrderItem>(disabled_user_context,
                                   "{}",
                                   [](auto, auto) {
@@ -111,7 +111,7 @@ void codec() {
     GlobalContext global;
     ref::Configuration(global).enable_default().install();
     UserContext user_context(global);
-    object_reference_test::install(user_context);
+    order_item_edit::install(user_context);
     auto typed = take(user_context.decode_entity_json<OrderItem>(
         R"({"id":"17","version":"4","quantity":2})", JsonFieldNamingProfile::CamelCase));
     auto issued =
@@ -175,7 +175,7 @@ void mappings() {
     GlobalContext global;
     ref::Configuration(global).enable_default().with_codec<Custom>().install();
     UserContext user_context(global);
-    object_reference_test::install(user_context);
+    order_item_edit::install(user_context);
     const auto& codec = dynamic_cast<const Custom&>(user_context.object_reference_codec());
     Extended extended;
     auto custom_ref = user_context.protect_object_reference("OrderItem", extended);

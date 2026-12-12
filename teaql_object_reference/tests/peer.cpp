@@ -40,8 +40,8 @@ int main(int argc, char** argv) {
             std::cout << identity.id() << ' ' << identity.version() << '\n';
             return 0;
         }
-        using object_reference_test::OrderItem;
-        object_reference_test::install(user_context);
+        using order_item_edit::OrderItem;
+        order_item_edit::install(user_context);
         if (op == "write-json" && argc == 2) {
             auto row = get(user_context.decode_entity_json<OrderItem>(
                 input, JsonFieldNamingProfile::CamelCase));
