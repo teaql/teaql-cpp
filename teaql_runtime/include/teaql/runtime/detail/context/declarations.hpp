@@ -20,6 +20,7 @@
 #include <teaql/runtime/schema.hpp>
 #include <teaql/runtime/locking.hpp>
 #include <teaql/runtime/entity_reference.hpp>
+#include <teaql/runtime/object_reference.hpp>
 #include <teaql/runtime/round_trip_reference_types.hpp>
 #include <teaql/runtime/document_round_trip.hpp>
 #include <teaql/runtime/logging.hpp>
@@ -154,6 +155,27 @@ public:
         return Ref<T>(detail::reference_id(runtime_identity_, 0, true, value.slot));
     }
 
+    template <class T, class... Args>
+        requires std::derived_from<T, ObjectReferenceCodec>
+    void install_object_reference_codec(Args&&... args) {
+        if (issued_contexts_ != 0 || object_reference_codec_) {
+            throw ObjectReferenceError(ObjectReferenceFailure::Configuration);
+        }
+        object_reference_codec_ = &make_resource<T>(std::forward<Args>(args)...);
+    }
+
+    void install_object_reference_codec(ObjectReferenceCodec& existing) {
+        if (issued_contexts_ != 0 || object_reference_codec_ ||
+            !memory_.slot_for_address(&existing)) {
+            throw ObjectReferenceError(ObjectReferenceFailure::Configuration);
+        }
+        object_reference_codec_ = &existing;
+    }
+
+    bool has_object_reference_codec() const noexcept {
+        return object_reference_codec_ != nullptr;
+    }
+
     std::unique_ptr<UserContext> make_user_context(std::size_t initial_block_size = 4096);
     std::unique_ptr<UserContext> make_user_context(MemoryLimits limits,
                                                    std::size_t initial_block_size = 4096);
@@ -195,6 +217,7 @@ public:
     LogManager& log_manager();
 
 private:
+    const ObjectReferenceCodec* object_reference_codec_ = nullptr;
     friend class UserContext;
     friend class LogManager;
     friend class detail::SchemaOperation;
@@ -838,6 +861,36 @@ public:
 
     Result<ResourceBorrow<const ContextEntityRef>, ContextRootError>
     require_active_root(std::string_view expected_entity_type) const;
+
+    const ObjectReferenceCodec& object_reference_codec() const {
+        check_public();
+        if (!global_.object_reference_codec_) {
+            throw ObjectReferenceError(ObjectReferenceFailure::Unavailable);
+        }
+        return *global_.object_reference_codec_;
+    }
+
+    String protect_object_reference(std::string_view type,
+                                    const ObjectReferenceIdentity& identity) const {
+        try {
+            return object_reference_codec().protect(*this, type, identity);
+        } catch (const ObjectReferenceError&) {
+            throw;
+        } catch (...) {
+            throw ObjectReferenceError(ObjectReferenceFailure::ProtectFailed);
+        }
+    }
+
+    const ObjectReferenceIdentity& restore_object_reference(std::string_view token,
+                                                            std::string_view expected_type) const {
+        try {
+            return object_reference_codec().restore(*this, token, expected_type);
+        } catch (const ObjectReferenceError&) {
+            throw;
+        } catch (...) {
+            throw ObjectReferenceError(ObjectReferenceFailure::RestoreFailed);
+        }
+    }
 
     // Each operation gets an independent ledger and shares only this User's graph anchor.
     EntityRuntimeState entity_runtime_state() const;

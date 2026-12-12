@@ -67,13 +67,16 @@ Result<Model, Error> Model::create(Memory r, std::span<const Definition> definit
     const auto root = ObjectLocation::root(r);
     try {
         detail::ModelSchemas schemas(std::allocator_arg, Allocator(r));
+        std::pmr::set<String, std::less<>> ksml_types(r);
         auto invalid = [&] {
             detail::fail(r, "WIRE_MODEL", root, "");
         };
         for (const auto& definition : definitions) {
             auto name = std::string_view(definition.name);
             teaql::detail::trim(name);
-            if (name.empty() || schemas.values.contains(definition.name)) {
+            if (name.empty() || schemas.values.contains(definition.name) ||
+                (!definition.ksml_type.empty() &&
+                 !ksml_types.insert(definition.ksml_type).second)) {
                 invalid();
             }
             auto count = [&](Kind::Type type) {
@@ -85,6 +88,7 @@ Result<Model, Error> Model::create(Memory r, std::span<const Definition> definit
                 invalid();
             }
             detail::Schema schema(std::allocator_arg, Allocator(r));
+            schema.ksml_type = definition.ksml_type;
             schema.fields.reserve(definition.fields.size());
             for (std::size_t index = 0; index < definition.fields.size(); ++index) {
                 const auto& field = definition.fields[index];
