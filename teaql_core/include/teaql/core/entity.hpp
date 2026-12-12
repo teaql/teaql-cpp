@@ -25,13 +25,19 @@ public:
     EntityJsonTraversal(const EntityJsonTraversal&) = delete;
     EntityJsonTraversal& operator=(const EntityJsonTraversal&) = delete;
 
-    static EntityJsonTraversal
-    for_strict_wire(Memory resource, std::size_t max_depth, std::size_t max_nodes) {
-        return EntityJsonTraversal(resource, max_depth, max_nodes);
+    static EntityJsonTraversal for_strict_wire(Memory resource,
+                                               std::size_t max_depth,
+                                               std::size_t max_nodes,
+                                               bool include_lifecycle = false) {
+        return EntityJsonTraversal(resource, max_depth, max_nodes, include_lifecycle);
     }
 
     std::optional<EntityJsonTraversalError> failure() const noexcept {
         return failure_;
+    }
+
+    bool includes_lifecycle() const noexcept {
+        return include_lifecycle_;
     }
 
     bool is_strict_wire() const noexcept {
@@ -52,13 +58,18 @@ public:
     }
 
 private:
-    EntityJsonTraversal(Memory resource, std::size_t max_depth, std::size_t max_nodes)
-        : path_(resource), strict_limits_(std::pair(max_depth, max_nodes)) {}
+    EntityJsonTraversal(Memory resource,
+                        std::size_t max_depth,
+                        std::size_t max_nodes,
+                        bool include_lifecycle)
+        : path_(resource), strict_limits_(std::pair(max_depth, max_nodes)),
+          include_lifecycle_(include_lifecycle) {}
 
     Vector<std::pair<String, std::uintptr_t>> path_;
     std::size_t visited_ = 0;
     std::optional<std::pair<std::size_t, std::size_t>> strict_limits_;
     std::optional<EntityJsonTraversalError> failure_;
+    bool include_lifecycle_ = false;
 };
 
 // Type-erased context borrow: equivalent to &dyn Any, never owns or copies context.

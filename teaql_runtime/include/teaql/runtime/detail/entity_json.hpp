@@ -7,19 +7,21 @@ using NameIndex = std::pmr::map<String, std::size_t, std::less<>>;
 
 struct Schema {
     using allocator_type = Allocator;
+    String ksml_type;
     Vector<Field> fields;
     std::array<NameIndex, 3> names;
     std::pmr::set<String, std::less<>> keys;
 
     Schema(std::allocator_arg_t, Allocator a)
-        : fields(a.resource()),
+        : ksml_type(a.resource()), fields(a.resource()),
           names{NameIndex(a.resource()), NameIndex(a.resource()), NameIndex(a.resource())},
           keys(a.resource()) {}
 
     Schema(std::allocator_arg_t, Allocator a, const Schema& value)
-        : fields(value.fields, a.resource()), names{NameIndex(value.names[0], a.resource()),
-                                                    NameIndex(value.names[1], a.resource()),
-                                                    NameIndex(value.names[2], a.resource())},
+        : ksml_type(value.ksml_type, a.resource()), fields(value.fields, a.resource()),
+          names{NameIndex(value.names[0], a.resource()),
+                NameIndex(value.names[1], a.resource()),
+                NameIndex(value.names[2], a.resource())},
           keys(value.keys, a.resource()) {}
 
     Schema(std::allocator_arg_t, Allocator a, Schema&& value)

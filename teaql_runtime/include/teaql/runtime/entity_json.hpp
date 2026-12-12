@@ -104,17 +104,24 @@ struct Field {
 struct Definition {
     using allocator_type = Allocator;
     String name;
+    // Exact source KSML element name. The optional object binding authenticates this
+    // value, which can differ from the generated runtime lookup name.
+    String ksml_type;
     Vector<Field> fields;
 
-    Definition(Memory r, std::string_view name, std::span<const Field> fields)
-        : name(name, r), fields(r) {
+    Definition(Memory r,
+               std::string_view name,
+               std::span<const Field> fields,
+               std::string_view ksml_type = {})
+        : name(name, r), ksml_type(ksml_type, r), fields(r) {
         this->fields.reserve(fields.size());
         for (const auto& field : fields) {
             this->fields.emplace_back(field);
         }
     }
 
-    Definition(Memory r, const Definition& value) : Definition(r, value.name, value.fields) {}
+    Definition(Memory r, const Definition& value)
+        : Definition(r, value.name, value.fields, value.ksml_type) {}
 
     Definition(Memory r, Definition&& value) : Definition(r, std::as_const(value)) {}
 

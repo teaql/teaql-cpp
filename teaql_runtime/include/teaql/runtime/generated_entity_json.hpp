@@ -136,6 +136,11 @@ public:
                 values_.erase(found);
             }
         }
+        if (traversal_.includes_lifecycle() &&
+            root_.is_new(EntityKey(
+                std::allocator_arg, Allocator(resource_), entity_, Value(resource_, id_)))) {
+            values_.emplace("_is_new", Value(resource_, true));
+        }
         if (expand_) {
             if (const auto name = root_.loaded_runtime_type(entity_)) {
                 values_.insert_or_assign(String("_type_", resource_), Value(resource_, *name));
