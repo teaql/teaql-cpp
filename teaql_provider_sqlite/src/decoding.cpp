@@ -295,14 +295,16 @@ std::optional<Timestamp> parse_fixed_sqlite_timestamp(std::string_view s) {
                 }
             }
 #endif
-            if (p.take('Z') || p.take('z')) {
-                if (!p.s.empty()) {
-                    return {};
+            const auto read_zone = [&]() {
+                if (p.take('Z') || p.take('z')) {
+                    if (!p.s.empty()) {
+                        return false;
+                    }
+                    return true;
                 }
-            } else {
                 const bool negative = p.take('-');
                 if (!negative && !p.take('+')) {
-                    return {};
+                    return false;
                 }
                 auto hours = p.number(2, 2, false);
                 std::int64_t minutes = 0;
@@ -311,9 +313,13 @@ std::optional<Timestamp> parse_fixed_sqlite_timestamp(std::string_view s) {
                     minutes = p.number(2, 2, false);
                 }
                 if (!p.s.empty() || hours > 23 || minutes > 59) {
-                    return {};
+                    return false;
                 }
                 offset = int(hours * 3600 + minutes * 60) * (negative ? -1 : 1);
+                return true;
+            };
+            if (!read_zone()) {
+                return {};
             }
         }
         return Timestamp(time->as_millis() + millis - std::int64_t(offset) * 1000);
@@ -479,13 +485,17 @@ decode_sqlite_row(Memory r, sqlite3_stmt& statement, const SqliteRowLayout& layo
         case SQLITE_NULL:
             values.emplace_back();
             break;
-        case SQLITE_INTEGER:
-            if (kind == SqliteDecodeKind::Bool) {
-                values.emplace_back(sqlite3_column_int64(&statement, column) != 0);
-            } else {
+        case SQLITE_INTEGER: {
+            const auto append_dynamic_value = [&]() {
+                if (kind == SqliteDecodeKind::Bool) {
+                    values.emplace_back(sqlite3_column_int64(&statement, column) != 0);
+                    return;
+                }
                 values.emplace_back(std::int64_t(sqlite3_column_int64(&statement, column)));
-            }
+            };
+            append_dynamic_value();
             break;
+        }
         case SQLITE_FLOAT:
             values.emplace_back(sqlite3_column_double(&statement, column));
             break;

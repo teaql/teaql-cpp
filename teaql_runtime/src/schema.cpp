@@ -109,12 +109,15 @@ public:
             dynamic_child_ = nullptr;
         }
         if (child_) {
-            if (phase_ == Phase::Bootstrap) {
-                Scope scope(context_.global_.generated_schema_bootstrap_);
+            const auto apply_schema = [&]() {
+                if (phase_ == Phase::Bootstrap) {
+                    Scope scope(context_.global_.generated_schema_bootstrap_);
+                    child_->cancel();
+                    return;
+                }
                 child_->cancel();
-            } else {
-                child_->cancel();
-            }
+            };
+            apply_schema();
             child_ = nullptr;
         }
         release_borrow();
@@ -216,14 +219,17 @@ void RuntimeModule::apply_to(UserContext& context) const {
         const auto& schemas = source.schemas_.get();
         auto& destination = detail::ContextArena::from_memory(context.memory_resource());
         auto& origin = detail::ContextArena::from_memory(schemas.memory_resource());
-        if (origin.can_lend_to(destination)) {
-            entity_json::Model borrow(context.memory_resource(), schemas, source.limits_);
-            auto& installed = context.make<entity_json::Model>(std::move(borrow));
-            context.insert_resource(context, installed);
-        } else {
+        const auto register_model = [&]() {
+            if (origin.can_lend_to(destination)) {
+                entity_json::Model borrow(context.memory_resource(), schemas, source.limits_);
+                auto& installed = context.make<entity_json::Model>(std::move(borrow));
+                context.insert_resource(context, installed);
+                return;
+            }
             auto& installed = context.make<entity_json::Model>(source);
             context.insert_resource(context, installed);
-        }
+        };
+        register_model();
     }
     if (checker_presentation_model_) {
         auto& installed =

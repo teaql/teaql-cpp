@@ -53,14 +53,16 @@ public:
         }
         if constexpr (!List) {
             return R::ok(resource_, Vector<CompactRow>(result->value().rows, resource_));
-        } else {
+        }
+        if constexpr (List) {
             metadata_.get().record_metadata_log(result->value().metadata);
             SmartList<T> values(std::allocator_arg, Allocator(resource_));
             values.data.reserve(result->value().rows.size());
             for (const auto& row : result->value().rows) {
                 if constexpr (std::same_as<T, CompactRow>) {
                     values.data.emplace_back(row);
-                } else {
+                }
+                if constexpr (!(std::same_as<T, CompactRow>)) {
                     auto decoded = T::from_compact_row(resource_, clone_in(resource_, row));
                     if (!decoded) {
                         return R::err(

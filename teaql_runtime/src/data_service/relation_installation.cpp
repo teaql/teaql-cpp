@@ -189,13 +189,13 @@ void attach_relation_rows(const UserContext& context,
                 auto parent_value = Value(r, parent_object.into_map(r));
                 if (!back->many) {
                     row.insert(back->name, parent_value);
-                } else {
-                    if (!row.contains_key(back->name)) {
-                        row.insert(back->name, Value(r, Value::List(r)));
-                    }
-                    if (auto* values = std::get_if<Value::List>(&row.get_mut(back->name)->data)) {
-                        values->emplace_back(parent_value);
-                    }
+                    continue;
+                }
+                if (!row.contains_key(back->name)) {
+                    row.insert(back->name, Value(r, Value::List(r)));
+                }
+                if (auto* values = std::get_if<Value::List>(&row.get_mut(back->name)->data)) {
+                    values->emplace_back(parent_value);
                 }
             }
         }
@@ -209,13 +209,18 @@ void attach_relation_rows(const UserContext& context,
                 return row.has_loaded_relations();
             })) {
             SmartList<CompactRow> list(std::allocator_arg, Allocator(r));
-            if (plan.many) {
-                for (const auto& row : related) {
-                    list.data.emplace_back(row);
+            const auto install_children = [&]() {
+                if (plan.many) {
+                    for (const auto& row : related) {
+                        list.data.emplace_back(row);
+                    }
+                    return;
                 }
-            } else if (!related.empty()) {
-                list.data.emplace_back(related.front());
-            }
+                if (!related.empty()) {
+                    list.data.emplace_back(related.front());
+                }
+            };
+            install_children();
             list.loaded();
             parent.set_loaded_relation(plan.relation_name, list);
         }
@@ -225,10 +230,10 @@ void attach_relation_rows(const UserContext& context,
                 values.emplace_back(row.into_map(r));
             }
             parent.insert(plan.relation_name, Value(r, values));
-        } else {
-            parent.insert(plan.relation_name,
-                          related.empty() ? Value(r) : Value(r, related.front().into_map(r)));
+            continue;
         }
+        parent.insert(plan.relation_name,
+                      related.empty() ? Value(r) : Value(r, related.front().into_map(r)));
     }
 }
 
@@ -302,18 +307,20 @@ EntityGraphDecodeResult install_flat_relation(const UserContext& context,
             if (!result) {
                 return result;
             }
-        } else if (related.empty()) {
+            continue;
+        }
+        if (related.empty()) {
             auto result = install_unfetched_forward(context, parent, plan, root, graph);
             if (!result) {
                 return result;
             }
-        } else {
-            for (auto& child : related) {
-                auto result = ContextEntityAccess::decode_entity_graph_compact(
-                    context, plan.target_entity, std::move(child), root, graph);
-                if (!result) {
-                    return result;
-                }
+            continue;
+        }
+        for (auto& child : related) {
+            auto result = ContextEntityAccess::decode_entity_graph_compact(
+                context, plan.target_entity, std::move(child), root, graph);
+            if (!result) {
+                return result;
             }
         }
     }

@@ -132,42 +132,45 @@ public:
         const auto size = query_.stream_config ? query_.stream_config->chunk_size : 1000;
         auto& executor = cs.executor.get();
         QueryStream<Error>* selected_source = nullptr;
-        if (query_.dynamic_field_selection) {
-            auto* store = executor.dynamic_field_store();
-            if (!store) {
-                return R::err(r,
-                              DataServiceError<Error>::runtime(
-                                  r,
-                                  RuntimeError::dynamic_field(
-                                      r,
-                                      DynamicFieldError(
-                                          r, "DYNAMIC_FIELD_STORAGE_UNSUPPORTED", query_.entity))));
+        const auto select_source = [&]() -> std::optional<R> {
+            if (query_.dynamic_field_selection) {
+                auto* store = executor.dynamic_field_store();
+                if (!store) {
+                    return R::err(
+                        r,
+                        DataServiceError<Error>::runtime(
+                            r,
+                            RuntimeError::dynamic_field(
+                                r,
+                                DynamicFieldError(
+                                    r, "DYNAMIC_FIELD_STORAGE_UNSUPPORTED", query_.entity))));
+                }
+                auto plan = cs.metadata.context().prepare_dynamic_field_stream(
+                    *store, query_.entity, *query_.dynamic_field_selection, intent.value());
+                if (!plan) {
+                    return R::err(r,
+                                  DataServiceError<Error>::runtime(
+                                      r, RuntimeError::dynamic_field(r, plan.error())));
+                }
+                auto source = executor.query_stream_with_dynamic_fields_in_context(
+                    wake,
+                    r,
+                    std::move(request),
+                    size,
+                    std::move(plan).value(),
+                    capture ? EntityDataServiceAccess::observer_for_captured_request(service_)
+                            : std::optional<ExecutionObserver>{});
+                if (!source) {
+                    return R::err(r,
+                                  DataServiceError<Error>::runtime(
+                                      r, RuntimeError::dynamic_field(r, source.error())));
+                }
+                selected_source = source.value();
+                if (!selected_source) {
+                    throw std::invalid_argument("Dynamic entity stream returned a null handle");
+                }
+                return {};
             }
-            auto plan = cs.metadata.context().prepare_dynamic_field_stream(
-                *store, query_.entity, *query_.dynamic_field_selection, intent.value());
-            if (!plan) {
-                return R::err(r,
-                              DataServiceError<Error>::runtime(
-                                  r, RuntimeError::dynamic_field(r, plan.error())));
-            }
-            auto source = executor.query_stream_with_dynamic_fields_in_context(
-                wake,
-                r,
-                std::move(request),
-                size,
-                std::move(plan).value(),
-                capture ? EntityDataServiceAccess::observer_for_captured_request(service_)
-                        : std::optional<ExecutionObserver>{});
-            if (!source) {
-                return R::err(r,
-                              DataServiceError<Error>::runtime(
-                                  r, RuntimeError::dynamic_field(r, source.error())));
-            }
-            selected_source = source.value();
-            if (!selected_source) {
-                throw std::invalid_argument("Dynamic entity stream returned a null handle");
-            }
-        } else {
             selected_source = &executor.query_stream_in_context(
                 wake,
                 r,
@@ -175,6 +178,10 @@ public:
                 size,
                 capture ? EntityDataServiceAccess::observer_for_captured_request(service_)
                         : std::optional<ExecutionObserver>{});
+            return {};
+        };
+        if (auto outcome = select_source()) {
+            return outcome;
         }
         auto& source = *selected_source;
         source_ = &source;
@@ -199,20 +206,30 @@ public:
     }
 
     void cancel_and_wait() noexcept {
-        if (mapped_) {
-            mapped_->cancel();
-        } else if (source_) {
-            source_->cancel();
-        }
+        const auto cancel_mapping = [&]() {
+            if (mapped_) {
+                mapped_->cancel();
+                return;
+            }
+            if (source_) {
+                source_->cancel();
+            }
+        };
+        cancel_mapping();
         finish_and_wait();
     }
 
     void cancel_and_wait(WakeSignal& wake) noexcept {
-        if (mapped_) {
-            mapped_->cancel_in_context(wake);
-        } else if (source_) {
-            source_->cancel_in_context(wake);
-        }
+        const auto cancel_in_context = [&]() {
+            if (mapped_) {
+                mapped_->cancel_in_context(wake);
+                return;
+            }
+            if (source_) {
+                source_->cancel_in_context(wake);
+            }
+        };
+        cancel_in_context();
         finish_and_wait();
     }
 

@@ -99,15 +99,24 @@ Result<FieldSet, RuntimeError> storage_fields_from_ledger(Memory resource,
     for (const auto& field : fields) {
         std::string_view name = field;
         if (!descriptor.find_property(field)) {
-            if (const auto* relation = descriptor.find_relation(field)) {
-                auto writable = writable_forward_relation(resource, descriptor, *relation);
-                if (!writable) {
-                    return Output::err(resource, std::move(writable).error());
+            const auto resolve_storage_field = [&]() -> std::optional<Output> {
+                if (const auto* relation = descriptor.find_relation(field)) {
+                    auto writable = writable_forward_relation(resource, descriptor, *relation);
+                    if (!writable) {
+                        return Output::err(resource, std::move(writable).error());
+                    }
+                    name = writable.value();
+                    return {};
                 }
-                name = writable.value();
-            } else if (!field.starts_with('#') || field.size() == 1) {
-                return Output::err(
-                    resource, mapping_error(resource, "unknown ledger field ", descriptor, field));
+                if (!field.starts_with('#') || field.size() == 1) {
+                    return Output::err(
+                        resource,
+                        mapping_error(resource, "unknown ledger field ", descriptor, field));
+                }
+                return {};
+            };
+            if (auto result = resolve_storage_field()) {
+                return std::move(*result);
             }
         }
         if (!storage.emplace(name).second) {

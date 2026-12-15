@@ -49,19 +49,23 @@ char32_t decode(std::string_view text, std::size_t& i) {
 void append(String& out, char32_t c) {
     if (c < 128) {
         out += char(c);
-    } else if (c < 0x800) {
+        return;
+    }
+    if (c < 0x800) {
         out += char(0xc0 | (c >> 6));
         out += char(0x80 | (c & 63));
-    } else if (c < 0x10000) {
+        return;
+    }
+    if (c < 0x10000) {
         out += char(0xe0 | (c >> 12));
         out += char(0x80 | ((c >> 6) & 63));
         out += char(0x80 | (c & 63));
-    } else {
-        out += char(0xf0 | (c >> 18));
-        out += char(0x80 | ((c >> 12) & 63));
-        out += char(0x80 | ((c >> 6) & 63));
-        out += char(0x80 | (c & 63));
+        return;
     }
+    out += char(0xf0 | (c >> 18));
+    out += char(0x80 | ((c >> 12) & 63));
+    out += char(0x80 | ((c >> 6) & 63));
+    out += char(0x80 | (c & 63));
 }
 
 template <std::size_t N>
@@ -130,9 +134,9 @@ String sqlite_identifier_lower(Memory r, std::string_view text) {
             for (unsigned n = 0; n < found->count; ++n) {
                 append(out, found->target[n]);
             }
-        } else {
-            append(out, c);
+            continue;
         }
+        append(out, c);
     }
     return out;
 }

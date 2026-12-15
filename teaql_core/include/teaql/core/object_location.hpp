@@ -22,9 +22,9 @@ struct LocationSegment {
         : data(std::in_place_index<1>, 0), resource_(a.resource()) {
         if (other.kind() == Kind::Member) {
             data.emplace<0>(std::get<0>(other.data), a.resource());
-        } else {
-            data.emplace<1>(std::get<1>(other.data));
+            return;
         }
+        data.emplace<1>(std::get<1>(other.data));
     }
 
     LocationSegment(std::allocator_arg_t, Allocator a, LocationSegment&& other)
@@ -68,9 +68,9 @@ struct WireLocationSegment {
         : data(std::in_place_index<1>, 0), resource_(a.resource()) {
         if (other.kind() == Kind::Property) {
             data.emplace<0>(std::get<0>(other.data), a.resource());
-        } else {
-            data.emplace<1>(std::get<1>(other.data));
+            return;
         }
+        data.emplace<1>(std::get<1>(other.data));
     }
 
     WireLocationSegment(std::allocator_arg_t, Allocator a, WireLocationSegment&& other)

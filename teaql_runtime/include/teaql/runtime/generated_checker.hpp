@@ -151,11 +151,15 @@ public:
         std::optional<T> current;
         if constexpr (std::same_as<T, std::int64_t>) {
             current = value->try_i64();
-        } else if constexpr (std::same_as<T, std::uint64_t>) {
+        }
+        if constexpr (std::same_as<T, std::uint64_t>) {
             current = value->try_u64();
-        } else if constexpr (std::same_as<T, Decimal>) {
+        }
+        if constexpr (std::same_as<T, Decimal>) {
             current = value->try_decimal();
-        } else {
+        }
+        if constexpr (!((std::same_as<T, std::int64_t>) || (std::same_as<T, std::uint64_t>) ||
+                        (std::same_as<T, Decimal>))) {
             static_assert(std::same_as<T, float> || std::same_as<T, double>);
             if (const auto read = value->try_f64(); read && std::isfinite(*read)) {
                 const auto converted = static_cast<T>(*read);
@@ -170,7 +174,8 @@ public:
         auto argument = [](T item) {
             if constexpr (std::same_as<T, float>) {
                 return static_cast<double>(item);
-            } else {
+            }
+            if constexpr (!(std::same_as<T, float>)) {
                 return item;
             }
         };
@@ -294,7 +299,9 @@ public:
                   location,
                   results,
                   assigned.error().to_string(r));
-        } else if (was_missing) {
+            return;
+        }
+        if (was_missing) {
             user_context.record_fix_evidence(FixEvidence(std::allocator_arg,
                                                          Allocator(r),
                                                          entity,
@@ -325,7 +332,9 @@ public:
                   location,
                   results,
                   root.error().to_string(user_context.memory_resource()));
-        } else if (status == CheckObjectStatus::Create && current == 0) {
+            return;
+        }
+        if (status == CheckObjectStatus::Create && current == 0) {
             std::invoke(std::forward<Set>(set), root.value().get().id);
             String label("activeRoot:", user_context.memory_resource());
             label += root_type;
@@ -335,7 +344,9 @@ public:
                                                          field,
                                                          FixEvidenceSource::Context,
                                                          label));
-        } else if (current != root.value().get().id) {
+            return;
+        }
+        if (current != root.value().get().id) {
             error(CheckRule::ContextRootMismatch, field, location, results);
         }
     }

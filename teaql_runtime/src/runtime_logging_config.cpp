@@ -137,9 +137,9 @@ String percent_decode(Memory memory, std::string_view value) {
             hex(value[index + 2]) >= 0) {
             result += char((hex(value[index + 1]) << 4) | hex(value[index + 2]));
             index += 2;
-        } else {
-            result += value[index];
+            continue;
         }
+        result += value[index];
     }
     if (result.find('\0') != String::npos) {
         invalid();
@@ -197,13 +197,18 @@ std::filesystem::path endpoint_path(Memory memory, std::string_view endpoint) {
         auto slash = remaining.find('/');
         auto segment = remaining.substr(0, slash);
         auto decoded = percent_decode(memory, segment);
-        if (decoded == "..") {
-            if (!segments.empty()) {
-                segments.pop_back();
+        const auto append_segment = [&]() {
+            if (decoded == "..") {
+                if (!segments.empty()) {
+                    segments.pop_back();
+                }
+                return;
             }
-        } else if (decoded != ".") {
-            segments.emplace_back(segment);
-        }
+            if (decoded != ".") {
+                segments.emplace_back(segment);
+            }
+        };
+        append_segment();
         if (slash == remaining.npos) {
             break;
         }
@@ -307,11 +312,16 @@ RuntimeLoggingConfig resolve_runtime_logging(Memory memory, const RuntimeLogging
         destination = fs::canonical(parent) / filename;
         std::error_code error;
         auto resolved = fs::canonical(destination, error);
-        if (!error) {
-            destination = std::move(resolved);
-        } else if (error != std::errc::no_such_file_or_directory) {
-            invalid();
-        }
+        const auto resolve_destination = [&]() {
+            if (!error) {
+                destination = std::move(resolved);
+                return;
+            }
+            if (error != std::errc::no_such_file_or_directory) {
+                invalid();
+            }
+        };
+        resolve_destination();
         result.path.emplace(destination.native(), memory);
         return result;
     } catch (...) {

@@ -8,9 +8,9 @@ inline void write_debug(DebugWriter& writer, const LocationSegment& segment) {
                  [&](auto& out) {
                      if (segment.kind() == LocationSegment::Kind::Member) {
                          out.text(std::get<String>(segment.data));
-                     } else {
-                         out.integer(std::get<std::size_t>(segment.data));
+                         return;
                      }
+                     out.integer(std::get<std::size_t>(segment.data));
                  });
 }
 
@@ -30,9 +30,9 @@ inline void write_debug(DebugWriter& writer, const CheckResult& result) {
             out.tuple("Some", [&](auto& inner) {
                 write_debug(inner, *value);
             });
-        } else {
-            out.raw("None");
+            return;
         }
+        out.raw("None");
     };
     writer.structure("CheckResult", [&](auto& fields) {
         fields.field("rule", [&](auto& out) {
@@ -72,9 +72,9 @@ inline void write_debug(DebugWriter& writer, const CheckResult& result) {
                                 length.tuple("Some", [&](auto& item) {
                                     item.integer(*original);
                                 });
-                            } else {
-                                length.raw("None");
+                                return;
                             }
+                            length.raw("None");
                         });
                     },
                     true);

@@ -101,9 +101,9 @@ public:
         auto found = behaviors_.find(entity);
         if (found == behaviors_.end()) {
             behaviors_.emplace(String(entity, r), std::move(value));
-        } else {
-            detail::assign_scoped(found->second, std::move(value));
+            return;
         }
+        detail::assign_scoped(found->second, std::move(value));
     }
 
     template <class Owner, class T>

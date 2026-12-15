@@ -123,13 +123,13 @@ public:
                     if (category) {
                         scope_->failure_with_category(
                             mutation_ ? "mutation_request_error" : "query_error", *category);
-                    } else {
-                        scope_->scope().success(RuntimeAttributes(memory));
+                        return result;
                     }
-                } else {
-                    user_context.record_local_runtime_result(mutation_ ? "MUTATION" : "QUERY",
-                                                             category);
+                    scope_->scope().success(RuntimeAttributes(memory));
+                    return result;
                 }
+                user_context.record_local_runtime_result(mutation_ ? "MUTATION" : "QUERY",
+                                                         category);
             }
             return result;
         } catch (...) {

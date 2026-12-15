@@ -84,21 +84,25 @@ void append_float_impl(String& out, Float value, bool json) {
         auto [last, ignored] = std::to_chars(exp, exp + sizeof(exp), std::abs(exponent));
         (void)ignored;
         out.append(exp, last);
-    } else if (exponent < 0) {
+        return;
+    }
+    if (exponent < 0) {
         out += "0.";
         out.append(-exponent - 1, '0');
         out.append(digits, digits + count);
-    } else if (exponent + 1 >= count) {
+        return;
+    }
+    if (exponent + 1 >= count) {
         out.append(digits, digits + count);
         out.append(exponent + 1 - count, '0');
         if (json) {
             out += ".0";
         }
-    } else {
-        out.append(digits, digits + exponent + 1);
-        out += '.';
-        out.append(digits + exponent + 1, digits + count);
+        return;
     }
+    out.append(digits, digits + exponent + 1);
+    out += '.';
+    out.append(digits + exponent + 1, digits + count);
 }
 
 void append_float(String& out, double value, bool json) {

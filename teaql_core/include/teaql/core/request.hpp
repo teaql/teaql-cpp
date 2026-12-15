@@ -80,7 +80,9 @@ Value entity_id_value(Memory r, T&& value) {
     if constexpr (std::same_as<std::remove_cvref_t<T>, Value> ||
                   std::same_as<std::remove_cvref_t<T>, std::uint64_t>) {
         return Value(r, std::forward<T>(value));
-    } else {
+    }
+    if constexpr (!(std::same_as<std::remove_cvref_t<T>, Value> ||
+                    std::same_as<std::remove_cvref_t<T>, std::uint64_t>)) {
         return Value(r, std::forward<T>(value).entity_id_value());
     }
 }

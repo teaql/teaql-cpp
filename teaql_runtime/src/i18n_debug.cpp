@@ -78,17 +78,17 @@ void write_debug(DebugWriter& writer, const I18nCatalog& catalog) {
         fields.field("locales", [&](auto& out) {
             if (catalog.builtin_) {
                 write_builtin_locales(out);
-            } else {
-                out.sequence(
-                    catalog.locales_,
-                    [](auto& inner, const auto& locale) {
-                        inner.text(locale.first);
-                        inner.raw(": ");
-                        write_locale(inner, locale.second.messages, locale.second.vocabulary);
-                    },
-                    "{",
-                    "}");
+                return;
             }
+            out.sequence(
+                catalog.locales_,
+                [](auto& inner, const auto& locale) {
+                    inner.text(locale.first);
+                    inner.raw(": ");
+                    write_locale(inner, locale.second.messages, locale.second.vocabulary);
+                },
+                "{",
+                "}");
         });
         fields.field("fallback", [&](auto& out) {
             if (catalog.fallback_) {
@@ -96,9 +96,9 @@ void write_debug(DebugWriter& writer, const I18nCatalog& catalog) {
                     auto builtin = I18nCatalog::builtin(inner.memory_resource());
                     write_debug(inner, builtin);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
     });
 }

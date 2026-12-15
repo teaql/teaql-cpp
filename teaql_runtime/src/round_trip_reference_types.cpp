@@ -181,9 +181,9 @@ ExternalEntityReference::ExternalEntityReference(std::allocator_arg_t,
     : data(std::in_place_index<1>, RawEntityReference{}), resource_(a.resource()) {
     if (auto* token = std::get_if<String>(&other.data)) {
         data.emplace<String>(*token, a.resource());
-    } else {
-        data = std::get<RawEntityReference>(other.data);
+        return;
     }
+    data = std::get<RawEntityReference>(other.data);
 }
 
 ResolvedEntityReference::ResolvedEntityReference(std::allocator_arg_t,
@@ -225,8 +225,9 @@ ReferenceWireCodec::deserialize(Memory r, const Json& value, ReferenceMode mode)
         if (auto* token = std::get_if<String>(&value.data); token && token->starts_with("tqr1.")) {
             return Output::ok(r, ExternalEntityReference(std::allocator_arg, Allocator(r), *token));
         }
-    } else if (auto* object = std::get_if<Json::Object>(&value.data);
-               object && object->size() == 2) {
+        return Output::err(r, RoundTripReferenceError::invalid());
+    }
+    if (auto* object = std::get_if<Json::Object>(&value.data); object && object->size() == 2) {
         auto id = object->find("id"), version = object->find("version");
         if (id != object->end() && version != object->end()) {
             std::optional<std::uint64_t> identity;

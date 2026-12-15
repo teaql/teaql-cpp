@@ -43,7 +43,8 @@ SqliteFromSqlError::SqliteFromSqlError(std::allocator_arg_t,
                                     using T = std::decay_t<decltype(value)>;
                                     if constexpr (std::same_as<T, SqliteBoxedError>) {
                                         return detail::clone_in(owner_, value);
-                                    } else {
+                                    }
+                                    if constexpr (!(std::same_as<T, SqliteBoxedError>)) {
                                         return value;
                                     }
                                 },
@@ -55,19 +56,23 @@ String SqliteFromSqlError::to_string(Memory owner) const {
             using T = std::decay_t<decltype(value)>;
             if constexpr (std::same_as<T, InvalidType>) {
                 return String("Invalid type", owner);
-            } else if constexpr (std::same_as<T, OutOfRange>) {
+            }
+            if constexpr (std::same_as<T, OutOfRange>) {
                 String text("Value ", owner);
                 number(text, value.value);
                 text += " out of range";
                 return text;
-            } else if constexpr (std::same_as<T, InvalidBlobSize>) {
+            }
+            if constexpr (std::same_as<T, InvalidBlobSize>) {
                 String text("Cannot read ", owner);
                 number(text, value.expected_size);
                 text += " byte value out of ";
                 number(text, value.blob_size);
                 text += " byte blob";
                 return text;
-            } else {
+            }
+            if constexpr (!((std::same_as<T, InvalidType>) || (std::same_as<T, OutOfRange>) ||
+                            (std::same_as<T, InvalidBlobSize>))) {
                 return value.to_string(owner);
             }
         },
@@ -108,16 +113,18 @@ bool operator==(const SqliteFromSqlError& left, const SqliteFromSqlError& right)
             const auto& other = std::get<T>(right.data_);
             if constexpr (std::same_as<T, SqliteFromSqlError::InvalidType>) {
                 return true;
-            } else if constexpr (std::same_as<T, SqliteFromSqlError::OutOfRange>) {
+            }
+            if constexpr (std::same_as<T, SqliteFromSqlError::OutOfRange>) {
                 return value.value == other.value;
-            } else if constexpr (std::same_as<T, SqliteFromSqlError::InvalidBlobSize>) {
+            }
+            if constexpr (std::same_as<T, SqliteFromSqlError::InvalidBlobSize>) {
                 return value.expected_size == other.expected_size &&
                        value.blob_size == other.blob_size;
-            } else if constexpr (std::same_as<T, SqliteUtf8Error>) {
-                return value == other;
-            } else {
-                return false;
             }
+            if constexpr (std::same_as<T, SqliteUtf8Error>) {
+                return value == other;
+            }
+            return false;
         },
         left.data_);
 }
@@ -128,11 +135,13 @@ void write_debug(DebugWriter& writer, const SqliteFromSqlError& error) {
             using T = std::decay_t<decltype(value)>;
             if constexpr (std::same_as<T, SqliteFromSqlError::InvalidType>) {
                 writer.raw("InvalidType");
-            } else if constexpr (std::same_as<T, SqliteFromSqlError::OutOfRange>) {
+            }
+            if constexpr (std::same_as<T, SqliteFromSqlError::OutOfRange>) {
                 writer.tuple("OutOfRange", [&](auto& out) {
                     out.integer(value.value);
                 });
-            } else if constexpr (std::same_as<T, SqliteFromSqlError::InvalidBlobSize>) {
+            }
+            if constexpr (std::same_as<T, SqliteFromSqlError::InvalidBlobSize>) {
                 writer.structure("InvalidBlobSize", [&](auto& fields) {
                     fields.field("expected_size", [&](auto& out) {
                         out.integer(value.expected_size);
@@ -141,11 +150,16 @@ void write_debug(DebugWriter& writer, const SqliteFromSqlError& error) {
                         out.integer(value.blob_size);
                     });
                 });
-            } else if constexpr (std::same_as<T, SqliteUtf8Error>) {
+            }
+            if constexpr (std::same_as<T, SqliteUtf8Error>) {
                 writer.tuple("Utf8Error", [&](auto& out) {
                     write_debug(out, value);
                 });
-            } else {
+            }
+            if constexpr (!((std::same_as<T, SqliteFromSqlError::InvalidType>) ||
+                            (std::same_as<T, SqliteFromSqlError::OutOfRange>) ||
+                            (std::same_as<T, SqliteFromSqlError::InvalidBlobSize>) ||
+                            (std::same_as<T, SqliteUtf8Error>))) {
                 writer.tuple("Other", [&](auto& out) {
                     write_debug(out, value);
                 });

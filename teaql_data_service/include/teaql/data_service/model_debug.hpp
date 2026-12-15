@@ -108,9 +108,9 @@ inline void write_debug(DebugWriter& writer, const MutationRequest& value) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value_redactions);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
     });
 }

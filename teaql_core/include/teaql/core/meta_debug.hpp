@@ -11,9 +11,9 @@ void debug_optional_integer(DebugWriter& writer, const std::optional<T>& value) 
         writer.tuple("Some", [&](auto& out) {
             out.integer(*value);
         });
-    } else {
-        writer.raw("None");
+        return;
     }
+    writer.raw("None");
 }
 }
 
@@ -55,9 +55,9 @@ inline void write_debug(DebugWriter& writer, const PropertyDescriptor& value) {
                 out.tuple("Some", [&](auto& inner) {
                     inner.text(*value.context_root_entity);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
     });
 }
@@ -114,9 +114,9 @@ inline void write_debug(DebugWriter& writer, const EntityDescriptorData& value) 
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.symbols);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("table_name", [&](auto& out) {
             out.text(value.table_name);
@@ -126,9 +126,9 @@ inline void write_debug(DebugWriter& writer, const EntityDescriptorData& value) 
                 out.tuple("Some", [&](auto& inner) {
                     inner.text(*value.data_service);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("properties", [&](auto& out) {
             out.sequence(value.properties, DefaultDebugElement{});
@@ -150,9 +150,9 @@ inline void write_debug(DebugWriter& writer, const EntityDescriptorData& value) 
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.joined_parent);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("inheritance_children", [&](auto& out) {
             out.sequence(value.inheritance_children, DefaultDebugElement{});

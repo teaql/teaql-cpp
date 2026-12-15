@@ -187,7 +187,10 @@ class EntityQuery {
                           { T::QUERY_ENTITY_NAME } -> std::convertible_to<std::string_view>;
                       }) {
             return T::QUERY_ENTITY_NAME;
-        } else {
+        }
+        if constexpr (!(requires {
+                          { T::QUERY_ENTITY_NAME } -> std::convertible_to<std::string_view>;
+                      })) {
             return T::ENTITY_NAME;
         }
     }
@@ -219,7 +222,8 @@ public:
                 for (auto field : T::QUERY_PROJECTION_FIELDS) {
                     description().query.project(field);
                 }
-            } else {
+            }
+            if constexpr (!(requires { T::QUERY_PROJECTION_FIELDS; })) {
                 for (const auto& property : descriptor.properties) {
                     description().query.project(property.name);
                 }
@@ -2058,7 +2062,8 @@ public:
         }
         if constexpr (requires { value.updateId(id.value()); }) {
             value.updateId(id.value());
-        } else {
+        }
+        if constexpr (!(requires { value.updateId(id.value()); })) {
             value.update_id(id.value());
         }
         value.mark_as_new();
@@ -2078,13 +2083,16 @@ private:
         auto service = user_context.template entity_data_service<E>(query_entity_name());
         using Output = Result<SmartList<R>, DataServiceError<typename E::Error>>;
         AsyncOperation<Output>* work;
-        if (!service) {
-            work = &detail::generated_query_lookup_failure<SmartList<R>, typename E::Error>(
-                user_context.memory_resource(), service.error());
-        } else {
+        const auto start_query = [&]() {
+            if (!service) {
+                work = &detail::generated_query_lookup_failure<SmartList<R>, typename E::Error>(
+                    user_context.memory_resource(), service.error());
+                return;
+            }
             work = &detail::execute_generated_list_query<R>(
                 service.value().get(), authorized, snapshot.value().options);
-        }
+        };
+        start_query();
         return detail::defer_generated_list_observation(user_context, query_entity_name(), *work);
     }
 
@@ -2100,14 +2108,17 @@ private:
         auto service = user_context.template entity_data_service<E>(query_entity_name());
         using Output = Result<SmartList<R>, DataServiceError<typename E::Error>>;
         AsyncOperation<Output>* work;
-        if (!service) {
-            work = &detail::generated_query_lookup_failure<SmartList<R>, typename E::Error>(
-                user_context.memory_resource(), service.error());
-        } else {
+        const auto start_stream = [&]() {
+            if (!service) {
+                work = &detail::generated_query_lookup_failure<SmartList<R>, typename E::Error>(
+                    user_context.memory_resource(), service.error());
+                return;
+            }
             authorized.limit(1);
             work = &detail::execute_generated_list_query<R>(
                 service.value().get(), authorized, snapshot.value().options);
-        }
+        };
+        start_stream();
         auto& source =
             detail::defer_generated_list_observation(user_context, query_entity_name(), *work);
         using State = detail::EntityOneOperation<R, typename E::Error>;

@@ -46,14 +46,15 @@ String safe_text(Memory memory, std::string_view value) {
         auto c = static_cast<unsigned char>(value[i]);
         if (c < 32 || c == 127) {
             result += ' ';
-        } else if (c == 0xc2 && i + 1 < value.size() &&
-                   static_cast<unsigned char>(value[i + 1]) >= 0x80 &&
-                   static_cast<unsigned char>(value[i + 1]) <= 0x9f) {
+            continue;
+        }
+        if (c == 0xc2 && i + 1 < value.size() && static_cast<unsigned char>(value[i + 1]) >= 0x80 &&
+            static_cast<unsigned char>(value[i + 1]) <= 0x9f) {
             result += ' ';
             ++i;
-        } else {
-            result += value[i];
+            continue;
         }
+        result += value[i];
     }
     return result;
 }
@@ -109,15 +110,18 @@ public:
         output.imbue(std::locale::classic());
         output << "[ObjectStorage] operation=" << event.operation << " comment=" << event.comment
                << " trace=" << event.trace_id << " outcome=" << event.outcome << " elapsed_ms=";
-        if (event.elapsed.seconds <= std::numeric_limits<std::uint64_t>::max() / 1000 - 1) {
-            output << event.elapsed.seconds * 1000 + event.elapsed.nanos / 1000000;
-        } else {
+        const auto write_duration = [&]() {
+            if (event.elapsed.seconds <= std::numeric_limits<std::uint64_t>::max() / 1000 - 1) {
+                output << event.elapsed.seconds * 1000 + event.elapsed.nanos / 1000000;
+                return;
+            }
             // Keep Rust's u128 millisecond display without a compiler extension.
             output << event.elapsed.seconds;
             auto millis = event.elapsed.nanos / 1000000;
             output << char('0' + millis / 100) << char('0' + millis / 10 % 10)
                    << char('0' + millis % 10);
-        }
+        };
+        write_duration();
         output << '\n';
     }
 
@@ -173,11 +177,14 @@ public:
             return;
         }
         try {
-            if (error) {
-                scope_.failure(failure_type(error->code));
-            } else {
+            const auto complete_scope = [&]() {
+                if (error) {
+                    scope_.failure(failure_type(error->code));
+                    return;
+                }
                 scope_.success(RuntimeAttributes(memory_));
-            }
+            };
+            complete_scope();
         } catch (...) {
         }
         record(error ? as_str(error->code) : "success");
@@ -376,11 +383,14 @@ public:
                 return Output::ok(memory_, std::move(output));
             }
         }
-        if (*result) {
-            receipt_->finish();
-        } else {
+        const auto close_receipt = [&]() {
+            if (*result) {
+                receipt_->finish();
+                return;
+            }
             receipt_->finish(result->error());
-        }
+        };
+        close_receipt();
         receipt_ = nullptr;
         return result;
     }
@@ -405,27 +415,35 @@ private:
     std::string_view operation() const {
         if constexpr (std::same_as<T, ObjectMetadata>) {
             return "put";
-        } else if constexpr (std::same_as<T, ObjectContent>) {
-            return "get";
-        } else if constexpr (std::same_as<T, std::optional<ObjectMetadata>>) {
-            return "head";
-        } else if constexpr (std::same_as<T, std::monostate>) {
-            return "delete";
-        } else {
-            return "read_url";
         }
+        if constexpr (std::same_as<T, ObjectContent>) {
+            return "get";
+        }
+        if constexpr (std::same_as<T, std::optional<ObjectMetadata>>) {
+            return "head";
+        }
+        if constexpr (std::same_as<T, std::monostate>) {
+            return "delete";
+        }
+        return "read_url";
     }
 
     teaql::StorageOperation<T>& create_child() {
         if constexpr (std::same_as<T, ObjectMetadata>) {
             return provider_.get().put(invocation_, key_, std::move(*content_), *put_);
-        } else if constexpr (std::same_as<T, ObjectContent>) {
+        }
+        if constexpr (std::same_as<T, ObjectContent>) {
             return provider_.get().get(invocation_, key_);
-        } else if constexpr (std::same_as<T, std::optional<ObjectMetadata>>) {
+        }
+        if constexpr (std::same_as<T, std::optional<ObjectMetadata>>) {
             return provider_.get().head(invocation_, key_);
-        } else if constexpr (std::same_as<T, std::monostate>) {
+        }
+        if constexpr (std::same_as<T, std::monostate>) {
             return provider_.get().delete_object(invocation_, key_);
-        } else {
+        }
+        if constexpr (!((std::same_as<T, ObjectMetadata>) || (std::same_as<T, ObjectContent>) ||
+                        (std::same_as<T, std::optional<ObjectMetadata>>) ||
+                        (std::same_as<T, std::monostate>))) {
             return provider_.get().get_read_url(invocation_, key_, *read_);
         }
     }

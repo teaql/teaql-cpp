@@ -70,39 +70,51 @@ std::optional<String> resolve_final_comment(const UserContext& context,
                                             std::optional<std::string_view> comment) {
     auto r = context.memory_resource();
     String business(r);
-    if (!trace.empty()) {
-        for (const auto& node : trace) {
-            if (!business.empty()) {
-                business += " -> ";
+    const auto render_trace = [&]() {
+        if (!trace.empty()) {
+            for (const auto& node : trace) {
+                if (!business.empty()) {
+                    business += " -> ";
+                }
+                business += node.entity_type;
+                business += '(';
+                const auto append_business_id = [&]() {
+                    if (node.entity_id) {
+                        char buffer[32];
+                        auto result =
+                            std::to_chars(buffer, buffer + sizeof(buffer), *node.entity_id);
+                        business.append(buffer, result.ptr);
+                        return;
+                    }
+                    business += "pending";
+                };
+                append_business_id();
+                business += "): ";
+                business += node.comment;
             }
-            business += node.entity_type;
-            business += '(';
-            if (node.entity_id) {
-                char buffer[32];
-                auto result = std::to_chars(buffer, buffer + sizeof(buffer), *node.entity_id);
-                business.append(buffer, result.ptr);
-            } else {
-                business += "pending";
-            }
-            business += "): ";
-            business += node.comment;
+            return;
         }
-    } else if (comment) {
-        business = *comment;
-    }
+        if (comment) {
+            business = *comment;
+        }
+    };
+    render_trace();
     auto user = context.user_identifier();
     String out(r);
-    if (user && !user->empty()) {
-        out += '[';
-        out += *user;
-        out += ']';
-        if (!business.empty()) {
-            out += ' ';
-            out += business;
+    const auto append_user = [&]() {
+        if (user && !user->empty()) {
+            out += '[';
+            out += *user;
+            out += ']';
+            if (!business.empty()) {
+                out += ' ';
+                out += business;
+            }
+            return;
         }
-    } else {
         out = std::move(business);
-    }
+    };
+    append_user();
     if (out.empty()) {
         return {};
     }

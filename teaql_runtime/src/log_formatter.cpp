@@ -241,12 +241,15 @@ String human_audit(Memory r, const RawAuditEvent& e, bool values) {
         if (change.field.starts_with('_')) {
             continue;
         }
-        if (first) {
-            out += values ? " {" : " fields=[";
-            first = false;
-        } else {
+        const auto open_fields = [&]() {
+            if (first) {
+                out += values ? " {" : " fields=[";
+                first = false;
+                return;
+            }
             out += ", ";
-        }
+        };
+        open_fields();
         out += change.field;
         if (values) {
             out += ": ";
@@ -405,9 +408,9 @@ const LogFormatter& LogFormatterFactory::get_formatter() {
         auto format = env(resource_, "TEAQL_LOG_FORMAT");
         if (format == "json" || format == "debug") {
             formatter_ = &global_.make<DebugReaderFormatter>();
-        } else {
-            formatter_ = &global_.make<HumanReaderFormatter>();
+            return *formatter_;
         }
+        formatter_ = &global_.make<HumanReaderFormatter>();
     }
     return *formatter_;
 }
@@ -538,13 +541,16 @@ String debug_audit_event(Memory r, const RawAuditEvent& e) {
         return governance_debug(r, g);
     });
     out += ", diagnostic_redactions: ";
-    if (const auto* provenance = e.diagnostic_redactions()) {
-        out += "Some(";
-        out += provenance->debug(r);
-        out += ")";
-    } else {
+    const auto append_option = [&]() {
+        if (const auto* provenance = e.diagnostic_redactions()) {
+            out += "Some(";
+            out += provenance->debug(r);
+            out += ")";
+            return;
+        }
         out += "None";
-    }
+    };
+    append_option();
     out += " }";
     return out;
 }

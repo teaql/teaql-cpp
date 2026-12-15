@@ -100,11 +100,14 @@ void moments_step(sqlite3_context* context, int, sqlite3_value** values) noexcep
     }
     if (!state.origin_kind) {
         state.origin_kind = static_cast<std::uint8_t>(kind);
-        if (kind == SQLITE_INTEGER) {
-            state.integer_origin = sqlite3_value_int64(values[0]);
-        } else {
+        const auto initialize_origin = [&]() {
+            if (kind == SQLITE_INTEGER) {
+                state.integer_origin = sqlite3_value_int64(values[0]);
+                return;
+            }
             state.real_origin = sqlite3_value_double(values[0]);
-        }
+        };
+        initialize_origin();
     }
     const auto value = centered(values[0], kind, state);
     if (state.count == std::numeric_limits<std::uint64_t>::max()) {
@@ -166,16 +169,23 @@ void bits_step(sqlite3_context* context, int, sqlite3_value** values) noexcept {
         return;
     }
     const auto next = sqlite3_value_int64(values[0]);
-    if (!state.present) {
-        state.value = next;
-        state.present = 1;
-    } else if constexpr (Operation == BitOperation::And) {
-        state.value &= next;
-    } else if constexpr (Operation == BitOperation::Or) {
-        state.value |= next;
-    } else {
+    const auto accumulate_bits = [&] {
+        if (!state.present) {
+            state.value = next;
+            state.present = 1;
+            return;
+        }
+        if constexpr (Operation == BitOperation::And) {
+            state.value &= next;
+            return;
+        }
+        if constexpr (Operation == BitOperation::Or) {
+            state.value |= next;
+            return;
+        }
         state.value ^= next;
-    }
+    };
+    accumulate_bits();
     std::memcpy(storage, &state, sizeof(state));
 }
 
@@ -191,9 +201,9 @@ void bits_final(sqlite3_context* context) noexcept {
     }
     if (state.present) {
         sqlite3_result_int64(context, state.value);
-    } else {
-        sqlite3_result_null(context);
+        return;
     }
+    sqlite3_result_null(context);
 }
 
 struct Function {

@@ -29,9 +29,9 @@ inline void write_debug(DebugWriter& writer, const EntityGraphNode& value) {
                 out.tuple("Some", [&](auto& inner) {
                     inner.text(*value.comment);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("operation", [&](auto& out) {
             write_debug(out, value.operation);
@@ -44,9 +44,9 @@ inline void write_debug(DebugWriter& writer, const EntityGraphNode& value) {
                     [&](auto& tuple, int index) {
                         if (index == 0) {
                             tuple.text(child.first);
-                        } else {
-                            write_debug(tuple, child.second);
+                            return;
                         }
+                        write_debug(tuple, child.second);
                     },
                     "(",
                     ")");

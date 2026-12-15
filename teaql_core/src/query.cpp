@@ -278,12 +278,16 @@ SelectQuery::SelectQuery(std::allocator_arg_t, Allocator a, std::string_view nam
 SelectQuery::SelectQuery(std::allocator_arg_t, Allocator a, const SelectQuery& other)
     : SelectQuery(std::allocator_arg, a, other.entity) {
     if (other.provenance_) {
-        if (a.resource() == other.memory_resource() && !other.provenance_.get_deleter().resource) {
-            provenance_ = detail::ScopedBox<detail::QueryProvenance>(
-                other.provenance_.get(), detail::ScopedDelete<detail::QueryProvenance>{});
-        } else {
+        const auto retain_provenance = [&]() {
+            if (a.resource() == other.memory_resource() &&
+                !other.provenance_.get_deleter().resource) {
+                provenance_ = detail::ScopedBox<detail::QueryProvenance>(
+                    other.provenance_.get(), detail::ScopedDelete<detail::QueryProvenance>{});
+                return;
+            }
             provenance_ = provenance_box(a.resource(), *other.provenance_);
-        }
+        };
+        retain_provenance();
     }
     hard_limit_value = other.hard_limit_value;
     slice = other.slice;
@@ -309,14 +313,18 @@ SelectQuery::SelectQuery(std::allocator_arg_t, Allocator a, const SelectQuery& o
             schema_box(a.resource(), *other.dynamic_property_definitions);
     }
     if (other.dynamic_field_selection) {
-        if (a.resource() == other.memory_resource() &&
-            a.resource() == other.dynamic_field_selection->memory_resource() &&
-            !other.dynamic_field_selection.get_deleter().resource) {
-            dynamic_field_selection = detail::ScopedBox<DynamicFieldSelection>(
-                other.dynamic_field_selection.get(), detail::ScopedDelete<DynamicFieldSelection>{});
-        } else {
+        const auto retain_dynamic_selection = [&]() {
+            if (a.resource() == other.memory_resource() &&
+                a.resource() == other.dynamic_field_selection->memory_resource() &&
+                !other.dynamic_field_selection.get_deleter().resource) {
+                dynamic_field_selection = detail::ScopedBox<DynamicFieldSelection>(
+                    other.dynamic_field_selection.get(),
+                    detail::ScopedDelete<DynamicFieldSelection>{});
+                return;
+            }
             dynamic_field_selection = selection_box(a.resource(), *other.dynamic_field_selection);
-        }
+        };
+        retain_dynamic_selection();
     }
     clone_optional(search_text, a.resource(), other.search_text);
     clone_optional(predicate, a.resource(), other.predicate);

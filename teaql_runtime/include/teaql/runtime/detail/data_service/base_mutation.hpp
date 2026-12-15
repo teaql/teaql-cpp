@@ -44,11 +44,11 @@ template <class C>
 std::size_t mutation_size(const C& command) {
     if constexpr (mutation_batch<C>) {
         return command.batch_values.size();
-    } else if constexpr (requires { command.commands; }) {
-        return command.commands.size();
-    } else {
-        return 1;
     }
+    if constexpr (!(mutation_batch<C>) && (requires { command.commands; })) {
+        return command.commands.size();
+    }
+    return 1;
 }
 
 template <class C>
@@ -62,7 +62,9 @@ MutationCommand mutation_item(Memory r, const C& command, std::size_t index) {
                 out.trace_chain.swap(trace);
             }
             return MutationCommand(std::allocator_arg, Allocator(r), std::move(out));
-        } else if constexpr (std::same_as<C, BatchUpdateCommand>) {
+        }
+        if constexpr (!(std::same_as<C, BatchInsertCommand>) &&
+                      (std::same_as<C, BatchUpdateCommand>)) {
             UpdateCommand out(
                 std::allocator_arg, Allocator(r), command.entity, command.batch_ids.at(index));
             const auto& values = command.batch_values.at(index).fields;
@@ -83,9 +85,14 @@ MutationCommand mutation_item(Memory r, const C& command, std::size_t index) {
                 out.trace_chain.swap(trace);
             }
             return MutationCommand(std::allocator_arg, Allocator(r), std::move(out));
-        } else if constexpr (requires { command.commands; }) {
+        }
+        if constexpr (!(std::same_as<C, BatchInsertCommand>) &&
+                      !(std::same_as<C, BatchUpdateCommand>) && (requires { command.commands; })) {
             return MutationCommand(std::allocator_arg, Allocator(r), command.commands.at(index));
-        } else {
+        }
+        if constexpr (!((std::same_as<C, BatchInsertCommand>) ||
+                        (std::same_as<C, BatchUpdateCommand>) ||
+                        (requires { command.commands; }))) {
             return MutationCommand(std::allocator_arg, Allocator(r), command);
         }
     }();
@@ -99,7 +106,8 @@ MutationCommand mutation_item(Memory r, const C& command, std::size_t index) {
                     if (found != cmd.values.fields.end()) {
                         id = found->second.try_u64();
                     }
-                } else {
+                }
+                if constexpr (!(std::same_as<T, InsertCommand>)) {
                     id = cmd.id.try_u64();
                 }
                 auto last = std::find_if(
@@ -108,9 +116,9 @@ MutationCommand mutation_item(Memory r, const C& command, std::size_t index) {
                     });
                 if (last != cmd.trace_chain.rend() && last->entity_type == cmd.entity) {
                     last->entity_id = id;
-                } else {
-                    cmd.trace_chain.emplace_back(TraceKind::Entity, cmd.entity, "", id);
+                    return;
                 }
+                cmd.trace_chain.emplace_back(TraceKind::Entity, cmd.entity, "", id);
             }
         },
         result.data);
@@ -197,7 +205,8 @@ public:
                             return RuntimeError::optimistic_lock_conflict(
                                 resource_, cmd.entity, mutation_conflict_id(resource_, cmd.id));
                         }
-                    } else if constexpr (std::same_as<T, RecoverCommand>) {
+                    }
+                    if constexpr (std::same_as<T, RecoverCommand>) {
                         if (affected == 0) {
                             return RuntimeError::optimistic_lock_conflict(
                                 resource_,

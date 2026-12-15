@@ -76,9 +76,9 @@ MessageTemplate legacy_template(Memory r, std::string_view source) {
             }
             out.nodes.emplace_back(true, selected);
             i += selected.size() + 2;
-        } else {
-            literal += source[i++];
+            continue;
         }
+        literal += source[i++];
     }
     if (!literal.empty()) {
         out.nodes.emplace_back(false, literal);
@@ -110,21 +110,25 @@ String scalar(Memory r, const std::optional<Value>& value) {
             using T = std::decay_t<decltype(item)>;
             if constexpr (std::same_as<T, String>) {
                 return sanitize(r, item);
-            } else if constexpr (std::same_as<T, bool>) {
+            }
+            if constexpr (std::same_as<T, bool>) {
                 return String(item ? "true" : "false", r);
-            } else if constexpr (std::same_as<T, std::int64_t> || std::same_as<T, std::uint64_t>) {
+            }
+            if constexpr (std::same_as<T, std::int64_t> || std::same_as<T, std::uint64_t>) {
                 return Json(r, item).dump(r);
-            } else if constexpr (std::same_as<T, double>) {
+            }
+            if constexpr (std::same_as<T, double>) {
                 String out(r);
                 teaql::detail::append_float(out, item, false);
                 return out;
-            } else if constexpr (std::same_as<T, Decimal> || std::same_as<T, Date>) {
-                return item.to_string(r);
-            } else if constexpr (std::same_as<T, Timestamp>) {
-                return Json(r, item.as_millis()).dump(r);
-            } else {
-                return String("[value omitted]", r);
             }
+            if constexpr (std::same_as<T, Decimal> || std::same_as<T, Date>) {
+                return item.to_string(r);
+            }
+            if constexpr (std::same_as<T, Timestamp>) {
+                return Json(r, item.as_millis()).dump(r);
+            }
+            return String("[value omitted]", r);
         },
         value->data);
 }
@@ -509,11 +513,16 @@ Plans& MessageEngine::project(Memory r, const Plans& source, const Vector<String
     auto& out = teaql::detail::resource_arena(r).make<Plans>(source.rule, catalog);
     for (const auto& [key, value] : source.entries) {
         Plan plan(r, value);
-        if (plan.legacy) {
-            plan.template_.emplace(project_template(r, *value.template_, secrets));
-        } else if (plan.custom) {
-            plan.selection.emplace(project_selection(r, *value.selection, secrets));
-        }
+        const auto project_entry = [&]() {
+            if (plan.legacy) {
+                plan.template_.emplace(project_template(r, *value.template_, secrets));
+                return;
+            }
+            if (plan.custom) {
+                plan.selection.emplace(project_selection(r, *value.selection, secrets));
+            }
+        };
+        project_entry();
         out.entries.emplace(key, std::move(plan));
     }
     return out;
@@ -546,77 +555,96 @@ void MessageEngine::render(const UserContext& context,
                  (!result.message && resources_changed && !previous->projected);
     Plans* templates = nullptr;
     std::optional<String> literal;
-    if (explicit_message) {
-        literal.emplace(project_text(r, *result.message, secrets));
-    } else if (fresh) {
-        templates = previous && previous->projected
-                        ? &fallback(r, rule_key(result.rule))
-                        : &prepare(r, context, rule_key(result.rule), secrets);
-    } else {
+    const auto project_literal = [&]() {
+        if (explicit_message) {
+            literal.emplace(project_text(r, *result.message, secrets));
+            return;
+        }
+        if (fresh) {
+            templates = previous && previous->projected
+                            ? &fallback(r, rule_key(result.rule))
+                            : &prepare(r, context, rule_key(result.rule), secrets);
+            return;
+        }
         templates = previous->templates;
         literal = teaql::detail::clone_in(r, previous->literal);
-    }
+    };
+    project_literal();
     String message(r);
-    if (literal) {
-        message = project_text(r, *literal, secrets);
-        literal.emplace(message, r);
-    } else {
+    const auto render_message = [&]() {
+        if (literal) {
+            message = project_text(r, *literal, secrets);
+            literal.emplace(message, r);
+            return;
+        }
         templates = &project(r, *templates, secrets);
         const auto& plan =
             templates->entries.at(std::pair{context.language(), presentation.shape()});
         auto args =
             arguments(r, result, length, plan.legacy ? plan.language : plan.selection->language);
         CheckerMessageOutput output(r);
-        if (plan.legacy) {
-            args.emplace("location",
-                         teaql::translate_location(r, Language::English, result.location));
-            if (!result.input_value) {
-                args.insert_or_assign(String("input", r), String("-", r));
+        const auto populate_arguments = [&]() {
+            if (plan.legacy) {
+                args.emplace("location",
+                             teaql::translate_location(r, Language::English, result.location));
+                if (!result.input_value) {
+                    args.insert_or_assign(String("input", r), String("-", r));
+                }
+                if (!result.system_value) {
+                    args.insert_or_assign(String("system", r), String("-", r));
+                }
+                output.message = plan.template_->render(r, args);
+                return;
             }
-            if (!result.system_value) {
-                args.insert_or_assign(String("system", r), String("-", r));
-            }
-            output.message = plan.template_->render(r, args);
-        } else {
             if (plan.generic) {
                 warn(warnings, CheckerMessageWarning::GenericRule);
             }
             const auto& selected_renderer = renderer(context);
-            if (fresh && typeid(selected_renderer) != typeid(StandardCheckerMessageRenderer)) {
-                std::optional<teaql::detail::CheckerCallScope> resource_guard;
-                if (context.checker_message_renderer_ &&
-                    context.checker_message_renderer_->origin_memory_resource() !=
-                        context.memory_resource()) {
-                    resource_guard.emplace(teaql::detail::resource_arena(
-                        context.checker_message_renderer_->origin_memory_resource()));
+            const auto select_renderer = [&]() {
+                if (fresh && typeid(selected_renderer) != typeid(StandardCheckerMessageRenderer)) {
+                    std::optional<teaql::detail::CheckerCallScope> resource_guard;
+                    if (context.checker_message_renderer_ &&
+                        context.checker_message_renderer_->origin_memory_resource() !=
+                            context.memory_resource()) {
+                        resource_guard.emplace(teaql::detail::resource_arena(
+                            context.checker_message_renderer_->origin_memory_resource()));
+                    }
+                    CheckerMessageRequest request(
+                        r, presentation, templates->catalog.get(), *plan.selection, args);
+                    auto response = selected_renderer.render(r, request);
+                    std::string_view trimmed =
+                        response ? std::string_view(response.value().message) : std::string_view{};
+                    teaql::detail::trim(trimmed);
+                    const auto apply_response = [&]() {
+                        if (response && !trimmed.empty()) {
+                            output = CheckerMessageOutput(r, response.value());
+                            output.message = project_text(r, output.message, secrets);
+                            literal.emplace(output.message, r);
+                            return;
+                        }
+                        warn(warnings, CheckerMessageWarning::RenderFallback);
+                        templates = &fallback(r, rule_key(result.rule));
+                        const auto& fallback_plan = templates->entries.at(
+                            std::pair{context.language(), presentation.shape()});
+                        output = presentation.render(r,
+                                                     templates->catalog.get(),
+                                                     *fallback_plan.selection,
+                                                     MessageArguments(r));
+                    };
+                    apply_response();
+                    return;
                 }
-                CheckerMessageRequest request(
-                    r, presentation, templates->catalog.get(), *plan.selection, args);
-                auto response = selected_renderer.render(r, request);
-                std::string_view trimmed =
-                    response ? std::string_view(response.value().message) : std::string_view{};
-                teaql::detail::trim(trimmed);
-                if (response && !trimmed.empty()) {
-                    output = CheckerMessageOutput(r, response.value());
-                    output.message = project_text(r, output.message, secrets);
-                    literal.emplace(output.message, r);
-                } else {
-                    warn(warnings, CheckerMessageWarning::RenderFallback);
-                    templates = &fallback(r, rule_key(result.rule));
-                    const auto& fallback_plan =
-                        templates->entries.at(std::pair{context.language(), presentation.shape()});
-                    output = presentation.render(
-                        r, templates->catalog.get(), *fallback_plan.selection, MessageArguments(r));
-                }
-            } else {
                 output = presentation.render(r, templates->catalog.get(), *plan.selection, args);
-            }
-        }
+            };
+            select_renderer();
+        };
+        populate_arguments();
         for (auto warning : output.warnings) {
             warn(warnings, warning);
         }
         message = std::move(output.message);
-    }
+    };
+    render_message();
     bool projected = !secrets.empty() || (previous && previous->projected);
     auto* state = &teaql::detail::resource_arena(r).make<RenderedState>(
         result.rule,

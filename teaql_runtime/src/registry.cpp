@@ -78,14 +78,17 @@ void InMemoryMetadataStore::register_entity(EntityDescriptor descriptor) {
         entries.resize(descriptor.symbols->model().entities().size(), nullptr);
         indexed = &entries;
     }
-    if (found == entities_.end()) {
-        // Copy the key before moving the descriptor; argument evaluation order
-        // must not make the map key depend on a moved-from name.
-        String key(descriptor.name, r);
-        found = entities_.emplace(std::move(key), std::move(descriptor)).first;
-    } else {
+    const auto register_resource = [&]() {
+        if (found == entities_.end()) {
+            // Copy the key before moving the descriptor; argument evaluation order
+            // must not make the map key depend on a moved-from name.
+            String key(descriptor.name, r);
+            found = entities_.emplace(std::move(key), std::move(descriptor)).first;
+            return;
+        }
         detail::assign_scoped(found->second, std::move(descriptor));
-    }
+    };
+    register_resource();
     if (previous) {
         auto old = models_.find(&previous->model());
         if (old != models_.end()) {

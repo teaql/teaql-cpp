@@ -148,11 +148,13 @@ bool decimal_text(std::string_view text) {
             }
             dot = true;
             digit = false;
-        } else if (c >= '0' && c <= '9') {
-            digit = true;
-        } else {
-            return false;
+            continue;
         }
+        if (c >= '0' && c <= '9') {
+            digit = true;
+            continue;
+        }
+        return false;
     }
     return digit;
 }
@@ -173,21 +175,35 @@ void validate_scalar(Memory r, const Json& value, std::string_view kind) {
     }
     const auto* text = std::get_if<String>(&value.data);
     bool valid = false;
-    if (kind == "integer" || kind == "timestamp") {
-        valid = number && std::abs(*number) <= 9007199254740991.0 && std::trunc(*number) == *number;
-    } else if (kind == "number") {
-        valid = bool(number);
-    } else if (kind == "string") {
-        valid = text;
-    } else if (kind == "boolean") {
-        valid = std::holds_alternative<bool>(value.data);
-    } else if (kind == "decimal") {
-        valid = number || (text && decimal_text(*text));
-    } else if (kind == "date" && text && text->size() == 10 && !text->starts_with("0000")) {
-        if (auto date = Date::parse(*text)) {
-            valid = date->to_string(r) == *text;
+    const auto check_operand = [&]() {
+        if (kind == "integer" || kind == "timestamp") {
+            valid =
+                number && std::abs(*number) <= 9007199254740991.0 && std::trunc(*number) == *number;
+            return;
         }
-    }
+        if (kind == "number") {
+            valid = bool(number);
+            return;
+        }
+        if (kind == "string") {
+            valid = text;
+            return;
+        }
+        if (kind == "boolean") {
+            valid = std::holds_alternative<bool>(value.data);
+            return;
+        }
+        if (kind == "decimal") {
+            valid = number || (text && decimal_text(*text));
+            return;
+        }
+        if (kind == "date" && text && text->size() == 10 && !text->starts_with("0000")) {
+            if (auto date = Date::parse(*text)) {
+                valid = date->to_string(r) == *text;
+            }
+        }
+    };
+    check_operand();
     if (!valid) {
         fail("Invalid value for known search field");
     }
@@ -197,12 +213,12 @@ void emit(std::span<const DynamicSearchWarning> warnings, WarningSink* sink) {
     for (const auto& warning : warnings) {
         if (sink) {
             (*sink)(warning);
-        } else {
-            auto r = warning.entity.get_allocator().resource();
-            auto json = warning.to_json(r);
-            std::get<Json::Object>(json.data).find("fieldPath")->second = Json(r, "<omitted>");
-            std::cerr << json.dump(r) << '\n';
+            continue;
         }
+        auto r = warning.entity.get_allocator().resource();
+        auto json = warning.to_json(r);
+        std::get<Json::Object>(json.data).find("fieldPath")->second = Json(r, "<omitted>");
+        std::cerr << json.dump(r) << '\n';
     }
 }
 }
@@ -279,16 +295,19 @@ SearchResult<NormalizedDynamicSearch> normalize_dynamic_search(Memory r,
                 if (op == "$contains" && *kind != "string") {
                     fail("String operator requires a string field");
                 }
-                if (items) {
-                    if (op != "$in" && op != "$notIn") {
-                        fail("Unexpected search value list");
+                const auto validate_filter = [&]() {
+                    if (items) {
+                        if (op != "$in" && op != "$notIn") {
+                            fail("Unexpected search value list");
+                        }
+                        for (const auto& item : *items) {
+                            validate_scalar(r, item, *kind);
+                        }
+                        return;
                     }
-                    for (const auto& item : *items) {
-                        validate_scalar(r, item, *kind);
-                    }
-                } else {
                     validate_scalar(r, *operand, *kind);
-                }
+                };
+                validate_filter();
                 result.filters.emplace_back(path, op, *operand);
             }
             for (const auto& value : *orders) {
@@ -312,9 +331,9 @@ SearchResult<NormalizedDynamicSearch> normalize_dynamic_search(Memory r,
                 }
                 if (!field_type(*path, entity, models)) {
                     result.warnings.emplace_back(entity, "ORDER_BY", *path);
-                } else {
-                    result.orders.emplace_back(*path, *direction == "desc");
+                    continue;
                 }
+                result.orders.emplace_back(*path, *direction == "desc");
             }
             return Outcome::ok(r, std::move(result));
         } catch (const DynamicSearchError& error) {

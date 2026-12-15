@@ -51,13 +51,16 @@ std::optional<SqliteUtf8Error> SqliteUtf8Error::validate(std::string_view bytes)
 
 String SqliteUtf8Error::to_string(Memory r) const {
     String text(r);
-    if (length_) {
-        text = "invalid utf-8 sequence of ";
-        append_number(text, *length_);
-        text += " bytes from index ";
-    } else {
+    const auto describe_failure = [&]() {
+        if (length_) {
+            text = "invalid utf-8 sequence of ";
+            append_number(text, *length_);
+            text += " bytes from index ";
+            return;
+        }
         text = "incomplete utf-8 byte sequence from index ";
-    }
+    };
+    describe_failure();
     append_number(text, position_);
     return text;
 }
@@ -90,9 +93,9 @@ void write_debug(DebugWriter& writer, const SqliteUtf8Error& error) {
                 out.tuple("Some", [&](auto& inner) {
                     inner.integer(static_cast<std::uint8_t>(*length));
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
     });
 }

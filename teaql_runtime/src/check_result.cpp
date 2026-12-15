@@ -7,9 +7,9 @@ template <class T>
 void nullable(Json& out, std::string_view key, const std::optional<T>& value) {
     if (value) {
         detail::model_put(out, key, *value);
-    } else {
-        detail::model_put(out, key, Json(out.memory_resource()));
+        return;
     }
+    detail::model_put(out, key, Json(out.memory_resource()));
 }
 }
 
@@ -98,9 +98,9 @@ WireCheckResult CheckResult::to_wire(Memory r, JsonFieldNamingProfile profile) c
     for (const auto& segment : location.segments()) {
         if (auto* name = std::get_if<String>(&segment.data)) {
             out.location.emplace_back(std::string_view(*name));
-        } else {
-            out.location.emplace_back(std::get<std::size_t>(segment.data));
+            continue;
         }
+        out.location.emplace_back(std::get<std::size_t>(segment.data));
     }
     out.instance_path = location.instance_path_with(r, profile);
     if (input_value) {

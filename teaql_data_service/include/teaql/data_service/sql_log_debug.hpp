@@ -41,9 +41,9 @@ void write_sql_log_optional(DebugWriter& writer, const std::optional<T>& value) 
         writer.tuple("Some", [&](auto& out) {
             write_debug(out, *value);
         });
-    } else {
-        writer.raw("None");
+        return;
     }
+    writer.raw("None");
 }
 }
 
@@ -76,9 +76,9 @@ inline void write_debug(DebugWriter& writer, const SqlLogContext& value) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.telemetry);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("request_trace_chain", [&](auto& out) {
             out.sequence(value.request_trace_chain, DefaultDebugElement{});
@@ -88,9 +88,9 @@ inline void write_debug(DebugWriter& writer, const SqlLogContext& value) {
                 out.tuple("Some", [&](auto& inner) {
                     inner.sequence(*value.request_tree, DefaultDebugElement{});
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("projection_state", [&](auto& out) {
             write_debug(out, value.projection_state);

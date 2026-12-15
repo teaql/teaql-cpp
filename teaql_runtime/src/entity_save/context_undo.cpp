@@ -77,9 +77,9 @@ void ContextUndo::rollback() {
     for (const auto& entry : fields_) {
         if (entry.before) {
             root_.set(entry.key, entry.field, *entry.before);
-        } else {
-            EntityRuntimeAccess::discard_restored_field(root_, entry.key, entry.field);
+            continue;
         }
+        EntityRuntimeAccess::discard_restored_field(root_, entry.key, entry.field);
     }
 }
 }

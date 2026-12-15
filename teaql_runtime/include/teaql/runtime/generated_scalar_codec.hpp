@@ -45,22 +45,25 @@ public:
                 return Outcome::err(r, std::move(result).error());
             }
             return Outcome::ok(r, T(std::move(result).value()));
-        } else if constexpr (std::same_as<T, String>) {
+        }
+        if constexpr (std::same_as<T, String>) {
             if (auto text = input->try_text()) {
                 return Outcome::ok(r, String(*text, r));
             }
-        } else if constexpr (std::same_as<T, std::int16_t> || std::same_as<T, std::int32_t> ||
-                             std::same_as<T, std::uint16_t> || std::same_as<T, std::uint32_t>) {
+        }
+        if constexpr (std::same_as<T, std::int16_t> || std::same_as<T, std::int32_t> ||
+                      std::same_as<T, std::uint16_t> || std::same_as<T, std::uint32_t>) {
             constexpr auto range_errors = [] {
                 if constexpr (std::same_as<T, std::int16_t>) {
                     return std::pair{"i64 out of i16 range", "u64 out of i16 range"};
-                } else if constexpr (std::same_as<T, std::int32_t>) {
-                    return std::pair{"i64 out of i32 range", "u64 out of i32 range"};
-                } else if constexpr (std::same_as<T, std::uint16_t>) {
-                    return std::pair{"i64 out of u16 range", "u64 out of u16 range"};
-                } else {
-                    return std::pair{"i64 out of u32 range", "u64 out of u32 range"};
                 }
+                if constexpr (std::same_as<T, std::int32_t>) {
+                    return std::pair{"i64 out of i32 range", "u64 out of i32 range"};
+                }
+                if constexpr (std::same_as<T, std::uint16_t>) {
+                    return std::pair{"i64 out of u16 range", "u64 out of u16 range"};
+                }
+                return std::pair{"i64 out of u32 range", "u64 out of u32 range"};
             }();
             if (auto value = std::get_if<std::int64_t>(&input->data)) {
                 if (!std::in_range<T>(*value)) {
@@ -74,7 +77,8 @@ public:
                 }
                 return Outcome::ok(r, static_cast<T>(*value));
             }
-        } else if constexpr (std::same_as<T, std::uint64_t>) {
+        }
+        if constexpr (std::same_as<T, std::uint64_t>) {
             if (auto value = std::get_if<std::int64_t>(&input->data); value && *value < 0) {
                 return error<T>(r, *input, entity, field, "negative i64 cannot map to u64");
             }
@@ -86,7 +90,8 @@ public:
                 }
                 return error<T>(r, *input, entity, field, "decimal cannot map exactly to u64");
             }
-        } else if constexpr (std::same_as<T, std::int64_t>) {
+        }
+        if constexpr (std::same_as<T, std::int64_t>) {
             if (auto value = std::get_if<std::int64_t>(&input->data)) {
                 return Outcome::ok(r, *value);
             }
@@ -96,7 +101,8 @@ public:
                 }
                 return Outcome::ok(r, static_cast<T>(*value));
             }
-        } else if constexpr (std::same_as<T, bool>) {
+        }
+        if constexpr (std::same_as<T, bool>) {
             if (auto value = input->try_bool()) {
                 return Outcome::ok(r, *value);
             }
@@ -108,7 +114,8 @@ public:
                 value && (*value == 0 || *value == 1)) {
                 return Outcome::ok(r, *value == 1);
             }
-        } else if constexpr (std::same_as<T, Decimal>) {
+        }
+        if constexpr (std::same_as<T, Decimal>) {
             if (auto value = std::get_if<Decimal>(&input->data)) {
                 return Outcome::ok(r, *value);
             }
@@ -129,7 +136,8 @@ public:
                 }
                 return error<T>(r, *input, entity, field, "decimal conversion failed");
             }
-        } else if constexpr (std::same_as<T, float>) {
+        }
+        if constexpr (std::same_as<T, float>) {
             if (auto value = std::get_if<double>(&input->data)) {
                 if (*value < -double(std::numeric_limits<float>::max()) ||
                     *value > double(std::numeric_limits<float>::max())) {
@@ -143,7 +151,8 @@ public:
             if (auto value = std::get_if<std::uint64_t>(&input->data)) {
                 return Outcome::ok(r, static_cast<T>(*value));
             }
-        } else if constexpr (std::same_as<T, double>) {
+        }
+        if constexpr (std::same_as<T, double>) {
             if (auto value = std::get_if<double>(&input->data)) {
                 return Outcome::ok(r, *value);
             }
@@ -159,7 +168,8 @@ public:
                 }
                 return error<T>(r, *input, entity, field, "decimal out of f64 range");
             }
-        } else if constexpr (std::same_as<T, Timestamp>) {
+        }
+        if constexpr (std::same_as<T, Timestamp>) {
             if (auto value = std::get_if<Timestamp>(&input->data)) {
                 return Outcome::ok(r, *value);
             }
@@ -169,11 +179,13 @@ public:
             if (auto value = std::get_if<std::uint64_t>(&input->data)) {
                 return Outcome::ok(r, Timestamp(std::bit_cast<std::int64_t>(*value)));
             }
-        } else if constexpr (std::same_as<T, Date>) {
+        }
+        if constexpr (std::same_as<T, Date>) {
             if (auto value = std::get_if<Date>(&input->data)) {
                 return Outcome::ok(r, *value);
             }
-        } else if constexpr (std::same_as<T, Json>) {
+        }
+        if constexpr (std::same_as<T, Json>) {
             if (auto value = std::get_if<Json>(&input->data)) {
                 return Outcome::ok(r, detail::clone_in(r, *value));
             }

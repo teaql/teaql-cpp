@@ -30,9 +30,9 @@ void option(String& out, std::optional<std::uint32_t> n) {
         out += "Some(";
         number(out, *n);
         out += ')';
-    } else {
-        out += "None";
+        return;
     }
+    out += "None";
 }
 }
 

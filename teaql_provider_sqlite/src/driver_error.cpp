@@ -244,26 +244,38 @@ SqliteDriverError::SqliteDriverError(std::allocator_arg_t,
               using T = std::decay_t<decltype(payload)>;
               if constexpr (std::same_as<T, NativeFailure>) {
                   return NativeFailure{payload.error, detail::clone_in(resource_, payload.message)};
-              } else if constexpr (std::same_as<T, SqlInputError>) {
+              }
+              if constexpr (std::same_as<T, SqlInputError>) {
                   return SqlInputError{payload.error,
                                        String(payload.message, resource_),
                                        String(payload.sql, resource_),
                                        payload.offset};
-              } else if constexpr (std::same_as<T, InvalidColumnType>) {
+              }
+              if constexpr (std::same_as<T, InvalidColumnType>) {
                   return InvalidColumnType{
                       payload.index, String(payload.name, resource_), payload.type};
-              } else if constexpr (std::same_as<T, NulError>) {
+              }
+              if constexpr (std::same_as<T, NulError>) {
                   return NulError{detail::clone_in(resource_, payload.error)};
-              } else if constexpr (std::same_as<T, InvalidPath>) {
+              }
+              if constexpr (std::same_as<T, InvalidPath>) {
                   return InvalidPath{detail::clone_in(resource_, payload.path)};
-              } else if constexpr (std::same_as<T, detail::SqliteSimpleError>) {
+              }
+              if constexpr (std::same_as<T, detail::SqliteSimpleError>) {
                   return detail::clone_in(resource_, payload);
-              } else if constexpr (std::same_as<T, BoxedFailure>) {
+              }
+              if constexpr (std::same_as<T, BoxedFailure>) {
                   return BoxedFailure{payload.kind,
                                       payload.index,
                                       payload.type,
                                       detail::clone_in(resource_, payload.error)};
-              } else {
+              }
+              if constexpr (!((std::same_as<T, NativeFailure>) ||
+                              (std::same_as<T, SqlInputError>) ||
+                              (std::same_as<T, InvalidColumnType>) || (std::same_as<T, NulError>) ||
+                              (std::same_as<T, InvalidPath>) ||
+                              (std::same_as<T, detail::SqliteSimpleError>) ||
+                              (std::same_as<T, BoxedFailure>))) {
                   return payload;
               }
           },
@@ -315,28 +327,34 @@ String SqliteDriverError::to_string(Memory r) const {
             using T = std::decay_t<decltype(payload)>;
             if constexpr (std::same_as<T, NativeFailure>) {
                 return payload.message ? String(*payload.message, r) : payload.error.to_string(r);
-            } else if constexpr (std::same_as<T, SqlInputError>) {
+            }
+            if constexpr (std::same_as<T, SqlInputError>) {
                 String text(payload.message, r);
                 text += " in ";
                 text += payload.sql;
                 text += " at offset ";
                 number(text, payload.offset);
                 return text;
-            } else if constexpr (std::same_as<T, ParameterCount>) {
+            }
+            if constexpr (std::same_as<T, ParameterCount>) {
                 String text("Wrong number of parameters passed to query. Got ", r);
                 number(text, payload.given);
                 text += ", needed ";
                 number(text, payload.expected);
                 return text;
-            } else if constexpr (std::same_as<T, MultipleStatement>) {
+            }
+            if constexpr (std::same_as<T, MultipleStatement>) {
                 return String("Multiple statements provided", r);
-            } else if constexpr (std::same_as<T, ExecuteReturnedResults>) {
+            }
+            if constexpr (std::same_as<T, ExecuteReturnedResults>) {
                 return String("Execute returned results - did you mean to call query?", r);
-            } else if constexpr (std::same_as<T, InvalidColumnIndex>) {
+            }
+            if constexpr (std::same_as<T, InvalidColumnIndex>) {
                 String text("Invalid column index: ", r);
                 number(text, payload.index);
                 return text;
-            } else if constexpr (std::same_as<T, InvalidColumnType>) {
+            }
+            if constexpr (std::same_as<T, InvalidColumnType>) {
                 String text("Invalid column type ", r);
                 text += type_name(payload.type);
                 text += " at index: ";
@@ -344,22 +362,27 @@ String SqliteDriverError::to_string(Memory r) const {
                 text += ", name: ";
                 text += payload.name;
                 return text;
-            } else if constexpr (std::same_as<T, Utf8Error>) {
+            }
+            if constexpr (std::same_as<T, Utf8Error>) {
                 auto text = payload.error.to_string(r);
                 if (payload.index != SIZE_MAX) {
                     text += " at index ";
                     number(text, payload.index);
                 }
                 return text;
-            } else if constexpr (std::same_as<T, NulError>) {
+            }
+            if constexpr (std::same_as<T, NulError>) {
                 return payload.error.to_string(r);
-            } else if constexpr (std::same_as<T, InvalidPath>) {
+            }
+            if constexpr (std::same_as<T, InvalidPath>) {
                 String text("Invalid path: ", r);
                 text += payload.path.to_string_lossy(r);
                 return text;
-            } else if constexpr (std::same_as<T, detail::SqliteSimpleError>) {
+            }
+            if constexpr (std::same_as<T, detail::SqliteSimpleError>) {
                 return payload.to_string(r);
-            } else {
+            }
+            if constexpr (std::same_as<T, BoxedFailure>) {
                 if (payload.kind != BoxedFailure::Kind::FromSqlConversionFailure ||
                     payload.index == SIZE_MAX) {
                     return payload.error.to_string(r);
@@ -386,29 +409,40 @@ bool operator==(const SqliteDriverError& left, const SqliteDriverError& right) {
             const auto& b = std::get<T>(right.data_);
             if constexpr (std::same_as<T, SqliteDriverError::NativeFailure>) {
                 return a.error == b.error && a.message == b.message;
-            } else if constexpr (std::same_as<T, SqliteDriverError::SqlInputError>) {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::SqlInputError>) {
                 return a.error == b.error && a.message == b.message && a.sql == b.sql &&
                        a.offset == b.offset;
-            } else if constexpr (std::same_as<T, SqliteDriverError::ParameterCount>) {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::ParameterCount>) {
                 return a.given == b.given && a.expected == b.expected;
-            } else if constexpr (std::same_as<T, SqliteDriverError::MultipleStatement>) {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::MultipleStatement>) {
                 // The pinned driver omits MultipleStatement from its PartialEq match.
                 return false;
-            } else if constexpr (std::same_as<T, SqliteDriverError::ExecuteReturnedResults>) {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::ExecuteReturnedResults>) {
                 return true;
-            } else if constexpr (std::same_as<T, SqliteDriverError::InvalidColumnIndex>) {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::InvalidColumnIndex>) {
                 return a.index == b.index;
-            } else if constexpr (std::same_as<T, SqliteDriverError::InvalidColumnType>) {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::InvalidColumnType>) {
                 return a.index == b.index && a.name == b.name && a.type == b.type;
-            } else if constexpr (std::same_as<T, SqliteDriverError::Utf8Error>) {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::Utf8Error>) {
                 return a.index == b.index && a.error == b.error;
-            } else if constexpr (std::same_as<T, SqliteDriverError::NulError>) {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::NulError>) {
                 return a.error == b.error;
-            } else if constexpr (std::same_as<T, SqliteDriverError::InvalidPath>) {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::InvalidPath>) {
                 return a.path == b.path;
-            } else if constexpr (std::same_as<T, detail::SqliteSimpleError>) {
+            }
+            if constexpr (std::same_as<T, detail::SqliteSimpleError>) {
                 return a == b;
-            } else {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::BoxedFailure>) {
                 // The locked driver's boxed alternatives never compare equal.
                 return false;
             }
@@ -475,11 +509,12 @@ void write_debug(DebugWriter& writer, const SqliteDriverError& error) {
                         out.tuple("Some", [&](auto& inner) {
                             inner.text(*payload.message);
                         });
-                    } else {
-                        out.raw("None");
+                        return;
                     }
+                    out.raw("None");
                 });
-            } else if constexpr (std::same_as<T, SqliteDriverError::SqlInputError>) {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::SqlInputError>) {
                 writer.structure("SqlInputError", [&](auto& fields) {
                     fields.field("error", [&](auto& out) {
                         write_debug(out, payload.error);
@@ -494,21 +529,26 @@ void write_debug(DebugWriter& writer, const SqliteDriverError& error) {
                         out.integer(payload.offset);
                     });
                 });
-            } else if constexpr (std::same_as<T, SqliteDriverError::ParameterCount>) {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::ParameterCount>) {
                 writer.tuple("InvalidParameterCount", [&](auto& out) {
                     out.integer(payload.given);
                     next_tuple_field(out);
                     out.integer(payload.expected);
                 });
-            } else if constexpr (std::same_as<T, SqliteDriverError::MultipleStatement>) {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::MultipleStatement>) {
                 writer.raw("MultipleStatement");
-            } else if constexpr (std::same_as<T, SqliteDriverError::ExecuteReturnedResults>) {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::ExecuteReturnedResults>) {
                 writer.raw("ExecuteReturnedResults");
-            } else if constexpr (std::same_as<T, SqliteDriverError::InvalidColumnIndex>) {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::InvalidColumnIndex>) {
                 writer.tuple("InvalidColumnIndex", [&](auto& out) {
                     out.integer(payload.index);
                 });
-            } else if constexpr (std::same_as<T, SqliteDriverError::InvalidColumnType>) {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::InvalidColumnType>) {
                 writer.tuple("InvalidColumnType", [&](auto& out) {
                     out.integer(payload.index);
                     next_tuple_field(out);
@@ -516,23 +556,28 @@ void write_debug(DebugWriter& writer, const SqliteDriverError& error) {
                     next_tuple_field(out);
                     write_debug(out, payload.type);
                 });
-            } else if constexpr (std::same_as<T, SqliteDriverError::Utf8Error>) {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::Utf8Error>) {
                 writer.tuple("Utf8Error", [&](auto& out) {
                     out.integer(payload.index);
                     next_tuple_field(out);
                     write_debug(out, payload.error);
                 });
-            } else if constexpr (std::same_as<T, SqliteDriverError::NulError>) {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::NulError>) {
                 writer.tuple("NulError", [&](auto& out) {
                     write_debug(out, payload.error);
                 });
-            } else if constexpr (std::same_as<T, SqliteDriverError::InvalidPath>) {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::InvalidPath>) {
                 writer.tuple("InvalidPath", [&](auto& out) {
                     write_debug(out, payload.path);
                 });
-            } else if constexpr (std::same_as<T, detail::SqliteSimpleError>) {
+            }
+            if constexpr (std::same_as<T, detail::SqliteSimpleError>) {
                 detail::write_debug(writer, payload);
-            } else {
+            }
+            if constexpr (std::same_as<T, SqliteDriverError::BoxedFailure>) {
                 constexpr std::string_view names[]{
                     "FromSqlConversionFailure", "ToSqlConversionFailure", "UserFunctionError"};
                 writer.tuple(names[static_cast<std::size_t>(payload.kind)], [&](auto& out) {

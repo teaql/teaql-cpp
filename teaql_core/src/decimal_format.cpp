@@ -21,10 +21,10 @@ void repeat(String& out, std::string_view fill, std::size_t count) {
     }
     if (fill.size() == 1) {
         out.append(count, fill.front());
-    } else {
-        for (std::size_t i = 0; i < count; ++i) {
-            out.append(fill);
-        }
+        return;
+    }
+    for (std::size_t i = 0; i < count; ++i) {
+        out.append(fill);
     }
 }
 
@@ -90,60 +90,71 @@ String Decimal::format(Memory r, DecimalFormat options) const {
         reversed[length++] = char('0' + divide10(words));
     }
     String body(r);
-    if (!exponential) {
-        if (scale() > reversed.size()) {
-            throw std::length_error("Decimal display exceeds the locked Rust formatter capacity");
-        }
-        while (length < scale()) {
-            reversed[length++] = '0';
-        }
-        auto precision = options.precision ? std::min(*options.precision, std::size_t(MAX_SCALE))
-                                           : std::size_t(scale());
-        auto whole = length - scale();
-        for (std::size_t i = 0; i < whole + precision; ++i) {
-            if (i == whole) {
-                if (i == 0) {
-                    body += '0';
-                }
-                body += '.';
+    const auto append_significand = [&]() {
+        if (!exponential) {
+            if (scale() > reversed.size()) {
+                throw std::length_error(
+                    "Decimal display exceeds the locked Rust formatter capacity");
             }
-            body += i < length ? reversed[length - i - 1] : '0';
+            while (length < scale()) {
+                reversed[length++] = '0';
+            }
+            auto precision = options.precision
+                                 ? std::min(*options.precision, std::size_t(MAX_SCALE))
+                                 : std::size_t(scale());
+            auto whole = length - scale();
+            for (std::size_t i = 0; i < whole + precision; ++i) {
+                if (i == whole) {
+                    if (i == 0) {
+                        body += '0';
+                    }
+                    body += '.';
+                }
+                body += i < length ? reversed[length - i - 1] : '0';
+            }
+            if (body.empty()) {
+                body = "0";
+            }
+            if (body.size() > reversed.size()) {
+                throw std::length_error(
+                    "Decimal display exceeds the locked Rust formatter capacity");
+            }
+            if (options.precision && *options.precision > MAX_SCALE) {
+                repeat(body, "0", *options.precision - MAX_SCALE);
+            }
+            return;
         }
-        if (body.empty()) {
-            body = "0";
-        }
-        if (body.size() > reversed.size()) {
-            throw std::length_error("Decimal display exceeds the locked Rust formatter capacity");
-        }
-        if (options.precision && *options.precision > MAX_SCALE) {
-            repeat(body, "0", *options.precision - MAX_SCALE);
-        }
-    } else {
         String digits(r);
         for (std::size_t i = length; i != 0; --i) {
             digits += reversed[i - 1];
         }
         body += digits.front();
-        if (options.precision) {
-            if (*options.precision > 0) {
-                body += '.';
-                auto count = std::min(*options.precision, digits.size() - 1);
-                body.append(digits.data() + 1, count);
-                repeat(body, "0", *options.precision - count);
+        const auto append_exponent = [&]() {
+            if (options.precision) {
+                if (*options.precision > 0) {
+                    body += '.';
+                    auto count = std::min(*options.precision, digits.size() - 1);
+                    body.append(digits.data() + 1, count);
+                    repeat(body, "0", *options.precision - count);
+                }
+                return;
             }
-        } else if (length > 1 && !std::all_of(digits.begin() + 1, digits.end(), [](char c) {
-                       return c == '0';
-                   })) {
-            body += '.';
-            body.append(digits.data() + 1, digits.size() - 1);
-        }
+            if (length > 1 && !std::all_of(digits.begin() + 1, digits.end(), [](char c) {
+                    return c == '0';
+                })) {
+                body += '.';
+                body.append(digits.data() + 1, digits.size() - 1);
+            }
+        };
+        append_exponent();
         body += options.notation == DecimalNotation::UpperExp ? 'E' : 'e';
         char exponent[16];
         auto end =
             std::to_chars(exponent, exponent + sizeof(exponent), int(length) - 1 - int(scale()))
                 .ptr;
         body.append(exponent, end);
-    }
+    };
+    append_significand();
     char sign = is_sign_negative() ? '-' : options.sign_plus ? '+' : '\0';
     auto size = body.size() + std::size_t(sign != '\0');
     auto padding = options.width > size ? options.width - size : 0;
@@ -154,17 +165,17 @@ String Decimal::format(Memory r, DecimalFormat options) const {
         }
         repeat(out, "0", padding);
         out += body;
-    } else {
-        auto left = options.alignment == DecimalAlignment::Left     ? 0
-                    : options.alignment == DecimalAlignment::Center ? padding / 2
-                                                                    : padding;
-        repeat(out, fill, left);
-        if (sign) {
-            out += sign;
-        }
-        out += body;
-        repeat(out, fill, padding - left);
+        return out;
     }
+    auto left = options.alignment == DecimalAlignment::Left     ? 0
+                : options.alignment == DecimalAlignment::Center ? padding / 2
+                                                                : padding;
+    repeat(out, fill, left);
+    if (sign) {
+        out += sign;
+    }
+    out += body;
+    repeat(out, fill, padding - left);
     return out;
 }
 }

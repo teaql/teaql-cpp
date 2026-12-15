@@ -180,61 +180,70 @@ public:
                 const auto& changes = context_.get(changes_);
                 bool dirty = !changes.is_empty() || !root_->deleted_keys().empty() ||
                              !root_->new_keys().empty() || !root_->recovered_keys().empty();
-                if (dirty) {
-                    auto descriptor = context_.require_entity(node_->entity);
-                    if (!descriptor) {
-                        return fail(std::move(descriptor).error());
+                const auto prepare_record = [&]() -> std::optional<R> {
+                    if (dirty) {
+                        auto descriptor = context_.require_entity(node_->entity);
+                        if (!descriptor) {
+                            return fail(std::move(descriptor).error());
+                        }
+                        preserve_ = can_preserve_loaded_relations(
+                            *root_, *root_key_, descriptor.value().get());
+                        auto* id = descriptor.value().get().id_property();
+                        if (!id) {
+                            String message("entity ", r);
+                            message += node_->entity;
+                            message += " has no id property";
+                            return fail(RuntimeError::graph(r, message));
+                        }
+                        id_property_ = id->name;
+                        service_ = &context_.template make<EntityDataService<E>>(
+                            context_, node_->entity, executor_);
+                        auto bound = EntityDataServiceAccess::bind_mutation_intent(
+                            *service_,
+                            node_->comment ? std::optional<std::string_view>(*node_->comment)
+                                           : std::nullopt);
+                        if (!bound) {
+                            return fail(std::move(bound).error());
+                        }
+                        auto privacy = EntityDataServiceAccess::bind_ledger_privacy(
+                            *service_, *root_, changes);
+                        if (!privacy) {
+                            return fail(std::move(privacy).error());
+                        }
+                        auto locations = ledger_object_locations(r, *node_);
+                        auto policy = ledger_policy_plan_from(context_, *node_, *root_, changes);
+                        if (!policy) {
+                            return fail(std::move(policy).error());
+                        }
+                        auto governance = context_.review_mutation_plan(policy.value());
+                        if (!governance) {
+                            return fail(std::move(governance).error());
+                        }
+                        ledger_ =
+                            &EntityDataServiceAccess::execute_ledger_plan_internal_with_changes(
+                                *service_, *root_, locations, changes_);
+                        ledger_ = &with_mutation_governance(context_, governance.value(), *ledger_);
+                        phase_ = Phase::Ledger;
+                        return {};
                     }
-                    preserve_ =
-                        can_preserve_loaded_relations(*root_, *root_key_, descriptor.value().get());
-                    auto* id = descriptor.value().get().id_property();
-                    if (!id) {
-                        String message("entity ", r);
-                        message += node_->entity;
-                        message += " has no id property";
-                        return fail(RuntimeError::graph(r, message));
+                    if (graph_is_unchanged(*node_)) {
+                        undo_->accept();
+                        undo_.reset();
+                        auto unchanged = decode_unchanged_ledger_entity<T>(
+                            r, std::move(*node_), *root_, original_state, original_relations_);
+                        if (!unchanged) {
+                            return fail(std::move(unchanged).error());
+                        }
+                        AuditedLedgerResult<T> result(std::allocator_arg,
+                                                      Allocator(r),
+                                                      std::move(unchanged).value(),
+                                                      std::nullopt);
+                        return R::ok(r, std::move(result));
                     }
-                    id_property_ = id->name;
-                    service_ = &context_.template make<EntityDataService<E>>(
-                        context_, node_->entity, executor_);
-                    auto bound = EntityDataServiceAccess::bind_mutation_intent(
-                        *service_,
-                        node_->comment ? std::optional<std::string_view>(*node_->comment)
-                                       : std::nullopt);
-                    if (!bound) {
-                        return fail(std::move(bound).error());
-                    }
-                    auto privacy =
-                        EntityDataServiceAccess::bind_ledger_privacy(*service_, *root_, changes);
-                    if (!privacy) {
-                        return fail(std::move(privacy).error());
-                    }
-                    auto locations = ledger_object_locations(r, *node_);
-                    auto policy = ledger_policy_plan_from(context_, *node_, *root_, changes);
-                    if (!policy) {
-                        return fail(std::move(policy).error());
-                    }
-                    auto governance = context_.review_mutation_plan(policy.value());
-                    if (!governance) {
-                        return fail(std::move(governance).error());
-                    }
-                    ledger_ = &EntityDataServiceAccess::execute_ledger_plan_internal_with_changes(
-                        *service_, *root_, locations, changes_);
-                    ledger_ = &with_mutation_governance(context_, governance.value(), *ledger_);
-                    phase_ = Phase::Ledger;
-                } else if (graph_is_unchanged(*node_)) {
-                    undo_->accept();
-                    undo_.reset();
-                    auto unchanged = decode_unchanged_ledger_entity<T>(
-                        r, std::move(*node_), *root_, original_state, original_relations_);
-                    if (!unchanged) {
-                        return fail(std::move(unchanged).error());
-                    }
-                    AuditedLedgerResult<T> result(std::allocator_arg,
-                                                  Allocator(r),
-                                                  std::move(unchanged).value(),
-                                                  std::nullopt);
-                    return R::ok(r, std::move(result));
+                    return {};
+                };
+                if (auto outcome = prepare_record()) {
+                    return outcome;
                 }
             }
             if (phase_ == Phase::Start) {

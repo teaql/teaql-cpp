@@ -47,9 +47,9 @@ inline void write_debug(DebugWriter& writer, const SqlBindings& value) {
                     [&](auto& field, unsigned part) {
                         if (part == 0) {
                             write_debug(field, original.first);
-                        } else {
-                            write_debug(field, original.second);
+                            return;
                         }
+                        write_debug(field, original.second);
                     },
                     "(",
                     ")");

@@ -52,7 +52,8 @@ public:
         }
         if constexpr (!Count) {
             return Output::ok(resource_, !rows.value().empty());
-        } else {
+        }
+        if constexpr (Count) {
             if (!rows.value().empty()) {
                 if (auto* value = rows.value().front().get(alias_)) {
                     if (auto count = value->try_u64()) {
@@ -103,7 +104,8 @@ auto& execute_generated_scalar_query(const EntityDataService<E>& service,
         using State = GeneratedScalarQueryOperation<typename E::Error, Count>;
         return make_operation<typename State::Output, State>(
             r, rows, source.as_query().entity, alias);
-    } else {
+    }
+    if constexpr (!Count) {
         auto query = source.as_query().clone(r);
         query.limit(1);
         query.relations.clear();
@@ -167,18 +169,21 @@ public:
             }
             if (!count_) {
                 if (!count_operation_) {
-                    if (requested_count_) {
-                        auto& source = service_.fetch_all(requested_count_->second);
-                        using State = GeneratedScalarQueryOperation<typename E::Error, true>;
-                        count_operation_ = &make_operation<typename State::Output, State>(
-                            r, source, source_.as_query().entity, requested_count_->first);
-                    } else {
+                    const auto start_query = [&]() {
+                        if (requested_count_) {
+                            auto& source = service_.fetch_all(requested_count_->second);
+                            using State = GeneratedScalarQueryOperation<typename E::Error, true>;
+                            count_operation_ = &make_operation<typename State::Output, State>(
+                                r, source, source_.as_query().entity, requested_count_->first);
+                            return;
+                        }
                         count_operation_ = &execute_generated_scalar_query<true>(
                             service_,
                             source_,
                             options_.page_count_operation ? &*options_.page_count_operation
                                                           : nullptr);
-                    }
+                    };
+                    start_query();
                 }
                 forwarding_.attach(count_operation_->wake_signal(), wake);
                 if (!count_operation_->poll()) {

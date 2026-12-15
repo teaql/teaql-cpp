@@ -10,15 +10,18 @@ class HmacSha256 final {
 public:
     explicit HmacSha256(CryptoView key) {
         std::array<std::uint8_t, 64> inner_pad{};
-        if (key.size() > inner_pad.size()) {
-            Sha256 hash;
-            hash.update(key);
-            auto digest = hash.finish();
-            std::copy(digest.begin(), digest.end(), inner_pad.begin());
-            wipe_bytes(digest);
-        } else {
+        const auto prepare_key = [&]() {
+            if (key.size() > inner_pad.size()) {
+                Sha256 hash;
+                hash.update(key);
+                auto digest = hash.finish();
+                std::copy(digest.begin(), digest.end(), inner_pad.begin());
+                wipe_bytes(digest);
+                return;
+            }
             std::copy(key.begin(), key.end(), inner_pad.begin());
-        }
+        };
+        prepare_key();
         for (std::size_t i = 0; i < inner_pad.size(); ++i) {
             outer_pad_[i] = inner_pad[i] ^ 0x5c;
             inner_pad[i] ^= 0x36;

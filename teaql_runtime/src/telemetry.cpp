@@ -70,11 +70,16 @@ Wrapper& create_fail_open(Memory r, const RuntimeTelemetry& telemetry, Create&& 
     ContextBox<Delegate>* delegate = nullptr;
     try {
         auto& box = create();
-        if (box.memory_resource() == r && box.available()) {
-            delegate = &box;
-        } else if (box.available()) {
-            box.reset();
-        }
+        const auto bind_delegate = [&]() {
+            if (box.memory_resource() == r && box.available()) {
+                delegate = &box;
+                return;
+            }
+            if (box.available()) {
+                box.reset();
+            }
+        };
+        bind_delegate();
     } catch (...) {
     }
     try {

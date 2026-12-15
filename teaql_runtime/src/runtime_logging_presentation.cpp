@@ -27,13 +27,15 @@ String human_text(Memory memory, std::string_view value, bool escape_backslash) 
         auto scalar = runtime_log_codepoint(value, offset);
         if (escape_backslash && scalar == '\\') {
             result += "\\\\";
-        } else if (runtime_log_control(scalar) || scalar == 0x2028 || scalar == 0x2029) {
+            continue;
+        }
+        if (runtime_log_control(scalar) || scalar == 0x2028 || scalar == 0x2029) {
             char escaped[16]{};
             std::snprintf(escaped, sizeof(escaped), "\\u%04x", unsigned(scalar));
             result += escaped;
-        } else {
-            result.append(value.substr(begin, offset - begin));
+            continue;
         }
+        result.append(value.substr(begin, offset - begin));
     }
     return result;
 }
@@ -171,13 +173,13 @@ String runtime_log_human_record(Memory memory, const Json& record) {
                 }
                 remaining.remove_prefix(newline + 1);
             }
-        } else {
-            output += "  ";
-            output += human_text(memory, key, true);
-            output += '=';
-            output += human_text(memory, value.dump(memory), false);
-            output += '\n';
+            continue;
         }
+        output += "  ";
+        output += human_text(memory, key, true);
+        output += '=';
+        output += human_text(memory, value.dump(memory), false);
+        output += '\n';
     }
     return output;
 }

@@ -39,11 +39,11 @@ public:
         if (this != &other) {
             if (resource_ == other.resource_) {
                 value_ = std::move(other.value_);
-            } else {
-                auto copy = other ? make_box<T>(resource_, *other) : ScopedBox<T>{};
-                value_ = std::move(copy);
-                other.reset();
+                return *this;
             }
+            auto copy = other ? make_box<T>(resource_, *other) : ScopedBox<T>{};
+            value_ = std::move(copy);
+            other.reset();
         }
         return *this;
     }
@@ -426,7 +426,8 @@ public:
     {
         if constexpr (std::is_pointer_v<value_type>) {
             return read();
-        } else {
+        }
+        if constexpr (!(std::is_pointer_v<value_type>)) {
             return read().operator->();
         }
     }
@@ -436,7 +437,8 @@ public:
     {
         if constexpr (std::is_pointer_v<value_type>) {
             return read();
-        } else {
+        }
+        if constexpr (!(std::is_pointer_v<value_type>)) {
             return write().operator->();
         }
     }
@@ -474,10 +476,12 @@ private:
             if constexpr (std::same_as<std::remove_cvref_t<T>, value_type>) {
                 if constexpr (std::is_lvalue_reference_v<T>) {
                     return clone_in(r, value);
-                } else {
+                }
+                if constexpr (!(std::is_lvalue_reference_v<T>)) {
                     return move_in(r, std::move(value));
                 }
-            } else {
+            }
+            if constexpr (!(std::same_as<std::remove_cvref_t<T>, value_type>)) {
                 return std::make_obj_using_allocator<value_type>(Allocator(r),
                                                                  std::forward<T>(value));
             }

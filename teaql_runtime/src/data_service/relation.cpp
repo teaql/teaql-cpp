@@ -89,34 +89,45 @@ String bucket_key(Memory r, const Value& value) {
             using T = std::decay_t<decltype(v)>;
             if constexpr (std::same_as<T, std::monostate> || std::same_as<T, TypedNull>) {
                 out = "null";
-            } else if constexpr (std::same_as<T, bool>) {
+            }
+            if constexpr (std::same_as<T, bool>) {
                 out = v ? "b:true" : "b:false";
-            } else if constexpr (std::same_as<T, std::int64_t>) {
+            }
+            if constexpr (std::same_as<T, std::int64_t>) {
                 out = "i:";
                 integer(out, v);
-            } else if constexpr (std::same_as<T, std::uint64_t>) {
+            }
+            if constexpr (std::same_as<T, std::uint64_t>) {
                 out = "u:";
                 integer(out, v);
-            } else if constexpr (std::same_as<T, double>) {
+            }
+            if constexpr (std::same_as<T, double>) {
                 out = "f:";
                 append_float(out, v, false);
-            } else if constexpr (std::same_as<T, String>) {
+            }
+            if constexpr (std::same_as<T, String>) {
                 out = "t:";
                 out += v;
-            } else if constexpr (std::same_as<T, Value::Binary>) {
+            }
+            if constexpr (std::same_as<T, Value::Binary>) {
                 out = binary_key(r, v);
-            } else if constexpr (std::same_as<T, Decimal> || std::same_as<T, Date>) {
+            }
+            if constexpr (std::same_as<T, Decimal> || std::same_as<T, Date>) {
                 out = "d:";
                 out += v.to_string(r);
-            } else if constexpr (std::same_as<T, Json>) {
+            }
+            if constexpr (std::same_as<T, Json>) {
                 out = "j:";
                 out += v.dump(r);
-            } else if constexpr (std::same_as<T, Timestamp>) {
+            }
+            if constexpr (std::same_as<T, Timestamp>) {
                 out = "ts:";
                 integer(out, v.as_millis());
-            } else if constexpr (std::same_as<T, Value::Object>) {
+            }
+            if constexpr (std::same_as<T, Value::Object>) {
                 out = "o";
-            } else if constexpr (std::same_as<T, Value::List>) {
+            }
+            if constexpr (std::same_as<T, Value::List>) {
                 out = "l";
             }
         },
@@ -161,11 +172,13 @@ unique_relation_values(Memory r, std::span<const CompactRow> rows, std::string_v
         if (auto* value = row.get(field); value && !value->is_null()) {
             if (auto* id = std::get_if<std::uint64_t>(&value->data)) {
                 sorted.push_back({Key(*id), value, sorted.size()});
-            } else if (auto* id = std::get_if<std::int64_t>(&value->data); id && *id >= 0) {
-                sorted.push_back({Key(std::uint64_t(*id)), value, sorted.size()});
-            } else {
-                sorted.push_back({Key(bucket_key(r, *value)), value, sorted.size()});
+                continue;
             }
+            if (auto* id = std::get_if<std::int64_t>(&value->data); id && *id >= 0) {
+                sorted.push_back({Key(std::uint64_t(*id)), value, sorted.size()});
+                continue;
+            }
+            sorted.push_back({Key(bucket_key(r, *value)), value, sorted.size()});
         }
     }
     std::sort(sorted.begin(), sorted.end(), [](const auto& a, const auto& b) {
@@ -200,28 +213,33 @@ SelectQuery query_for_relation_plan(const UserContext& context,
         ensure_projection(query, child.local_key);
     }
     if (query.slice) {
-        if (!query.group_by_fields.empty() || !query.aggregates.empty()) {
-            // Group identity determines stable aggregate pagination.
-            for (const auto& field : query.group_by_fields) {
-                auto found = std::find_if(
-                    query.order_by.begin(), query.order_by.end(), [&](const auto& order) {
-                        return !order.expr && order.field == field;
-                    });
-                if (found == query.order_by.end()) {
-                    query.order_asc(field);
+        const auto resolve_group = [&]() {
+            if (!query.group_by_fields.empty() || !query.aggregates.empty()) {
+                // Group identity determines stable aggregate pagination.
+                for (const auto& field : query.group_by_fields) {
+                    auto found = std::find_if(
+                        query.order_by.begin(), query.order_by.end(), [&](const auto& order) {
+                            return !order.expr && order.field == field;
+                        });
+                    if (found == query.order_by.end()) {
+                        query.order_asc(field);
+                    }
+                }
+                return;
+            }
+            if (auto* entity = context.entity(plan.target_entity)) {
+                if (auto* id = entity->id_property()) {
+                    auto found = std::find_if(
+                        query.order_by.begin(), query.order_by.end(), [&](const auto& order) {
+                            return !order.expr && order.field == id->name;
+                        });
+                    if (found == query.order_by.end()) {
+                        query.order_asc(id->name);
+                    }
                 }
             }
-        } else if (auto* entity = context.entity(plan.target_entity)) {
-            if (auto* id = entity->id_property()) {
-                auto found = std::find_if(
-                    query.order_by.begin(), query.order_by.end(), [&](const auto& order) {
-                        return !order.expr && order.field == id->name;
-                    });
-                if (found == query.order_by.end()) {
-                    query.order_asc(id->name);
-                }
-            }
-        }
+        };
+        resolve_group();
     }
     if (!ids.empty()) {
         query.and_filter(Expr::in_list(r, plan.foreign_key, ids));

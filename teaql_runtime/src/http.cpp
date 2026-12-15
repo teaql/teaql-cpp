@@ -79,14 +79,16 @@ String safe_comment(Memory memory, std::string_view text) {
         auto byte = static_cast<unsigned char>(text[offset]);
         if (byte < 0x20 || byte == 0x7f) {
             result += ' ';
-        } else if (byte == 0xc2 && offset + 1 < text.size() &&
-                   static_cast<unsigned char>(text[offset + 1]) >= 0x80 &&
-                   static_cast<unsigned char>(text[offset + 1]) <= 0x9f) {
+            continue;
+        }
+        if (byte == 0xc2 && offset + 1 < text.size() &&
+            static_cast<unsigned char>(text[offset + 1]) >= 0x80 &&
+            static_cast<unsigned char>(text[offset + 1]) <= 0x9f) {
             result += ' ';
             ++offset;
-        } else {
-            result += text[offset];
+            continue;
         }
+        result += text[offset];
     }
     return result;
 }
@@ -466,11 +468,14 @@ public:
 
     void unsubscribe(HttpCancellationSubscription& entry) noexcept {
         std::lock_guard lock(mutex_);
-        if (entry.previous) {
-            entry.previous->next = entry.next;
-        } else {
+        const auto unlink_previous = [&]() {
+            if (entry.previous) {
+                entry.previous->next = entry.next;
+                return;
+            }
             first_ = entry.next;
-        }
+        };
+        unlink_previous();
         if (entry.next) {
             entry.next->previous = entry.previous;
         }

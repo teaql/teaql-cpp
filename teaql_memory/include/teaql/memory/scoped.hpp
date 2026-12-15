@@ -38,7 +38,8 @@ T move_to(std::pmr::memory_resource* target, T&& source) {
     if constexpr (domain_copyable<T>) {
         return std::make_obj_using_allocator<T>(std::pmr::polymorphic_allocator<T>(target),
                                                 std::as_const(source));
-    } else {
+    }
+    if constexpr (!(domain_copyable<T>)) {
         throw std::invalid_argument("Cross-context retention requires an allocator-aware copy");
     }
 }

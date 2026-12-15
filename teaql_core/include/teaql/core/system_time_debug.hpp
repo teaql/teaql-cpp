@@ -22,27 +22,34 @@ inline void write_debug(DebugWriter& writer, SystemDuration duration) {
     std::uint32_t fraction;
     unsigned width;
     std::string_view unit;
-    if (duration.seconds) {
-        integral = duration.seconds;
-        fraction = duration.nanos;
-        width = 9;
-        unit = "s";
-    } else if (duration.nanos >= 1'000'000) {
-        integral = duration.nanos / 1'000'000;
-        fraction = duration.nanos % 1'000'000;
-        width = 6;
-        unit = "ms";
-    } else if (duration.nanos >= 1'000) {
-        integral = duration.nanos / 1'000;
-        fraction = duration.nanos % 1'000;
-        width = 3;
-        unit = "µs";
-    } else {
+    const auto compute_integral = [&]() {
+        if (duration.seconds) {
+            integral = duration.seconds;
+            fraction = duration.nanos;
+            width = 9;
+            unit = "s";
+            return;
+        }
+        if (duration.nanos >= 1'000'000) {
+            integral = duration.nanos / 1'000'000;
+            fraction = duration.nanos % 1'000'000;
+            width = 6;
+            unit = "ms";
+            return;
+        }
+        if (duration.nanos >= 1'000) {
+            integral = duration.nanos / 1'000;
+            fraction = duration.nanos % 1'000;
+            width = 3;
+            unit = "µs";
+            return;
+        }
         integral = duration.nanos;
         fraction = 0;
         width = 0;
         unit = "ns";
-    }
+    };
+    compute_integral();
     auto precision = writer.options().precision;
     auto places = precision.value_or(width);
     auto kept = static_cast<unsigned>(std::min<std::size_t>(places, width));
@@ -73,25 +80,31 @@ inline void write_debug(DebugWriter& writer, SystemDuration duration) {
         output += '+';
     }
     char digits[24];
-    if (overflow) {
-        output += "18446744073709551616";
-    } else {
+    const auto append_seconds = [&]() {
+        if (overflow) {
+            output += "18446744073709551616";
+            return;
+        }
         auto end = std::to_chars(digits, digits + sizeof(digits), integral).ptr;
         output.append(digits, end);
-    }
+    };
+    append_seconds();
     String fractional(writer.memory_resource());
     if (kept) {
         auto end = std::to_chars(digits, digits + sizeof(digits), rounded).ptr;
         fractional.append(kept - static_cast<unsigned>(end - digits), '0');
         fractional.append(digits, end);
     }
-    if (precision) {
-        fractional.append(places - kept, '0');
-    } else {
+    const auto pad_fraction = [&]() {
+        if (precision) {
+            fractional.append(places - kept, '0');
+            return;
+        }
         while (!fractional.empty() && fractional.back() == '0') {
             fractional.pop_back();
         }
-    }
+    };
+    pad_fraction();
     if (!fractional.empty()) {
         output += '.';
         output += fractional;
@@ -111,10 +124,10 @@ inline void write_debug(DebugWriter& writer, const SystemTimeDifference& differe
         writer.tuple("Ok", [&](auto& out) {
             write_debug(out, difference.value());
         });
-    } else {
-        writer.tuple("Err", [&](auto& out) {
-            write_debug(out, difference.error());
-        });
+        return;
     }
+    writer.tuple("Err", [&](auto& out) {
+        write_debug(out, difference.error());
+    });
 }
 }

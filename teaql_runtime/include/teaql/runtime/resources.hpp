@@ -146,7 +146,8 @@ constexpr std::string_view resource_type_name() {
     std::string_view text = __PRETTY_FUNCTION__;
     auto start = text.find("T = ") + 4;
     return text.substr(start, text.rfind(']') - start);
-#elif defined(__GNUC__)
+#endif
+#if !defined(__clang__) && defined(__GNUC__)
     std::string_view text = __PRETTY_FUNCTION__;
     auto start = text.find("T = ") + 4;
     auto end = text.find(';', start);
@@ -154,7 +155,8 @@ constexpr std::string_view resource_type_name() {
         end = text.rfind(']');
     }
     return text.substr(start, end - start);
-#else
+#endif
+#if !defined(__clang__) && !defined(__GNUC__)
     return typeid(T).name();
 #endif
 }
@@ -317,7 +319,8 @@ public:
                 throw std::invalid_argument(
                     "Registered resource does not belong to the declared Context");
             }
-        } else if constexpr (requires { object.get_allocator().resource(); }) {
+        }
+        if constexpr (requires { object.get_allocator().resource(); }) {
             if (object.get_allocator().resource() != origin) {
                 throw std::invalid_argument(
                     "Registered resource allocator differs from the declared Context");
@@ -360,9 +363,9 @@ public:
         auto found = locals.find(key);
         if (found == locals.end()) {
             locals.emplace(String(key, resource), Value(resource, value));
-        } else {
-            found->second = Value(resource, value);
+            return;
         }
+        found->second = Value(resource, value);
     }
 
     const Value* local(std::string_view key) const {

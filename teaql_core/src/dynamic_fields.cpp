@@ -124,10 +124,10 @@ DynamicFieldDefinitions::DynamicFieldDefinitions(std::allocator_arg_t,
       fields_(a.resource()), profile_(other.profile_, a.resource()), executor_(other.executor_) {
     if (other.shared_fields_ && dynamic_cast<Arena*>(a.resource())) {
         shared_fields_ = retain(a.resource(), other.shared_fields_->get());
-    } else {
-        fields_ = Types(other.fields(), a.resource());
-        freeze_fields();
+        return;
     }
+    fields_ = Types(other.fields(), a.resource());
+    freeze_fields();
 }
 
 Result<DataType, DynamicFieldError>
@@ -153,31 +153,41 @@ DynamicFieldDefinitions::validate_value(std::string_view code, const Value& valu
             using T = std::decay_t<decltype(actual)>;
             if constexpr (std::same_as<T, std::monostate>) {
                 return true;
-            } else if constexpr (std::same_as<T, TypedNull>) {
-                return actual.type == type;
-            } else if constexpr (std::same_as<T, bool>) {
-                return type == DataType::Bool;
-            } else if constexpr (std::same_as<T, std::int64_t>) {
-                return type == DataType::I64;
-            } else if constexpr (std::same_as<T, std::uint64_t>) {
-                return type == DataType::U64;
-            } else if constexpr (std::same_as<T, double>) {
-                return type == DataType::F64;
-            } else if constexpr (std::same_as<T, Decimal>) {
-                return type == DataType::Decimal;
-            } else if constexpr (std::same_as<T, String>) {
-                return type == DataType::Text || type == DataType::LargeText;
-            } else if constexpr (std::same_as<T, Value::Binary>) {
-                return type == DataType::Binary;
-            } else if constexpr (std::same_as<T, Json>) {
-                return type == DataType::Json;
-            } else if constexpr (std::same_as<T, Date>) {
-                return type == DataType::Date;
-            } else if constexpr (std::same_as<T, Timestamp>) {
-                return type == DataType::Timestamp;
-            } else {
-                return false;
             }
+            if constexpr (std::same_as<T, TypedNull>) {
+                return actual.type == type;
+            }
+            if constexpr (std::same_as<T, bool>) {
+                return type == DataType::Bool;
+            }
+            if constexpr (std::same_as<T, std::int64_t>) {
+                return type == DataType::I64;
+            }
+            if constexpr (std::same_as<T, std::uint64_t>) {
+                return type == DataType::U64;
+            }
+            if constexpr (std::same_as<T, double>) {
+                return type == DataType::F64;
+            }
+            if constexpr (std::same_as<T, Decimal>) {
+                return type == DataType::Decimal;
+            }
+            if constexpr (std::same_as<T, String>) {
+                return type == DataType::Text || type == DataType::LargeText;
+            }
+            if constexpr (std::same_as<T, Value::Binary>) {
+                return type == DataType::Binary;
+            }
+            if constexpr (std::same_as<T, Json>) {
+                return type == DataType::Json;
+            }
+            if constexpr (std::same_as<T, Date>) {
+                return type == DataType::Date;
+            }
+            if constexpr (std::same_as<T, Timestamp>) {
+                return type == DataType::Timestamp;
+            }
+            return false;
         },
         value.data);
     return matches ? success(r) : error<std::monostate>(r, "DYNAMIC_FIELD_TYPE_MISMATCH", code);

@@ -53,25 +53,36 @@ Result<Decimal, DecimalJsonError> Decimal::from_json_value_result(Memory r, cons
             ? Code::InvalidValue
             : Code::InvalidType;
     String message(code == Code::InvalidValue ? "invalid value: " : "invalid type: ", r);
-    if (auto* text = std::get_if<String>(&value.data)) {
-        message += "string ";
-        message += detail::debug_text(r, *text);
-    } else if (auto* floating = std::get_if<double>(&value.data)) {
-        message += "floating point `";
-        String text(r);
-        // serde_json overrides serde's generic float diagnostic with zmij text.
-        detail::append_float(text, *floating, std::isfinite(*floating));
-        message += text;
-        message += '`';
-    } else if (auto* boolean = std::get_if<bool>(&value.data)) {
-        message += *boolean ? "boolean `true`" : "boolean `false`";
-    } else if (std::holds_alternative<Json::Array>(value.data)) {
-        message += "sequence";
-    } else if (std::holds_alternative<Json::Object>(value.data)) {
-        message += "map";
-    } else {
+    const auto describe_json_kind = [&]() {
+        if (auto* text = std::get_if<String>(&value.data)) {
+            message += "string ";
+            message += detail::debug_text(r, *text);
+            return;
+        }
+        if (auto* floating = std::get_if<double>(&value.data)) {
+            message += "floating point `";
+            String text(r);
+            // serde_json overrides serde's generic float diagnostic with zmij text.
+            detail::append_float(text, *floating, std::isfinite(*floating));
+            message += text;
+            message += '`';
+            return;
+        }
+        if (auto* boolean = std::get_if<bool>(&value.data)) {
+            message += *boolean ? "boolean `true`" : "boolean `false`";
+            return;
+        }
+        if (std::holds_alternative<Json::Array>(value.data)) {
+            message += "sequence";
+            return;
+        }
+        if (std::holds_alternative<Json::Object>(value.data)) {
+            message += "map";
+            return;
+        }
         message += "null";
-    }
+    };
+    describe_json_kind();
     message += ", expected a Decimal type representing a fixed-point number";
     return Result<Decimal, DecimalJsonError>::err(
         r, DecimalJsonError(std::allocator_arg, Allocator(r), code, message));

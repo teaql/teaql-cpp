@@ -55,12 +55,12 @@ String debug_environment_bytes(Memory resource, std::string_view bytes) {
             } while (size);
             auto quoted = detail::debug_text(resource, bytes.substr(begin, offset - begin));
             output.append(quoted, 1, quoted.size() - 2);
-        } else {
-            auto byte = static_cast<unsigned char>(bytes[offset++]);
-            output += "\\x";
-            output += digits[byte >> 4];
-            output += digits[byte & 0x0f];
+            continue;
         }
+        auto byte = static_cast<unsigned char>(bytes[offset++]);
+        output += "\\x";
+        output += digits[byte >> 4];
+        output += digits[byte & 0x0f];
     }
     output += '"';
     return output;
@@ -79,11 +79,11 @@ String GeneratedEnvironmentError::to_string(Memory resource) const {
 void write_debug(DebugWriter& writer, const GeneratedEnvironmentError& error) {
     if (error.kind_ == GeneratedEnvironmentError::Kind::NotPresent) {
         writer.raw("NotPresent");
-    } else {
-        writer.raw("NotUnicode(");
-        writer.raw(debug_environment_bytes(writer.memory_resource(), error.bytes_));
-        writer.raw(")");
+        return;
     }
+    writer.raw("NotUnicode(");
+    writer.raw(debug_environment_bytes(writer.memory_resource(), error.bytes_));
+    writer.raw(")");
 }
 
 GeneratedRuntimeConfigurationError::GeneratedRuntimeConfigurationError(Memory resource,
@@ -146,13 +146,13 @@ void write_debug(DebugWriter& writer, const GeneratedRuntimeConfigurationError& 
         writer.raw(", source: ");
         write_debug(writer, *error.environment_error_);
         writer.raw(" }");
-    } else {
-        writer.raw(error.kind_ == GeneratedRuntimeConfigurationError::Kind::ConnectionError
-                       ? "ConnectionError("
-                       : "Configuration(");
-        writer.text(error.message_);
-        writer.raw(")");
+        return;
     }
+    writer.raw(error.kind_ == GeneratedRuntimeConfigurationError::Kind::ConnectionError
+                   ? "ConnectionError("
+                   : "Configuration(");
+    writer.text(error.message_);
+    writer.raw(")");
 }
 
 Result<String, GeneratedEnvironmentError>

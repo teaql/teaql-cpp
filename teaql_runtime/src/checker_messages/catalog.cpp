@@ -26,7 +26,9 @@ MessageTemplate compile(Memory r,
         if ((c == '{' || c == '}') && i < source.size() && source[i] == c) {
             literal += c;
             ++i;
-        } else if (c == '{') {
+            continue;
+        }
+        if (c == '{') {
             flush();
             auto start = i;
             while (i < source.size() && source[i] != '}') {
@@ -44,11 +46,13 @@ MessageTemplate compile(Memory r,
             }
             out.nodes.emplace_back(true, name);
             ++i;
-        } else if (c == '}') {
-            invalid_catalog();
-        } else {
-            literal += c;
+            continue;
         }
+        if (c == '}') {
+            invalid_catalog();
+            continue;
+        }
+        literal += c;
     }
     flush();
     for (auto name : required) {
@@ -66,20 +70,27 @@ compile_rule(Memory r, std::string_view rule, MessageShape shape, std::string_vi
     Vector<std::string_view> allowed(r), required(r);
     allowed.emplace_back("field");
     required.emplace_back("field");
-    if (rule == "checker.min" || rule == "checker.max") {
-        allowed.emplace_back("system");
-        allowed.emplace_back("input");
-        required.emplace_back("system");
-    } else if (rule == "checker.minLength" || rule == "checker.maxLength") {
-        for (auto name : {"system", "input_len", "unit"}) {
-            allowed.emplace_back(name);
-            required.emplace_back(name);
+    const auto set_allowed_fields = [&]() {
+        if (rule == "checker.min" || rule == "checker.max") {
+            allowed.emplace_back("system");
+            allowed.emplace_back("input");
+            required.emplace_back("system");
+            return;
         }
-    } else if (rule != "checker.required" && rule != "checker.invalid") {
-        for (auto name : {"system", "input", "input_len", "unit"}) {
-            allowed.emplace_back(name);
+        if (rule == "checker.minLength" || rule == "checker.maxLength") {
+            for (auto name : {"system", "input_len", "unit"}) {
+                allowed.emplace_back(name);
+                required.emplace_back(name);
+            }
+            return;
         }
-    }
+        if (rule != "checker.required" && rule != "checker.invalid") {
+            for (auto name : {"system", "input", "input_len", "unit"}) {
+                allowed.emplace_back(name);
+            }
+        }
+    };
+    set_allowed_fields();
     if (shape != MessageShape::One) {
         auto name = shape == MessageShape::Two ? "object" : "objectPath";
         allowed.emplace_back(name);
@@ -93,11 +104,10 @@ String MessageTemplate::render(Memory r, const MessageArguments& arguments) cons
     for (const auto& node : nodes) {
         if (!node.argument) {
             out += node.text;
-        } else {
-            auto found = arguments.find(node.text);
-            out +=
-                found == arguments.end() ? std::string_view("-") : std::string_view(found->second);
+            continue;
         }
+        auto found = arguments.find(node.text);
+        out += found == arguments.end() ? std::string_view("-") : std::string_view(found->second);
     }
     return out;
 }
@@ -207,9 +217,9 @@ String ordinal(Memory r, UInt128 position) {
     }
     if (hundred >= 11 && hundred <= 13) {
         out += "th";
-    } else {
-        out += last == 1 ? "st" : last == 2 ? "nd" : last == 3 ? "rd" : "th";
+        return out;
     }
+    out += last == 1 ? "st" : last == 2 ? "nd" : last == 3 ? "rd" : "th";
     return out;
 }
 
@@ -302,7 +312,9 @@ CheckerMessageCatalog::lookup(Language language, std::string_view rule, MessageS
                     r, language, detail::compile_rule(r, rule, shape, row.text));
             }
         }
-    } else if (auto locale = locales_.find(language); locale != locales_.end()) {
+        return {};
+    }
+    if (auto locale = locales_.find(language); locale != locales_.end()) {
         auto value = locale->second.rules.find(std::pair{String(rule, r), shape});
         if (value != locale->second.rules.end()) {
             return MessageSelection(r, language, detail::MessageTemplate(r, value->second));
@@ -337,12 +349,15 @@ String
 CheckerMessageCatalog::reference(Memory r, Language language, std::string_view relation) const {
     auto source = patterns(language);
     detail::MessageTemplate pattern(r);
-    if (source) {
-        pattern = detail::MessageTemplate(r, source->reference);
-    } else {
+    const auto select_arguments = [&]() {
+        if (source) {
+            pattern = detail::MessageTemplate(r, source->reference);
+            return;
+        }
         constexpr std::array<std::string_view, 1> names{"relation"};
         pattern = detail::compile(r, builtin_pattern(language).reference, names, names);
-    }
+    };
+    select_arguments();
     MessageArguments args(r);
     args.emplace("relation", relation);
     return pattern.render(r, args);
@@ -355,14 +370,17 @@ String CheckerMessageCatalog::item(Memory r,
                                    std::string_view classifier) const {
     auto source = patterns(language);
     detail::MessageTemplate pattern(r);
-    if (source) {
-        pattern = detail::MessageTemplate(r, source->item);
-    } else {
+    const auto select_template = [&]() {
+        if (source) {
+            pattern = detail::MessageTemplate(r, source->item);
+            return;
+        }
         constexpr std::array<std::string_view, 4> allowed{
             "relation", "position", "ordinal", "classifier"};
         constexpr std::array<std::string_view, 1> required{"relation"};
         pattern = detail::compile(r, builtin_pattern(language).item, allowed, required);
-    }
+    };
+    select_template();
     auto position = UInt128::from_u64(index);
     std::uint64_t carry = 1;
     for (auto& word : position.words) {

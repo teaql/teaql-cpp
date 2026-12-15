@@ -83,7 +83,10 @@ private:
                           (std::uses_allocator_v<T, Allocator> || std::is_arithmetic_v<T> ||
                            std::is_enum_v<T> || std::is_empty_v<T>)) {
                 return &arena.make<T>(*static_cast<const T*>(source));
-            } else {
+            }
+            if constexpr (!(detail::domain_copyable<T> &&
+                            (std::uses_allocator_v<T, Allocator> || std::is_arithmetic_v<T> ||
+                             std::is_enum_v<T> || std::is_empty_v<T>))) {
                 throw std::invalid_argument(
                     "Cross-context projection state requires copyable allocator-aware data");
             }

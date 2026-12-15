@@ -37,9 +37,9 @@ void UserContext::replace_last_fix_evidence(std::span<const FixEvidence> evidenc
         last_fix_evidence_ =
             &const_cast<detail::ContextArena&>(memory_).make_payload<Vector<FixEvidence>>(
                 std::move(copy));
-    } else {
-        *last_fix_evidence_ = std::move(copy);
+        return;
     }
+    *last_fix_evidence_ = std::move(copy);
 }
 
 RuntimeHookResult UserContext::validate_required_create_payload(

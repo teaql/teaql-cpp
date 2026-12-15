@@ -43,7 +43,8 @@ Json into_json(const Node& node, const ObjectLocation& location, std::string_vie
                     output.emplace(key, into_json(child_node, child, child_path));
                 }
                 return Json(r, output);
-            } else if constexpr (std::same_as<T, Node::Array>) {
+            }
+            if constexpr (std::same_as<T, Node::Array>) {
                 Json::Array output(r);
                 output.reserve(value.size());
                 for (std::size_t index = 0; index < value.size(); ++index) {
@@ -54,15 +55,20 @@ Json into_json(const Node& node, const ObjectLocation& location, std::string_vie
                 Json result(r);
                 result.data = std::move(output);
                 return result;
-            } else if constexpr (std::same_as<T, std::monostate>) {
+            }
+            if constexpr (std::same_as<T, std::monostate>) {
                 return Json(r);
-            } else {
+            }
+            if constexpr (!((std::same_as<T, Node::Object>) || (std::same_as<T, Node::Array>) ||
+                            (std::same_as<T, std::monostate>))) {
                 bool unsafe = false;
                 if constexpr (std::same_as<T, std::uint64_t>) {
                     unsafe = value > safe;
-                } else if constexpr (std::same_as<T, std::int64_t>) {
+                }
+                if constexpr (std::same_as<T, std::int64_t>) {
                     unsafe = value < -std::int64_t(safe) || value > std::int64_t(safe);
-                } else if constexpr (std::same_as<T, double>) {
+                }
+                if constexpr (std::same_as<T, double>) {
                     unsafe = std::trunc(value) == value && std::abs(value) > double(safe);
                 }
                 if (unsafe) {
@@ -138,13 +144,13 @@ Json read_entity(const Model& model,
             }
             if (std::holds_alternative<std::monostate>(child_node.data) && field.is_nullable) {
                 output.insert_or_assign(field.kind.detail_key, Json(r));
-            } else {
-                auto id = read_id(child_node);
-                if (!id) {
-                    fail(r, "WIRE_INVALID_TYPE", child, child_path);
-                }
-                value = Json(r, *id);
+                break;
             }
+            auto id = read_id(child_node);
+            if (!id) {
+                fail(r, "WIRE_INVALID_TYPE", child, child_path);
+            }
+            value = Json(r, *id);
             break;
         }
         case Kind::Type::One:

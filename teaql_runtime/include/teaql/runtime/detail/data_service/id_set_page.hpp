@@ -94,11 +94,13 @@ public:
                     observe("ID_SET_HIT", retained_.ids.size());
                     return page();
                 }
-                if (phase_ == Phase::Read) {
-                    lock_ = &ContextPaginationAccess::build_lock(context(), key_);
-                    lock_work_ = &lock_->lock();
-                    phase_ = Phase::Lock;
-                } else {
+                const auto begin_page = [&]() -> std::optional<R> {
+                    if (phase_ == Phase::Read) {
+                        lock_ = &ContextPaginationAccess::build_lock(context(), key_);
+                        lock_work_ = &lock_->lock();
+                        phase_ = Phase::Lock;
+                        return {};
+                    }
                     auto ids = clone_in(r, query_);
                     ids.projection.clear();
                     ids.project("id");
@@ -138,6 +140,10 @@ public:
                     rows_ = &make_operation<RelationRowsResult<E>, PreparedEntityQueryOperation<E>>(
                         r, service_, ids, true);
                     phase_ = Phase::Build;
+                    return {};
+                };
+                if (auto outcome = begin_page()) {
+                    return outcome;
                 }
             }
             if (phase_ == Phase::Lock) {

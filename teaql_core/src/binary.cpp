@@ -13,9 +13,9 @@ Value::Value(Memory resource, const Binary& bytes)
 Value::Value(Memory resource, Binary&& bytes) : Value(resource) {
     if (bytes.get_allocator().resource() == resource) {
         data.emplace<Binary>(std::move(bytes));
-    } else {
-        data.emplace<Binary>(bytes, resource);
+        return;
     }
+    data.emplace<Binary>(bytes, resource);
 }
 
 std::optional<std::span<const std::uint8_t>> Value::try_binary() const {

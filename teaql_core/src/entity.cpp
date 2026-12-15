@@ -40,11 +40,16 @@ bool EntityJsonTraversal::enter(std::string_view entity, std::uintptr_t address)
     });
     if (strict_limits_) {
         const auto [max_depth, max_nodes] = *strict_limits_;
-        if (path_.size() >= max_depth || visited_ > max_nodes) {
-            failure_ = EntityJsonTraversalError::Limit;
-        } else if (cycle) {
-            failure_ = EntityJsonTraversalError::Cycle;
-        }
+        const auto record_traversal_failure = [&]() {
+            if (path_.size() >= max_depth || visited_ > max_nodes) {
+                failure_ = EntityJsonTraversalError::Limit;
+                return;
+            }
+            if (cycle) {
+                failure_ = EntityJsonTraversalError::Cycle;
+            }
+        };
+        record_traversal_failure();
     }
     const bool expand = path_.size() < 128 && !cycle && !failure_;
     path_.emplace_back(String(entity, memory_resource()), address);
@@ -78,20 +83,29 @@ Result<BaseEntityData, EntityError> BaseEntityData::from_values_map(Memory r,
     };
     if (auto it = values.find("id"); it != values.end()) {
         const auto& v = it->second;
-        if (auto n = std::get_if<std::uint64_t>(&v.data)) {
-            data.id = *n;
-        } else if (auto n = std::get_if<std::int64_t>(&v.data); n && *n >= 0) {
-            data.id = std::uint64_t(*n);
-        } else if (!std::holds_alternative<std::monostate>(v.data)) {
+        const auto read_id = [&] {
+            if (auto n = std::get_if<std::uint64_t>(&v.data)) {
+                data.id = *n;
+                return true;
+            }
+            if (auto n = std::get_if<std::int64_t>(&v.data); n && *n >= 0) {
+                data.id = std::uint64_t(*n);
+                return true;
+            }
+            return std::holds_alternative<std::monostate>(v.data);
+        };
+        if (!read_id()) {
             return invalid("id", v);
         }
     }
     if (auto it = values.find("version"); it != values.end()) {
         const auto& v = it->second;
+        if (!std::holds_alternative<std::int64_t>(v.data) &&
+            !std::holds_alternative<std::monostate>(v.data)) {
+            return invalid("version", v);
+        }
         if (auto n = std::get_if<std::int64_t>(&v.data)) {
             data.version = *n;
-        } else if (!std::holds_alternative<std::monostate>(v.data)) {
-            return invalid("version", v);
         }
     }
     for (const auto& [key, value] : values) {

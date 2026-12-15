@@ -46,64 +46,70 @@ public:
                 continue;
             }
             if (!mutation_) {
-                if (batch.kind == GraphMutationKind::Create) {
-                    BatchInsertCommand command(std::allocator_arg, Allocator(r), batch.entity);
-                    for (const auto& item : batch.items) {
-                        command.batch_values.emplace_back(item.values);
-                        command.trace_chains.emplace_back(trace(r, item.scope_token));
+                const auto prepare_batch = [&]() -> std::optional<R> {
+                    if (batch.kind == GraphMutationKind::Create) {
+                        BatchInsertCommand command(std::allocator_arg, Allocator(r), batch.entity);
+                        for (const auto& item : batch.items) {
+                            command.batch_values.emplace_back(item.values);
+                            command.trace_chains.emplace_back(trace(r, item.scope_token));
+                        }
+                        mutation_ = &EntityDataServiceAccess::execute_prepared_batch_insert(
+                            service_, command);
+                        return {};
                     }
-                    mutation_ =
-                        &EntityDataServiceAccess::execute_prepared_batch_insert(service_, command);
-                } else if (batch.kind == GraphMutationKind::Update) {
-                    BatchUpdateCommand command(std::allocator_arg, Allocator(r), batch.entity);
-                    for (const auto& field : batch.update_fields) {
-                        command.update_fields.emplace_back(field);
+                    if (batch.kind == GraphMutationKind::Update) {
+                        BatchUpdateCommand command(std::allocator_arg, Allocator(r), batch.entity);
+                        for (const auto& field : batch.update_fields) {
+                            command.update_fields.emplace_back(field);
+                        }
+                        for (const auto& item : batch.items) {
+                            auto id = item.values.fields.find(std::string_view("id"));
+                            if (id == item.values.fields.end()) {
+                                return missing_id("update", batch.entity);
+                            }
+                            command.batch_ids.emplace_back(id->second);
+                            command.batch_values.emplace_back(item.values);
+                            auto version = item.values.fields.find(std::string_view("version"));
+                            command.batch_expected_versions.emplace_back(
+                                version != item.values.fields.end() &&
+                                        std::holds_alternative<std::int64_t>(version->second.data)
+                                    ? std::optional<std::int64_t>(
+                                          std::get<std::int64_t>(version->second.data))
+                                    : std::nullopt);
+                            command.batch_old_values.emplace_back(clone_in(r, item.old_values));
+                            command.trace_chains.emplace_back(trace(r, item.scope_token));
+                        }
+                        mutation_ = &EntityDataServiceAccess::execute_prepared_batch_update(
+                            service_, command);
+                        return {};
                     }
-                    for (const auto& item : batch.items) {
+                    if (batch.kind == GraphMutationKind::Recover) {
+                        const auto& item = batch.items[item_];
                         auto id = item.values.fields.find(std::string_view("id"));
                         if (id == item.values.fields.end()) {
-                            return missing_id("update", batch.entity);
+                            return fail(RuntimeError::graph(r, "recover item missing identity"));
                         }
-                        command.batch_ids.emplace_back(id->second);
-                        command.batch_values.emplace_back(item.values);
                         auto version = item.values.fields.find(std::string_view("version"));
-                        command.batch_expected_versions.emplace_back(
-                            version != item.values.fields.end() &&
-                                    std::holds_alternative<std::int64_t>(version->second.data)
-                                ? std::optional<std::int64_t>(
-                                      std::get<std::int64_t>(version->second.data))
-                                : std::nullopt);
-                        command.batch_old_values.emplace_back(clone_in(r, item.old_values));
-                        command.trace_chains.emplace_back(trace(r, item.scope_token));
-                    }
-                    mutation_ =
-                        &EntityDataServiceAccess::execute_prepared_batch_update(service_, command);
-                } else if (batch.kind == GraphMutationKind::Recover) {
-                    const auto& item = batch.items[item_];
-                    auto id = item.values.fields.find(std::string_view("id"));
-                    if (id == item.values.fields.end()) {
-                        return fail(RuntimeError::graph(r, "recover item missing identity"));
-                    }
-                    auto version = item.values.fields.find(std::string_view("version"));
-                    auto original = version == item.values.fields.end()
-                                        ? std::optional<std::int64_t>{}
-                                        : version->second.try_i64();
-                    if (!original) {
-                        return fail(
-                            RuntimeError::graph(r, "recover item missing original version"));
-                    }
-                    RecoverCommand command(
-                        std::allocator_arg, Allocator(r), batch.entity, id->second, *original);
-                    for (const auto& field : item.update_fields) {
-                        if (auto value = item.values.fields.find(field);
-                            value != item.values.fields.end()) {
-                            command.value(field, value->second);
+                        auto original = version == item.values.fields.end()
+                                            ? std::optional<std::int64_t>{}
+                                            : version->second.try_i64();
+                        if (!original) {
+                            return fail(
+                                RuntimeError::graph(r, "recover item missing original version"));
                         }
+                        RecoverCommand command(
+                            std::allocator_arg, Allocator(r), batch.entity, id->second, *original);
+                        for (const auto& field : item.update_fields) {
+                            if (auto value = item.values.fields.find(field);
+                                value != item.values.fields.end()) {
+                                command.value(field, value->second);
+                            }
+                        }
+                        command.trace_chain = trace(r, item.scope_token);
+                        auto scoped = EntityDataServiceAccess::scoped(service_, batch.entity);
+                        mutation_ = &EntityDataServiceAccess::recover_internal(scoped, command);
+                        return {};
                     }
-                    command.trace_chain = trace(r, item.scope_token);
-                    auto scoped = EntityDataServiceAccess::scoped(service_, batch.entity);
-                    mutation_ = &EntityDataServiceAccess::recover_internal(scoped, command);
-                } else {
                     auto& item = batch.items[item_];
                     auto id = item.values.fields.find(std::string_view("id"));
                     if (id == item.values.fields.end()) {
@@ -120,6 +126,10 @@ public:
                     auto lineage = trace(r, item.scope_token);
                     mutation_ = &EntityDataServiceAccess::delete_scoped_internal(
                         service_, command, lineage);
+                    return {};
+                };
+                if (auto outcome = prepare_batch()) {
+                    return outcome;
                 }
             }
             forwarding_.attach(mutation_->wake_signal(), wake);

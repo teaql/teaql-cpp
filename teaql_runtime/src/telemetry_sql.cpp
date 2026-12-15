@@ -46,10 +46,10 @@ public:
     void finish(SqlExecutionOutcome outcome) override {
         if (outcome == SqlExecutionOutcome::Success) {
             scope_.success(RuntimeAttributes(scope_.memory_resource()));
-        } else {
-            scope_.failure(outcome == SqlExecutionOutcome::Cancelled ? "sql_execution_cancelled"
-                                                                     : "sql_execution_failure");
+            return;
         }
+        scope_.failure(outcome == SqlExecutionOutcome::Cancelled ? "sql_execution_cancelled"
+                                                                 : "sql_execution_failure");
     }
 
 private:

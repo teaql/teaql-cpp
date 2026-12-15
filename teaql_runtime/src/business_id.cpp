@@ -58,15 +58,18 @@ void append_number(String& out, std::uint64_t value, unsigned width = 0) {
 String date_text(Memory r, Date date) {
     String out(r);
     auto year = date.year();
-    if (year < 0) {
-        out += '-';
-        append_number(out, std::uint64_t(-std::int64_t(year)), 4);
-    } else {
+    const auto append_year_sign = [&]() {
+        if (year < 0) {
+            out += '-';
+            append_number(out, std::uint64_t(-std::int64_t(year)), 4);
+            return;
+        }
         if (year > 9999) {
             out += '+';
         }
         append_number(out, std::uint64_t(year), 4);
-    }
+    };
+    append_year_sign();
     append_number(out, date.month(), 2);
     append_number(out, date.day(), 2);
     return out;

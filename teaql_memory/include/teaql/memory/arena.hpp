@@ -242,7 +242,8 @@ private:
             auto* storage = static_cast<std::byte*>(allocate(offset + sizeof(Cleanup), alignment));
             object = reinterpret_cast<T*>(storage);
             cleanup = reinterpret_cast<Cleanup*>(storage + offset);
-        } else {
+        }
+        if constexpr (!(!std::is_trivially_destructible_v<T>)) {
             object = static_cast<T*>(allocate(sizeof(T), alignof(T)));
         }
         ++constructing_;

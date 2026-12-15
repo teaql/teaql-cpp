@@ -50,30 +50,38 @@ Result<ScalarInput, StatisticalPlanError> scalar(Memory memory,
                 using T = std::remove_cvref_t<decltype(value)>;
                 if constexpr (std::same_as<T, std::monostate> || std::same_as<T, std::int64_t>) {
                     return DataType::I64;
-                } else if constexpr (std::same_as<T, TypedNull>) {
+                }
+                if constexpr (std::same_as<T, TypedNull>) {
                     return value.type;
-                } else if constexpr (std::same_as<T, std::uint64_t>) {
+                }
+                if constexpr (std::same_as<T, std::uint64_t>) {
                     return value <= std::uint64_t(std::numeric_limits<std::int64_t>::max())
                                ? std::optional<DataType>(DataType::U64)
                                : std::nullopt;
-                } else if constexpr (std::same_as<T, double>) {
+                }
+                if constexpr (std::same_as<T, double>) {
                     return std::isfinite(value) ? std::optional<DataType>(DataType::F64)
                                                 : std::nullopt;
-                } else if constexpr (std::same_as<T, Decimal>) {
-                    return DataType::Decimal;
-                } else if constexpr (std::same_as<T, String>) {
-                    return DataType::Text;
-                } else if constexpr (std::same_as<T, bool>) {
-                    return DataType::Bool;
-                } else if constexpr (std::same_as<T, Date>) {
-                    return DataType::Date;
-                } else if constexpr (std::same_as<T, Timestamp>) {
-                    return DataType::Timestamp;
-                } else if constexpr (std::same_as<T, Json>) {
-                    return DataType::Json;
-                } else {
-                    return std::nullopt;
                 }
+                if constexpr (std::same_as<T, Decimal>) {
+                    return DataType::Decimal;
+                }
+                if constexpr (std::same_as<T, String>) {
+                    return DataType::Text;
+                }
+                if constexpr (std::same_as<T, bool>) {
+                    return DataType::Bool;
+                }
+                if constexpr (std::same_as<T, Date>) {
+                    return DataType::Date;
+                }
+                if constexpr (std::same_as<T, Timestamp>) {
+                    return DataType::Timestamp;
+                }
+                if constexpr (std::same_as<T, Json>) {
+                    return DataType::Json;
+                }
+                return std::nullopt;
             },
             expression.literal.data);
         if (!type) {

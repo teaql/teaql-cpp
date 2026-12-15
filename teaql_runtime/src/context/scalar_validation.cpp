@@ -83,13 +83,19 @@ void UserContext::collect_numeric_property_results(std::string_view name,
         }
         std::string_view expected;
         switch (property.data_type) {
-        case DataType::I64:
-            if (property.is_int32 && !value.try_i32()) {
-                expected = "an exact signed 32-bit Integer";
-            } else if (!value.try_i64()) {
-                expected = "an exact signed 64-bit integer";
-            }
+        case DataType::I64: {
+            const auto describe_expected_type = [&]() {
+                if (property.is_int32 && !value.try_i32()) {
+                    expected = "an exact signed 32-bit Integer";
+                    return;
+                }
+                if (!value.try_i64()) {
+                    expected = "an exact signed 64-bit integer";
+                }
+            };
+            describe_expected_type();
             break;
+        }
         case DataType::U64:
             if (!value.try_u64()) {
                 expected = "an exact unsigned 64-bit integer";

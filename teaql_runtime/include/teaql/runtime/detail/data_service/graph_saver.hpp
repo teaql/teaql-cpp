@@ -213,41 +213,44 @@ public:
                 }
                 executor_.emplace(std::allocator_arg, Allocator(r), executor.value());
             }
-            if (root_) {
-                auto descriptor = context_.require_entity(node_.entity);
-                if (!descriptor) {
-                    return fail(std::move(descriptor).error());
+            const auto prepare_plan = [&]() -> std::optional<GraphSaveResult> {
+                if (root_) {
+                    auto descriptor = context_.require_entity(node_.entity);
+                    if (!descriptor) {
+                        return fail(std::move(descriptor).error());
+                    }
+                    auto* id = descriptor.value().get().id_property();
+                    if (!id) {
+                        String message("entity ", r);
+                        message += node_.entity;
+                        message += " has no id property";
+                        return fail(RuntimeError::graph(r, message));
+                    }
+                    id_property_ = id->name;
+                    auto current = node_.values.fields.find(id_property_);
+                    Value missing(r, std::int64_t(0));
+                    root_key_.emplace(std::allocator_arg,
+                                      Allocator(r),
+                                      node_.entity,
+                                      current == node_.values.fields.end() ? missing
+                                                                           : current->second);
+                    auto cancelled = reject_cancelled_new_root(*root_, *root_key_);
+                    if (!cancelled) {
+                        return fail(std::move(cancelled).error());
+                    }
+                    auto policy =
+                        ledger_policy_plan_from(context_, node_, *root_, context_.get(changes_));
+                    if (!policy) {
+                        return fail(std::move(policy).error());
+                    }
+                    auto governance = context_.review_mutation_plan(policy.value());
+                    if (!governance) {
+                        return fail(std::move(governance).error());
+                    }
+                    governance_.emplace(
+                        std::allocator_arg, Allocator(r), std::move(governance).value());
+                    return {};
                 }
-                auto* id = descriptor.value().get().id_property();
-                if (!id) {
-                    String message("entity ", r);
-                    message += node_.entity;
-                    message += " has no id property";
-                    return fail(RuntimeError::graph(r, message));
-                }
-                id_property_ = id->name;
-                auto current = node_.values.fields.find(id_property_);
-                Value missing(r, std::int64_t(0));
-                root_key_.emplace(std::allocator_arg,
-                                  Allocator(r),
-                                  node_.entity,
-                                  current == node_.values.fields.end() ? missing : current->second);
-                auto cancelled = reject_cancelled_new_root(*root_, *root_key_);
-                if (!cancelled) {
-                    return fail(std::move(cancelled).error());
-                }
-                auto policy =
-                    ledger_policy_plan_from(context_, node_, *root_, context_.get(changes_));
-                if (!policy) {
-                    return fail(std::move(policy).error());
-                }
-                auto governance = context_.review_mutation_plan(policy.value());
-                if (!governance) {
-                    return fail(std::move(governance).error());
-                }
-                governance_.emplace(
-                    std::allocator_arg, Allocator(r), std::move(governance).value());
-            } else {
                 if (!planning_) {
                     auto& service = context_.template make<EntityDataService<E>>(
                         context_, node_.entity, *executor_);
@@ -272,6 +275,10 @@ public:
                 }
                 governance_.emplace(
                     std::allocator_arg, Allocator(r), std::move(governance).value());
+                return {};
+            };
+            if (auto outcome = prepare_plan()) {
+                return outcome;
             }
             phase_ = Phase::Begin;
         }
@@ -290,17 +297,27 @@ public:
                 return fail(save_provider_error(r, copy_or_take_error(*completed, *result)));
             }
             transaction_ = &result->value().get();
-            if (root_) {
-                execution_ = &make_operation<Execution, LedgerSaveExecution<ProviderError>>(
-                    r, context_, *transaction_, node_, *root_, changes_, *root_key_, id_property_);
-            } else {
+            const auto start_execution = [&]() {
+                if (root_) {
+                    execution_ = &make_operation<Execution, LedgerSaveExecution<ProviderError>>(
+                        r,
+                        context_,
+                        *transaction_,
+                        node_,
+                        *root_,
+                        changes_,
+                        *root_key_,
+                        id_property_);
+                    return;
+                }
                 ResourceBorrow<Tx> borrow(
                     std::allocator_arg, Allocator(r), *transaction_, resource_arena(r));
                 auto& service =
                     context_.template make<EntityDataService<Tx>>(context_, node_.entity, borrow);
                 execution_ = &EntityDataServiceAccess::execute_graph_plan_internal(
                     service, std::move(*plan_));
-            }
+            };
+            start_execution();
             // Retain the unwrapped child if wrapper allocation throws; cancel
             // and join it before releasing the acquired native transaction.
             execution_ = &with_mutation_governance(context_, *governance_, *execution_);
@@ -318,13 +335,16 @@ public:
                 return {};
             }
             forwarding_.reset();
-            if (*result) {
-                saved_.emplace(std::allocator_arg, Allocator(r), result->value());
-                terminal_ = &transaction_->commit(r);
-            } else {
+            const auto store_graph = [&]() {
+                if (*result) {
+                    saved_.emplace(std::allocator_arg, Allocator(r), result->value());
+                    terminal_ = &transaction_->commit(r);
+                    return;
+                }
                 error_ = &result->error();
                 terminal_ = &transaction_->rollback(r);
-            }
+            };
+            store_graph();
             phase_ = Phase::Terminal;
         }
         forwarding_.attach(terminal_->wake_signal(), wake);

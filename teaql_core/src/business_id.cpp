@@ -135,11 +135,13 @@ String BusinessIdScope::canonical_key(Memory r) const {
         for (char c : field) {
             if (c == '%') {
                 result += "%25";
-            } else if (c == '|') {
-                result += "%7C";
-            } else {
-                result += c;
+                continue;
             }
+            if (c == '|') {
+                result += "%7C";
+                continue;
+            }
+            result += c;
         }
     }
     return result;

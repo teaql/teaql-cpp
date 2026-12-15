@@ -39,17 +39,20 @@ void attach_relation_aggregate_rows(std::span<CompactRow> parents,
         auto value = default_aggregate_value(r, aggregate.single_result);
         if (auto* key = keys[index].get(plan.local_key)) {
             if (auto it = buckets.find(graph_identity_key(r, *key)); it != buckets.end()) {
-                if (aggregate.single_result) {
-                    const auto& row = it->second.front();
-                    value = row.len() == 1 ? clone_in(r, row.values().front())
-                                           : Value(r, row.into_map(r));
-                } else {
+                const auto load_relation = [&]() {
+                    if (aggregate.single_result) {
+                        const auto& row = it->second.front();
+                        value = row.len() == 1 ? clone_in(r, row.values().front())
+                                               : Value(r, row.into_map(r));
+                        return;
+                    }
                     Value::List list(r);
                     for (const auto& row : it->second) {
                         list.emplace_back(row.into_map(r));
                     }
                     value = Value(r, list);
-                }
+                };
+                load_relation();
             }
         }
         parent.insert(aggregate.alias, value);

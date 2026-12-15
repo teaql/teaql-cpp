@@ -31,9 +31,9 @@ inline void write_debug(DebugWriter& writer, const RelationLoadPlan& value) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.query);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("children", [&](auto& out) {
             out.sequence(value.children, [](auto& inner, const auto& child) {

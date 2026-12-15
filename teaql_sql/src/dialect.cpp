@@ -64,15 +64,20 @@ void validate_schema_shape(Memory r, const PropertyDescriptor& property) {
         error.reason = reason;
         throw error;
     };
-    if (property.data_type == DataType::Text) {
-        if (property.max_length == 0) {
-            invalid("max_length must be greater than zero");
+    const auto validate_property_type = [&]() {
+        if (property.data_type == DataType::Text) {
+            if (property.max_length == 0) {
+                invalid("max_length must be greater than zero");
+            }
+            return;
         }
-    } else if (property.max_length) {
-        String reason("max_length is only valid for Text, not ", r);
-        reason += type_name(property.data_type);
-        invalid(reason);
-    }
+        if (property.max_length) {
+            String reason("max_length is only valid for Text, not ", r);
+            reason += type_name(property.data_type);
+            invalid(reason);
+        }
+    };
+    validate_property_type();
     if (property.data_type == DataType::Decimal) {
         auto p = property.numeric_precision, s = property.numeric_scale;
         if (!p && !s) {
@@ -93,7 +98,9 @@ void validate_schema_shape(Memory r, const PropertyDescriptor& property) {
             invalid(reason);
         }
         invalid("numeric_precision and numeric_scale must be specified together");
-    } else if (property.numeric_precision || property.numeric_scale) {
+        return;
+    }
+    if (property.numeric_precision || property.numeric_scale) {
         String reason("numeric_precision/numeric_scale are only valid for Decimal, not ", r);
         reason += type_name(property.data_type);
         invalid(reason);
@@ -133,9 +140,9 @@ String quote_identifier_bytes(Memory r, std::string_view ident, std::string_view
             out += quote;
             out += quote;
             index += quote.size();
-        } else {
-            out += ident[index++];
+            continue;
         }
+        out += ident[index++];
     }
     out += quote;
     return out;
@@ -153,25 +160,32 @@ String quote_identifier_if_needed(Memory r, std::string_view ident, char32_t quo
     }
     std::array<char, 4> bytes{};
     std::size_t size;
-    if (code <= 0x7f) {
-        bytes[0] = static_cast<char>(code);
-        size = 1;
-    } else if (code <= 0x7ff) {
-        bytes[0] = static_cast<char>(0xc0 | (code >> 6));
-        bytes[1] = static_cast<char>(0x80 | (code & 0x3f));
-        size = 2;
-    } else if (code <= 0xffff) {
-        bytes[0] = static_cast<char>(0xe0 | (code >> 12));
-        bytes[1] = static_cast<char>(0x80 | ((code >> 6) & 0x3f));
-        bytes[2] = static_cast<char>(0x80 | (code & 0x3f));
-        size = 3;
-    } else {
+    const auto encode_character = [&]() {
+        if (code <= 0x7f) {
+            bytes[0] = static_cast<char>(code);
+            size = 1;
+            return;
+        }
+        if (code <= 0x7ff) {
+            bytes[0] = static_cast<char>(0xc0 | (code >> 6));
+            bytes[1] = static_cast<char>(0x80 | (code & 0x3f));
+            size = 2;
+            return;
+        }
+        if (code <= 0xffff) {
+            bytes[0] = static_cast<char>(0xe0 | (code >> 12));
+            bytes[1] = static_cast<char>(0x80 | ((code >> 6) & 0x3f));
+            bytes[2] = static_cast<char>(0x80 | (code & 0x3f));
+            size = 3;
+            return;
+        }
         bytes[0] = static_cast<char>(0xf0 | (code >> 18));
         bytes[1] = static_cast<char>(0x80 | ((code >> 12) & 0x3f));
         bytes[2] = static_cast<char>(0x80 | ((code >> 6) & 0x3f));
         bytes[3] = static_cast<char>(0x80 | (code & 0x3f));
         size = 4;
-    }
+    };
+    encode_character();
     return quote_identifier_bytes(r, ident, std::string_view(bytes.data(), size));
 }
 
@@ -420,9 +434,9 @@ String SqlDialect::compile_select_sql(Memory r,
                         r, SqlCompileError::Code::InvalidFunctionArguments, source.error().message);
                 }
                 parts.emplace_back(compile_expr(r, entity, *expression, params));
-            } else {
-                parts.emplace_back(column_sql(r, entity, field));
+                continue;
             }
+            parts.emplace_back(column_sql(r, entity, field));
         }
         sql += " GROUP BY ";
         sql += join(r, parts, ", ");
@@ -994,15 +1008,20 @@ String SqlDialect::compile_subquery(Memory r,
                                     SqlBindings& params) const {
     auto lhs = compile_expr(r, entity, left, params);
     std::string_view sql_op;
-    if (op == BinaryOp::In || op == BinaryOp::InLarge) {
-        sql_op = "IN";
-    } else if (op == BinaryOp::NotIn || op == BinaryOp::NotInLarge) {
-        sql_op = "NOT IN";
-    } else {
+    const auto select_membership_operator = [&]() {
+        if (op == BinaryOp::In || op == BinaryOp::InLarge) {
+            sql_op = "IN";
+            return;
+        }
+        if (op == BinaryOp::NotIn || op == BinaryOp::NotInLarge) {
+            sql_op = "NOT IN";
+            return;
+        }
         constexpr std::string_view names[] = {
             "Eq", "Ne", "Gt", "Gte", "Lt", "Lte", "Like", "NotLike"};
         fail(r, SqlCompileError::Code::InvalidSubQueryOperator, names[unsigned(op)]);
-    }
+    };
+    select_membership_operator();
     bool statistical = !query.group_by_fields.empty() || !query.aggregates.empty() ||
                        query.has_aggregate_projection();
     const auto* metadata = detail::compilation_metadata(params);
@@ -1028,73 +1047,80 @@ String SqlDialect::compile_subquery(Memory r,
         return name;
     };
     String subquery(r);
-    if (query.requires_statistical_plan()) {
-        detail::CompilationMetadata fallback(std::allocator_arg, Allocator(r));
-        if (!metadata) {
-            if (!query.object_group_bys.empty()) {
+    const auto compile_selection = [&]() {
+        if (query.requires_statistical_plan()) {
+            detail::CompilationMetadata fallback(std::allocator_arg, Allocator(r));
+            if (!metadata) {
+                if (!query.object_group_bys.empty()) {
+                    fail(r,
+                         SqlCompileError::Code::InvalidFunctionArguments,
+                         "layered statistical membership requires registered metadata");
+                }
+                fallback.descriptors.emplace_back(sub_entity);
+                metadata = &fallback;
+            }
+            auto planned = StatisticalPlan::build(r, query, [&](std::string_view name) {
+                return metadata->find(name);
+            });
+            if (!planned) {
+                fail(r, SqlCompileError::Code::InvalidFunctionArguments, planned.error().message);
+            }
+            const auto& plan = planned.value();
+            String key(r);
+            const auto select_key = [&]() {
+                if (query.projection.size() == 1) {
+                    key = query.projection.front();
+                    return;
+                }
+                if (query.projection.empty() && plan.layers.size() == 1 &&
+                    plan.dimensions.empty() && plan.measures.size() == 1) {
+                    key = path_name(plan.measures.front().output_path);
+                    return;
+                }
                 fail(r,
                      SqlCompileError::Code::InvalidFunctionArguments,
-                     "layered statistical membership requires registered metadata");
+                     "statistical membership requires exactly one selected result key");
+            };
+            select_key();
+            Vector<String> candidates(r);
+            for (std::size_t index = 0; index < plan.dimensions.size(); ++index) {
+                if (path_name(plan.dimensions[index].output_path) == key) {
+                    String label("__teaql_d", r);
+                    number(label, index);
+                    candidates.emplace_back(std::move(label));
+                }
             }
-            fallback.descriptors.emplace_back(sub_entity);
-            metadata = &fallback;
-        }
-        auto planned = StatisticalPlan::build(r, query, [&](std::string_view name) {
-            return metadata->find(name);
-        });
-        if (!planned) {
-            fail(r, SqlCompileError::Code::InvalidFunctionArguments, planned.error().message);
-        }
-        const auto& plan = planned.value();
-        String key(r);
-        if (query.projection.size() == 1) {
-            key = query.projection.front();
-        } else if (query.projection.empty() && plan.layers.size() == 1 && plan.dimensions.empty() &&
-                   plan.measures.size() == 1) {
-            key = path_name(plan.measures.front().output_path);
-        } else {
-            fail(r,
-                 SqlCompileError::Code::InvalidFunctionArguments,
-                 "statistical membership requires exactly one selected result key");
-        }
-        Vector<String> candidates(r);
-        for (std::size_t index = 0; index < plan.dimensions.size(); ++index) {
-            if (path_name(plan.dimensions[index].output_path) == key) {
-                String label("__teaql_d", r);
-                number(label, index);
-                candidates.emplace_back(std::move(label));
+            for (std::size_t index = 0; index < plan.measures.size(); ++index) {
+                if (path_name(plan.measures[index].output_path) == key) {
+                    String label("__teaql_m", r);
+                    number(label, index);
+                    candidates.emplace_back(std::move(label));
+                }
             }
-        }
-        for (std::size_t index = 0; index < plan.measures.size(); ++index) {
-            if (path_name(plan.measures[index].output_path) == key) {
-                String label("__teaql_m", r);
-                number(label, index);
-                candidates.emplace_back(std::move(label));
+            if (candidates.size() != 1) {
+                fail(r,
+                     SqlCompileError::Code::InvalidFunctionArguments,
+                     "membership key is not an unambiguous selected statistical result");
             }
+            {
+                detail::SqlBindingScope subquery_scope(params, {}, false);
+                subquery = detail::compile_statistical_plan_sql(r, *this, plan, params);
+            }
+            auto alias = quote_ident(r, "__teaql_membership");
+            String field(alias, r);
+            field.append(".").append(quote_ident(r, candidates.front()));
+            String wrapped("SELECT ", r);
+            wrapped.append(field)
+                .append(" FROM (")
+                .append(subquery)
+                .append(") AS ")
+                .append(alias)
+                .append(" WHERE ")
+                .append(field)
+                .append(" IS NOT NULL");
+            subquery = std::move(wrapped);
+            return;
         }
-        if (candidates.size() != 1) {
-            fail(r,
-                 SqlCompileError::Code::InvalidFunctionArguments,
-                 "membership key is not an unambiguous selected statistical result");
-        }
-        {
-            detail::SqlBindingScope subquery_scope(params, {}, false);
-            subquery = detail::compile_statistical_plan_sql(r, *this, plan, params);
-        }
-        auto alias = quote_ident(r, "__teaql_membership");
-        String field(alias, r);
-        field.append(".").append(quote_ident(r, candidates.front()));
-        String wrapped("SELECT ", r);
-        wrapped.append(field)
-            .append(" FROM (")
-            .append(subquery)
-            .append(") AS ")
-            .append(alias)
-            .append(" WHERE ")
-            .append(field)
-            .append(" IS NOT NULL");
-        subquery = std::move(wrapped);
-    } else {
         const String* key = nullptr;
         if (statistical) {
             if (query.projection.size() != 1) {
@@ -1121,38 +1147,44 @@ String SqlDialect::compile_subquery(Memory r,
             detail::SqlBindingScope subquery_scope(params, {}, false);
             subquery = compile_select_sql(r, sub_entity, query, params);
         }
-        if (key) {
-            auto alias = quote_ident(r, "__teaql_membership");
-            String field(alias, r);
-            field.append(".").append(quote_ident(r, *key));
-            String wrapped("SELECT ", r);
-            wrapped.append(field)
-                .append(" FROM (")
-                .append(subquery)
-                .append(") AS ")
-                .append(alias)
-                .append(" WHERE ")
-                .append(field)
-                .append(" IS NOT NULL");
-            subquery = std::move(wrapped);
-        } else if (!sub_entity.inheritance_children.empty()) {
-            if (query.projection.size() != 1) {
-                fail(r,
-                     SqlCompileError::Code::InvalidFunctionArguments,
-                     "entity membership requires one selected key");
+        const auto append_column = [&]() {
+            if (key) {
+                auto alias = quote_ident(r, "__teaql_membership");
+                String field(alias, r);
+                field.append(".").append(quote_ident(r, *key));
+                String wrapped("SELECT ", r);
+                wrapped.append(field)
+                    .append(" FROM (")
+                    .append(subquery)
+                    .append(") AS ")
+                    .append(alias)
+                    .append(" WHERE ")
+                    .append(field)
+                    .append(" IS NOT NULL");
+                subquery = std::move(wrapped);
+                return;
             }
-            const auto alias = quote_ident(r, "__teaql_membership");
-            String wrapped("SELECT ", r);
-            wrapped.append(alias)
-                .append(".")
-                .append(quote_result_alias(r, query.projection.front()))
-                .append(" FROM (")
-                .append(subquery)
-                .append(") AS ")
-                .append(alias);
-            subquery = std::move(wrapped);
-        }
-    }
+            if (!sub_entity.inheritance_children.empty()) {
+                if (query.projection.size() != 1) {
+                    fail(r,
+                         SqlCompileError::Code::InvalidFunctionArguments,
+                         "entity membership requires one selected key");
+                }
+                const auto alias = quote_ident(r, "__teaql_membership");
+                String wrapped("SELECT ", r);
+                wrapped.append(alias)
+                    .append(".")
+                    .append(quote_result_alias(r, query.projection.front()))
+                    .append(" FROM (")
+                    .append(subquery)
+                    .append(") AS ")
+                    .append(alias);
+                subquery = std::move(wrapped);
+            }
+        };
+        append_column();
+    };
+    compile_selection();
     String out("(", r);
     out += lhs;
     out += ' ';
@@ -1200,24 +1232,28 @@ String SqlDialect::compile_in(Memory r,
     out += lhs;
     out += op == BinaryOp::In || op == BinaryOp::InLarge ? " IN (" : " NOT IN (";
     auto* list = right.kind == Expr::Kind::Value ? right.literal.as_list() : nullptr;
-    if (list) {
-        if (list->empty()) {
-            fail(r, SqlCompileError::Code::EmptyInList);
-        }
-        bool first = true;
-        for (const auto& value : *list) {
-            if (!first) {
-                out += ", ";
+    const auto compile_membership = [&]() {
+        if (list) {
+            if (list->empty()) {
+                fail(r, SqlCompileError::Code::EmptyInList);
             }
-            first = false;
-            params.push(value);
-            auto operand = Expr::value(r, value);
-            out += comparison_operand_sql(r, entity, operand, peers, placeholder(r, params.size()));
+            bool first = true;
+            for (const auto& value : *list) {
+                if (!first) {
+                    out += ", ";
+                }
+                first = false;
+                params.push(value);
+                auto operand = Expr::value(r, value);
+                out += comparison_operand_sql(
+                    r, entity, operand, peers, placeholder(r, params.size()));
+            }
+            return;
         }
-    } else {
         out +=
             comparison_operand_sql(r, entity, right, peers, compile_expr(r, entity, right, params));
-    }
+    };
+    compile_membership();
     out += "))";
     return out;
 }

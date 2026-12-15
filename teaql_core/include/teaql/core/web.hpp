@@ -59,7 +59,8 @@ struct WebStyle {
         auto value = to_json_value(entity.base().memory_resource());
         if constexpr (requires { entity.put_dynamic(STYLE_KEY, std::move(value)); }) {
             entity.put_dynamic(STYLE_KEY, std::move(value));
-        } else {
+        }
+        if constexpr (!(requires { entity.put_dynamic(STYLE_KEY, std::move(value)); })) {
             // Handwritten models without the CRTP helper retain the trait default.
             entity.base_mut().put_dynamic(STYLE_KEY, std::move(value));
         }
@@ -173,9 +174,9 @@ struct WebAction {
     WebAction& optional_warning_message(std::optional<std::string_view> value) {
         if (value) {
             warning_message = String(*value, resource_);
-        } else {
-            warning_message.reset();
+            return *this;
         }
+        warning_message.reset();
         return *this;
     }
 
@@ -274,13 +275,15 @@ struct WebResponse {
         if constexpr (!consuming && !detail::domain_copyable<T>) {
             throw std::invalid_argument(
                 "Borrowed entity projection requires an allocator-aware copy");
-        } else {
+        }
+        if constexpr (!(!consuming && !detail::domain_copyable<T>)) {
             auto result = success(owner);
             for (auto&& entity : entities) {
                 if constexpr (consuming) {
                     auto values = std::move(entity).into_values();
                     result.push_json(record_to_json_value(owner, values.fields));
-                } else {
+                }
+                if constexpr (!consuming) {
                     auto copy = detail::clone_in(owner, entity);
                     auto values = std::move(copy).into_values();
                     result.push_json(record_to_json_value(owner, values.fields));

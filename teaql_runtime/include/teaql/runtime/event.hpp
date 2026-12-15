@@ -294,9 +294,9 @@ struct RawAuditEvent {
         if (source) {
             auto copy = detail::clone_in(memory_resource(), *source);
             diagnostic_redactions_ = std::move(copy);
-        } else {
-            diagnostic_redactions_.reset();
+            return;
         }
+        diagnostic_redactions_.reset();
     }
 
     static RawAuditEvent created(Memory, std::string_view, const Record&);

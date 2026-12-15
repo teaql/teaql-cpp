@@ -57,19 +57,24 @@ public:
         try {
             auto next = table_->poll(state_, wake_);
             const T* item = nullptr;
-            if (next && *next) {
-                auto stored =
-                    static_cast<Arena*>(resource_)->template make_identified<T>(std::move(**next));
-                item = latest_item_ = &stored.object;
-                latest_slot_ = stored.slot;
-                if (table_->delivered) {
-                    table_->delivered(state_, *item);
+            const auto store_value = [&]() {
+                if (next && *next) {
+                    auto stored = static_cast<Arena*>(resource_)->template make_identified<T>(
+                        std::move(**next));
+                    item = latest_item_ = &stored.object;
+                    latest_slot_ = stored.slot;
+                    if (table_->delivered) {
+                        table_->delivered(state_, *item);
+                    }
+                    return;
                 }
-            } else if (next) {
-                table_->finish(state_, wake_);
-                status_ = StreamStatus::Ended;
-                quiescence_.reset();
-            }
+                if (next) {
+                    table_->finish(state_, wake_);
+                    status_ = StreamStatus::Ended;
+                    quiescence_.reset();
+                }
+            };
+            store_value();
             if (table_->prioritize_context_close && status_ == StreamStatus::Open) {
                 quiescence_.attach(detail::async_arena(resource_), this, [](void* self) noexcept {
                     static_cast<AsyncStream*>(self)->cancel();
@@ -168,7 +173,8 @@ private:
         if constexpr (requires(State& value) { value.cancel_and_wait(wake); }) {
             static_assert(noexcept(std::declval<State&>().cancel_and_wait(wake)));
             static_cast<State*>(state)->cancel_and_wait(wake);
-        } else {
+        }
+        if constexpr (!(requires(State& value) { value.cancel_and_wait(wake); })) {
             static_assert(noexcept(std::declval<State&>().cancel_and_wait()));
             static_cast<State*>(state)->cancel_and_wait();
         }
@@ -183,7 +189,8 @@ private:
             return Callback{[](void* state, const T& item) noexcept {
                 static_cast<State*>(state)->item_delivered(item);
             }};
-        } else {
+        }
+        if constexpr (!(requires(State& value, const T& item) { value.item_delivered(item); })) {
             return Callback{nullptr};
         }
     }
@@ -192,7 +199,8 @@ private:
     static constexpr bool prioritized_cleanup() {
         if constexpr (requires { State::prioritize_context_close; }) {
             return bool(State::prioritize_context_close);
-        } else {
+        }
+        if constexpr (!(requires { State::prioritize_context_close; })) {
             return false;
         }
     }
@@ -205,7 +213,8 @@ private:
             if constexpr (requires(State& value) { value.finish_and_wait(wake); }) {
                 static_assert(noexcept(std::declval<State&>().finish_and_wait(wake)));
                 static_cast<State*>(state)->finish_and_wait(wake);
-            } else {
+            }
+            if constexpr (!(requires(State& value) { value.finish_and_wait(wake); })) {
                 static_assert(noexcept(std::declval<State&>().finish_and_wait()));
                 static_cast<State*>(state)->finish_and_wait();
             }
@@ -215,7 +224,8 @@ private:
             if constexpr (requires(State& value) { value.fail_and_wait(wake); }) {
                 static_assert(noexcept(std::declval<State&>().fail_and_wait(wake)));
                 static_cast<State*>(state)->fail_and_wait(wake);
-            } else {
+            }
+            if constexpr (!(requires(State& value) { value.fail_and_wait(wake); })) {
                 cancel_state<State>(state, wake);
             }
         },
@@ -238,7 +248,8 @@ template <class T>
 T copy_or_take_item(AsyncStream<T>& stream, const T& item) {
     if constexpr (domain_copyable<T>) {
         return clone_in(stream.memory_resource(), item);
-    } else {
+    }
+    if constexpr (!(domain_copyable<T>)) {
         return stream.take_item();
     }
 }
@@ -247,7 +258,8 @@ template <class T, class E>
 E copy_or_take_error(AsyncStream<Result<T, E>>& stream, const Result<T, E>& item) {
     if constexpr (domain_copyable<E>) {
         return clone_in(stream.memory_resource(), item.error());
-    } else {
+    }
+    if constexpr (!(domain_copyable<E>)) {
         return std::move(stream.take_item()).error();
     }
 }

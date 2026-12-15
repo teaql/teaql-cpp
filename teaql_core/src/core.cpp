@@ -116,9 +116,9 @@ EntityDescriptor::EntityDescriptor(std::allocator_arg_t, Allocator a, const Enti
             }
         } while (
             !cell_->handles.compare_exchange_weak(count, count + 1, std::memory_order_relaxed));
-    } else {
-        cell_ = descriptor_cell(a.resource(), data);
+        return;
     }
+    cell_ = descriptor_cell(a.resource(), data);
 }
 
 EntityDescriptor::EntityDescriptor(std::allocator_arg_t, Allocator a, EntityDescriptor&& other)

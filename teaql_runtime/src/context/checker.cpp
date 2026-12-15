@@ -119,9 +119,9 @@ RuntimeHookResult UserContext::check_and_fix_values_scoped(std::string_view name
             auto found = before.find(field);
             if (found != before.end()) {
                 values.fields.insert_or_assign(String(field, vr), Value(vr, found->second));
-            } else {
-                values.fields.erase(field);
+                continue;
             }
+            values.fields.erase(field);
         }
     };
     checker_messages::detail::OriginActivation origin(*this, name, &location);
@@ -133,9 +133,9 @@ RuntimeHookResult UserContext::check_and_fix_values_scoped(std::string_view name
                 if (changed) {
                     checker->get().check_and_fix_for_mutation(
                         *this, values, location, results, *changed);
-                } else {
-                    checker->get().check_and_fix(*this, values, location, results);
+                    return;
                 }
+                checker->get().check_and_fix(*this, values, location, results);
             });
             for (auto& result : results) {
                 std::string_view owner =
@@ -245,9 +245,9 @@ detail::ContextCheckerAccess::check_storage_mutation(const UserContext& context,
             auto found = before.find(field);
             if (found != before.end()) {
                 values.fields.insert_or_assign(String(field, vr), Value(vr, found->second));
-            } else {
-                values.fields.erase(field);
+                continue;
             }
+            values.fields.erase(field);
         }
     }
     return result;

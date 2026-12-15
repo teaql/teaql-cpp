@@ -7,7 +7,8 @@
 #include <fcntl.h>
 #include <sys/random.h>
 #include <unistd.h>
-#else
+#endif
+#if !defined(__linux__)
 #include <random>
 #endif
 
@@ -19,14 +20,16 @@ void fill_secure_random(std::span<std::uint8_t> result) {
         auto count = ::getrandom(result.data() + offset, result.size() - offset, 0);
         if (count > 0) {
             offset += static_cast<std::size_t>(count);
-        } else if (count < 0 && errno == EINTR) {
             continue;
-        } else if (count < 0 && errno == ENOSYS) {
-            break;
-        } else {
-            throw std::system_error(
-                count == 0 ? EIO : errno, std::generic_category(), "Reference entropy acquisition");
         }
+        if (count < 0 && errno == EINTR) {
+            continue;
+        }
+        if (count < 0 && errno == ENOSYS) {
+            break;
+        }
+        throw std::system_error(
+            count == 0 ? EIO : errno, std::generic_category(), "Reference entropy acquisition");
     }
     if (offset == result.size()) {
         return;
@@ -49,14 +52,16 @@ void fill_secure_random(std::span<std::uint8_t> result) {
         auto count = ::read(descriptor.fd, result.data() + offset, result.size() - offset);
         if (count > 0) {
             offset += static_cast<std::size_t>(count);
-        } else if (count < 0 && errno == EINTR) {
             continue;
-        } else {
-            throw std::system_error(
-                count == 0 ? EIO : errno, std::generic_category(), "Reference entropy read");
         }
+        if (count < 0 && errno == EINTR) {
+            continue;
+        }
+        throw std::system_error(
+            count == 0 ? EIO : errno, std::generic_category(), "Reference entropy read");
     }
-#else
+#endif
+#if !defined(__linux__)
     std::random_device source;
     if (source.entropy() == 0) {
         throw std::runtime_error("Reference entropy source is unavailable");
@@ -102,17 +107,30 @@ std::optional<CryptoBytes> reference_unbase64(Memory r, std::string_view text) {
     unsigned count = 0;
     for (auto c : text) {
         unsigned value;
-        if (c >= 'A' && c <= 'Z') {
-            value = c - 'A';
-        } else if (c >= 'a' && c <= 'z') {
-            value = c - 'a' + 26;
-        } else if (c >= '0' && c <= '9') {
-            value = c - '0' + 52;
-        } else if (c == '-') {
-            value = 62;
-        } else if (c == '_') {
-            value = 63;
-        } else {
+        const auto decode_character = [&]() {
+            if (c >= 'A' && c <= 'Z') {
+                value = c - 'A';
+                return true;
+            }
+            if (c >= 'a' && c <= 'z') {
+                value = c - 'a' + 26;
+                return true;
+            }
+            if (c >= '0' && c <= '9') {
+                value = c - '0' + 52;
+                return true;
+            }
+            if (c == '-') {
+                value = 62;
+                return true;
+            }
+            if (c == '_') {
+                value = 63;
+                return true;
+            }
+            return false;
+        };
+        if (!decode_character()) {
             return {};
         }
         bits = (bits << 6) | value;
@@ -142,11 +160,10 @@ UtcDateTime reference_add(UtcDateTime time, ReferenceLifetime duration) {
     auto seconds = time.timestamp();
     auto nanos = time.timestamp_subsec_nanos();
     if (nanos >= 1'000'000'000) {
-        if (duration.seconds || duration.nanoseconds >= 2'000'000'000 - nanos) {
-            nanos -= 1'000'000'000;
-        } else {
+        if (!(duration.seconds || duration.nanoseconds >= 2'000'000'000 - nanos)) {
             return *UtcDateTime::from_timestamp(seconds, nanos + duration.nanoseconds);
         }
+        nanos -= 1'000'000'000;
     }
     auto delta = duration.seconds + (nanos + duration.nanoseconds >= 1'000'000'000);
     if (delta > std::uint64_t(std::numeric_limits<std::int64_t>::max()) ||

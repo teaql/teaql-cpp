@@ -93,11 +93,14 @@ void Arena::Quiescence::reset() noexcept {
     if (!arena_) {
         return;
     }
-    if (previous_) {
-        previous_->next_ = next_;
-    } else {
+    const auto unlink_previous = [&]() {
+        if (previous_) {
+            previous_->next_ = next_;
+            return;
+        }
         arena_->quiescence_head_ = next_;
-    }
+    };
+    unlink_previous();
     if (next_) {
         next_->previous_ = previous_;
     }

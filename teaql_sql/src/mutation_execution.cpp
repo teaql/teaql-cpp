@@ -21,11 +21,16 @@ mutation_statement_trace(Memory r, const MutationRequest& request, const BatchIn
         prefix.emplace_back(TraceKind::AuditReason, source->entity_type, node->intent.comment());
     }
     std::optional<std::size_t> repeated;
-    if (source->comment == prefix.front().comment) {
-        repeated = 0;
-    } else if (source->comment == prefix.back().comment) {
-        repeated = prefix.size() - 1;
-    }
+    const auto count_repetitions = [&]() {
+        if (source->comment == prefix.front().comment) {
+            repeated = 0;
+            return;
+        }
+        if (source->comment == prefix.back().comment) {
+            repeated = prefix.size() - 1;
+        }
+    };
+    count_repetitions();
     if (repeated) {
         prefix[*repeated] = clone_in(r, *source);
         trace.erase(source);
@@ -77,9 +82,9 @@ SqlIntentRedactions batch_mutation_redactions(Memory r,
                     for (const auto& child : command) {
                         pending.push_back(&child);
                     }
-                } else if constexpr (std::same_as<T, InsertCommand> ||
-                                     std::same_as<T, UpdateCommand> ||
-                                     std::same_as<T, RecoverCommand>) {
+                }
+                if constexpr (std::same_as<T, InsertCommand> || std::same_as<T, UpdateCommand> ||
+                              std::same_as<T, RecoverCommand>) {
                     auto* entity = cache.entity_descriptor(schema, command.entity);
                     capture(entity, command.values.fields);
                     if constexpr (std::same_as<T, UpdateCommand>) {
@@ -90,7 +95,10 @@ SqlIntentRedactions batch_mutation_redactions(Memory r,
                     if (auto* id = mutation_target_id(*item)) {
                         redactions.capture_target_id(*id);
                     }
-                } else {
+                }
+                if constexpr (!((std::same_as<T, MutationRequest::Batch>) ||
+                                (std::same_as<T, InsertCommand> || std::same_as<T, UpdateCommand> ||
+                                 std::same_as<T, RecoverCommand>))) {
                     redactions.capture_target_id(command.id);
                 }
             },
@@ -104,7 +112,9 @@ std::string_view mutation_entity_name(const MutationRequest& request) {
         [](const auto& command) -> std::string_view {
             if constexpr (std::same_as<std::decay_t<decltype(command)>, MutationRequest::Batch>) {
                 throw std::logic_error("batch has no single entity");
-            } else {
+            }
+            if constexpr (!(std::same_as<std::decay_t<decltype(command)>,
+                                         MutationRequest::Batch>)) {
                 return command.entity;
             }
         },
@@ -121,10 +131,13 @@ const Value* mutation_target_id(const MutationRequest& request) {
             using T = std::decay_t<decltype(command)>;
             if constexpr (std::same_as<T, MutationRequest::Batch>) {
                 return nullptr;
-            } else if constexpr (std::same_as<T, InsertCommand>) {
+            }
+            if constexpr (std::same_as<T, InsertCommand>) {
                 auto p = command.values.fields.find("id");
                 return p == command.values.fields.end() ? nullptr : &p->second;
-            } else {
+            }
+            if constexpr (!((std::same_as<T, MutationRequest::Batch>) ||
+                            (std::same_as<T, InsertCommand>))) {
                 return &command.id;
             }
         },
@@ -149,18 +162,20 @@ CompiledQuery compile_mutation(Memory r,
             using T = std::decay_t<decltype(command)>;
             if constexpr (std::same_as<T, InsertCommand>) {
                 return dialect.compile_insert(r, entity, command);
-            } else if constexpr (std::same_as<T, UpdateCommand>) {
+            }
+            if constexpr (std::same_as<T, UpdateCommand>) {
                 return guard ? dialect.compile_guarded_update(r, entity, command, *guard)
                              : dialect.compile_update(r, entity, command);
-            } else if constexpr (std::same_as<T, DeleteCommand>) {
+            }
+            if constexpr (std::same_as<T, DeleteCommand>) {
                 return guard ? dialect.compile_guarded_delete(r, entity, command, *guard)
                              : dialect.compile_delete(r, entity, command);
-            } else if constexpr (std::same_as<T, RecoverCommand>) {
+            }
+            if constexpr (std::same_as<T, RecoverCommand>) {
                 return guard ? dialect.compile_guarded_recover(r, entity, command, *guard)
                              : dialect.compile_recover(r, entity, command);
-            } else {
-                throw std::logic_error("batch must compile each leaf separately");
             }
+            throw std::logic_error("batch must compile each leaf separately");
         },
         request.data);
 }

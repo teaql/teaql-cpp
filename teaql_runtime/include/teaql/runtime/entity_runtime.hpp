@@ -136,11 +136,13 @@ struct GraphPayload {
             }
             if constexpr (copyable) {
                 return clone_in(r, value);
-            } else {
+            }
+            if constexpr (!copyable) {
                 throw std::invalid_argument(
                     "Non-copyable graph payload belongs to another Context");
             }
-        } else {
+        }
+        if constexpr (!(requires { value.memory_resource(); })) {
             return move_in(r, std::move(value));
         }
     }
@@ -168,7 +170,8 @@ struct GraphPayload<SmartList<T>> {
         }
         if constexpr (copyable) {
             return clone_in(r, value);
-        } else {
+        }
+        if constexpr (!copyable) {
             throw std::invalid_argument("Non-copyable graph list belongs to another Context");
         }
     }
@@ -451,19 +454,22 @@ public:
             if (auto entity_id = value->id_value().try_u64()) {
                 auto key = std::tuple(view, std::type_index(typeid(T)), *entity_id);
                 auto found = option_entities_->index.find(key);
-                if (found == option_entities_->index.end()) {
-                    option_entities_->index.emplace(
-                        key,
-                        std::optional<detail::EntityRelationKey>(std::in_place,
-                                                                 std::allocator_arg,
-                                                                 Allocator(r),
-                                                                 view,
-                                                                 owner,
-                                                                 id,
-                                                                 relation));
-                } else {
+                const auto retain_options = [&]() {
+                    if (found == option_entities_->index.end()) {
+                        option_entities_->index.emplace(
+                            key,
+                            std::optional<detail::EntityRelationKey>(std::in_place,
+                                                                     std::allocator_arg,
+                                                                     Allocator(r),
+                                                                     view,
+                                                                     owner,
+                                                                     id,
+                                                                     relation));
+                        return;
+                    }
                     found->second.reset();
-                }
+                };
+                retain_options();
             }
         }
         detail::RelationIdentityVisitor visitor = nullptr;
@@ -1018,11 +1024,15 @@ private:
             if (stored) {
                 validate_operand_storage(resource, *stored);
             }
-        } else if constexpr (requires { stored.memory_resource(); }) {
+            return;
+        }
+        if constexpr (requires { stored.memory_resource(); }) {
             if (stored.memory_resource() != resource) {
                 throw std::invalid_argument("Scalar storage requires an explicit destination copy");
             }
-        } else if constexpr (requires { stored.get_allocator().resource(); }) {
+            return;
+        }
+        if constexpr (requires { stored.get_allocator().resource(); }) {
             if (stored.get_allocator().resource() != resource) {
                 throw std::invalid_argument("Scalar storage requires an explicit destination copy");
             }
@@ -1033,32 +1043,45 @@ private:
     static std::optional<Scalar> scalar_operand(Memory resource, const Value& operand) {
         if constexpr (std::same_as<Scalar, Json>) {
             return operand.to_json_value(resource);
-        } else if constexpr (std::same_as<Scalar, String>) {
+        }
+        if constexpr (std::same_as<Scalar, String>) {
             if (auto text = operand.try_text()) {
                 detail::trim(*text);
                 return String(*text, resource);
             }
-        } else if constexpr (std::same_as<Scalar, bool>) {
+        }
+        if constexpr (std::same_as<Scalar, bool>) {
             return operand.try_bool();
-        } else if constexpr (std::signed_integral<Scalar>) {
+        }
+        if constexpr (std::signed_integral<Scalar>) {
             if (auto value = operand.try_i64()) {
                 return static_cast<Scalar>(*value);
             }
-        } else if constexpr (std::unsigned_integral<Scalar>) {
+        }
+        if constexpr (std::unsigned_integral<Scalar>) {
             if (auto value = operand.try_u64()) {
                 return static_cast<Scalar>(*value);
             }
-        } else if constexpr (std::floating_point<Scalar>) {
+        }
+        if constexpr (std::floating_point<Scalar>) {
             if (auto value = operand.try_f64()) {
                 return static_cast<Scalar>(*value);
             }
-        } else if constexpr (std::same_as<Scalar, Decimal>) {
+        }
+        if constexpr (std::same_as<Scalar, Decimal>) {
             return operand.try_decimal();
-        } else if constexpr (std::same_as<Scalar, Date>) {
+        }
+        if constexpr (std::same_as<Scalar, Date>) {
             return operand.try_date();
-        } else if constexpr (std::same_as<Scalar, Timestamp>) {
+        }
+        if constexpr (std::same_as<Scalar, Timestamp>) {
             return operand.try_timestamp();
-        } else {
+        }
+        if constexpr (!((std::same_as<Scalar, Json>) || (std::same_as<Scalar, String>) ||
+                        (std::same_as<Scalar, bool>) || (std::signed_integral<Scalar>) ||
+                        (std::unsigned_integral<Scalar>) || (std::floating_point<Scalar>) ||
+                        (std::same_as<Scalar, Decimal>) || (std::same_as<Scalar, Date>) ||
+                        (std::same_as<Scalar, Timestamp>))) {
             static_assert(std::same_as<Scalar, void>, "Unsupported generated scalar storage");
         }
         return std::nullopt;
@@ -1095,14 +1118,21 @@ public:
         }
         validate_operand_storage(resource, stored);
         if constexpr (requires { stored.has_value(); }) {
-            if (std::holds_alternative<std::monostate>(operand.data)) {
-                stored.reset();
-            } else if (auto value =
-                           scalar_operand<typename Scalar::value_type>(resource, operand)) {
-                stored.emplace(std::move(*value));
+            const auto assign_optional = [&]() {
+                if (std::holds_alternative<std::monostate>(operand.data)) {
+                    stored.reset();
+                    return;
+                }
+                if (auto value = scalar_operand<typename Scalar::value_type>(resource, operand)) {
+                    stored.emplace(std::move(*value));
+                }
+            };
+            assign_optional();
+        }
+        if constexpr (!(requires { stored.has_value(); })) {
+            if (auto value = scalar_operand<Scalar>(resource, operand)) {
+                stored = std::move(*value);
             }
-        } else if (auto value = scalar_operand<Scalar>(resource, operand)) {
-            stored = std::move(*value);
         }
         state.set(key, field, operand);
     }
@@ -1136,9 +1166,9 @@ public:
         for (auto field = values.fields.begin(); field != values.fields.end();) {
             if (!loaded.is_loaded(field->first)) {
                 field = values.fields.erase(field);
-            } else {
-                ++field;
+                continue;
             }
+            ++field;
         }
     }
 
@@ -1171,13 +1201,18 @@ public:
                                   std::string_view field,
                                   std::optional<String>& stored,
                                   const Value& operand) {
-        if (std::holds_alternative<std::monostate>(operand.data)) {
-            stored.reset();
-        } else if (auto text = operand.try_text()) {
-            detail::trim(*text);
-            String normalized(*text, state.memory_resource());
-            stored.emplace(std::move(normalized));
-        }
+        const auto assign_relation = [&]() {
+            if (std::holds_alternative<std::monostate>(operand.data)) {
+                stored.reset();
+                return;
+            }
+            if (auto text = operand.try_text()) {
+                detail::trim(*text);
+                String normalized(*text, state.memory_resource());
+                stored.emplace(std::move(normalized));
+            }
+        };
+        assign_relation();
         state.set(key, field, operand);
     }
 
@@ -1205,7 +1240,8 @@ public:
         Value operand(r, time);
         if constexpr (std::same_as<T, Json>) {
             stored = operand.to_json_value(r);
-        } else if constexpr (std::same_as<T, std::optional<Json>>) {
+        }
+        if constexpr (std::same_as<T, std::optional<Json>>) {
             auto normalized = operand.to_json_value(r);
             stored.emplace(std::move(normalized));
         }
@@ -1268,31 +1304,38 @@ public:
                 if (auto value = changed->try_text()) {
                     return String(*value, r);
                 }
-            } else if constexpr (std::same_as<T, bool>) {
+            }
+            if constexpr (std::same_as<T, bool>) {
                 if (auto value = changed->try_bool()) {
                     return *value;
                 }
-            } else if constexpr (std::unsigned_integral<T>) {
+            }
+            if constexpr (std::unsigned_integral<T>) {
                 if (auto value = changed->try_u64()) {
                     return static_cast<T>(*value);
                 }
-            } else if constexpr (std::signed_integral<T>) {
+            }
+            if constexpr (std::signed_integral<T>) {
                 if (auto value = changed->try_i64()) {
                     return static_cast<T>(*value);
                 }
-            } else if constexpr (std::floating_point<T>) {
+            }
+            if constexpr (std::floating_point<T>) {
                 if (auto value = changed->try_f64()) {
                     return static_cast<T>(*value);
                 }
-            } else if constexpr (std::same_as<T, Decimal>) {
+            }
+            if constexpr (std::same_as<T, Decimal>) {
                 if (auto value = changed->try_decimal()) {
                     return *value;
                 }
-            } else if constexpr (std::same_as<T, Date>) {
+            }
+            if constexpr (std::same_as<T, Date>) {
                 if (auto value = changed->try_date()) {
                     return *value;
                 }
-            } else if constexpr (std::same_as<T, Timestamp>) {
+            }
+            if constexpr (std::same_as<T, Timestamp>) {
                 if (auto value = changed->try_timestamp()) {
                     return *value;
                 }

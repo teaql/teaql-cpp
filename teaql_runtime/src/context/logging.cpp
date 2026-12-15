@@ -208,13 +208,18 @@ void UserContext::record_metadata_log(const ExecutionMetadata& metadata) const {
     sensitive.elapsed = elapsed(metadata.started_at, metadata.ended_at);
     sensitive.result_count = metadata.result_count;
     sensitive.affected_rows = metadata.affected_rows;
-    if (metadata.result_count) {
-        sensitive.result_summary = number(r, *metadata.result_count);
-        sensitive.result_summary += " rows returned";
-    } else if (metadata.affected_rows) {
-        sensitive.result_summary = number(r, *metadata.affected_rows);
-        sensitive.result_summary += " rows affected";
-    }
+    const auto summarize_result = [&]() {
+        if (metadata.result_count) {
+            sensitive.result_summary = number(r, *metadata.result_count);
+            sensitive.result_summary += " rows returned";
+            return;
+        }
+        if (metadata.affected_rows) {
+            sensitive.result_summary = number(r, *metadata.affected_rows);
+            sensitive.result_summary += " rows affected";
+        }
+    };
+    summarize_result();
     auto safe = detail::sql_entry_projection(r, sensitive, false);
     export_sql_diagnostic(safe);
     if (!logging) {

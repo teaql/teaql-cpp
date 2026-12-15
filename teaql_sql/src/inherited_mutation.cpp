@@ -9,13 +9,14 @@ std::optional<std::int64_t> inherited_mutation_version(const MutationRequest& re
             using T = std::decay_t<decltype(command)>;
             if constexpr (std::same_as<T, InsertCommand>) {
                 return 1;
-            } else if constexpr (std::same_as<T, UpdateCommand> || std::same_as<T, DeleteCommand>) {
-                return command.expected_version_value;
-            } else if constexpr (std::same_as<T, RecoverCommand>) {
-                return command.expected_version;
-            } else {
-                throw std::logic_error("An inherited physical request cannot be a batch");
             }
+            if constexpr (std::same_as<T, UpdateCommand> || std::same_as<T, DeleteCommand>) {
+                return command.expected_version_value;
+            }
+            if constexpr (std::same_as<T, RecoverCommand>) {
+                return command.expected_version;
+            }
+            throw std::logic_error("An inherited physical request cannot be a batch");
         },
         request.data);
 }
@@ -57,8 +58,10 @@ plan_inherited_mutation(Memory memory,
             const auto policy = SqlIntentRedactions::field_policy(logical, property.name);
             if (policy == SqlParameterLogPolicy::Unknown) {
                 storage.audit_mask_fields_declared = false;
-            } else if (policy == SqlParameterLogPolicy::Masked ||
-                       policy == SqlParameterLogPolicy::Credential) {
+                continue;
+            }
+            if (policy == SqlParameterLogPolicy::Masked ||
+                policy == SqlParameterLogPolicy::Credential) {
                 storage.audit_mask_fields.emplace_back(property.name);
             }
         }
@@ -75,7 +78,8 @@ plan_inherited_mutation(Memory memory,
                 using T = std::decay_t<decltype(command)>;
                 if constexpr (std::same_as<T, InsertCommand>) {
                     retain_declared(command.values);
-                } else if constexpr (std::same_as<T, UpdateCommand>) {
+                }
+                if constexpr (std::same_as<T, UpdateCommand>) {
                     retain_declared(command.values);
                     if (index != 0) {
                         command.expected_version_value.reset();
@@ -87,12 +91,14 @@ plan_inherited_mutation(Memory memory,
                             return property && !property->is_id;
                         });
                     }
-                } else if constexpr (std::same_as<T, DeleteCommand>) {
+                }
+                if constexpr (std::same_as<T, DeleteCommand>) {
                     if (index != 0) {
                         keep = !command.soft_delete;
                         command.expected_version_value.reset();
                     }
-                } else if constexpr (std::same_as<T, RecoverCommand>) {
+                }
+                if constexpr (std::same_as<T, RecoverCommand>) {
                     retain_declared(command.values);
                     if (index != 0) {
                         keep = !command.values.fields.empty();
@@ -104,7 +110,11 @@ plan_inherited_mutation(Memory memory,
                             recovered_update->trace_chain = clone_in(memory, command.trace_chain);
                         }
                     }
-                } else {
+                }
+                if constexpr (!((std::same_as<T, InsertCommand>) ||
+                                (std::same_as<T, UpdateCommand>) ||
+                                (std::same_as<T, DeleteCommand>) ||
+                                (std::same_as<T, RecoverCommand>))) {
                     throw std::logic_error(
                         "Expand batches before planning joined physical statements");
                 }

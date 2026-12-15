@@ -101,7 +101,8 @@ public:
                         return fail(std::move(prepared).error());
                     }
                     command_ = std::move(prepared).value();
-                } else if constexpr (std::same_as<C, UpdateCommand>) {
+                }
+                if constexpr (std::same_as<C, UpdateCommand>) {
                     auto prepared = service_.prepare_update_command(command_);
                     if (!prepared) {
                         return fail(std::move(prepared).error());
@@ -117,7 +118,8 @@ public:
                         auto result = [&] {
                             if constexpr (std::same_as<C, DeleteCommand>) {
                                 return hook->get().before_delete(r, context, command_);
-                            } else {
+                            }
+                            if constexpr (!(std::same_as<C, DeleteCommand>)) {
                                 return hook->get().before_recover(r, context, command_);
                             }
                         }();
@@ -133,7 +135,8 @@ public:
                         auto result = [&] {
                             if constexpr (std::same_as<C, DeleteCommand>) {
                                 return policy->enforce_delete(r, context, command_);
-                            } else {
+                            }
+                            if constexpr (!(std::same_as<C, DeleteCommand>)) {
                                 return policy->enforce_recover(r, context, command_);
                             }
                         }();
@@ -167,7 +170,8 @@ public:
                     return fail(std::move(successor).error());
                 }
                 next_version_ = successor.value();
-            } else if constexpr (std::same_as<C, BatchUpdateCommand>) {
+            }
+            if constexpr (std::same_as<C, BatchUpdateCommand>) {
                 for (auto version : command_.batch_expected_versions) {
                     auto successor = mutation_version::updated(r, command_.entity, version);
                     if (!successor) {
@@ -179,15 +183,20 @@ public:
             const auto& base = EntityDataServiceAccess::context_service(service_);
             if constexpr (std::same_as<C, InsertCommand>) {
                 child_ = &base.insert(command_);
-            } else if constexpr (std::same_as<C, UpdateCommand>) {
+            }
+            if constexpr (std::same_as<C, UpdateCommand>) {
                 child_ = &base.update(command_);
-            } else if constexpr (std::same_as<C, DeleteCommand>) {
+            }
+            if constexpr (std::same_as<C, DeleteCommand>) {
                 child_ = &base.delete_command(command_);
-            } else if constexpr (std::same_as<C, RecoverCommand>) {
+            }
+            if constexpr (std::same_as<C, RecoverCommand>) {
                 child_ = &base.recover(command_);
-            } else if constexpr (std::same_as<C, BatchInsertCommand>) {
+            }
+            if constexpr (std::same_as<C, BatchInsertCommand>) {
                 child_ = &base.batch_insert(command_);
-            } else {
+            }
+            if constexpr (std::same_as<C, BatchUpdateCommand>) {
                 child_ = &base.batch_update(command_);
             }
         }
@@ -207,7 +216,8 @@ public:
             if (!sent) {
                 return fail(std::move(sent).error());
             }
-        } else if constexpr (std::same_as<C, UpdateCommand>) {
+        }
+        if constexpr (std::same_as<C, UpdateCommand>) {
             Vector<String> fields(r);
             for (const auto& [name, v] : command_.values.fields) {
                 fields.emplace_back(name);
@@ -218,7 +228,8 @@ public:
             if (!sent) {
                 return fail(std::move(sent).error());
             }
-        } else if constexpr (std::same_as<C, DeleteCommand>) {
+        }
+        if constexpr (std::same_as<C, DeleteCommand>) {
             auto event = RawAuditEvent::deleted_with_old_values(
                 r, command_.entity, command_.id, command_.expected_version_value, {});
             TraceChain trace(lineage_, r);
@@ -227,7 +238,8 @@ public:
             if (!sent) {
                 return fail(std::move(sent).error());
             }
-        } else if constexpr (std::same_as<C, RecoverCommand>) {
+        }
+        if constexpr (std::same_as<C, RecoverCommand>) {
             auto event = RawAuditEvent::recovered_with_changes(r,
                                                                command_.entity,
                                                                command_.id,
@@ -242,7 +254,9 @@ public:
             if (!sent) {
                 return fail(std::move(sent).error());
             }
-        } else {
+        }
+        if constexpr (!((std::same_as<C, InsertCommand>) || (std::same_as<C, UpdateCommand>) ||
+                        (std::same_as<C, DeleteCommand>) || (std::same_as<C, RecoverCommand>))) {
             for (std::size_t i = 0; i < command_.batch_values.size(); ++i) {
                 std::span<const TraceNode> trace =
                     i < command_.trace_chains.size()
@@ -255,7 +269,8 @@ public:
                         TraceChain copy(trace.begin(), trace.end(), r);
                         e.trace_chain.swap(copy);
                         return e;
-                    } else {
+                    }
+                    if constexpr (!(std::same_as<C, BatchInsertCommand>)) {
                         std::optional<Record> old;
                         if (i < command_.batch_old_values.size() && command_.batch_old_values[i]) {
                             old.emplace(clone_record(r, command_.batch_old_values[i]->fields));
@@ -345,7 +360,8 @@ private:
             if (!result) {
                 return RuntimeHookResult::err(r, std::move(result).error());
             }
-        } else if constexpr (std::same_as<C, DeleteCommand>) {
+        }
+        if constexpr (std::same_as<C, DeleteCommand>) {
             if (command_.soft_delete) {
                 auto result =
                     mutation_version::deleted(r, command_.entity, command_.expected_version_value);
@@ -353,7 +369,8 @@ private:
                     return RuntimeHookResult::err(r, std::move(result).error());
                 }
             }
-        } else if constexpr (std::same_as<C, RecoverCommand>) {
+        }
+        if constexpr (std::same_as<C, RecoverCommand>) {
             auto result =
                 mutation_version::recovered(r, command_.entity, command_.expected_version);
             if (!result) {

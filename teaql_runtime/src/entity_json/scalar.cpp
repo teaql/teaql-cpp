@@ -161,11 +161,18 @@ std::optional<Timestamp> date_time(std::string_view text, bool& precision) {
     }
     auto zone = text.substr(offset);
     if (zone != "Z" && zone != "z") {
-        if (zone.starts_with("−")) {
-            zone.remove_prefix(3);
-        } else if (zone.starts_with('+') || zone.starts_with('-')) {
-            zone.remove_prefix(1);
-        } else {
+        const auto strip_sign = [&]() {
+            if (zone.starts_with("−")) {
+                zone.remove_prefix(3);
+                return true;
+            }
+            if (zone.starts_with('+') || zone.starts_with('-')) {
+                zone.remove_prefix(1);
+                return true;
+            }
+            return false;
+        };
+        if (!strip_sign()) {
             return {};
         }
         if (zone.size() != 5 || zone[2] != ':' || zone[0] < '0' || zone[0] > '9' || zone[1] < '0' ||
@@ -278,13 +285,12 @@ Value read_scalar(const Field& field,
     case Kind::Type::Float:
     case Kind::Type::Double:
         if (auto value = number_f64(node); value && std::isfinite(*value)) {
-            if (field.kind.type == Kind::Type::Float) {
-                const float narrowed = float(*value);
-                if (std::isfinite(narrowed)) {
-                    return Value(r, double(narrowed));
-                }
-            } else {
+            if (field.kind.type != Kind::Type::Float) {
                 return Value(r, *value);
+            }
+            const float narrowed = float(*value);
+            if (std::isfinite(narrowed)) {
+                return Value(r, double(narrowed));
             }
         }
         break;

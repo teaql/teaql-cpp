@@ -34,7 +34,8 @@ public:
             auto entity = std::move(*audited_).into_entity();
             if constexpr (Ledger) {
                 root_ = entity.entity_runtime_state();
-            } else {
+            }
+            if constexpr (!Ledger) {
                 root_ = borrow_entity_runtime_state(entity);
                 use_ledger_ = root_.has_value() || entity.has_pending_dynamic_mutations() ||
                               entity.dynamic_field_values();
@@ -152,24 +153,32 @@ public:
                     bool dirty = !root_->current_change_set().is_empty() ||
                                  !root_->deleted_keys().empty() || !root_->new_keys().empty() ||
                                  !root_->recovered_keys().empty();
-                    if (dirty) {
-                        auto descriptor = context_.require_entity(node.value().entity);
-                        if (!descriptor) {
-                            return fail(std::move(descriptor).error());
+                    const auto prepare_record = [&]() -> std::optional<R> {
+                        if (dirty) {
+                            auto descriptor = context_.require_entity(node.value().entity);
+                            if (!descriptor) {
+                                return fail(std::move(descriptor).error());
+                            }
+                            preserve_ = can_preserve_loaded_relations(
+                                *root_, root_key, descriptor.value().get());
+                            save_ = &saver_->get().save_ledger_dyn(
+                                context_, std::move(node).value(), *root_);
+                            ledger_path_ = true;
+                            return {};
                         }
-                        preserve_ = can_preserve_loaded_relations(
-                            *root_, root_key, descriptor.value().get());
-                        save_ = &saver_->get().save_ledger_dyn(
-                            context_, std::move(node).value(), *root_);
-                        ledger_path_ = true;
-                    } else if (graph_is_unchanged(node.value())) {
-                        undo_->accept();
-                        undo_.reset();
-                        return decode_unchanged_ledger_entity<T>(r,
-                                                                 std::move(node).value(),
-                                                                 *root_,
-                                                                 original_state,
-                                                                 original_relations_);
+                        if (graph_is_unchanged(node.value())) {
+                            undo_->accept();
+                            undo_.reset();
+                            return decode_unchanged_ledger_entity<T>(r,
+                                                                     std::move(node).value(),
+                                                                     *root_,
+                                                                     original_state,
+                                                                     original_relations_);
+                        }
+                        return {};
+                    };
+                    if (auto outcome = prepare_record()) {
+                        return outcome;
                     }
                 }
                 if (!save_) {
@@ -273,7 +282,8 @@ struct AuditedSaveExt {
             auto& work = detail::with_graph_fix_scope(context, child);
             return context.observe_runtime_mutation_request(
                 detail::MutationRequestEntityName<T>{context.memory_resource()}, work);
-        } else {
+        }
+        if constexpr (!(requires { T::generated_ledger_carrier; })) {
             auto& child =
                 make_operation<Result<T, RuntimeError>, detail::AuditedAutomaticSave<T, false>>(
                     context.memory_resource(), context, std::move(audited));

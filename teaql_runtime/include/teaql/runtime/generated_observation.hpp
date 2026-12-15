@@ -61,17 +61,17 @@ public:
                         std::make_obj_using_allocator<RuntimeAttributeValue>(
                             Allocator(memory), std::uint64_t(result->value().data.size())));
                     scope_->success(attributes);
-                } else {
-                    scope_->failure("query_error");
+                    return result;
                 }
-            } else {
-                user_context.record_local_runtime_result(
-                    "QUERY",
-                    *result ? std::nullopt
-                            : std::optional<std::string_view>(runtime_error_category(
-                                  runtime_error_boundary_ ? std::string_view("RuntimeError")
-                                                          : resource_type_name<E>())));
+                scope_->failure("query_error");
+                return result;
             }
+            user_context.record_local_runtime_result(
+                "QUERY",
+                *result ? std::nullopt
+                        : std::optional<std::string_view>(runtime_error_category(
+                              runtime_error_boundary_ ? std::string_view("RuntimeError")
+                                                      : resource_type_name<E>())));
         }
         return result;
     }

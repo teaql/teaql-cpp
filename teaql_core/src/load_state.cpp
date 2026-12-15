@@ -223,43 +223,51 @@ void LoadedSnapshot::mark(std::string_view field, bool loaded) {
         if (!selected_names_) {
             selected_names_.emplace(owner_);
         }
-        if (loaded) {
-            selected_names_->emplace(field);
-        } else {
+        const auto set_name_loaded = [&]() {
+            if (loaded) {
+                selected_names_->emplace(field);
+                return;
+            }
             auto item = selected_names_->find(field);
             if (item != selected_names_->end()) {
                 selected_names_->erase(item);
             }
-        }
+        };
+        set_name_loaded();
         if (selected_names_->empty()) {
             selected_names_.reset();
         }
-    } else if (auto index = type.index(field)) {
+        return;
+    }
+    if (auto index = type.index(field)) {
         if (*index < 64) {
             if (loaded) {
                 bits_ |= std::uint64_t{1} << *index;
-            } else {
-                bits_ &= ~(std::uint64_t{1} << *index);
-            }
-        } else {
-            if (is_loaded(field) == loaded) {
                 return;
             }
-            if (shared_overflow_) {
-                overflow_.emplace(shared_overflow_->get().fields, owner_);
-                shared_overflow_.reset();
-            }
-            if (!overflow_) {
-                overflow_.emplace(owner_);
-            }
+            bits_ &= ~(std::uint64_t{1} << *index);
+            return;
+        }
+        if (is_loaded(field) == loaded) {
+            return;
+        }
+        if (shared_overflow_) {
+            overflow_.emplace(shared_overflow_->get().fields, owner_);
+            shared_overflow_.reset();
+        }
+        if (!overflow_) {
+            overflow_.emplace(owner_);
+        }
+        const auto set_index_loaded = [&]() {
             if (loaded) {
                 overflow_->insert(*index);
-            } else {
-                overflow_->erase(*index);
+                return;
             }
-            if (overflow_->empty()) {
-                overflow_.reset();
-            }
+            overflow_->erase(*index);
+        };
+        set_index_loaded();
+        if (overflow_->empty()) {
+            overflow_.reset();
         }
     }
 }
@@ -452,9 +460,9 @@ LoadedSnapshot::Borrow SnapshotPool::publish(LoadedSnapshot state) {
             retained += entries.size();
             if (entries.empty()) {
                 bucket = layout->second.erase(bucket);
-            } else {
-                ++bucket;
+                continue;
             }
+            ++bucket;
         }
     }
     // Freeze only new auxiliary payloads. Same-scope snapshot clones borrow these

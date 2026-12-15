@@ -102,29 +102,37 @@ String format_value(Memory r, const Value& value) {
             using T = std::decay_t<decltype(data)>;
             if constexpr (std::same_as<T, std::monostate> || std::same_as<T, TypedNull>) {
                 return String("null", r);
-            } else if constexpr (std::same_as<T, bool>) {
+            }
+            if constexpr (std::same_as<T, bool>) {
                 return String(data ? "true" : "false", r);
-            } else if constexpr (std::integral<T>) {
+            }
+            if constexpr (std::integral<T> && !std::same_as<T, bool>) {
                 return integer_text(r, data);
-            } else if constexpr (std::same_as<T, double>) {
+            }
+            if constexpr (std::same_as<T, double>) {
                 String out(r);
                 detail::append_float(out, data, false);
                 return out;
-            } else if constexpr (std::same_as<T, String>) {
-                return String(data, r);
-            } else if constexpr (std::same_as<T, Json>) {
-                return data.dump(r);
-            } else if constexpr (std::same_as<T, Timestamp>) {
-                return integer_text(r, data.as_millis());
-            } else if constexpr (std::same_as<T, Date> || std::same_as<T, Decimal>) {
-                return data.to_string(r);
-            } else if constexpr (std::same_as<T, Value::Object>) {
-                return String("<object>", r);
-            } else if constexpr (std::same_as<T, Value::Binary>) {
-                return String("<binary>", r);
-            } else {
-                return String("<list>", r);
             }
+            if constexpr (std::same_as<T, String>) {
+                return String(data, r);
+            }
+            if constexpr (std::same_as<T, Json>) {
+                return data.dump(r);
+            }
+            if constexpr (std::same_as<T, Timestamp>) {
+                return integer_text(r, data.as_millis());
+            }
+            if constexpr (std::same_as<T, Date> || std::same_as<T, Decimal>) {
+                return data.to_string(r);
+            }
+            if constexpr (std::same_as<T, Value::Object>) {
+                return String("<object>", r);
+            }
+            if constexpr (std::same_as<T, Value::Binary>) {
+                return String("<binary>", r);
+            }
+            return String("<list>", r);
         },
         value.data);
 }

@@ -20,44 +20,55 @@ EntityKey::EntityKey(std::allocator_arg_t, Allocator a, std::string_view name, c
             if constexpr (std::same_as<T, bool>) {
                 kind_ = Kind::Bool;
                 identity_ = Value(r, v);
-            } else if constexpr (std::same_as<T, std::int64_t>) {
+            }
+            if constexpr (std::same_as<T, std::int64_t>) {
                 if (v < 0) {
                     kind_ = Kind::I64;
                     identity_ = Value(r, v);
-                } else {
-                    kind_ = Kind::U64;
-                    identity_ = Value(r, std::uint64_t(v));
+                    return;
                 }
-            } else if constexpr (std::same_as<T, std::uint64_t>) {
+                kind_ = Kind::U64;
+                identity_ = Value(r, std::uint64_t(v));
+            }
+            if constexpr (std::same_as<T, std::uint64_t>) {
                 kind_ = Kind::U64;
                 identity_ = Value(r, v);
-            } else if constexpr (std::same_as<T, double>) {
+            }
+            if constexpr (std::same_as<T, double>) {
                 kind_ = Kind::F64;
                 identity_ = Value(r, std::bit_cast<std::uint64_t>(v));
-            } else if constexpr (std::same_as<T, Decimal>) {
+            }
+            if constexpr (std::same_as<T, Decimal>) {
                 kind_ = Kind::Decimal;
                 identity_ = Value(r, v);
-            } else if constexpr (std::same_as<T, String>) {
+            }
+            if constexpr (std::same_as<T, String>) {
                 kind_ = Kind::Text;
                 identity_ = Value(r, v);
-            } else if constexpr (std::same_as<T, Date>) {
+            }
+            if constexpr (std::same_as<T, Date>) {
                 kind_ = Kind::Date;
                 identity_ = Value(r, v);
-            } else if constexpr (std::same_as<T, Timestamp>) {
+            }
+            if constexpr (std::same_as<T, Timestamp>) {
                 kind_ = Kind::Timestamp;
                 identity_ = Value(r, v);
-            } else if constexpr (std::same_as<T, Json>) {
+            }
+            if constexpr (std::same_as<T, Json>) {
                 kind_ = Kind::Other;
                 String text("json:", r);
                 text += v.dump(r);
                 identity_ = Value(r, text);
-            } else if constexpr (std::same_as<T, Value::Binary>) {
+            }
+            if constexpr (std::same_as<T, Value::Binary>) {
                 kind_ = Kind::Other;
                 identity_ = Value(r, detail::binary_key(r, v));
-            } else if constexpr (std::same_as<T, Value::Object>) {
+            }
+            if constexpr (std::same_as<T, Value::Object>) {
                 kind_ = Kind::Other;
                 identity_ = Value(r, "object");
-            } else if constexpr (std::same_as<T, Value::List>) {
+            }
+            if constexpr (std::same_as<T, Value::List>) {
                 kind_ = Kind::Other;
                 identity_ = Value(r, "list");
             }
@@ -120,9 +131,9 @@ void write_debug(DebugWriter& writer, const EntityKey& key) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *key.symbols_);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("id_key", [&](auto& out) {
             if (key.kind_ == EntityKey::Kind::Null) {
@@ -145,11 +156,16 @@ void write_debug(DebugWriter& writer, const EntityKey& key) {
                         using T = std::decay_t<decltype(value)>;
                         if constexpr (std::same_as<T, Timestamp>) {
                             inner.integer(value.as_millis());
-                        } else if constexpr (std::same_as<T, bool> || std::integral<T> ||
-                                             std::same_as<T, String> || std::same_as<T, Decimal> ||
-                                             std::same_as<T, Date>) {
+                        }
+                        if constexpr (std::same_as<T, bool> || std::integral<T> ||
+                                      std::same_as<T, String> || std::same_as<T, Decimal> ||
+                                      std::same_as<T, Date>) {
                             write_debug(inner, value);
-                        } else {
+                        }
+                        if constexpr (!((std::same_as<T, Timestamp>) ||
+                                        (std::same_as<T, bool> || std::integral<T> ||
+                                         std::same_as<T, String> || std::same_as<T, Decimal> ||
+                                         std::same_as<T, Date>))) {
                             throw std::logic_error("Invalid cached entity identity diagnostic");
                         }
                     },

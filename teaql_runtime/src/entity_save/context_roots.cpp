@@ -34,9 +34,9 @@ append_location(Memory resource, const ObjectLocation& base, const ObjectLocatio
     for (const auto& segment : path.segments()) {
         if (const auto* name = std::get_if<String>(&segment.data)) {
             result.member(*name);
-        } else {
-            result.element(std::get<std::size_t>(segment.data));
+            continue;
         }
+        result.element(std::get<std::size_t>(segment.data));
     }
     return result;
 }

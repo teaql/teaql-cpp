@@ -35,9 +35,9 @@ void all_changes(RawAuditEvent& event, const Record& values, bool old) {
         std::optional<Value> absent;
         if (old) {
             event.changes.emplace_back(field, copy, absent);
-        } else {
-            event.changes.emplace_back(field, absent, copy);
+            continue;
         }
+        event.changes.emplace_back(field, absent, copy);
     }
 }
 

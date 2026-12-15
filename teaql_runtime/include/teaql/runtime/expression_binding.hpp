@@ -78,9 +78,9 @@ public:
         if (stamp_ && scope_.is_open()) {
             if (stamp_->generation == std::numeric_limits<std::uint64_t>::max()) {
                 stamp_->alive = false;
-            } else {
-                ++stamp_->generation;
+                return;
             }
+            ++stamp_->generation;
         }
     }
 

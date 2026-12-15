@@ -34,27 +34,27 @@ inline bool teaql_is_empty(const Value& value) {
             using T = std::decay_t<decltype(item)>;
             if constexpr (std::same_as<T, std::monostate>) {
                 return true;
-            } else if constexpr (std::same_as<T, String> || std::same_as<T, Value::List> ||
-                                 std::same_as<T, Value::Object>) {
+            }
+            if constexpr (std::same_as<T, String> || std::same_as<T, Value::List> ||
+                          std::same_as<T, Value::Object>) {
                 return item.empty();
-            } else if constexpr (std::same_as<T, Json>) {
+            }
+            if constexpr (std::same_as<T, Json>) {
                 return std::visit(
                     [](const auto& v) -> bool {
                         using J = std::decay_t<decltype(v)>;
                         if constexpr (std::same_as<J, std::monostate>) {
                             return true;
-                        } else if constexpr (std::same_as<J, String> ||
-                                             std::same_as<J, Json::Array> ||
-                                             std::same_as<J, Json::Object>) {
-                            return v.empty();
-                        } else {
-                            return false;
                         }
+                        if constexpr (std::same_as<J, String> || std::same_as<J, Json::Array> ||
+                                      std::same_as<J, Json::Object>) {
+                            return v.empty();
+                        }
+                        return false;
                     },
                     item.data);
-            } else {
-                return false; // In particular TypedNull is NOT empty in Rust 5.0.5.
             }
+            return false; // In particular TypedNull is NOT empty in Rust 5.0.5.
         },
         value.data);
 }
@@ -80,7 +80,8 @@ template <class T>
 auto expression_result(Memory owner, T&& result) {
     if constexpr (std::is_lvalue_reference_v<T>) {
         return clone_in(owner, result);
-    } else {
+    }
+    if constexpr (!(std::is_lvalue_reference_v<T>)) {
         return move_in(owner, std::forward<T>(result));
     }
 }
@@ -89,7 +90,8 @@ template <class F, class... Args>
 decltype(auto) invoke_in(const F& function, Memory r, Args&&... args) {
     if constexpr (std::is_invocable_v<const F&, Args..., Memory>) {
         return std::invoke(function, std::forward<Args>(args)..., r);
-    } else {
+    }
+    if constexpr (!(std::is_invocable_v<const F&, Args..., Memory>)) {
         return std::invoke(function, std::forward<Args>(args)...);
     }
 }
@@ -176,7 +178,8 @@ struct ExpressionMapper {
         }
         if constexpr (Optional) {
             return expression_result(r, invoke_in(mapper, r, std::move(*input)));
-        } else {
+        }
+        if constexpr (!Optional) {
             return expression_result(r, invoke_in(mapper, r, std::move(*input)));
         }
     }
@@ -426,7 +429,8 @@ private:
             return &detail::context_arena(owner)
                         .make<detail::ExpressionRoot<R>>(*other.root_)
                         .value;
-        } else {
+        }
+        if constexpr (!(detail::domain_copyable<R>)) {
             throw std::invalid_argument(
                 "Foreign SafeExpression roots require an explicit domain copy");
         }

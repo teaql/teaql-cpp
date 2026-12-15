@@ -87,13 +87,16 @@ struct SumCoefficient {
             }
             return carry == 0;
         }
-        if (compare_magnitude(other) < 0) {
-            auto result = other;
-            result.subtract_magnitude(*this);
-            *this = result;
-        } else {
+        const auto combine_magnitudes = [&]() {
+            if (compare_magnitude(other) < 0) {
+                auto result = other;
+                result.subtract_magnitude(*this);
+                *this = result;
+                return;
+            }
             subtract_magnitude(other);
-        }
+        };
+        combine_magnitudes();
         if (zero()) {
             negative = false;
         }
@@ -169,36 +172,55 @@ Result<Value, InMemoryQueryError> exact_memory_sum(Memory destination,
         SumCoefficient next;
         unsigned next_scale = 0;
         SumDomain incoming;
-        if (const auto* number = std::get_if<std::int64_t>(&value->data)) {
-            auto magnitude =
-                *number < 0 ? std::uint64_t(0) - std::uint64_t(*number) : std::uint64_t(*number);
-            next = SumCoefficient::integer(magnitude, *number < 0);
-            incoming = SumDomain::Signed;
-        } else if (const auto* number = std::get_if<std::uint64_t>(&value->data)) {
-            next = SumCoefficient::integer(*number);
-            incoming = SumDomain::Unsigned;
-        } else if (const auto* number = std::get_if<Decimal>(&value->data)) {
-            auto unpacked = number->unpack();
-            next = SumCoefficient::decimal(unpacked);
-            next_scale = unpacked.scale;
-            incoming = SumDomain::Decimal;
-        } else {
+        const auto read_coefficient = [&]() -> std::optional<Result<Value, InMemoryQueryError>> {
+            if (const auto* number = std::get_if<std::int64_t>(&value->data)) {
+                auto magnitude = *number < 0 ? std::uint64_t(0) - std::uint64_t(*number)
+                                             : std::uint64_t(*number);
+                next = SumCoefficient::integer(magnitude, *number < 0);
+                incoming = SumDomain::Signed;
+                return {};
+            }
+            if (const auto* number = std::get_if<std::uint64_t>(&value->data)) {
+                next = SumCoefficient::integer(*number);
+                incoming = SumDomain::Unsigned;
+                return {};
+            }
+            if (const auto* number = std::get_if<Decimal>(&value->data)) {
+                auto unpacked = number->unpack();
+                next = SumCoefficient::decimal(unpacked);
+                next_scale = unpacked.scale;
+                incoming = SumDomain::Decimal;
+                return {};
+            }
             return fail(Kind::NonNumericValue);
+        };
+        if (auto result = read_coefficient()) {
+            return std::move(*result);
         }
         if (domain && *domain == SumDomain::Floating) {
             return fail(Kind::MixedFloatingAndExact);
         }
-        if (!domain) {
-            domain = incoming;
-        } else if (*domain != incoming) {
-            domain = SumDomain::Decimal;
-        }
-        if (next_scale > scale) {
-            if (!coefficient.raise_scale(next_scale - scale)) {
-                return fail(Kind::NumericOverflow);
+        const auto promote_domain = [&]() {
+            if (!domain) {
+                domain = incoming;
+                return;
             }
-            scale = next_scale;
-        } else if (!next.raise_scale(scale - next_scale)) {
+            if (*domain != incoming) {
+                domain = SumDomain::Decimal;
+            }
+        };
+        promote_domain();
+        const auto align_scale = [&] {
+            if (next_scale > scale) {
+                if (!coefficient.raise_scale(next_scale - scale)) {
+                    return false;
+                }
+                scale = next_scale;
+                return true;
+            }
+            return next.raise_scale(scale - next_scale);
+        };
+        if (!align_scale()) {
             return fail(Kind::NumericOverflow);
         }
         if (!coefficient.add(next)) {

@@ -44,13 +44,13 @@ inline void write_debug(DebugWriter& writer, const WireLocationSegment& value) {
                 out.text(std::get<String>(value.data));
             });
         });
-    } else {
-        writer.structure("Index", [&](auto& fields) {
-            fields.field("index", [&](auto& out) {
-                out.integer(std::get<std::size_t>(value.data));
-            });
-        });
+        return;
     }
+    writer.structure("Index", [&](auto& fields) {
+        fields.field("index", [&](auto& out) {
+            out.integer(std::get<std::size_t>(value.data));
+        });
+    });
 }
 
 inline void write_debug(DebugWriter& writer, const WireCheckResult& value) {
@@ -59,9 +59,9 @@ inline void write_debug(DebugWriter& writer, const WireCheckResult& value) {
             out.tuple("Some", [&](auto& inner) {
                 write_debug(inner, *item);
             });
-        } else {
-            out.raw("None");
+            return;
         }
+        out.raw("None");
     };
     writer.structure("WireCheckResult", [&](auto& fields) {
         fields.field("rule_id", [&](auto& out) {

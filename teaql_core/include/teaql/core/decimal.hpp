@@ -69,7 +69,8 @@ public:
     static Decimal from_integer(T value) {
         if constexpr (std::is_signed_v<T>) {
             return from_i64(value);
-        } else {
+        }
+        if constexpr (!(std::is_signed_v<T>)) {
             return from_u64(value);
         }
     }
@@ -131,7 +132,8 @@ public:
                 *value <= std::numeric_limits<T>::max()) {
                 return T(*value);
             }
-        } else {
+        }
+        if constexpr (!(std::is_signed_v<T>)) {
             auto value = to_u64();
             if (value && *value <= std::numeric_limits<T>::max()) {
                 return T(*value);

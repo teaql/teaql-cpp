@@ -48,27 +48,38 @@ DynamicPropertyDefinitions::validate_value(std::string_view name, const Value& v
             using T = std::decay_t<decltype(actual)>;
             if constexpr (std::same_as<T, std::monostate>) {
                 return true;
-            } else if constexpr (std::same_as<T, TypedNull>) {
+            }
+            if constexpr (std::same_as<T, TypedNull>) {
                 return actual.type == *declared;
-            } else if constexpr (std::same_as<T, bool>) {
+            }
+            if constexpr (std::same_as<T, bool>) {
                 return *declared == DataType::Bool;
-            } else if constexpr (std::same_as<T, std::int64_t>) {
+            }
+            if constexpr (std::same_as<T, std::int64_t>) {
                 return *declared == DataType::I64;
-            } else if constexpr (std::same_as<T, std::uint64_t>) {
+            }
+            if constexpr (std::same_as<T, std::uint64_t>) {
                 return *declared == DataType::U64;
-            } else if constexpr (std::same_as<T, double>) {
+            }
+            if constexpr (std::same_as<T, double>) {
                 return *declared == DataType::F64;
-            } else if constexpr (std::same_as<T, Decimal>) {
+            }
+            if constexpr (std::same_as<T, Decimal>) {
                 return *declared == DataType::Decimal;
-            } else if constexpr (std::same_as<T, String>) {
+            }
+            if constexpr (std::same_as<T, String>) {
                 return *declared == DataType::Text || *declared == DataType::LargeText;
-            } else if constexpr (std::same_as<T, Value::Binary>) {
+            }
+            if constexpr (std::same_as<T, Value::Binary>) {
                 return *declared == DataType::Binary;
-            } else if constexpr (std::same_as<T, Date>) {
+            }
+            if constexpr (std::same_as<T, Date>) {
                 return *declared == DataType::Date;
-            } else if constexpr (std::same_as<T, Timestamp>) {
+            }
+            if constexpr (std::same_as<T, Timestamp>) {
                 return *declared == DataType::Timestamp;
-            } else if constexpr (std::same_as<T, Json>) {
+            }
+            if constexpr (std::same_as<T, Json>) {
                 return std::visit(
                     [&](const auto& json) {
                         using J = std::decay_t<decltype(json)>;
@@ -80,24 +91,26 @@ DynamicPropertyDefinitions::validate_value(std::string_view name, const Value& v
                         }
                         if constexpr (std::same_as<J, bool>) {
                             return *declared == DataType::Bool;
-                        } else if constexpr (std::same_as<J, std::int64_t>) {
+                        }
+                        if constexpr (std::same_as<J, std::int64_t>) {
                             return *declared == DataType::I64 || *declared == DataType::F64 ||
                                    (*declared == DataType::U64 && json >= 0);
-                        } else if constexpr (std::same_as<J, std::uint64_t>) {
+                        }
+                        if constexpr (std::same_as<J, std::uint64_t>) {
                             return *declared == DataType::U64 || *declared == DataType::F64 ||
                                    (*declared == DataType::I64 && json <= std::uint64_t(INT64_MAX));
-                        } else if constexpr (std::same_as<J, double>) {
-                            return *declared == DataType::F64;
-                        } else if constexpr (std::same_as<J, String>) {
-                            return *declared == DataType::Text || *declared == DataType::LargeText;
-                        } else {
-                            return false;
                         }
+                        if constexpr (std::same_as<J, double>) {
+                            return *declared == DataType::F64;
+                        }
+                        if constexpr (std::same_as<J, String>) {
+                            return *declared == DataType::Text || *declared == DataType::LargeText;
+                        }
+                        return false;
                     },
                     actual.data);
-            } else {
-                return *declared == DataType::Json;
             }
+            return *declared == DataType::Json;
         },
         value.data);
     if (matches) {

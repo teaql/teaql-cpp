@@ -24,9 +24,9 @@ std::optional<String> normalize_exact_decimal_aggregates(Memory memory,
                     return String("exact Decimal aggregate value is invalid", memory);
                 }
                 *value = Value(memory, *parsed);
-            } else {
-                return String("exact Decimal aggregate returned an inexact type", memory);
+                continue;
             }
+            return String("exact Decimal aggregate returned an inexact type", memory);
         }
         return {};
     };
@@ -153,9 +153,9 @@ void normalize(Expr& expr) {
             for (auto& v : *values) {
                 v = Value(r);
             }
-        } else {
-            expr.literal = Value(r);
+            return;
         }
+        expr.literal = Value(r);
         return;
     }
     for (auto& arg : expr.args) {
@@ -195,14 +195,14 @@ void collect_expr(Memory r, const Expr& expr, SqlBindings& params, bool array) {
         if (list && in) {
             if (array && (expr.op == BinaryOp::InLarge || expr.op == BinaryOp::NotInLarge)) {
                 params.push(right.literal);
-            } else {
-                for (const auto& v : *list) {
-                    params.push(v);
-                }
+                return;
             }
-        } else {
-            collect_expr(r, right, params, array);
+            for (const auto& v : *list) {
+                params.push(v);
+            }
+            return;
         }
+        collect_expr(r, right, params, array);
         return;
     }
     for (const auto& arg : expr.args) {

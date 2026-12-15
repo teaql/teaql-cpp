@@ -218,7 +218,8 @@ public:
                 }
                 child_ = &transaction.query_observed(
                     r, std::move(request_), metadata.query_diagnostic_observer(r));
-            } else {
+            }
+            if constexpr (!(std::same_as<Request, QueryRequest>)) {
                 child_ = &transaction.mutate_observed(
                     r, std::move(request_), metadata.mutation_diagnostic_observer(r));
             }
@@ -288,7 +289,8 @@ public:
         }
         if constexpr (domain_copyable<T>) {
             return R::ok(r, clone_in(r, result->value().entity));
-        } else {
+        }
+        if constexpr (!(domain_copyable<T>)) {
             return R::ok(r, std::move(child_->take_result()).value().entity);
         }
     }
@@ -350,17 +352,21 @@ public:
             }
             forwarding_.reset();
             auto& transaction = TransactionScopeAccess::transaction(scope);
-            if (*result) {
-                if constexpr (domain_copyable<T>) {
-                    saved_.emplace(clone_in(r, result->value()));
-                } else {
-                    saved_.emplace(std::move(child_->take_result()).value());
+            const auto save_result = [&]() {
+                if (*result) {
+                    if constexpr (domain_copyable<T>) {
+                        saved_.emplace(clone_in(r, result->value()));
+                    }
+                    if constexpr (!(domain_copyable<T>)) {
+                        saved_.emplace(std::move(child_->take_result()).value());
+                    }
+                    terminal_ = &transaction.commit(r);
+                    return;
                 }
-                terminal_ = &transaction.commit(r);
-            } else {
                 error_ = &result->error();
                 terminal_ = &transaction.rollback(r);
-            }
+            };
+            save_result();
         }
         forwarding_.attach(terminal_->wake_signal(), wake);
         auto* result = terminal_->poll();

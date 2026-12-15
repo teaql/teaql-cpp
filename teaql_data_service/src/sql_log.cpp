@@ -38,13 +38,20 @@ SqlParameterLogPolicy SqlIntentRedactions::field_policy(const EntityDescriptor& 
             return policy == P::Credential ? policy : P::Unknown;
         }
         const auto inherited = local(*parent);
-        if (policy == P::Credential || inherited == P::Credential) {
-            policy = P::Credential;
-        } else if (policy == P::Unknown || inherited == P::Unknown) {
-            policy = P::Unknown;
-        } else if (policy == P::Masked || inherited == P::Masked) {
-            policy = P::Masked;
-        }
+        const auto merge_policy = [&]() {
+            if (policy == P::Credential || inherited == P::Credential) {
+                policy = P::Credential;
+                return;
+            }
+            if (policy == P::Unknown || inherited == P::Unknown) {
+                policy = P::Unknown;
+                return;
+            }
+            if (policy == P::Masked || inherited == P::Masked) {
+                policy = P::Masked;
+            }
+        };
+        merge_policy();
         parent = parent->joined_parent.get();
         ++depth;
     }
@@ -177,21 +184,25 @@ String scalar_text(Memory r, const Value& value) {
             using T = std::decay_t<decltype(item)>;
             if constexpr (std::same_as<T, String>) {
                 return String(item, r);
-            } else if constexpr (std::same_as<T, bool>) {
+            }
+            if constexpr (std::same_as<T, bool>) {
                 return String(item ? "true" : "false", r);
-            } else if constexpr (std::same_as<T, std::int64_t> || std::same_as<T, std::uint64_t>) {
+            }
+            if constexpr (std::same_as<T, std::int64_t> || std::same_as<T, std::uint64_t>) {
                 return integer_text(r, item);
-            } else if constexpr (std::same_as<T, double>) {
+            }
+            if constexpr (std::same_as<T, double>) {
                 String out(r);
                 detail::append_float(out, item, false);
                 return out;
-            } else if constexpr (std::same_as<T, Decimal> || std::same_as<T, Date>) {
-                return item.to_string(r);
-            } else if constexpr (std::same_as<T, Timestamp>) {
-                return integer_text(r, item.as_millis());
-            } else {
-                return String(r);
             }
+            if constexpr (std::same_as<T, Decimal> || std::same_as<T, Date>) {
+                return item.to_string(r);
+            }
+            if constexpr (std::same_as<T, Timestamp>) {
+                return integer_text(r, item.as_millis());
+            }
+            return String(r);
         },
         value.data);
 }
@@ -259,11 +270,15 @@ SqlIntentRedactions SqlIntentRedactions::from_bindings(Memory r,
                             credential |= is_credential_log_name(key);
                             json_pending.push_back(&nested);
                         }
-                    } else if (auto* array = std::get_if<Json::Array>(&child->data)) {
+                        continue;
+                    }
+                    if (auto* array = std::get_if<Json::Array>(&child->data)) {
                         for (const auto& nested : *array) {
                             json_pending.push_back(&nested);
                         }
-                    } else if (!std::holds_alternative<std::monostate>(child->data)) {
+                        continue;
+                    }
+                    if (!std::holds_alternative<std::monostate>(child->data)) {
                         auto* text = std::get_if<String>(&child->data);
                         auto rendered = text ? String(*text, r) : child->dump(r);
                         if (!rendered.empty()) {
@@ -316,20 +331,22 @@ SqlIntentRedactions SqlIntentRedactions::from_unclassified_query(Memory r,
             if (q.search_text) {
                 values.emplace_back(*q.search_text);
             }
-        } else {
-            const auto& expr = **std::get_if<const Expr*>(&node);
-            if (expr.kind == Expr::Kind::Value || expr.kind == Expr::Kind::LikePattern) {
-                values.emplace_back(expr.literal);
-            } else if (expr.kind != Expr::Kind::Column) {
-                if (auto operand = expr.lowered_like_operand()) {
-                    values.emplace_back(operand->second);
-                }
-                for (const auto& arg : expr.args) {
-                    pending.emplace_back(&arg);
-                }
-                if (expr.kind == Expr::Kind::SubQuery && expr.subquery_data) {
-                    pending.emplace_back(&expr.subquery_data->query);
-                }
+            continue;
+        }
+        const auto& expr = **std::get_if<const Expr*>(&node);
+        if (expr.kind == Expr::Kind::Value || expr.kind == Expr::Kind::LikePattern) {
+            values.emplace_back(expr.literal);
+            continue;
+        }
+        if (expr.kind != Expr::Kind::Column) {
+            if (auto operand = expr.lowered_like_operand()) {
+                values.emplace_back(operand->second);
+            }
+            for (const auto& arg : expr.args) {
+                pending.emplace_back(&arg);
+            }
+            if (expr.kind == Expr::Kind::SubQuery && expr.subquery_data) {
+                pending.emplace_back(&expr.subquery_data->query);
             }
         }
     }

@@ -56,9 +56,9 @@ void range_debug_element(DebugWriter& writer, const std::optional<T>& value) {
         writer.tuple("Some", [&](auto& out) {
             range_debug_element(out, *value);
         });
-    } else {
-        writer.raw("None");
+        return;
     }
+    writer.raw("None");
 }
 
 template <class T>
@@ -165,9 +165,9 @@ inline void write_debug(DebugWriter& writer, const QueryOptions& value) {
                 out.tuple("Some", [&](auto& inner) {
                     inner.text(*value.comment);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("page_count_operation", [&](auto& out) {
             debug_detail::range_debug_element(out, value.page_count_operation);
@@ -177,9 +177,9 @@ inline void write_debug(DebugWriter& writer, const QueryOptions& value) {
                 out.tuple("Some", [&](auto& inner) {
                     inner.text(*value.raw_sql);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("raw_sql_search_criteria", [&](auto& out) {
             out.sequence(value.raw_sql_search_criteria, DefaultDebugElement{});

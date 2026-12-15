@@ -40,11 +40,11 @@ public:
             values_ = std::exchange(other.values_, nullptr);
             size_ = std::exchange(other.size_, 0);
             capacity_ = std::exchange(other.capacity_, 0);
-        } else {
-            reserve(other.size());
-            for (bool value : other) {
-                emplace_back(value);
-            }
+            return;
+        }
+        reserve(other.size());
+        for (bool value : other) {
+            emplace_back(value);
         }
     }
 
@@ -55,10 +55,10 @@ public:
                 values_ = std::exchange(other.values_, nullptr);
                 size_ = std::exchange(other.size_, 0);
                 capacity_ = std::exchange(other.capacity_, 0);
-            } else {
-                BoolVector copy(std::allocator_arg, Allocator(owner_), other);
-                swap(copy);
+                return *this;
             }
+            BoolVector copy(std::allocator_arg, Allocator(owner_), other);
+            swap(copy);
         }
         return *this;
     }

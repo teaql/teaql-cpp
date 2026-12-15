@@ -28,7 +28,9 @@ struct Node {
                 if constexpr (std::same_as<T, String> || std::same_as<T, Array> ||
                               std::same_as<T, Object>) {
                     data.emplace<T>(item, r);
-                } else {
+                }
+                if constexpr (!(std::same_as<T, String> || std::same_as<T, Array> ||
+                                std::same_as<T, Object>)) {
                     data = item;
                 }
             },
@@ -38,10 +40,10 @@ struct Node {
     Node(Memory r, Node&& value) : Node(r) {
         if (r == value.resource_) {
             data = std::move(value.data);
-        } else {
-            Node copy(r, std::as_const(value));
-            data = std::move(copy.data);
+            return;
         }
+        Node copy(r, std::as_const(value));
+        data = std::move(copy.data);
     }
 
     template <class... Args>

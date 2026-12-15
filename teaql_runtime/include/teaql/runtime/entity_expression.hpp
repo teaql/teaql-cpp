@@ -109,7 +109,9 @@ public:
         for (const auto& [name, value] : row.iter()) {
             if (name == field) {
                 result.value = &value;
-            } else if (name == column) {
+                continue;
+            }
+            if (name == column) {
                 if (forward_relation) {
                     result.alias_present = true;
                     const auto* object = value.as_object();
@@ -123,13 +125,15 @@ public:
                                 r, EntityError(std::allocator_arg, Allocator(r), entity, message));
                         }
                         result.value = &id->second;
-                    } else {
-                        result.value = &value;
+                        continue;
                     }
-                } else {
                     result.value = &value;
+                    continue;
                 }
-            } else if (aliases && aliases->index(name) == field_index) {
+                result.value = &value;
+                continue;
+            }
+            if (aliases && aliases->index(name) == field_index) {
                 // Native member aliases are scalar slots. Only the physical
                 // forward-relation spelling above unwraps a reference object.
                 result.value = &value;
@@ -210,10 +214,10 @@ struct ExpressionDiagnostic {
         for (char c : name) {
             if (c == '_') {
                 uppercase = true;
-            } else {
-                result += uppercase && c >= 'a' && c <= 'z' ? char(c - 'a' + 'A') : c;
-                uppercase = false;
+                continue;
             }
+            result += uppercase && c >= 'a' && c <= 'z' ? char(c - 'a' + 'A') : c;
+            uppercase = false;
         }
         return result;
     }
@@ -256,10 +260,10 @@ struct ExpressionDiagnostic {
                 *nested_fix += method(r, "select", access_path[i]);
                 if (i + 1 == access_path.size()) {
                     *nested_fix += "()";
-                } else {
-                    *nested_fix += "With(";
-                    ++closes;
+                    continue;
                 }
+                *nested_fix += "With(";
+                ++closes;
             }
             nested_fix->append(closes, ')');
         }
@@ -275,13 +279,16 @@ struct ExpressionDiagnostic {
         original_expr_with_broken_point = "E::";
         original_expr_with_broken_point += entry;
         original_expr_with_broken_point += '(';
-        if (separator == root_desc.npos) {
-            original_expr_with_broken_point += ')';
-        } else {
+        const auto append_expression = [&]() {
+            if (separator == root_desc.npos) {
+                original_expr_with_broken_point += ')';
+                return;
+            }
             auto arguments = root_desc.substr(separator + 1);
             // The original renderer takes split('(').nth(1), not the entire tail.
             original_expr_with_broken_point += arguments.substr(0, arguments.find('('));
-        }
+        };
+        append_expression();
         for (const auto& part : access_path) {
             original_expr_with_broken_point += '.';
             original_expr_with_broken_point += method(r, "get", part);
@@ -331,11 +338,14 @@ struct ExpressionDiagnostic {
         detail::model_put(result, "access_path", path);
         detail::model_put(result, "missing_preload", preload);
         detail::model_put(result, "suggested_fix", suggested_fix);
-        if (nested_fix) {
-            detail::model_put(result, "nested_fix", *nested_fix);
-        } else {
+        const auto write_expression = [&]() {
+            if (nested_fix) {
+                detail::model_put(result, "nested_fix", *nested_fix);
+                return;
+            }
             detail::model_put(result, "nested_fix", Json(destination));
-        }
+        };
+        write_expression();
         detail::model_put(result, "severity", severity);
         detail::model_put(result, "human_message", human_message);
         return result;
@@ -608,7 +618,8 @@ public:
         }
         if constexpr (std::uses_allocator_v<T, Allocator>) {
             return std::make_obj_using_allocator<T>(Allocator(memory_resource()));
-        } else {
+        }
+        if constexpr (!(std::uses_allocator_v<T, Allocator>)) {
             return T{};
         }
     }

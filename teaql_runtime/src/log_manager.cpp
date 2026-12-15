@@ -85,10 +85,10 @@ String lossy_utf8(Memory r, std::string_view bytes) {
         if (valid == n) {
             out.append(bytes.substr(start, n));
             i += n;
-        } else {
-            out += "\xef\xbf\xbd";
-            i += valid;
+            continue;
         }
+        out += "\xef\xbf\xbd";
+        i += valid;
     }
     return out;
 }
@@ -195,19 +195,26 @@ bool LogManager::plaintext_enabled() {
 std::string_view LogManager::endpoint() {
     if (!endpoint_loaded_) {
         auto mode = env(resource_, "TEAQL_TRACE_MODE");
-        if (mode == "off" &&
-            env(resource_, "TEAQL_TRACE_OFF_ACK") ==
-                "__i_agree_to_disable_runtime_trace_only_for_extreme_performance_testing") {
-            endpoint_.emplace("off", resource_);
-        } else if (auto value = env(resource_, "TEAQL_LOG_ENDPOINT"); value && !value->empty()) {
-            endpoint_.emplace(*value, resource_);
-        } else if (auto domain = env(resource_, "TEAQL_DOMAIN"); domain && !domain->empty()) {
-            endpoint_.emplace(*domain, resource_);
-            *endpoint_ += ".log";
-        } else {
+        const auto select_endpoint = [&]() {
+            if (mode == "off" &&
+                env(resource_, "TEAQL_TRACE_OFF_ACK") ==
+                    "__i_agree_to_disable_runtime_trace_only_for_extreme_performance_testing") {
+                endpoint_.emplace("off", resource_);
+                return;
+            }
+            if (auto value = env(resource_, "TEAQL_LOG_ENDPOINT"); value && !value->empty()) {
+                endpoint_.emplace(*value, resource_);
+                return;
+            }
+            if (auto domain = env(resource_, "TEAQL_DOMAIN"); domain && !domain->empty()) {
+                endpoint_.emplace(*domain, resource_);
+                *endpoint_ += ".log";
+                return;
+            }
             endpoint_.emplace(executable_name(resource_));
             *endpoint_ += ".log";
-        }
+        };
+        select_endpoint();
         endpoint_loaded_ = true;
     }
     return *endpoint_;

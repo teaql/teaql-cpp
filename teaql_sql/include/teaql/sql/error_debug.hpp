@@ -72,11 +72,13 @@ inline void write_debug(DebugWriter& writer, const SqlCompileError& error) {
         if (error.code == Code::InvalidRecoverVersion || error.code == Code::InvalidUpdateVersion ||
             error.code == Code::InvalidDeleteVersion) {
             out.integer(error.version);
-        } else if (error.code == Code::UnsupportedSchemaType) {
-            write_debug(out, error.data_type);
-        } else {
-            out.text(error.name);
+            return;
         }
+        if (error.code == Code::UnsupportedSchemaType) {
+            write_debug(out, error.data_type);
+            return;
+        }
+        out.text(error.name);
     });
 }
 
@@ -87,11 +89,13 @@ void write_debug(DebugWriter& writer, const SqlExecutorError<E>& error, Element&
     writer.tuple(names[static_cast<std::size_t>(error.kind())], [&](auto& out) {
         if (error.kind() == Kind::Compile) {
             write_debug(out, error.compile_error());
-        } else if (error.kind() == Kind::Transport) {
-            std::invoke(std::forward<Element>(element), out, error.transport_error());
-        } else {
-            out.text(error.persisted_record_error());
+            return;
         }
+        if (error.kind() == Kind::Transport) {
+            std::invoke(std::forward<Element>(element), out, error.transport_error());
+            return;
+        }
+        out.text(error.persisted_record_error());
     });
 }
 

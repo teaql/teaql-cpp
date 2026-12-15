@@ -28,7 +28,8 @@ public:
             if constexpr (std::same_as<T, ContextualDocument>) {
                 pending_ = &service->open_document(
                     user_context_, *principal, detail::clone_in(r, request_));
-            } else {
+            }
+            if constexpr (!(std::same_as<T, ContextualDocument>)) {
                 pending_ = &service->accept_document(
                     user_context_, *principal, detail::clone_in(r, request_));
             }

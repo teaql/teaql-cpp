@@ -38,9 +38,9 @@ inline void write_debug(DebugWriter& writer, const DynamicFieldDefinitions& valu
                 out.tuple("Some", [](auto& inner) {
                     inner.raw("DynamicFieldStorageBinding(<opaque>)");
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
     });
 }

@@ -90,13 +90,15 @@ inline void write_debug(DebugWriter& writer, const RuntimeError& error) {
     writer.tuple(names[static_cast<std::size_t>(error.kind())], [&](auto& out) {
         if (error.kind() == Kind::SqlCompile) {
             write_debug(out, error.sql_compile_error());
-        } else if (error.kind() == Kind::Check) {
+            return;
+        }
+        if (error.kind() == Kind::Check) {
             out.sequence(error.check_results(), [](auto& inner, const auto& check) {
                 write_debug(inner, check);
             });
-        } else {
-            out.text(error.message());
+            return;
         }
+        out.text(error.message());
     });
 }
 
@@ -110,11 +112,13 @@ void write_debug(DebugWriter& writer, const DataServiceError<E>& error, Element&
     writer.tuple(names[static_cast<std::size_t>(error.kind())], [&](auto& out) {
         if (error.kind() == Kind::Runtime) {
             write_debug(out, error.runtime_error());
-        } else if (error.kind() == Kind::Entity) {
-            write_debug(out, error.entity_error());
-        } else {
-            std::invoke(std::forward<Element>(element), out, error.executor_error());
+            return;
         }
+        if (error.kind() == Kind::Entity) {
+            write_debug(out, error.entity_error());
+            return;
+        }
+        std::invoke(std::forward<Element>(element), out, error.executor_error());
     });
 }
 

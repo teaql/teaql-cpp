@@ -19,23 +19,26 @@ public:
     LoadState(std::allocator_arg_t, Allocator a, const LoadState& other)
         : fields_(other.fields_, a.resource()), kind_(other.kind_) {
         if (other.indexed_) {
-            if (a.resource() == other.memory_resource()) {
-                indexed_ = other.indexed_;
-            } else {
+            const auto copy_index = [&]() {
+                if (a.resource() == other.memory_resource()) {
+                    indexed_ = other.indexed_;
+                    return;
+                }
                 auto* destination = dynamic_cast<Arena*>(a.resource());
                 if (!destination) {
                     throw std::invalid_argument("Indexed load state requires a Context arena");
                 }
                 auto& copied = destination->make<LoadedSnapshot>(other.indexed_->get());
                 indexed_.emplace(std::allocator_arg, a, copied);
-            }
+            };
+            copy_index();
         }
         if (other.columns_) {
             if (a.resource() == other.memory_resource()) {
                 columns_ = other.columns_;
-            } else {
-                columns_ = &arena(a.resource()).make_payload<ColumnLayout>(*other.columns_);
+                return;
             }
+            columns_ = &arena(a.resource()).make_payload<ColumnLayout>(*other.columns_);
         }
     }
 
@@ -131,7 +134,9 @@ public:
                 return Output::err(owner, std::move(result).error());
             }
             indexed_ = result.value();
-        } else if (kind_ != Kind::FullyLoaded && !is_loaded(field)) {
+            return Output::ok(owner, {});
+        }
+        if (kind_ != Kind::FullyLoaded && !is_loaded(field)) {
             if (columns_) {
                 fields_.assign(names().begin(), names().end());
                 columns_ = nullptr;
@@ -160,18 +165,19 @@ public:
                 return Output::err(owner, std::move(result).error());
             }
             indexed_ = result.value();
-        } else if (kind_ == Kind::FullyLoaded) {
+            return Output::ok(owner, {});
+        }
+        if (kind_ == Kind::FullyLoaded) {
             return Output::err(owner,
                                String("clearing availability requires a generated layout", owner));
-        } else {
-            if (columns_) {
-                fields_.assign(names().begin(), names().end());
-                columns_ = nullptr;
-            }
-            std::erase_if(fields_, [&](const auto& name) {
-                return name == field;
-            });
         }
+        if (columns_) {
+            fields_.assign(names().begin(), names().end());
+            columns_ = nullptr;
+        }
+        std::erase_if(fields_, [&](const auto& name) {
+            return name == field;
+        });
         return Output::ok(owner, {});
     }
 
@@ -250,15 +256,22 @@ public:
                 return name == "NotLoaded" ? not_loaded(owner) : fully_loaded(owner);
             }
             Kind kind;
-            if (name == "Partial") {
-                kind = Kind::Partial;
-            } else if (name == "PartialCompact") {
-                kind = Kind::PartialCompact;
-            } else if (name == "SharedColumns") {
-                kind = Kind::SharedColumns;
-            } else {
+            const auto determine_kind = [&]() {
+                if (name == "Partial") {
+                    kind = Kind::Partial;
+                    return;
+                }
+                if (name == "PartialCompact") {
+                    kind = Kind::PartialCompact;
+                    return;
+                }
+                if (name == "SharedColumns") {
+                    kind = Kind::SharedColumns;
+                    return;
+                }
                 throw ModelDecodeError{ModelDecodeError::Code::ExpectedStruct, "LoadState"};
-            }
+            };
+            determine_kind();
             Vector<std::string_view> names(owner);
             for (const auto& field : detail::model_array(value, "LoadState")) {
                 names.push_back(detail::model_string(field, "LoadState"));
@@ -447,12 +460,12 @@ public:
         auto result = detail::model_json(destination);
         if (is_value()) {
             detail::model_put(result, "Value", std::invoke(std::forward<Encode>(encode), get()));
-        } else {
-            auto path = detail::model_json(destination);
-            detail::model_put(path, "failed_node", missing().failed_node);
-            detail::model_put(path, "attempted_path", missing().attempted_path);
-            detail::model_put(result, "NotLoaded", std::move(path));
+            return result;
         }
+        auto path = detail::model_json(destination);
+        detail::model_put(path, "failed_node", missing().failed_node);
+        detail::model_put(path, "attempted_path", missing().attempted_path);
+        detail::model_put(result, "NotLoaded", std::move(path));
         return result;
     }
 
@@ -525,18 +538,20 @@ void write_debug(DebugWriter& writer, const EvalResult<T>& result, Element&& ele
         writer.tuple("Value", [&](auto& out) {
             std::invoke(element, out, result.get());
         });
-    } else if (result.is_null()) {
-        writer.raw("Null");
-    } else {
-        writer.structure("NotLoaded", [&](auto& fields) {
-            fields.field("failed_node", [&](auto& out) {
-                out.text(result.missing().failed_node);
-            });
-            fields.field("attempted_path", [&](auto& out) {
-                out.text(result.missing().attempted_path);
-            });
-        });
+        return;
     }
+    if (result.is_null()) {
+        writer.raw("Null");
+        return;
+    }
+    writer.structure("NotLoaded", [&](auto& fields) {
+        fields.field("failed_node", [&](auto& out) {
+            out.text(result.missing().failed_node);
+        });
+        fields.field("attempted_path", [&](auto& out) {
+            out.text(result.missing().attempted_path);
+        });
+    });
 }
 
 template <class T>

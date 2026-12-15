@@ -50,9 +50,9 @@ void push_typed(SqlBindings& params,
     if (!value || std::holds_alternative<std::monostate>(value->data)) {
         params.push_field(
             entity, property.name, Value(params.memory_resource(), TypedNull{property.data_type}));
-    } else {
-        params.push_field(entity, property.name, *value);
+        return;
     }
+    params.push_field(entity, property.name, *value);
 }
 
 const Value* lookup(const MutationValues& values, std::string_view name) {
@@ -268,11 +268,14 @@ CompiledQuery SqlDialect::compile_batch_update(Memory r,
                         bool typed) {
         params.push_field(entity, id.name, key);
         auto id_placeholder = placeholder(r, params.size());
-        if (typed) {
-            push_typed(params, entity, property, value);
-        } else {
+        const auto bind_property = [&]() {
+            if (typed) {
+                push_typed(params, entity, property, value);
+                return;
+            }
             params.push_field(entity, property.name, *value);
-        }
+        };
+        bind_property();
         auto value_placeholder = placeholder(r, params.size());
         sql += " WHEN ";
         sql += id_placeholder;

@@ -26,10 +26,10 @@ void InMemoryAggregationCache::put(std::string_view key, std::span<const Compact
         Entry entry(std::allocator_arg, Allocator(r), rows);
         it->second.rows.swap(entry.rows);
         it->second.stored_at = entry.stored_at;
-    } else {
-        entries_.emplace(
-            std::piecewise_construct, std::forward_as_tuple(key), std::forward_as_tuple(rows));
+        return;
     }
+    entries_.emplace(
+        std::piecewise_construct, std::forward_as_tuple(key), std::forward_as_tuple(rows));
 }
 
 void InMemoryAggregationCache::invalidate_namespace(std::string_view name) {
@@ -181,11 +181,14 @@ struct CursorStoreOperation {
     }
 
     auto write() {
-        if (cursor) {
-            store.get().put_now(*cursor);
-        } else {
+        const auto update_store = [&]() {
+            if (cursor) {
+                store.get().put_now(*cursor);
+                return;
+            }
             store.get().invalidate_now(key);
-        }
+        };
+        update_store();
         return PaginationWriteResult::ok(key.get_allocator().resource(), {});
     }
 };
@@ -229,7 +232,8 @@ struct StoreOperation : Operation {
     using R = decltype([](Operation& op) {
         if constexpr (Read) {
             return op.read();
-        } else {
+        }
+        if constexpr (!Read) {
             return op.write();
         }
     }(std::declval<Operation&>()));
@@ -237,7 +241,8 @@ struct StoreOperation : Operation {
     std::optional<R> poll(WakeSignal&) {
         if constexpr (Read) {
             return this->read();
-        } else {
+        }
+        if constexpr (!Read) {
             return this->write();
         }
     }

@@ -144,13 +144,16 @@ Expr join(const Expr& left, const Expr& right, Expr::Kind kind) {
         return left.clone(left.memory_resource());
     }
     Expr result(left.memory_resource(), kind);
-    if (left.kind == kind) {
-        for (const auto& arg : left.args) {
-            result.args.emplace_back(arg);
+    const auto collect_operands = [&]() {
+        if (left.kind == kind) {
+            for (const auto& arg : left.args) {
+                result.args.emplace_back(arg);
+            }
+            return;
         }
-    } else {
         result.args.emplace_back(left);
-    }
+    };
+    collect_operands();
     if (std::find(result.args.begin(), result.args.end(), right) == result.args.end()) {
         result.args.emplace_back(right);
     }

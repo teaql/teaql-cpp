@@ -180,7 +180,8 @@ auto read_typed(const UserContext& user_context,
         auto hydrated = [&] {
             if constexpr (Many) {
                 return user_context.decode_json_entities<T>(value);
-            } else {
+            }
+            if constexpr (!Many) {
                 return user_context.decode_json_entity<T>(value);
             }
         }();

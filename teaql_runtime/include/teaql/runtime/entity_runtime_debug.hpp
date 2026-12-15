@@ -34,13 +34,14 @@ void write_debug(DebugWriter& writer, const RelationHandle<T>& value) {
                 out.tuple("Some", [&](auto& inner) {
                     if constexpr (requires { write_debug(inner, *borrowed); }) {
                         write_debug(inner, *borrowed);
-                    } else {
+                    }
+                    if constexpr (!(requires { write_debug(inner, *borrowed); })) {
                         write_debug(inner, *borrowed, DefaultDebugElement{});
                     }
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
     });
 }

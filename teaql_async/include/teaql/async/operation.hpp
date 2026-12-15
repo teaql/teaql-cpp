@@ -274,7 +274,8 @@ private:
             if constexpr (requires(State& value) { value.cancel_and_wait(wake); }) {
                 static_assert(noexcept(std::declval<State&>().cancel_and_wait(wake)));
                 static_cast<State*>(state)->cancel_and_wait(wake);
-            } else {
+            }
+            if constexpr (!(requires(State& value) { value.cancel_and_wait(wake); })) {
                 static_assert(noexcept(std::declval<State&>().cancel_and_wait()));
                 static_cast<State*>(state)->cancel_and_wait();
             }
@@ -295,7 +296,8 @@ template <class T>
 T copy_or_take_completed(AsyncOperation<T>& operation, const T& result) {
     if constexpr (domain_copyable<T>) {
         return clone_in(operation.memory_resource(), result);
-    } else {
+    }
+    if constexpr (!(domain_copyable<T>)) {
         return operation.take_result();
     }
 }
@@ -304,7 +306,8 @@ template <class T, class E>
 E copy_or_take_error(AsyncOperation<Result<T, E>>& operation, const Result<T, E>& result) {
     if constexpr (domain_copyable<E>) {
         return clone_in(operation.memory_resource(), result.error());
-    } else {
+    }
+    if constexpr (!(domain_copyable<E>)) {
         return std::move(operation.take_result()).error();
     }
 }

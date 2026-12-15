@@ -8,9 +8,9 @@ void wire_segments(const ObjectLocation& source, Vector<WireLocationSegment>& de
     for (const auto& segment : source.segments()) {
         if (auto* name = std::get_if<String>(&segment.data)) {
             destination.emplace_back(std::string_view(*name));
-        } else {
-            destination.emplace_back(std::get<std::size_t>(segment.data));
+            continue;
         }
+        destination.emplace_back(std::get<std::size_t>(segment.data));
     }
 }
 
@@ -26,9 +26,9 @@ Json segments_json(Memory r, const Vector<WireLocationSegment>& segments) {
 void optional_string(Json& out, std::string_view key, const std::optional<String>& value) {
     if (value) {
         detail::model_put(out, key, *value);
-    } else {
-        detail::model_put(out, key, Json(out.memory_resource()));
+        return;
     }
+    detail::model_put(out, key, Json(out.memory_resource()));
 }
 }
 
@@ -77,7 +77,9 @@ ObjectLocation ExpressionPath::location_through(Memory r, std::size_t count) con
         const auto& segment = segments_[i];
         if (segment.kind == Kind::Property) {
             result.member(segment.name.view());
-        } else if (segment.kind == Kind::Index) {
+            continue;
+        }
+        if (segment.kind == Kind::Index) {
             result.element(segment.index);
         }
     }
@@ -109,29 +111,41 @@ String ExpressionPath::render(Memory r, bool broken) const {
     String result(root_ ? root_->view() : "E::entity(<root>)", r);
     for (std::size_t i = 0; i < segments_.size(); ++i) {
         const auto& segment = segments_[i];
-        if (segment.kind == Kind::Property) {
-            result += '.';
-            if (segment.method) {
-                result += segment.method->view();
-            } else {
-                result += "get_";
-                result += segment.name.view();
+        const auto append_segment = [&]() {
+            if (segment.kind == Kind::Property) {
+                result += '.';
+                const auto append_property = [&]() {
+                    if (segment.method) {
+                        result += segment.method->view();
+                        return;
+                    }
+                    result += "get_";
+                    result += segment.name.view();
+                };
+                append_property();
+                result += "()";
+                return;
             }
-            result += "()";
-        } else if (segment.kind == Kind::Index) {
-            if (segment.first) {
-                result += ".first()";
-            } else {
-                char digits[32];
-                auto end = std::to_chars(std::begin(digits), std::end(digits), segment.index).ptr;
-                result += ".get(";
-                result.append(digits, end);
-                result += ')';
+            if (segment.kind == Kind::Index) {
+                const auto append_index = [&]() {
+                    if (segment.first) {
+                        result += ".first()";
+                        return;
+                    }
+                    char digits[32];
+                    auto end =
+                        std::to_chars(std::begin(digits), std::end(digits), segment.index).ptr;
+                    result += ".get(";
+                    result.append(digits, end);
+                    result += ')';
+                };
+                append_index();
+                return;
             }
-        } else {
             result += '.';
             result += segment.name.view();
-        }
+        };
+        append_segment();
         if (broken && missing_ == i) {
             result += "<broken>";
         }

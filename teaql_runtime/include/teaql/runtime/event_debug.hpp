@@ -53,9 +53,9 @@ inline void write_event_record_optional(DebugWriter& writer, const std::optional
         writer.tuple("Some", [&](auto& out) {
             write_event_record(out, *value);
         });
-    } else {
-        writer.raw("None");
+        return;
     }
+    writer.raw("None");
 }
 }
 
@@ -185,9 +185,9 @@ inline void write_debug(DebugWriter& writer, const RawAuditEvent& value) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *provenance);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
     });
 }

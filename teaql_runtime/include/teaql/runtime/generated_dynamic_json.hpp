@@ -61,7 +61,9 @@ void apply_generated_dynamic_json_field(Query& query, std::string_view field, co
     auto separator = field.find('.');
     if (separator != std::string_view::npos) {
         Recipe::apply_chain(query, field.substr(0, separator), field.substr(separator + 1), value);
-    } else if (auto storage = Recipe::self_field(field)) {
+        return;
+    }
+    if (auto storage = Recipe::self_field(field)) {
         query.andFilter(
             request::dynamic_json_filter_expr(query.memory_resource(), *storage, value));
     }
@@ -114,25 +116,32 @@ void apply_generated_dynamic_json(Query& query, std::string_view source) {
             ascending == value.end() ? nullptr : std::get_if<bool>(&ascending->second.data);
         if (flag && *flag) {
             query.orderAsc(*storage);
-        } else {
-            query.orderDesc(*storage);
+            return;
         }
+        query.orderDesc(*storage);
     };
     if (auto found = object->find("_orderBy"); found != object->end()) {
         const auto& value = found->second;
-        if (auto* name = std::get_if<String>(&value.data)) {
-            if (auto storage = Recipe::self_field(*name)) {
-                query.orderDesc(*storage);
+        const auto write_dynamic_value = [&]() {
+            if (auto* name = std::get_if<String>(&value.data)) {
+                if (auto storage = Recipe::self_field(*name)) {
+                    query.orderDesc(*storage);
+                }
+                return;
             }
-        } else if (auto* item = std::get_if<Json::Object>(&value.data)) {
-            single_order(*item);
-        } else if (auto* items = std::get_if<Json::Array>(&value.data)) {
-            for (const auto& item : *items) {
-                if (auto* fields = std::get_if<Json::Object>(&item.data)) {
-                    single_order(*fields);
+            if (auto* item = std::get_if<Json::Object>(&value.data)) {
+                single_order(*item);
+                return;
+            }
+            if (auto* items = std::get_if<Json::Array>(&value.data)) {
+                for (const auto& item : *items) {
+                    if (auto* fields = std::get_if<Json::Object>(&item.data)) {
+                        single_order(*fields);
+                    }
                 }
             }
-        }
+        };
+        write_dynamic_value();
     }
     if (auto offset = request::dynamic_json_u64_field(*object, "_start")) {
         query.offset(*offset);

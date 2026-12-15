@@ -285,7 +285,8 @@ public:
                 auto query = [&] {
                     if constexpr (ObjectGroup) {
                         return clone_in(r, enhancement.query);
-                    } else {
+                    }
+                    if constexpr (!ObjectGroup) {
                         return clone_in(r, enhancement);
                     }
                 }();
@@ -330,16 +331,20 @@ public:
                     return R::err(r, copy_or_take_error(*child_, *result));
                 }
                 forwarding_.reset();
-                if (dynamic_) {
-                    dynamic_->rows = Vector<CompactRow>(result->value(), r);
-                } else {
+                const auto distribute_rows = [&]() {
+                    if (dynamic_) {
+                        dynamic_->rows = Vector<CompactRow>(result->value(), r);
+                        return;
+                    }
                     fetched = &result->value();
-                }
+                };
+                distribute_rows();
                 child_ = nullptr;
             }
             if constexpr (ObjectGroup) {
                 attach_object_group_rows(parents_, enhancement, *fetched);
-            } else {
+            }
+            if constexpr (!ObjectGroup) {
                 if (dynamic_) {
                     if (!dynamic_->work) {
                         dynamic_->work = &EntityDataServiceAccess::load_dynamic_fields_into_rows(

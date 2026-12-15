@@ -183,13 +183,20 @@ std::optional<Decimal> radix_value(std::string_view text, unsigned radix, std::s
     int before_point = -1;
     auto digit_value = [&](char c) -> std::optional<unsigned> {
         unsigned value;
-        if (c >= '0' && c <= '9') {
-            value = unsigned(c - '0');
-        } else if (c >= 'a' && c <= 'z') {
-            value = unsigned(c - 'a') + 10;
-        } else if (c >= 'A' && c <= 'Z') {
-            value = unsigned(c - 'A') + 10;
-        } else {
+        const auto decode_digit = [](char digit) -> unsigned {
+            if (digit >= '0' && digit <= '9') {
+                return unsigned(digit - '0');
+            }
+            if (digit >= 'a' && digit <= 'z') {
+                return unsigned(digit - 'a') + 10;
+            }
+            if (digit >= 'A' && digit <= 'Z') {
+                return unsigned(digit - 'A') + 10;
+            }
+            return 36;
+        };
+        value = decode_digit(c);
+        if (value == 36) {
             error = "Invalid decimal: unknown character";
             return {};
         }
@@ -207,33 +214,34 @@ std::optional<Decimal> radix_value(std::string_view text, unsigned radix, std::s
                 return fail("Invalid decimal: two decimal points");
             }
             before_point = int(count);
-        } else if (c == '_') {
+            continue;
+        }
+        if (c == '_') {
             if (count == 0) {
                 return fail("Invalid decimal: must start lead with a number");
             }
-        } else {
-            auto digit = digit_value(c);
-            if (!digit) {
-                return {};
-            }
-            if (count == digits.size()) {
-                throw std::length_error("Locked radix parser coefficient capacity exceeded");
-            }
-            digits[count++] = *digit;
-            if (count > precision[radix - 2]) {
-                round = true;
-                break;
-            }
+            continue;
+        }
+        auto digit = digit_value(c);
+        if (!digit) {
+            return {};
+        }
+        if (count == digits.size()) {
+            throw std::length_error("Locked radix parser coefficient capacity exceeded");
+        }
+        digits[count++] = *digit;
+        if (count > precision[radix - 2]) {
+            round = true;
+            break;
         }
     }
     if (round && offset < text.size()) {
         char c = text[offset];
         unsigned digit = 0;
-        if (c == '.') {
-            if (before_point >= 0) {
-                return fail("Invalid decimal: two decimal points");
-            }
-        } else if (c != '_') {
+        if (c == '.' && before_point >= 0) {
+            return fail("Invalid decimal: two decimal points");
+        }
+        if (c != '.' && c != '_') {
             auto value = digit_value(c);
             if (!value) {
                 return {};
@@ -507,26 +515,28 @@ std::optional<Decimal> Decimal::scientific_detail(std::string_view s,
             scale = MAX_SCALE;
         }
         base->scale_ = static_cast<unsigned char>(scale);
-    } else if (exp <= base->scale_) {
-        base->scale_ -= static_cast<unsigned char>(exp);
-    } else {
-        // Preserve the source's at-most-two multiplication chunks (19 digits).
-        while (exp) {
-            unsigned digits = std::min(exp, 19u);
-            std::uint64_t power = 1;
-            for (unsigned i = 0; i < digits; ++i) {
-                power *= 10;
-            }
-            auto multiplied = base->checked_mul(from_u64(power));
-            if (!multiplied) {
-                code = DecimalError::Code::ExceedsMaximumPossibleValue;
-                return {};
-            }
-            base = multiplied;
-            exp -= digits;
-        }
-        base->normalize_assign();
+        return base;
     }
+    if (exp <= base->scale_) {
+        base->scale_ -= static_cast<unsigned char>(exp);
+        return base;
+    }
+    // Preserve the source's at-most-two multiplication chunks (19 digits).
+    while (exp) {
+        unsigned digits = std::min(exp, 19u);
+        std::uint64_t power = 1;
+        for (unsigned i = 0; i < digits; ++i) {
+            power *= 10;
+        }
+        auto multiplied = base->checked_mul(from_u64(power));
+        if (!multiplied) {
+            code = DecimalError::Code::ExceedsMaximumPossibleValue;
+            return {};
+        }
+        base = multiplied;
+        exp -= digits;
+    }
+    base->normalize_assign();
     return base;
 }
 
@@ -619,7 +629,9 @@ Decimal::from_binary(Bits b, int e10, bool negative, bool binary64, bool retain)
         if (!(b[0] & 1)) {
             div(b, 2);
             ++e10;
-        } else if (!mul(b, 5)) {
+            continue;
+        }
+        if (!mul(b, 5)) {
             div(b, 2);
             ++e10;
         }
@@ -629,11 +641,12 @@ Decimal::from_binary(Bits b, int e10, bool negative, bool binary64, bool retain)
         if (!(b[2] & 0x80000000)) {
             mul(b, 2);
             --e10;
-        } else if (e10 * 2 > -(e5 - 1)) {
-            return {};
-        } else {
-            div(b, 5);
+            continue;
         }
+        if (e10 * 2 > -(e5 - 1)) {
+            return {};
+        }
+        div(b, 5);
     }
     while (e10 > 0) {
         if (!mul(b, 10)) {
@@ -646,7 +659,9 @@ Decimal::from_binary(Bits b, int e10, bool negative, bool binary64, bool retain)
         ++e10;
         if (bits_zero(b)) {
             e10 = 0;
-        } else if (rem >= 5) {
+            continue;
+        }
+        if (rem >= 5) {
             mul(b, 1, 1);
         }
     }
@@ -804,15 +819,17 @@ String Decimal::to_string(Memory r) const {
     auto size = unsigned(end - start);
     if (!scale_) {
         out.append(start, end);
-    } else if (size > scale_) {
+        return out;
+    }
+    if (size > scale_) {
         out.append(start, end - scale_);
         out += '.';
         out.append(end - scale_, end);
-    } else {
-        out += "0.";
-        out.append(scale_ - size, '0');
-        out.append(start, end);
+        return out;
     }
+    out += "0.";
+    out.append(scale_ - size, '0');
+    out.append(start, end);
     return out;
 }
 
@@ -936,13 +953,13 @@ void Decimal::adjust_scale(unsigned target, bool round) {
             mul(coefficient_, 1, 1);
         }
         scale_ = static_cast<unsigned char>(target);
-    } else {
-        while (scale_ < target) {
-            if (!mul(coefficient_, 10)) {
-                break;
-            }
-            ++scale_;
+        return;
+    }
+    while (scale_ < target) {
+        if (!mul(coefficient_, 10)) {
+            break;
         }
+        ++scale_;
     }
 }
 

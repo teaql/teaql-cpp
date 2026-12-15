@@ -75,15 +75,18 @@ public:
             return poll_body(wake);
         });
         if (result) {
-            if (*result) {
-                RuntimeAttributes attrs(r);
-                attrs.emplace(String("teaql.result.cardinality", r),
-                              std::make_obj_using_allocator<RuntimeAttributeValue>(
-                                  Allocator(r), std::uint64_t(parents_.size())));
-                scope_->success(attrs);
-            } else {
+            const auto complete_scope = [&]() {
+                if (*result) {
+                    RuntimeAttributes attrs(r);
+                    attrs.emplace(String("teaql.result.cardinality", r),
+                                  std::make_obj_using_allocator<RuntimeAttributeValue>(
+                                      Allocator(r), std::uint64_t(parents_.size())));
+                    scope_->success(attrs);
+                    return;
+                }
                 scope_->failure("relation_load_error");
-            }
+            };
+            complete_scope();
             scope_->close();
         }
         return result;
@@ -212,17 +215,25 @@ private:
             installed_before_children_ = mode_ == RelationHydrationMode::CompactFlat &&
                                          !plan_->children.empty() && !plan_->many &&
                                          plan_->local_key != "id";
-            if (installed_before_children_ && has_facets()) {
-                phase_ = Phase::AncestorFacets;
-            } else if (installed_before_children_) {
-                Vector<CompactRow> ancestor(children_, r);
-                auto result = install_compact_flat_relation(
-                    context(), mutable_parents_, *plan_, std::move(ancestor), *root_, *graph_);
-                if (!result) {
-                    return R::err(
-                        r,
-                        DataServiceError<typename E::Error>::entity(r, std::move(result).error()));
+            const auto advance_phase = [&]() -> std::optional<R> {
+                if (installed_before_children_ && has_facets()) {
+                    phase_ = Phase::AncestorFacets;
+                    return {};
                 }
+                if (installed_before_children_) {
+                    Vector<CompactRow> ancestor(children_, r);
+                    auto result = install_compact_flat_relation(
+                        context(), mutable_parents_, *plan_, std::move(ancestor), *root_, *graph_);
+                    if (!result) {
+                        return R::err(r,
+                                      DataServiceError<typename E::Error>::entity(
+                                          r, std::move(result).error()));
+                    }
+                }
+                return {};
+            };
+            if (auto outcome = advance_phase()) {
+                return outcome;
             }
             if (phase_ != Phase::AncestorFacets) {
                 phase_ = Phase::Descendants;
@@ -394,14 +405,17 @@ private:
                 if (const auto* key = parent.get(plan_->local_key)) {
                     auto found = flat_buckets_.find(graph_identity_key(r, *key));
                     if (found != flat_buckets_.end()) {
-                        if (plan_->local_key == "id") {
-                            related.swap(found->second);
-                            flat_buckets_.erase(found);
-                        } else {
+                        const auto load_children = [&]() {
+                            if (plan_->local_key == "id") {
+                                related.swap(found->second);
+                                flat_buckets_.erase(found);
+                                return;
+                            }
                             for (const auto& child : found->second) {
                                 related.emplace_back(child);
                             }
-                        }
+                        };
+                        load_children();
                     }
                 }
                 auto parent_span = std::span<CompactRow>(&parent, 1);

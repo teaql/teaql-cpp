@@ -44,19 +44,19 @@ public:
         check_poison(store);
         if (kind_ == Kind::Remove) {
             store.entries_.erase(key_);
-        } else {
-            std::optional<SystemTime> expiry;
-            if (timeout_) {
-                expiry = store_now().checked_add_seconds(*timeout_);
-                if (!expiry) {
-                    store.poisoned_ = true;
-                    throw std::out_of_range("DataStore timeout exceeds Rust Instant");
-                }
-            }
-            auto owner = store.memory_resource();
-            InMemoryDataStore::Entry entry(std::allocator_arg, Allocator(owner), value_, expiry);
-            store.entries_.insert_or_assign(String(key_, owner), std::move(entry));
+            return std::monostate{};
         }
+        std::optional<SystemTime> expiry;
+        if (timeout_) {
+            expiry = store_now().checked_add_seconds(*timeout_);
+            if (!expiry) {
+                store.poisoned_ = true;
+                throw std::out_of_range("DataStore timeout exceeds Rust Instant");
+            }
+        }
+        auto owner = store.memory_resource();
+        InMemoryDataStore::Entry entry(std::allocator_arg, Allocator(owner), value_, expiry);
+        store.entries_.insert_or_assign(String(key_, owner), std::move(entry));
         return std::monostate{};
     }
 

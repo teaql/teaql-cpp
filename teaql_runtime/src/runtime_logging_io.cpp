@@ -179,16 +179,19 @@ void RuntimeLogger::emit(Memory memory, const Json& record) const {
                 if (number <= max_files) {
                     if (number == max_files) {
                         fs::remove(file);
-                    } else {
-                        fs::rename(file, archive_path(destination, number + 1));
+                        continue;
                     }
+                    fs::rename(file, archive_path(destination, number + 1));
                 }
             }
-            if (!max_files) {
-                fs::remove(destination);
-            } else {
+            const auto rotate_file = [&]() {
+                if (!max_files) {
+                    fs::remove(destination);
+                    return;
+                }
                 fs::rename(destination, archive_path(destination, 1));
-            }
+            };
+            rotate_file();
         }
     }
     File output(std::fopen(destination.c_str(), "ab"), std::fclose);

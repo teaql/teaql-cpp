@@ -204,13 +204,15 @@ std::optional<Decimal> add_sub(const Decimal& a, const Decimal& b, bool subtract
         if (!left.add(right)) {
             return {};
         }
-    } else if (left.compare(right) < 0) {
+        return fit(left, scale, negative, false, false, preserve_scale);
+    }
+    if (left.compare(right) < 0) {
         right.subtract(left);
         left = right;
         negative = !negative;
-    } else {
-        left.subtract(right);
+        return fit(left, scale, negative, false, false, preserve_scale);
     }
+    left.subtract(right);
     return fit(left, scale, negative, false, false, preserve_scale);
 }
 
@@ -243,12 +245,15 @@ void partial_remainder96(std::array<std::uint32_t, 4>& input, const Wide& diviso
     auto low = (std::uint64_t(input[0]) | (std::uint64_t(input[1]) << 32)) - product_low;
     remainder -= std::uint32_t(product_high);
     bool adjusted = false;
-    if (low > ~product_low) {
-        --remainder;
-        adjusted = remainder < ~std::uint32_t(product_high);
-    } else {
+    const auto adjust_remainder = [&]() {
+        if (low > ~product_low) {
+            --remainder;
+            adjusted = remainder < ~std::uint32_t(product_high);
+            return;
+        }
         adjusted = remainder <= ~std::uint32_t(product_high);
-    }
+    };
+    adjust_remainder();
     if (!adjusted) {
         auto divisor_low =
             std::uint64_t(divisor.limbs[0]) | (std::uint64_t(divisor.limbs[1]) << 32);
@@ -280,33 +285,41 @@ void partial_remainder64(std::array<std::uint32_t, 4>& input, std::uint64_t divi
     if (divisor <= mid) {
         throw std::domain_error("Original remainder divisor normalization assertion");
     }
+    const auto store_low = [&] {
+        input[0] = std::uint32_t(low);
+        input[1] = std::uint32_t(low >> 32);
+    };
     if (input[2] == 0) {
         low %= divisor;
-    } else if (input[2] >= std::uint32_t(divisor >> 32)) {
+        store_low();
+        return;
+    }
+    if (input[2] >= std::uint32_t(divisor >> 32)) {
         low = low - (divisor << 32) + divisor;
         while (low >= divisor) {
             low += divisor;
         }
-    } else {
-        auto divisor_hi = divisor >> 32;
-        if (mid < divisor_hi) {
-            return;
-        }
-        auto quotient = mid / divisor_hi;
-        auto remainder = std::uint64_t(input[0]) | ((mid - quotient * divisor_hi) << 32);
-        auto product = quotient * std::uint32_t(divisor);
-        remainder -= product;
-        if (remainder > ~product) {
-            for (;;) {
-                --quotient;
-                remainder += divisor;
-                if (remainder < divisor) {
-                    break;
-                }
+        store_low();
+        return;
+    }
+    auto divisor_hi = divisor >> 32;
+    if (mid < divisor_hi) {
+        return;
+    }
+    auto quotient = mid / divisor_hi;
+    auto remainder = std::uint64_t(input[0]) | ((mid - quotient * divisor_hi) << 32);
+    auto product = quotient * std::uint32_t(divisor);
+    remainder -= product;
+    if (remainder > ~product) {
+        for (;;) {
+            --quotient;
+            remainder += divisor;
+            if (remainder < divisor) {
+                break;
             }
         }
-        low = remainder;
     }
+    low = remainder;
     input[0] = std::uint32_t(low);
     input[1] = std::uint32_t(low >> 32);
 }
@@ -361,24 +374,29 @@ Decimal buffered_remainder(const Wide& dividend,
         for (unsigned i = 0; i < 4; ++i) {
             current[i] = top64 && i == 3 ? 0 : buffer[start + i];
         }
-        if (wide_divisor) {
-            partial_remainder96(current, normalized);
-        } else {
+        const auto reduce_remainder = [&]() {
+            if (wide_divisor) {
+                partial_remainder96(current, normalized);
+                return;
+            }
             partial_remainder64(current,
                                 std::uint64_t(normalized.limbs[0]) |
                                     (std::uint64_t(normalized.limbs[1]) << 32));
-        }
+        };
+        reduce_remainder();
         for (unsigned i = 0; i < 4 && start + i < buffer.size(); ++i) {
             buffer[start + i] = current[i];
         }
     };
-    if (wide_divisor) {
-        while (upper > 3) {
-            window(upper - 3);
-            --upper;
+    const auto shift_dividend = [&]() {
+        if (wide_divisor) {
+            while (upper > 3) {
+                window(upper - 3);
+                --upper;
+            }
+            window(0);
+            return;
         }
-        window(0);
-    } else {
         if (upper == 6) {
             window(4, true);
             --upper;
@@ -389,7 +407,8 @@ Decimal buffered_remainder(const Wide& dividend,
         }
         window(1, true);
         window(0, true);
-    }
+    };
+    shift_dividend();
     Wide remainder;
     auto joined = std::uint64_t(buffer[0]) | (std::uint64_t(buffer[1]) << 32);
     joined >>= shift;

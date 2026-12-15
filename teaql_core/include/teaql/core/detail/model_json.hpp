@@ -29,13 +29,13 @@ public:
             if (optional || defaulted) {
                 return nullptr;
             }
-        } else {
-            if (index < array_->size()) {
-                return &(*array_)[index];
-            }
-            if (defaulted) {
-                return nullptr;
-            }
+            throw ModelDecodeError{ModelDecodeError::Code::MissingField, name};
+        }
+        if (index < array_->size()) {
+            return &(*array_)[index];
+        }
+        if (defaulted) {
+            return nullptr;
         }
         throw ModelDecodeError{ModelDecodeError::Code::MissingField, name};
     }
@@ -67,8 +67,11 @@ T model_integer(const Json& value, std::string_view field) {
             if (*n >= std::numeric_limits<T>::min() && *n <= std::numeric_limits<T>::max()) {
                 return T(*n);
             }
-        } else if (*n >= 0 && std::uint64_t(*n) <= std::numeric_limits<T>::max()) {
-            return T(*n);
+        }
+        if constexpr (!(std::is_signed_v<T>)) {
+            if (*n >= 0 && std::uint64_t(*n) <= std::numeric_limits<T>::max()) {
+                return T(*n);
+            }
         }
     }
     if (auto* n = std::get_if<std::uint64_t>(&value.data)) {

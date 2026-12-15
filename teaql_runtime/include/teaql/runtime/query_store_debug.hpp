@@ -103,11 +103,14 @@ inline void write_debug(DebugWriter& writer, const InMemoryAggregationCache& val
                     flag.boolean(false);
                 });
             });
-            if (out.options().pretty) {
-                text.insert(text.size() - 1, "    ..\n");
-            } else {
+            const auto append_fraction = [&]() {
+                if (out.options().pretty) {
+                    text.insert(text.size() - 1, "    ..\n");
+                    return;
+                }
                 text.insert(text.size() - 2, ", ..");
-            }
+            };
+            append_fraction();
             out.raw(text);
         });
     });

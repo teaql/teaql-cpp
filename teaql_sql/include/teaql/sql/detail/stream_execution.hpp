@@ -104,11 +104,14 @@ public:
 private:
     void stop(WakeSignal* wake = nullptr) noexcept {
         if (source_) {
-            if (wake) {
-                source_->cancel_in_context(*wake);
-            } else {
+            const auto cancel_source = [&]() {
+                if (wake) {
+                    source_->cancel_in_context(*wake);
+                    return;
+                }
                 source_->cancel();
-            }
+            };
+            cancel_source();
         }
         forwarding_.reset();
         source_ = nullptr;
@@ -182,9 +185,9 @@ public:
                     std::numeric_limits<std::size_t>::max() - delivered_) {
                     throw std::overflow_error("delivered row count overflow");
                 }
-            } else {
-                finish(SqlExecutionOutcome::Failure, &wake);
+                return std::optional<Item>(std::move(item));
             }
+            finish(SqlExecutionOutcome::Failure, &wake);
             return std::optional<Item>(std::move(item));
         } catch (...) {
             finish(SqlExecutionOutcome::Failure, &wake);
@@ -223,11 +226,14 @@ public:
 private:
     void finish(SqlExecutionOutcome outcome, WakeSignal* wake = nullptr) noexcept {
         if (source_) {
-            if (wake) {
-                source_->cancel_in_context(*wake);
-            } else {
+            const auto cancel_stream = [&]() {
+                if (wake) {
+                    source_->cancel_in_context(*wake);
+                    return;
+                }
                 source_->cancel();
-            }
+            };
+            cancel_stream();
         }
         forwarding_.reset();
         source_ = nullptr;
@@ -397,11 +403,14 @@ public:
 private:
     void stop(WakeSignal* wake = nullptr) noexcept {
         if (pending_) {
-            if (wake) {
-                pending_->cancel_in_context(*wake);
-            } else {
+            const auto cancel_pending = [&]() {
+                if (wake) {
+                    pending_->cancel_in_context(*wake);
+                    return;
+                }
                 pending_->cancel();
-            }
+            };
+            cancel_pending();
         }
         forwarding_.reset();
         pending_ = nullptr;

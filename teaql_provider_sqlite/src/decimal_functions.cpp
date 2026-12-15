@@ -211,21 +211,23 @@ bool add(Total& state, const Decimal& value) noexcept {
     if (length == std::numeric_limits<std::size_t>::max() || !reserve(state, length + 1)) {
         return false;
     }
-    if (!state.size || state.negative == value.is_sign_negative()) {
-        std::uint64_t carry = 0;
-        for (std::size_t index = 0; index < length; ++index) {
-            const auto sum =
-                (index < state.size ? static_cast<std::uint64_t>(state.limbs[index]) : 0) +
-                (index < count ? static_cast<std::uint64_t>(input[index]) : 0) + carry;
-            state.limbs[index] = static_cast<std::uint32_t>(sum);
-            carry = sum >> 32;
+    const auto accumulate_decimal = [&]() {
+        if (!state.size || state.negative == value.is_sign_negative()) {
+            std::uint64_t carry = 0;
+            for (std::size_t index = 0; index < length; ++index) {
+                const auto sum =
+                    (index < state.size ? static_cast<std::uint64_t>(state.limbs[index]) : 0) +
+                    (index < count ? static_cast<std::uint64_t>(input[index]) : 0) + carry;
+                state.limbs[index] = static_cast<std::uint32_t>(sum);
+                carry = sum >> 32;
+            }
+            state.size = length;
+            if (carry) {
+                state.limbs[state.size++] = static_cast<std::uint32_t>(carry);
+            }
+            state.negative = value.is_sign_negative();
+            return;
         }
-        state.size = length;
-        if (carry) {
-            state.limbs[state.size++] = static_cast<std::uint32_t>(carry);
-        }
-        state.negative = value.is_sign_negative();
-    } else {
         bool other_larger = count > state.size;
         if (count == state.size) {
             for (std::size_t index = count; index-- > 0;) {
@@ -249,7 +251,8 @@ bool add(Total& state, const Decimal& value) noexcept {
             state.negative = value.is_sign_negative();
         }
         trim(state);
-    }
+    };
+    accumulate_decimal();
     state.present = 1;
     return true;
 }
@@ -266,13 +269,16 @@ void utf8_failure(sqlite3_context* context,
     auto number = [&](std::size_t value) {
         cursor = std::to_chars(cursor, buffer + sizeof(buffer) - 1, value).ptr;
     };
-    if (const auto length = error.error_len()) {
-        text("invalid utf-8 sequence of ");
-        number(*length);
-        text(" bytes from index ");
-    } else {
+    const auto report_decimal_error = [&]() {
+        if (const auto length = error.error_len()) {
+            text("invalid utf-8 sequence of ");
+            number(*length);
+            text(" bytes from index ");
+            return;
+        }
         text("incomplete utf-8 byte sequence from index ");
-    }
+    };
+    report_decimal_error();
     number(error.valid_up_to());
     text(" at index 0");
     *cursor = '\0';
@@ -316,11 +322,13 @@ void sum_step(sqlite3_context* context, int, sqlite3_value** values) noexcept {
     const auto value = parse_decimal_exact(text);
     if (!value) {
         fail(context, storage, state, "invalid decimal text");
-    } else if (!add(state, *value)) {
-        no_memory(context, storage, state);
-    } else {
-        store(storage, state);
+        return;
     }
+    if (!add(state, *value)) {
+        no_memory(context, storage, state);
+        return;
+    }
+    store(storage, state);
 }
 
 unsigned divide_ten(Total& state, bool write) noexcept {

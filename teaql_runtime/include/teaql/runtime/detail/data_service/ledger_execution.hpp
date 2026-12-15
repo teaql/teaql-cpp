@@ -202,9 +202,11 @@ public:
                 }
                 descriptor_.reset();
             }
-            if (fresh) {
-                inserts_.emplace_back(key);
-            } else {
+            const auto append_insert = [&]() {
+                if (fresh) {
+                    inserts_.emplace_back(key);
+                    return;
+                }
                 String signature(r);
                 bool first_field = true;
                 for (const auto& [field, value] : changes_.at(key).named_entries()) {
@@ -216,7 +218,8 @@ public:
                 }
                 Signature batch{String(key.entity, r), std::move(signature)};
                 updates_[std::move(batch)].emplace_back(key);
-            }
+            };
+            append_insert();
             ++index_;
         }
         if (phase_ == Phase::Classify) {
@@ -485,15 +488,22 @@ private:
         for (const auto* descriptor : context.all_entities()) {
             for (const auto& relation : descriptor->relations) {
                 std::string_view referencing, field, referenced;
-                if (relation.many && relation.local_key == "id") {
-                    referencing = relation.target_entity;
-                    field = relation.foreign_key;
-                    referenced = descriptor->name;
-                } else if (!relation.many && relation.foreign_key == "id") {
-                    referencing = descriptor->name;
-                    field = relation.local_key;
-                    referenced = relation.target_entity;
-                } else {
+                const auto resolve_direction = [&]() {
+                    if (relation.many && relation.local_key == "id") {
+                        referencing = relation.target_entity;
+                        field = relation.foreign_key;
+                        referenced = descriptor->name;
+                        return true;
+                    }
+                    if (!relation.many && relation.foreign_key == "id") {
+                        referencing = descriptor->name;
+                        field = relation.local_key;
+                        referenced = relation.target_entity;
+                        return true;
+                    }
+                    return false;
+                };
+                if (!resolve_direction()) {
                     continue;
                 }
                 for (const auto& [key, record] : changes_) {

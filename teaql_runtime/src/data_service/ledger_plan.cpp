@@ -57,9 +57,9 @@ Result<Vector<EntityKey>, RuntimeError> order_new_ledger_keys(const UserContext&
                 }
                 if (relation.many) {
                     add_dependency(source, target);
-                } else {
-                    add_dependency(target, source);
+                    continue;
                 }
+                add_dependency(target, source);
             }
         }
     }

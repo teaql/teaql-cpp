@@ -192,7 +192,8 @@ public:
                     return R::err(r, copy_or_take_error(*read_, *result));
                 }
                 forwarding_.reset();
-                if (phase_ == Phase::Exists) {
+                const bool checking_existence = phase_ == Phase::Exists;
+                if (checking_existence) {
                     bool missing = !result->value();
                     read_ = nullptr;
                     if (missing) {
@@ -203,7 +204,8 @@ public:
                         return error;
                     }
                     phase_ = Phase::One;
-                } else {
+                }
+                if (!checking_existence) {
                     if (!result->value()) {
                         String message("persisted ", r);
                         message += node_.entity;
@@ -343,18 +345,20 @@ public:
             }
             if (phase_ == Phase::Write) {
                 if (!mutation_) {
-                    if (insert_) {
-                        InsertCommand command(std::allocator_arg, Allocator(r), node_.entity);
-                        command.values.fields = clone_record(r, node_.values.fields);
-                        auto prepared = service_.prepare_insert_command(command);
-                        if (!prepared) {
-                            return runtime_failure(std::move(prepared).error());
+                    const auto prepare_write = [&]() -> std::optional<R> {
+                        if (insert_) {
+                            InsertCommand command(std::allocator_arg, Allocator(r), node_.entity);
+                            command.values.fields = clone_record(r, node_.values.fields);
+                            auto prepared = service_.prepare_insert_command(command);
+                            if (!prepared) {
+                                return runtime_failure(std::move(prepared).error());
+                            }
+                            insert_command_.emplace(
+                                std::allocator_arg, Allocator(r), std::move(prepared).value());
+                            mutation_ = &EntityDataServiceAccess::execute_prepared_insert(
+                                service_, *insert_command_, active_);
+                            return {};
                         }
-                        insert_command_.emplace(
-                            std::allocator_arg, Allocator(r), std::move(prepared).value());
-                        mutation_ = &EntityDataServiceAccess::execute_prepared_insert(
-                            service_, *insert_command_, active_);
-                    } else {
                         auto* property = descriptor_->get().id_property();
                         auto update = EntityDataServiceAccess::graph_update_command(
                             service_, node_, descriptor_->get(), *property, identity_);
@@ -363,7 +367,7 @@ public:
                         }
                         if (update.value().values.fields.empty()) {
                             phase_ = Phase::Many;
-                            continue;
+                            return {};
                         }
                         auto prepared = service_.prepare_update_command(update.value());
                         if (!prepared) {
@@ -373,6 +377,13 @@ public:
                             std::allocator_arg, Allocator(r), std::move(prepared).value());
                         mutation_ = &EntityDataServiceAccess::execute_prepared_update(
                             service_, *update_command_, active_);
+                        return {};
+                    };
+                    if (auto outcome = prepare_write()) {
+                        return outcome;
+                    }
+                    if (phase_ == Phase::Many) {
+                        continue;
                     }
                 }
                 forwarding_.attach(mutation_->wake_signal(), wake);
@@ -385,9 +396,11 @@ public:
                 }
                 forwarding_.reset();
                 mutation_ = nullptr;
-                if (insert_) {
-                    node_.values.fields = clone_record(r, insert_command_->values.fields);
-                } else {
+                const auto apply_write = [&]() -> std::optional<R> {
+                    if (insert_) {
+                        node_.values.fields = clone_record(r, insert_command_->values.fields);
+                        return {};
+                    }
                     for (const auto& [name, value] : update_command_->values.fields) {
                         node_.values.fields.insert_or_assign(String(name, r), Value(r, value));
                     }
@@ -400,6 +413,10 @@ public:
                         }
                         node_.value(version->name, *next.value());
                     }
+                    return {};
+                };
+                if (auto outcome = apply_write()) {
+                    return outcome;
                 }
                 auto* property = descriptor_->get().id_property();
                 auto* id = property ? graph_field(node_, property->name) : nullptr;

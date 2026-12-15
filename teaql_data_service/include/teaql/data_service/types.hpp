@@ -277,7 +277,8 @@ struct MutationRequest {
             [](const auto& value) -> std::span<const TraceNode> {
                 if constexpr (std::same_as<std::decay_t<decltype(value)>, Batch>) {
                     return {};
-                } else {
+                }
+                if constexpr (!(std::same_as<std::decay_t<decltype(value)>, Batch>)) {
                     return value.trace_chain;
                 }
             },
@@ -320,9 +321,9 @@ struct MutationRequest {
         }
         if (values) {
             diagnostic_redactions_.emplace(std::allocator_arg, Allocator(resource_), *values);
-        } else {
-            diagnostic_redactions_.reset();
+            return *this;
         }
+        diagnostic_redactions_.reset();
         return *this;
     }
 
@@ -352,7 +353,8 @@ struct MutationRequest {
                         if (found != command.values.fields.end()) {
                             id = found->second.try_u64();
                         }
-                    } else {
+                    }
+                    if constexpr (!(std::same_as<T, InsertCommand>)) {
                         id = command.id.try_u64();
                     }
                     if (id && *id == 0) {

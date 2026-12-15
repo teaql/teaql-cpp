@@ -65,13 +65,14 @@ int compare_values(const Value& a, const Value& b) {
                               std::is_same_v<T, Decimal> || std::is_same_v<T, String> ||
                               std::is_same_v<T, Value::Binary>) {
                     return compare(left, right);
-                } else if constexpr (std::is_same_v<T, Date>) {
-                    return compare(left.epoch_days(), right.epoch_days());
-                } else if constexpr (std::is_same_v<T, Timestamp>) {
-                    return compare(left.as_millis(), right.as_millis());
-                } else {
-                    return 0;
                 }
+                if constexpr (std::is_same_v<T, Date>) {
+                    return compare(left.epoch_days(), right.epoch_days());
+                }
+                if constexpr (std::is_same_v<T, Timestamp>) {
+                    return compare(left.as_millis(), right.as_millis());
+                }
+                return 0;
             },
             a.data);
     }
@@ -99,20 +100,26 @@ bool like_match(std::string_view text, std::string_view pattern) {
             } while (pi < pattern.size() && pattern[pi] == '%');
             restart = pi;
             consumed = ti;
-        } else if (pi < pattern.size() && pattern[pi] == '_') {
+            continue;
+        }
+        if (pi < pattern.size() && pattern[pi] == '_') {
             ti = next_scalar(text, ti);
             ++pi;
-        } else if (pi < pattern.size() && text.substr(ti, next_scalar(text, ti) - ti) ==
-                                              pattern.substr(pi, next_scalar(pattern, pi) - pi)) {
+            continue;
+        }
+        if (pi < pattern.size() && text.substr(ti, next_scalar(text, ti) - ti) ==
+                                       pattern.substr(pi, next_scalar(pattern, pi) - pi)) {
             ti = next_scalar(text, ti);
             pi = next_scalar(pattern, pi);
-        } else if (restart && consumed < text.size()) {
+            continue;
+        }
+        if (restart && consumed < text.size()) {
             consumed = next_scalar(text, consumed);
             ti = consumed;
             pi = *restart;
-        } else {
-            return false;
+            continue;
         }
+        return false;
     }
     while (pi < pattern.size() && pattern[pi] == '%') {
         ++pi;
@@ -189,9 +196,9 @@ void stable_sort_rows(Memory r, Vector<CompactRow>& rows, std::span<const OrderB
         for (auto i = first; i < last; ++i) {
             if (right == last || (left < middle && !less(indices[right], indices[left]))) {
                 scratch[i] = indices[left++];
-            } else {
-                scratch[i] = indices[right++];
+                continue;
             }
+            scratch[i] = indices[right++];
         }
         std::copy(scratch.begin() + first, scratch.begin() + last, indices.begin() + first);
     };
@@ -229,13 +236,18 @@ Result<Value, InMemoryQueryError> compute_aggregate(Memory r,
                         String result("n:", r);
                         result.append(buffer, converted.ptr);
                         return result;
-                    } else if constexpr (std::same_as<T, Decimal>) {
+                    }
+                    if constexpr (std::same_as<T, Decimal>) {
                         String result("n:", r);
                         result += number.normalize().to_string(r);
                         return result;
-                    } else if constexpr (std::same_as<T, double>) {
+                    }
+                    if constexpr (std::same_as<T, double>) {
                         return number == 0.0 ? String("f:0", r) : detail::debug_value(r, *value);
-                    } else {
+                    }
+                    if constexpr (!((std::same_as<T, std::int64_t> ||
+                                     std::same_as<T, std::uint64_t>) ||
+                                    (std::same_as<T, Decimal>) || (std::same_as<T, double>))) {
                         return detail::debug_value(r, *value);
                     }
                 },
@@ -295,11 +307,13 @@ aggregate(Memory r, const SelectQuery& query, const Vector<CompactRow>& rows) {
     using R = Result<Vector<CompactRow>, InMemoryQueryError>;
     Vector<Value::List> keys(r);
     Vector<Vector<std::size_t>> groups(r);
-    if (query.group_by_fields.empty()) {
-        groups.emplace_back();
-        groups.back().resize(rows.size());
-        std::iota(groups.back().begin(), groups.back().end(), 0);
-    } else {
+    const auto group_rows = [&]() {
+        if (query.group_by_fields.empty()) {
+            groups.emplace_back();
+            groups.back().resize(rows.size());
+            std::iota(groups.back().begin(), groups.back().end(), 0);
+            return;
+        }
         for (std::size_t i = 0; i < rows.size(); ++i) {
             Value::List key(r);
             for (const auto& field : query.group_by_fields) {
@@ -314,7 +328,8 @@ aggregate(Memory r, const SelectQuery& query, const Vector<CompactRow>& rows) {
             }
             groups[group].push_back(i);
         }
-    }
+    };
+    group_rows();
     Vector<CompactRow> result(r);
     for (std::size_t i = 0; i < groups.size(); ++i) {
         Record record(r);

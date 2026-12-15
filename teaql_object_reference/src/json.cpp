@@ -13,9 +13,9 @@ String instance_path(Memory r, const ObjectLocation& location) {
     for (const auto& segment : location.segments()) {
         if (segment.kind() == LocationSegment::Kind::Member) {
             path = wire::pointer(r, path, std::get<String>(segment.data));
-        } else {
-            path = wire::pointer(r, path, Json(r, std::get<std::size_t>(segment.data)).dump(r));
+            continue;
         }
+        path = wire::pointer(r, path, Json(r, std::get<std::size_t>(segment.data)).dump(r));
     }
     return path;
 }
@@ -149,78 +149,87 @@ Json write_record(const UserContext& user_context,
         auto child = teaql::detail::clone_in(r, at).member(field.canonical);
         auto child_path = wire::pointer(r, path, name);
         Json nested(r);
-        if (is_null(*value) && field.is_nullable && kind != Type::Many) {
-            tick(budget, child, child_path);
-        } else if (kind == Type::Many) {
-            tick(budget, child, child_path);
-            auto list = value->as_list();
-            if (!list) {
-                wire::fail(r, "WIRE_INVALID_TYPE", child, child_path);
+        const auto check_member = [&]() {
+            if (is_null(*value) && field.is_nullable && kind != Type::Many) {
+                tick(budget, child, child_path);
+                return;
             }
-            Json::Array items(r);
-            for (std::size_t index = 0; index < list->size(); ++index) {
-                auto item_at = teaql::detail::clone_in(r, child).element(index);
-                auto item_path = wire::pointer(r, child_path, Json(r, index).dump(r));
-                auto graph = (*list)[index].as_object();
-                if (!graph) {
-                    wire::fail(r, "WIRE_ENTITY_OBJECT_REQUIRED", item_at, item_path);
+            if (kind == Type::Many) {
+                tick(budget, child, child_path);
+                auto list = value->as_list();
+                if (!list) {
+                    wire::fail(r, "WIRE_INVALID_TYPE", child, child_path);
                 }
-                items.emplace_back(write_record(user_context,
-                                                model,
-                                                field.kind.target,
-                                                *graph,
-                                                profile,
-                                                item_at,
-                                                item_path,
-                                                depth + 2,
-                                                budget));
-            }
-            nested.data = std::move(items);
-        } else if (auto graph = value->as_object()) {
-            if (kind == Type::Reference && local && local != value) {
-                auto& target = wire::schema(model, field.kind.target, r, child, child_path);
-                auto found = value_at(*graph, field_for(target, Type::Id).record);
-                if (found && !is_null(*found) && local->try_u64() != found->try_u64()) {
-                    wire::fail(r, "WIRE_REFERENCE_ID_MISMATCH", child, child_path);
+                Json::Array items(r);
+                for (std::size_t index = 0; index < list->size(); ++index) {
+                    auto item_at = teaql::detail::clone_in(r, child).element(index);
+                    auto item_path = wire::pointer(r, child_path, Json(r, index).dump(r));
+                    auto graph = (*list)[index].as_object();
+                    if (!graph) {
+                        wire::fail(r, "WIRE_ENTITY_OBJECT_REQUIRED", item_at, item_path);
+                    }
+                    items.emplace_back(write_record(user_context,
+                                                    model,
+                                                    field.kind.target,
+                                                    *graph,
+                                                    profile,
+                                                    item_at,
+                                                    item_path,
+                                                    depth + 2,
+                                                    budget));
                 }
+                nested.data = std::move(items);
+                return;
             }
-            nested = write_record(user_context,
-                                  model,
-                                  field.kind.target,
-                                  *graph,
-                                  profile,
-                                  child,
-                                  child_path,
-                                  depth + 1,
-                                  budget);
-        } else if (kind == Type::Reference && value->try_u64()) {
-            tick(budget, child, child_path);
-            const auto& target = wire::schema(model, field.kind.target, r, child, child_path);
-            check_schema(target, child, child_path);
-            warn(user_context, target.ksml_type, child_path);
-            nested.data.emplace<Json::Object>(r);
-        } else {
+            if (auto graph = value->as_object()) {
+                if (kind == Type::Reference && local && local != value) {
+                    auto& target = wire::schema(model, field.kind.target, r, child, child_path);
+                    auto found = value_at(*graph, field_for(target, Type::Id).record);
+                    if (found && !is_null(*found) && local->try_u64() != found->try_u64()) {
+                        wire::fail(r, "WIRE_REFERENCE_ID_MISMATCH", child, child_path);
+                    }
+                }
+                nested = write_record(user_context,
+                                      model,
+                                      field.kind.target,
+                                      *graph,
+                                      profile,
+                                      child,
+                                      child_path,
+                                      depth + 1,
+                                      budget);
+                return;
+            }
+            if (kind == Type::Reference && value->try_u64()) {
+                tick(budget, child, child_path);
+                const auto& target = wire::schema(model, field.kind.target, r, child, child_path);
+                check_schema(target, child, child_path);
+                warn(user_context, target.ksml_type, child_path);
+                nested.data.emplace<Json::Object>(r);
+                return;
+            }
             wire::fail(r, "WIRE_ENTITY_OBJECT_REQUIRED", child, child_path);
-        }
+        };
+        check_member();
         output.emplace(std::move(name), std::move(nested));
     }
     if (!is_new) {
         if (!id || !version || is_null(*id) || is_null(*version)) {
             warn(user_context, schema.ksml_type, path);
-        } else {
-            const auto a = id->try_i64(), b = version->try_i64();
-            if (!a || !b) {
-                wire::fail(r, "REFERENCE_PROTECT_FAILED", at, path);
-            }
-            Identity pair(*a, *b);
-            try {
-                output.emplace(reference,
-                               Json(r,
-                                    user_context.protect_object_reference(
-                                        schema.ksml_type, extended ? *extended : pair)));
-            } catch (const ObjectReferenceError& error) {
-                wire::fail(r, error.what(), at, path);
-            }
+            return result;
+        }
+        const auto a = id->try_i64(), b = version->try_i64();
+        if (!a || !b) {
+            wire::fail(r, "REFERENCE_PROTECT_FAILED", at, path);
+        }
+        Identity pair(*a, *b);
+        try {
+            output.emplace(reference,
+                           Json(r,
+                                user_context.protect_object_reference(
+                                    schema.ksml_type, extended ? *extended : pair)));
+        } catch (const ObjectReferenceError& error) {
+            wire::fail(r, error.what(), at, path);
         }
     }
     return result;
@@ -265,12 +274,19 @@ void normalize(const UserContext& user_context,
     for (auto item = object->begin(); item != object->end(); ++item) {
         auto kind = raw_kind(item->first);
         std::size_t slot;
-        if (item->first == reference) {
-            slot = 2;
-            ref = item;
-        } else if (kind) {
-            slot = *kind == Type::Id ? 0 : 1;
-        } else {
+        const auto resolve_slot = [&]() {
+            if (item->first == reference) {
+                slot = 2;
+                ref = item;
+                return true;
+            }
+            if (kind) {
+                slot = *kind == Type::Id ? 0 : 1;
+                return true;
+            }
+            return false;
+        };
+        if (!resolve_slot()) {
             continue;
         }
         if (seen[slot]) {
@@ -348,13 +364,13 @@ void normalize(const UserContext& user_context,
                           loc,
                           wire::pointer(r, child_path, Json(r, i).dump(r)));
             }
-        } else {
-            if (kind == Type::Reference && !std::holds_alternative<Node::Object>(nested.data)) {
-                wire::fail(r, "REFERENCE_RAW_IDENTITY", child, child_path);
-            }
-            normalize(
-                user_context, model, field.kind.target, nested, profile, policy, child, child_path);
+            continue;
         }
+        if (kind == Type::Reference && !std::holds_alternative<Node::Object>(nested.data)) {
+            wire::fail(r, "REFERENCE_RAW_IDENTITY", child, child_path);
+        }
+        normalize(
+            user_context, model, field.kind.target, nested, profile, policy, child, child_path);
     }
 }
 }

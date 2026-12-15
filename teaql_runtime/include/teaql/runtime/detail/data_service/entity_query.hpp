@@ -34,18 +34,23 @@ public:
             started_ = true;
             if (!compact_ && query_.aggregation_cache && query_.aggregation_cache->enabled) {
                 auto& mutable_context = const_cast<UserContext&>(cs.metadata.context());
-                if (mutable_context.template get_resource<AggregationCacheBackend>()) {
-                    auto base =
-                        mutable_context.template require_resource<AggregationCacheBackend>();
-                    cache_.emplace(std::move(base).value());
-                } else if (auto* concrete =
-                               mutable_context.template get_resource<InMemoryAggregationCache>()) {
-                    auto& value = *concrete;
-                    cache_.emplace(std::allocator_arg,
-                                   Allocator(r),
-                                   value,
-                                   resource_arena(value.memory_resource()));
-                }
+                const auto prepare_query = [&]() {
+                    if (mutable_context.template get_resource<AggregationCacheBackend>()) {
+                        auto base =
+                            mutable_context.template require_resource<AggregationCacheBackend>();
+                        cache_.emplace(std::move(base).value());
+                        return;
+                    }
+                    if (auto* concrete =
+                            mutable_context.template get_resource<InMemoryAggregationCache>()) {
+                        auto& value = *concrete;
+                        cache_.emplace(std::allocator_arg,
+                                       Allocator(r),
+                                       value,
+                                       resource_arena(value.memory_resource()));
+                    }
+                };
+                prepare_query();
             }
             if (cache_) {
                 key_ = aggregation_cache_key(r,
@@ -66,10 +71,10 @@ public:
             if (result) {
                 if (*result) {
                     finish_cache(cache_outcome_);
-                } else {
-                    cache_scope_->failure("cache_load_error");
-                    cache_scope_->close();
+                    return result;
                 }
+                cache_scope_->failure("cache_load_error");
+                cache_scope_->close();
             }
             return result;
         }
@@ -138,12 +143,15 @@ private:
                                      intent.value(),
                                      cs.metadata.capture_query_debug(),
                                      capture);
-                if (cache_ || capture) {
-                    TraceChain trace(query_.trace_chain, r);
-                    request.trace_chain.swap(trace);
-                } else {
+                const auto build_trace = [&]() {
+                    if (cache_ || capture) {
+                        TraceChain trace(query_.trace_chain, r);
+                        request.trace_chain.swap(trace);
+                        return;
+                    }
                     request.trace_chain.clear();
-                }
+                };
+                build_trace();
                 if (owned_ &&
                     (compact_ || !query_.aggregation_cache || !query_.aggregation_cache->enabled)) {
                     request.query.trace_chain.clear();
@@ -354,17 +362,23 @@ public:
                     if (!result) {
                         return {};
                     }
-                    if (!*result) {
-                        observe("OFFSET_FALLBACK:STORE_UNAVAILABLE");
-                    } else if (!result->value()) {
-                        observe("OFFSET_FALLBACK:CACHE_MISS");
-                    } else {
+                    const auto observe_offset = [&]() {
+                        if (!*result) {
+                            observe("OFFSET_FALLBACK:STORE_UNAVAILABLE");
+                            return;
+                        }
+                        if (!result->value()) {
+                            observe("OFFSET_FALLBACK:CACHE_MISS");
+                            return;
+                        }
                         const auto& cursor = *result->value();
-                        if (cursor.entity != query_.entity || cursor.direction != direction_ ||
-                            cursor.page_size != page_size_ || cursor.next_offset != offset_ ||
-                            cursor.expires_at <= SystemTime::now()) {
-                            observe("OFFSET_FALLBACK:CURSOR_INVALID");
-                        } else {
+                        const auto observe_threshold = [&]() {
+                            if (cursor.entity != query_.entity || cursor.direction != direction_ ||
+                                cursor.page_size != page_size_ || cursor.next_offset != offset_ ||
+                                cursor.expires_at <= SystemTime::now()) {
+                                observe("OFFSET_FALLBACK:CURSOR_INVALID");
+                                return;
+                            }
                             query_.slice->offset = 0;
                             query_.and_filter(direction_ == SortDirection::Asc
                                                   ? Expr::gt(r, "id", cursor.boundary)
@@ -372,8 +386,10 @@ public:
                             cursor_id_ = cursor.cursor_id;
                             optimized_ = true;
                             observe("CURSOR_SEEK", cursor_id_);
-                        }
-                    }
+                        };
+                        observe_threshold();
+                    };
+                    observe_offset();
                     forwarding_.reset();
                     cursor_read_ = nullptr;
                 }
@@ -514,13 +530,16 @@ public:
                     if (!result) {
                         return {};
                     }
-                    if (!*result) {
-                        observe("OFFSET_FALLBACK:STORE_UNAVAILABLE");
-                    } else {
+                    const auto observe_page = [&]() {
+                        if (!*result) {
+                            observe("OFFSET_FALLBACK:STORE_UNAVAILABLE");
+                            return;
+                        }
                         observe(optimized_ ? "CURSOR_SEEK" : "OFFSET_FALLBACK:FIRST_PAGE",
                                 optimized_ ? std::optional<std::string_view>(cursor_id_)
                                            : std::nullopt);
-                    }
+                    };
+                    observe_page();
                     forwarding_.reset();
                     cursor_write_ = nullptr;
                 }
@@ -631,12 +650,12 @@ private:
             r, query_, query_.continuous_page_fetch->namespace_name, context().user_identifier());
         if (!offset_) {
             observe("OFFSET_FALLBACK:FIRST_PAGE");
-        } else {
-            bind_cursor_store();
-            cursor_read_ = &cursor_store_->get().get(r, cursor_key_, offset_);
-            if (cursor_read_->memory_resource() != r) {
-                throw std::invalid_argument("Cursor read must belong to its UserContext");
-            }
+            return;
+        }
+        bind_cursor_store();
+        cursor_read_ = &cursor_store_->get().get(r, cursor_key_, offset_);
+        if (cursor_read_->memory_resource() != r) {
+            throw std::invalid_argument("Cursor read must belong to its UserContext");
         }
     }
 
@@ -730,7 +749,8 @@ public:
             if constexpr (!std::same_as<T, CompactRow>) {
                 child_ = &make_operation<R, DynamicEntityListOperation<E, T>>(
                     r, service_, std::move(query_));
-            } else {
+            }
+            if constexpr (!(!std::same_as<T, CompactRow>)) {
                 auto prepared = EntityDataServiceAccess::prepare_select(service_, query_);
                 if (!prepared) {
                     return R::err(r,
@@ -742,11 +762,13 @@ public:
                     !query_.object_group_bys.empty() || !query_.child_enhancements.empty() ||
                     !query_.relations.empty() || !query_.relation_aggregates.empty() ||
                     bool(query_.continuous_page_fetch);
-                if (enhances) {
-                    auto& rows = make_operation<RelationRowsResult<E>, EntityRowsOperation<E>>(
-                        r, service_, query_, std::span<const RelationAggregate>{}, false, true);
-                    child_ = &make_operation<R, EntityRowListOperation<E>>(r, rows);
-                } else {
+                const auto start_fetch = [&]() -> std::optional<R> {
+                    if (enhances) {
+                        auto& rows = make_operation<RelationRowsResult<E>, EntityRowsOperation<E>>(
+                            r, service_, query_, std::span<const RelationAggregate>{}, false, true);
+                        child_ = &make_operation<R, EntityRowListOperation<E>>(r, rows);
+                        return {};
+                    }
                     const bool layered = query_.requires_statistical_plan();
                     auto statistical = EntityDataServiceAccess::prepare_statistics(
                         service_, std::move(query_), layered);
@@ -760,6 +782,10 @@ public:
                         make_operation<RelationRowsResult<E>, PreparedEntityQueryOperation<E>>(
                             r, service_, query_, true, true);
                     child_ = &make_operation<R, EntityRowListOperation<E>>(r, rows);
+                    return {};
+                };
+                if (auto outcome = start_fetch()) {
+                    return outcome;
                 }
             }
         }

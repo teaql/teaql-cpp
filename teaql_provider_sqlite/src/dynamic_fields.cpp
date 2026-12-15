@@ -253,24 +253,31 @@ Result<std::monostate, DynamicFieldError> sqlite_dynamic_apply(
                     bind_text(
                         r, stmt, 6, type_name(write.definitions.get().data_type(code).value()));
                     require_sql(r, sqlite3_bind_int(stmt, 7, v->is_null()) == SQLITE_OK);
-                    if (v->is_null()) {
-                        require_sql(r, sqlite3_bind_null(stmt, 8) == SQLITE_OK);
-                    } else {
-                        String payload(r);
-                        if (auto number = std::get_if<double>(&v->data)) {
-                            char hex[16];
-                            auto end = std::to_chars(
-                                           hex, hex + 16, std::bit_cast<std::uint64_t>(*number), 16)
-                                           .ptr;
-                            payload += '"';
-                            payload.append(16 - std::size_t(end - hex), '0');
-                            payload.append(hex, end);
-                            payload += '"';
-                        } else {
-                            payload = v->to_json_value(r).dump(r);
+                    const auto bind_dynamic_value = [&]() {
+                        if (v->is_null()) {
+                            require_sql(r, sqlite3_bind_null(stmt, 8) == SQLITE_OK);
+                            return;
                         }
+                        String payload(r);
+                        const auto encode_dynamic_value = [&]() {
+                            if (auto number = std::get_if<double>(&v->data)) {
+                                char hex[16];
+                                auto end =
+                                    std::to_chars(
+                                        hex, hex + 16, std::bit_cast<std::uint64_t>(*number), 16)
+                                        .ptr;
+                                payload += '"';
+                                payload.append(16 - std::size_t(end - hex), '0');
+                                payload.append(hex, end);
+                                payload += '"';
+                                return;
+                            }
+                            payload = v->to_json_value(r).dump(r);
+                        };
+                        encode_dynamic_value();
                         bind_text(r, stmt, 8, payload);
-                    }
+                    };
+                    bind_dynamic_value();
                 }
                 require_sql(r, sqlite3_step(stmt) == SQLITE_DONE);
             }

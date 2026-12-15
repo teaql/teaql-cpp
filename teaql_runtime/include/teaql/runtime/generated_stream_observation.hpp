@@ -86,7 +86,9 @@ public:
     void cancel_and_wait() noexcept {
         if (wake_) {
             cancel_and_wait(*wake_);
-        } else if (auto* source = std::exchange(source_, nullptr)) {
+            return;
+        }
+        if (auto* source = std::exchange(source_, nullptr)) {
             source->cancel();
         }
     }
@@ -103,16 +105,20 @@ private:
     void finish(const char* error, WakeSignal& wake) noexcept {
         if (auto* source = std::exchange(source_, nullptr)) {
             try {
-                if (scope_) {
-                    scope_->poll_with_context([&] {
-                        const bool closing = resource_arena(context_.memory_resource()).closing();
-                        GeneratedExecutionActivation active(wake, owner_, factory_, closing);
-                        source->cancel_in_context(wake);
-                        return std::monostate{};
-                    });
-                } else {
+                const auto complete_scope = [&]() {
+                    if (scope_) {
+                        scope_->poll_with_context([&] {
+                            const bool closing =
+                                resource_arena(context_.memory_resource()).closing();
+                            GeneratedExecutionActivation active(wake, owner_, factory_, closing);
+                            source->cancel_in_context(wake);
+                            return std::monostate{};
+                        });
+                        return;
+                    }
                     source->cancel_in_context(wake);
-                }
+                };
+                complete_scope();
             } catch (...) {
                 source->cancel();
             }
@@ -125,17 +131,23 @@ private:
                 attributes.emplace(String("teaql.result.cardinality", memory),
                                    std::make_obj_using_allocator<RuntimeAttributeValue>(
                                        Allocator(memory), std::uint64_t(delivered_)));
-                if (error) {
-                    scope->failure_with_attributes(error, attributes);
-                } else {
+                const auto report_cardinality = [&]() {
+                    if (error) {
+                        scope->failure_with_attributes(error, attributes);
+                        return;
+                    }
                     scope->success(attributes);
-                }
+                };
+                report_cardinality();
             } catch (...) {
-                if (error) {
-                    scope->failure(error);
-                } else {
+                const auto report_failure = [&]() {
+                    if (error) {
+                        scope->failure(error);
+                        return;
+                    }
                     scope->success(RuntimeAttributes(scope->memory_resource()));
-                }
+                };
+                report_failure();
             }
             scope->close();
         }

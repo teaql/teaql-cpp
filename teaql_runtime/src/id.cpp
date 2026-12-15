@@ -44,6 +44,9 @@ detail::IdMillis detail::advance_snowflake(Memory r,
         }
         timestamp = observed.value();
     }
+    if (timestamp != state.last_timestamp) {
+        state.sequence = 0;
+    }
     if (timestamp == state.last_timestamp) {
         state.sequence = (state.sequence + 1) & 4095;
         if (state.sequence == 0) {
@@ -53,8 +56,6 @@ detail::IdMillis detail::advance_snowflake(Memory r,
             }
             timestamp = observed.value();
         }
-    } else {
-        state.sequence = 0;
     }
     state.last_timestamp = timestamp;
     constexpr std::uint64_t epoch = 1288834974657;

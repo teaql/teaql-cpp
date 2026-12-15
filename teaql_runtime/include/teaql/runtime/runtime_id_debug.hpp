@@ -37,19 +37,22 @@ void write_id_mutex(DebugWriter& writer, bool locked, bool poisoned, WriteData w
         fields.field("data", [&](auto& out) {
             if (locked) {
                 out.raw("<locked>");
-            } else {
-                write_data(out);
+                return;
             }
+            write_data(out);
         });
         fields.field("poisoned", [&](auto& out) {
             out.boolean(poisoned);
         });
     });
-    if (writer.options().pretty) {
-        text.insert(text.size() - 1, "    ..\n");
-    } else {
+    const auto append_fraction = [&]() {
+        if (writer.options().pretty) {
+            text.insert(text.size() - 1, "    ..\n");
+            return;
+        }
         text.insert(text.size() - 2, ", ..");
-    }
+    };
+    append_fraction();
     writer.raw(text);
 }
 }

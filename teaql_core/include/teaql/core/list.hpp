@@ -46,18 +46,26 @@ public:
                 data.emplace_back(item);
             }
             items.clear();
-        } else if (items.get_allocator().resource() == a.resource()) {
-            data.swap(items);
-        } else {
-            if constexpr (detail::domain_copyable<T>) {
-                data.reserve(items.size());
-                for (const auto& item : items) {
-                    data.emplace_back(detail::clone_in(a.resource(), item));
+        }
+        if constexpr (!std::same_as<T, bool>) {
+            const auto transfer_items = [&]() {
+                if (items.get_allocator().resource() == a.resource()) {
+                    data.swap(items);
+                    return;
                 }
-                items.clear();
-            } else {
-                throw std::invalid_argument("Foreign list items require an explicit domain copy");
-            }
+                if constexpr (detail::domain_copyable<T>) {
+                    data.reserve(items.size());
+                    for (const auto& item : items) {
+                        data.emplace_back(detail::clone_in(a.resource(), item));
+                    }
+                    items.clear();
+                }
+                if constexpr (!(detail::domain_copyable<T>)) {
+                    throw std::invalid_argument(
+                        "Foreign list items require an explicit domain copy");
+                }
+            };
+            transfer_items();
         }
         is_loaded = true;
     }
@@ -65,15 +73,18 @@ public:
     SmartList(std::allocator_arg_t, Allocator a, detail::BoolVector&& items)
         requires std::same_as<T, bool>
         : SmartList(std::allocator_arg, a) {
-        if (items.get_allocator().resource() == a.resource()) {
-            data.swap(items);
-        } else {
+        const auto retain_items = [&]() {
+            if (items.get_allocator().resource() == a.resource()) {
+                data.swap(items);
+                return;
+            }
             data.reserve(items.size());
             for (bool item : items) {
                 data.emplace_back(item);
             }
             items.clear();
-        }
+        };
+        retain_items();
         is_loaded = true;
     }
 
@@ -151,11 +162,11 @@ public:
             SmartList<CompactRow>(std::allocator_arg, Allocator(memory_resource()), facet);
         if (auto it = facets.find(name); it != facets.end()) {
             it->second = std::move(replacement);
-        } else {
-            facets.emplace(std::piecewise_construct,
-                           std::forward_as_tuple(name),
-                           std::forward_as_tuple(std::move(replacement)));
+            return *this;
         }
+        facets.emplace(std::piecewise_construct,
+                       std::forward_as_tuple(name),
+                       std::forward_as_tuple(std::move(replacement)));
         return *this;
     }
 
@@ -237,7 +248,8 @@ public:
             for (auto&& value : values) {
                 data.emplace_back(std::move(value));
             }
-        } else {
+        }
+        if constexpr (!(consuming_input<Items>)) {
             // Snapshot borrowed ranges before growth, including self-extension.
             storage_type incoming(memory_resource());
             if constexpr (std::ranges::sized_range<Items>) {
@@ -339,11 +351,11 @@ public:
                     replace_element(data[kept], std::move(data[index]));
                 }
                 ++kept;
-            } else {
-                // Release an erased element's ownership before the next filter
-                // call; its moved-from slot remains valid until compaction.
-                [[maybe_unused]] auto dropped = std::move(data[index]);
+                continue;
             }
+            // Release an erased element's ownership before the next filter
+            // call; its moved-from slot remains valid until compaction.
+            [[maybe_unused]] auto dropped = std::move(data[index]);
         }
         finish();
     }
@@ -463,10 +475,10 @@ public:
             auto it = positions.find(k);
             if (it != positions.end()) {
                 replace_element(data[it->second], std::move(item));
-            } else {
-                positions.emplace(std::move(k), data.size());
-                data.push_back(std::move(item));
+                return;
             }
+            positions.emplace(std::move(k), data.size());
+            data.push_back(std::move(item));
         };
         if constexpr (consuming_input<Items>) {
             // Like Rust IntoIterator, apply each owned item before requesting
@@ -475,7 +487,8 @@ public:
                 auto owned = detail::move_in(memory_resource(), std::move(item));
                 merge(std::move(owned));
             }
-        } else {
+        }
+        if constexpr (!(consuming_input<Items>)) {
             // Borrowed C++ ranges may alias this list, unlike an owned Rust
             // iterator. Snapshot them before replacement or vector growth.
             storage_type items(memory_resource());
@@ -503,7 +516,8 @@ public:
             const auto recovering = [&] {
                 if constexpr (requires { entity.is_marked_as_recover(); }) {
                     return entity.is_marked_as_recover();
-                } else {
+                }
+                if constexpr (!(requires { entity.is_marked_as_recover(); })) {
                     return false;
                 }
             };
@@ -603,7 +617,8 @@ private:
     static void replace_element(T& destination, T&& value) {
         if constexpr (std::is_move_assignable_v<T>) {
             destination = std::move(value);
-        } else {
+        }
+        if constexpr (!(std::is_move_assignable_v<T>)) {
             static_assert(std::is_nothrow_move_constructible_v<T>,
                           "Replacing non-assignable elements requires noexcept movement");
             std::destroy_at(&destination);
@@ -617,7 +632,8 @@ private:
         }
         if constexpr (detail::domain_copyable<T>) {
             return SmartList(std::allocator_arg, Allocator(owner), std::as_const(other));
-        } else {
+        }
+        if constexpr (!(detail::domain_copyable<T>)) {
             throw std::invalid_argument("Foreign list items require an explicit domain copy");
         }
     }
@@ -626,7 +642,8 @@ private:
     auto mapped_in(U&& value) const {
         if constexpr (std::is_lvalue_reference_v<U>) {
             return detail::clone_in(memory_resource(), value);
-        } else {
+        }
+        if constexpr (!(std::is_lvalue_reference_v<U>)) {
             return detail::move_in(memory_resource(), std::forward<U>(value));
         }
     }

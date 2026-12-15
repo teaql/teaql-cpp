@@ -27,12 +27,16 @@ public:
             }
             if constexpr (std::same_as<T, std::optional<Value>>) {
                 pending_ = &store->get(r, key_);
-            } else {
-                if (kind_ == Kind::Put) {
-                    pending_ = &store->put(r, key_, Value(r, value_), timeout_);
-                } else {
+            }
+            if constexpr (!(std::same_as<T, std::optional<Value>>)) {
+                const auto start_store_operation = [&]() {
+                    if (kind_ == Kind::Put) {
+                        pending_ = &store->put(r, key_, Value(r, value_), timeout_);
+                        return;
+                    }
                     pending_ = &store->remove(r, key_);
-                }
+                };
+                start_store_operation();
             }
             if (pending_->memory_resource() != r) {
                 pending_->cancel();

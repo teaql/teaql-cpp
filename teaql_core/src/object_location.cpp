@@ -37,19 +37,23 @@ char32_t next_codepoint(std::string_view text, std::size_t& i) {
 void append_codepoint(String& out, char32_t c) {
     if (c < 0x80) {
         out += char(c);
-    } else if (c < 0x800) {
+        return;
+    }
+    if (c < 0x800) {
         out += char(0xC0 | (c >> 6));
         out += char(0x80 | (c & 63));
-    } else if (c < 0x10000) {
+        return;
+    }
+    if (c < 0x10000) {
         out += char(0xE0 | (c >> 12));
         out += char(0x80 | ((c >> 6) & 63));
         out += char(0x80 | (c & 63));
-    } else {
-        out += char(0xF0 | (c >> 18));
-        out += char(0x80 | ((c >> 12) & 63));
-        out += char(0x80 | ((c >> 6) & 63));
-        out += char(0x80 | (c & 63));
+        return;
     }
+    out += char(0xF0 | (c >> 18));
+    out += char(0x80 | ((c >> 12) & 63));
+    out += char(0x80 | ((c >> 6) & 63));
+    out += char(0x80 | (c & 63));
 }
 
 String uppercase_initial(Memory r, std::string_view text) {
@@ -105,11 +109,14 @@ String render_name(Memory r, std::string_view name, JsonFieldNamingProfile profi
     for (;;) {
         auto end = name.find('_', start);
         auto part = name.substr(start, end == name.npos ? name.size() - start : end - start);
-        if (first) {
-            result += part;
-        } else {
+        const auto append_part = [&]() {
+            if (first) {
+                result += part;
+                return;
+            }
             result += uppercase_initial(r, part);
-        }
+        };
+        append_part();
         first = false;
         if (end == name.npos) {
             break;
@@ -151,11 +158,11 @@ String ObjectLocation::model_path(Memory r) const {
                 out += '.';
             }
             out += *name;
-        } else {
-            out += '[';
-            append_index(out, std::get<std::size_t>(segment.data));
-            out += ']';
+            continue;
         }
+        out += '[';
+        append_index(out, std::get<std::size_t>(segment.data));
+        out += ']';
     }
     return out;
 }
@@ -167,16 +174,19 @@ String ObjectLocation::to_string(Memory r) const {
     String out(r);
     bool first = true;
     for (const auto& segment : segments_) {
-        if (auto* name = std::get_if<String>(&segment.data)) {
-            if (!first) {
-                out += '.';
+        const auto append_path_component = [&]() {
+            if (auto* name = std::get_if<String>(&segment.data)) {
+                if (!first) {
+                    out += '.';
+                }
+                out += *name;
+                return;
             }
-            out += *name;
-        } else {
             out += '[';
             append_index(out, std::get<std::size_t>(segment.data));
             out += ']';
-        }
+        };
+        append_path_component();
         first = false;
     }
     return out;
@@ -190,15 +200,17 @@ String ObjectLocation::instance_path_with(Memory r, JsonFieldNamingProfile profi
             for (auto c : render_name(r, *name, profile)) {
                 if (c == '~') {
                     out += "~0";
-                } else if (c == '/') {
-                    out += "~1";
-                } else {
-                    out += c;
+                    continue;
                 }
+                if (c == '/') {
+                    out += "~1";
+                    continue;
+                }
+                out += c;
             }
-        } else {
-            append_index(out, std::get<std::size_t>(segment.data));
+            continue;
         }
+        append_index(out, std::get<std::size_t>(segment.data));
     }
     return out;
 }
@@ -208,10 +220,10 @@ Json WireLocationSegment::to_json(Memory r) const {
     if (auto* name = std::get_if<String>(&data)) {
         detail::model_put(out, "kind", "property");
         detail::model_put(out, "name", *name);
-    } else {
-        detail::model_put(out, "kind", "index");
-        detail::model_put(out, "index", std::get<std::size_t>(data));
+        return out;
     }
+    detail::model_put(out, "kind", "index");
+    detail::model_put(out, "index", std::get<std::size_t>(data));
     return out;
 }
 

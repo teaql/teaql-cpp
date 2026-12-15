@@ -35,19 +35,23 @@ char32_t next_codepoint(std::string_view text, std::size_t& i) {
 void append_codepoint(String& out, char32_t c) {
     if (c < 0x80) {
         out += char(c);
-    } else if (c < 0x800) {
+        return;
+    }
+    if (c < 0x800) {
         out += char(0xC0 | (c >> 6));
         out += char(0x80 | (c & 63));
-    } else if (c < 0x10000) {
+        return;
+    }
+    if (c < 0x10000) {
         out += char(0xE0 | (c >> 12));
         out += char(0x80 | ((c >> 6) & 63));
         out += char(0x80 | (c & 63));
-    } else {
-        out += char(0xF0 | (c >> 18));
-        out += char(0x80 | ((c >> 12) & 63));
-        out += char(0x80 | ((c >> 6) & 63));
-        out += char(0x80 | (c & 63));
+        return;
     }
+    out += char(0xF0 | (c >> 18));
+    out += char(0x80 | ((c >> 12) & 63));
+    out += char(0x80 | ((c >> 6) & 63));
+    out += char(0x80 | (c & 63));
 }
 
 String uppercase(Memory r, std::string_view text) {

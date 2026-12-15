@@ -68,19 +68,31 @@ EntityGraphDecodeResult flatten(const UserContext& context,
         }
         EntityGraphBuilder::RelationFacets facets(r);
         Vector<CompactRow> children(r);
-        if (loaded) {
-            facets.swap(loaded->facets);
-            children = std::move(loaded->data);
-        } else if (auto* object = std::get_if<Value::Object>(&value.data)) {
-            children.emplace_back(std::move(*object));
-        } else if (auto* list = std::get_if<Value::List>(&value.data)) {
-            for (auto& item : *list) {
-                if (auto* object = std::get_if<Value::Object>(&item.data)) {
-                    children.emplace_back(std::move(*object));
-                }
+        const auto collect_children = [&]() {
+            if (loaded) {
+                facets.swap(loaded->facets);
+                children = std::move(loaded->data);
+                return true;
             }
-        } else if (!null) {
-            record.insert(relation.name, value);
+            if (auto* object = std::get_if<Value::Object>(&value.data)) {
+                children.emplace_back(std::move(*object));
+                return true;
+            }
+            if (auto* list = std::get_if<Value::List>(&value.data)) {
+                for (auto& item : *list) {
+                    if (auto* object = std::get_if<Value::Object>(&item.data)) {
+                        children.emplace_back(std::move(*object));
+                    }
+                }
+                return true;
+            }
+            if (!null) {
+                record.insert(relation.name, value);
+                return false;
+            }
+            return true;
+        };
+        if (!collect_children()) {
             continue;
         }
         if (mode == FlatRelationMode::IdentityGraph) {
@@ -127,19 +139,19 @@ EntityGraphDecodeResult flatten(const UserContext& context,
                     if (!result) {
                         return result;
                     }
-                } else {
-                    auto result = ContextEntityAccess::decode_entity_graph_compact_option(
-                        context,
-                        relation.target_entity,
-                        std::move(children),
-                        root,
-                        graph,
-                        entity,
-                        *owner,
-                        relation.name);
-                    if (!result) {
-                        return result;
-                    }
+                    continue;
+                }
+                auto result =
+                    ContextEntityAccess::decode_entity_graph_compact_option(context,
+                                                                            relation.target_entity,
+                                                                            std::move(children),
+                                                                            root,
+                                                                            graph,
+                                                                            entity,
+                                                                            *owner,
+                                                                            relation.name);
+                if (!result) {
+                    return result;
                 }
                 continue;
             }

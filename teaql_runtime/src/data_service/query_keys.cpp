@@ -62,9 +62,9 @@ void canonical_expr(Expr& e) {
                 for (auto& part : child.args) {
                     flat.emplace_back(std::move(part));
                 }
-            } else {
-                flat.emplace_back(std::move(child));
+                continue;
             }
+            flat.emplace_back(std::move(child));
         }
         sort_unique(flat, [&](auto& v) {
             return debug_expr(e.memory_resource(), v);

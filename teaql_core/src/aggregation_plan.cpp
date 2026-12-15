@@ -280,14 +280,14 @@ add_layer(StatisticalPlan& plan,
                 output,
                 projection->expr.kind == Expr::Kind::Column ? nullptr : &projection->expr,
                 source.value().second);
-        } else {
-            if (auto error = field_error(field)) {
-                return error;
-            }
-            if (!rolled(field)) {
-                plan.dimensions.emplace_back(
-                    owner, field, output, nullptr, descriptor->property_by_name(field)->data_type);
-            }
+            continue;
+        }
+        if (auto error = field_error(field)) {
+            return error;
+        }
+        if (!rolled(field)) {
+            plan.dimensions.emplace_back(
+                owner, field, output, nullptr, descriptor->property_by_name(field)->data_type);
         }
     }
     for (const auto& projection : query.expr_projection) {
@@ -327,12 +327,13 @@ add_layer(StatisticalPlan& plan,
         }
     }
     for (const auto& aggregate : query.aggregates) {
+        if (aggregate.field == "*" && aggregate.function != AggregateFunction::Count) {
+            return invalid(memory, "only COUNT accepts the all-rows operand");
+        }
         if (aggregate.field != "*") {
             if (auto error = field_error(aggregate.field)) {
                 return error;
             }
-        } else if (aggregate.function != AggregateFunction::Count) {
-            return invalid(memory, "only COUNT accepts the all-rows operand");
         }
         std::string_view trimmed = aggregate.alias;
         detail::trim(trimmed);
@@ -371,18 +372,24 @@ add_layer(StatisticalPlan& plan,
             }
             return {};
         };
-        if (query.projection.empty()) {
-            for (const auto& property : descriptor->properties) {
-                if (auto error = add_parent_field(property.name)) {
-                    return error;
+        const auto collect_parent_fields = [&]() -> std::optional<StatisticalPlanError> {
+            if (query.projection.empty()) {
+                for (const auto& property : descriptor->properties) {
+                    if (auto error = add_parent_field(property.name)) {
+                        return error;
+                    }
                 }
+                return {};
             }
-        } else {
             for (const auto& field : query.projection) {
                 if (auto error = add_parent_field(field)) {
                     return error;
                 }
             }
+            return {};
+        };
+        if (auto result = collect_parent_fields()) {
+            return result;
         }
     }
     Vector<std::string_view> relation_outputs(memory);

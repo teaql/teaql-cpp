@@ -211,7 +211,10 @@ inline const SqliteErrorCauseView::Table SqliteErrorCauseView::table{
             static_assert(noexcept(std::declval<const T&>().source()),
                           "Error cause access must not throw");
             return static_cast<const T*>(value)->source();
-        } else {
+        }
+        if constexpr (!(requires(const T& error) {
+                          { error.source() } -> std::same_as<SqliteErrorCauseView>;
+                      })) {
             return {};
         }
     }};

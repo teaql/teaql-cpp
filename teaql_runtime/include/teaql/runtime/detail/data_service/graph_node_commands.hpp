@@ -105,7 +105,8 @@ public:
         }
         if constexpr (Remove) {
             return R::ok(r, std::monostate{});
-        } else {
+        }
+        if constexpr (!Remove) {
             GraphNode out(std::allocator_arg, Allocator(r), node_.entity);
             out.values.fields = current.into_map(r);
             out.operation = GraphOperation::Reference;

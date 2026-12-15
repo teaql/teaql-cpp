@@ -106,9 +106,9 @@ public:
             if (privacy) {
                 mutation_privacy_.emplace(
                     std::allocator_arg, Allocator(memory_resource()), *privacy);
-            } else {
-                mutation_privacy_.reset();
+                return *this;
             }
+            mutation_privacy_.reset();
         }
         return *this;
     }
@@ -212,9 +212,9 @@ public:
             if (privacy) {
                 mutation_privacy_.emplace(
                     std::allocator_arg, Allocator(memory_resource()), *privacy);
-            } else {
-                mutation_privacy_.reset();
+                return *this;
             }
+            mutation_privacy_.reset();
         }
         return *this;
     }

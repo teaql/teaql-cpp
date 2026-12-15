@@ -37,9 +37,9 @@ void graph_debug_element(DebugWriter& writer, const std::optional<T>& value) {
         writer.tuple("Some", [&](auto& out) {
             graph_debug_element(out, *value);
         });
-    } else {
-        writer.raw("None");
+        return;
     }
+    writer.raw("None");
 }
 
 template <class T>
@@ -48,9 +48,9 @@ void graph_debug_element(DebugWriter& writer, const T* value) {
         writer.tuple("Some", [&](auto& out) {
             graph_debug_element(out, *value);
         });
-    } else {
-        writer.raw("None");
+        return;
     }
+    writer.raw("None");
 }
 
 template <class T>

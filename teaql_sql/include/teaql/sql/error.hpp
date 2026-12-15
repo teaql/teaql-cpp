@@ -64,11 +64,16 @@ public:
         auto format = [&](const E& e) -> String {
             if constexpr (requires { e.to_string(r); }) {
                 return String(e.to_string(r), r);
-            } else if constexpr (requires { e.what(); }) {
+            }
+            if constexpr (!(requires { e.to_string(r); }) && (requires { e.what(); })) {
                 return String(e.what(), r);
-            } else if constexpr (std::is_convertible_v<const E&, std::string_view>) {
+            }
+            if constexpr (!(requires { e.to_string(r); }) && !(requires { e.what(); }) &&
+                          (std::is_convertible_v<const E&, std::string_view>)) {
                 return String(std::string_view(e), r);
-            } else {
+            }
+            if constexpr (!((requires { e.to_string(r); }) || (requires { e.what(); }) ||
+                            (std::is_convertible_v<const E&, std::string_view>))) {
                 static_assert(sizeof(E) == 0, "Transport error needs a display formatter");
             }
         };

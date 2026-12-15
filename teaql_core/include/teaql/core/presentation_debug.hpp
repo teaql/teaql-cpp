@@ -20,27 +20,27 @@ inline void write_debug(DebugWriter& writer, const WebStyle& value) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.background_color);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("color", [&](auto& out) {
             if (value.color) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.color);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("class_names", [&](auto& out) {
             if (value.class_names) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.class_names);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
     });
 }
@@ -52,81 +52,81 @@ inline void write_debug(DebugWriter& writer, const WebAction& value) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.key);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("name", [&](auto& out) {
             if (value.name) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.name);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("level", [&](auto& out) {
             if (value.level) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.level);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("execute", [&](auto& out) {
             if (value.execute) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.execute);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("target", [&](auto& out) {
             if (value.target) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.target);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("component", [&](auto& out) {
             if (value.component) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.component);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("warning_message", [&](auto& out) {
             if (value.warning_message) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.warning_message);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("role_for_list", [&](auto& out) {
             if (value.role_for_list) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.role_for_list);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("request_url", [&](auto& out) {
             if (value.request_url) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.request_url);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
     });
 }
@@ -144,18 +144,18 @@ inline void write_debug(DebugWriter& writer, const WebResponse& value) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.status);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("message", [&](auto& out) {
             if (value.message) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.message);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("record_count", [&](auto& out) {
             write_debug(out, value.record_count);
@@ -199,9 +199,9 @@ inline void write_debug(DebugWriter& writer, const XlsBlock& value) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.style_refer_block);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("value", [&](auto& out) {
             write_debug(out, value.value);

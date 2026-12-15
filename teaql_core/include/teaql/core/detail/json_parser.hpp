@@ -15,19 +15,23 @@ struct JsonReadLimits {
 inline void append_json_codepoint(String& s, unsigned n) {
     if (n < 0x80) {
         s += char(n);
-    } else if (n < 0x800) {
+        return;
+    }
+    if (n < 0x800) {
         s += char(0xc0 | (n >> 6));
         s += char(0x80 | (n & 63));
-    } else if (n < 0x10000) {
+        return;
+    }
+    if (n < 0x10000) {
         s += char(0xe0 | (n >> 12));
         s += char(0x80 | ((n >> 6) & 63));
         s += char(0x80 | (n & 63));
-    } else {
-        s += char(0xf0 | (n >> 18));
-        s += char(0x80 | ((n >> 12) & 63));
-        s += char(0x80 | ((n >> 6) & 63));
-        s += char(0x80 | (n & 63));
+        return;
     }
+    s += char(0xf0 | (n >> 18));
+    s += char(0x80 | ((n >> 12) & 63));
+    s += char(0x80 | ((n >> 6) & 63));
+    s += char(0x80 | (n & 63));
 }
 
 template <class Node, bool OrderedObjects = false>
@@ -47,9 +51,9 @@ struct BasicJsonParser {
             if (s[i] == '\n') {
                 ++line;
                 column = 0;
-            } else {
-                ++column;
+                continue;
             }
+            ++column;
         }
         throw JsonParseError{message, line, column};
     }
@@ -89,13 +93,17 @@ struct BasicJsonParser {
             auto c = s[pos++];
             if (c >= '0' && c <= '9') {
                 n = n * 16 + unsigned(c - '0');
-            } else if (c >= 'a' && c <= 'f') {
-                n = n * 16 + unsigned(c - 'a' + 10);
-            } else if (c >= 'A' && c <= 'F') {
-                n = n * 16 + unsigned(c - 'A' + 10);
-            } else {
-                valid = false;
+                continue;
             }
+            if (c >= 'a' && c <= 'f') {
+                n = n * 16 + unsigned(c - 'a' + 10);
+                continue;
+            }
+            if (c >= 'A' && c <= 'F') {
+                n = n * 16 + unsigned(c - 'A' + 10);
+                continue;
+            }
+            valid = false;
         }
         if (!valid) {
             fail("invalid escape");
@@ -170,35 +178,37 @@ struct BasicJsonParser {
                 default:
                     fail("invalid escape");
                 }
-            } else if (c < 128) {
-                out += char(c);
-            } else {
-                unsigned count = c >= 0xc2 && c <= 0xdf   ? 1
-                                 : c >= 0xe0 && c <= 0xef ? 2
-                                 : c >= 0xf0 && c <= 0xf4 ? 3
-                                                          : 0;
-                if (!count) {
-                    fail("invalid unicode code point");
-                }
-                unsigned n = c & ((1u << (6 - count)) - 1);
-                for (unsigned i = 0; i < count; ++i) {
-                    if (pos == s.size()) {
-                        fail("EOF while parsing a string");
-                    }
-                    auto next = static_cast<unsigned char>(s[pos++]);
-                    if ((next & 0xc0) != 0x80) {
-                        fail("invalid unicode code point");
-                    }
-                    n = (n << 6) | (next & 63);
-                }
-                if (n < (count == 1   ? 0x80u
-                         : count == 2 ? 0x800u
-                                      : 0x10000u) ||
-                    n > 0x10ffff || (n >= 0xd800 && n <= 0xdfff)) {
-                    fail("invalid unicode code point");
-                }
-                append_json_codepoint(out, n);
+                continue;
             }
+            if (c < 128) {
+                out += char(c);
+                continue;
+            }
+            unsigned count = c >= 0xc2 && c <= 0xdf   ? 1
+                             : c >= 0xe0 && c <= 0xef ? 2
+                             : c >= 0xf0 && c <= 0xf4 ? 3
+                                                      : 0;
+            if (!count) {
+                fail("invalid unicode code point");
+            }
+            unsigned n = c & ((1u << (6 - count)) - 1);
+            for (unsigned i = 0; i < count; ++i) {
+                if (pos == s.size()) {
+                    fail("EOF while parsing a string");
+                }
+                auto next = static_cast<unsigned char>(s[pos++]);
+                if ((next & 0xc0) != 0x80) {
+                    fail("invalid unicode code point");
+                }
+                n = (n << 6) | (next & 63);
+            }
+            if (n < (count == 1   ? 0x80u
+                     : count == 2 ? 0x800u
+                                  : 0x10000u) ||
+                n > 0x10ffff || (n >= 0xd800 && n <= 0xdfff)) {
+                fail("invalid unicode code point");
+            }
+            append_json_codepoint(out, n);
         }
         fail("EOF while parsing a string");
     }
@@ -216,14 +226,19 @@ struct BasicJsonParser {
                 fail(pos == s.size() ? "EOF while parsing a value" : "invalid number", true);
             }
         };
-        if (!take('0')) {
-            required_digit();
-            while (digit()) {
-                ++pos;
+        const auto read_integral_part = [&]() {
+            if (!take('0')) {
+                required_digit();
+                while (digit()) {
+                    ++pos;
+                }
+                return;
             }
-        } else if (digit()) {
-            fail("invalid number", true);
-        }
+            if (digit()) {
+                fail("invalid number", true);
+            }
+        };
+        read_integral_part();
         if (take('.')) {
             floating = true;
             required_digit();
@@ -253,9 +268,9 @@ struct BasicJsonParser {
             if (overflow || significand > (UINT64_MAX - digit) / 10) {
                 overflow = true;
                 ++exponent;
-            } else {
-                significand = significand * 10 + digit;
+                continue;
             }
+            significand = significand * 10 + digit;
         }
         if (!floating && !overflow) {
             if (!negative) {
@@ -276,10 +291,10 @@ struct BasicJsonParser {
                 const auto digit = unsigned(literal[i++] - '0');
                 if (full || significand > (UINT64_MAX - digit) / 10) {
                     full = true;
-                } else {
-                    significand = significand * 10 + digit;
-                    --exponent;
+                    continue;
                 }
+                significand = significand * 10 + digit;
+                --exponent;
             }
         }
         if (i < literal.size()) {
@@ -313,11 +328,14 @@ struct BasicJsonParser {
             (void)ignored;
             double power = 1;
             std::from_chars(power_text, last, power);
-            if (exponent < 0) {
-                n /= power;
-            } else {
+            const auto apply_exponent = [&]() {
+                if (exponent < 0) {
+                    n /= power;
+                    return;
+                }
                 n *= power;
-            }
+            };
+            apply_exponent();
             if (!std::isfinite(n)) {
                 fail("number out of range");
             }
@@ -371,54 +389,55 @@ struct BasicJsonParser {
                     }
                 }
                 result.data = std::move(list);
-            } else {
-                expect('{');
-                Object object(r);
-                whitespace();
-                if (!take('}')) {
-                    while (true) {
-                        whitespace();
-                        if (pos == s.size()) {
-                            fail("EOF while parsing an object");
-                        }
-                        if (s[pos] != '"') {
-                            fail("key must be a string", true);
-                        }
-                        auto key = string();
-                        whitespace();
-                        if (pos == s.size()) {
-                            fail("EOF while parsing an object");
-                        }
-                        if (!take(':')) {
-                            fail("expected `:`", true);
-                        }
-                        auto v = value(depth + 1);
-                        if constexpr (OrderedObjects) {
-                            object.emplace_back(std::move(key), std::move(v));
-                        } else {
-                            object.insert_or_assign(std::move(key), std::move(v));
-                        }
-                        whitespace();
-                        if (take('}')) {
-                            break;
-                        }
-                        if (pos == s.size()) {
-                            fail("EOF while parsing an object");
-                        }
-                        if (!take(',')) {
-                            fail("expected `,` or `}`", true);
-                        }
-                        whitespace();
-                        if (pos == s.size()) {
-                            fail("EOF while parsing a value");
-                        }
-                        if (s[pos] == '}') {
-                            fail("trailing comma", true);
-                        }
+                return result;
+            }
+            expect('{');
+            Object object(r);
+            whitespace();
+            if (!take('}')) {
+                while (true) {
+                    whitespace();
+                    if (pos == s.size()) {
+                        fail("EOF while parsing an object");
+                    }
+                    if (s[pos] != '"') {
+                        fail("key must be a string", true);
+                    }
+                    auto key = string();
+                    whitespace();
+                    if (pos == s.size()) {
+                        fail("EOF while parsing an object");
+                    }
+                    if (!take(':')) {
+                        fail("expected `:`", true);
+                    }
+                    auto v = value(depth + 1);
+                    if constexpr (OrderedObjects) {
+                        object.emplace_back(std::move(key), std::move(v));
+                    }
+                    if constexpr (!OrderedObjects) {
+                        object.insert_or_assign(std::move(key), std::move(v));
+                    }
+                    whitespace();
+                    if (take('}')) {
+                        break;
+                    }
+                    if (pos == s.size()) {
+                        fail("EOF while parsing an object");
+                    }
+                    if (!take(',')) {
+                        fail("expected `,` or `}`", true);
+                    }
+                    whitespace();
+                    if (pos == s.size()) {
+                        fail("EOF while parsing a value");
+                    }
+                    if (s[pos] == '}') {
+                        fail("trailing comma", true);
                     }
                 }
-                result.data = std::move(object);
             }
+            result.data = std::move(object);
             return result;
         }
         for (auto word :

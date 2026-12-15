@@ -39,13 +39,16 @@ String vocabulary(Memory r,
         found = labels.find(Language::English);
     }
     String result(r);
-    if (nonempty(found)) {
-        result = detail::sanitize(r, found->second);
-    } else {
+    const auto resolve_label = [&]() {
+        if (nonempty(found)) {
+            result = detail::sanitize(r, found->second);
+            return;
+        }
         String fallback(identity, r);
         std::ranges::replace(fallback, '_', ' ');
         result = detail::sanitize(r, fallback);
-    }
+    };
+    resolve_label();
     if (result.empty()) {
         warnings.insert(CheckerMessageWarning::LabelFallback);
         result = "current object";
@@ -95,15 +98,15 @@ resolve(Memory r, const detail::PresentationEntity* entity, const ObjectLocation
             steps.emplace_back(std::string_view(*name), field);
             // Target traversal is resolved by the caller's immutable model.
             entity = nullptr;
-        } else {
-            if (steps.empty()) {
-                steps.emplace_back(std::nullopt, nullptr);
-                unusual = true;
-            }
-            steps.back().indices.emplace_back(std::get<std::size_t>(segment.data));
-            if (steps.back().indices.size() > 1) {
-                unusual = true;
-            }
+            continue;
+        }
+        if (steps.empty()) {
+            steps.emplace_back(std::nullopt, nullptr);
+            unusual = true;
+        }
+        steps.back().indices.emplace_back(std::get<std::size_t>(segment.data));
+        if (steps.back().indices.size() > 1) {
+            unusual = true;
         }
     }
     if (steps.empty() || !steps.back().indices.empty()) {
@@ -280,9 +283,9 @@ CheckerPresentationModel::merge(const CheckerPresentationModel& other) const {
             if (!(previous->second == entity)) {
                 return Output::err(r, detail::invalid_error(r, {true}));
             }
-        } else {
-            merged.entities_.emplace(identity, entity);
+            continue;
         }
+        merged.entities_.emplace(identity, entity);
     }
     for (const auto& [language, label] : other.current_object_) {
         auto previous = merged.current_object_.find(language);
@@ -405,31 +408,30 @@ CheckerMessageOutput CheckerPresentation::render(Memory r,
         auto relation = step.identity ? label(step) : String(root, r);
         if (step.indices.empty()) {
             owners.emplace_back(catalog.reference(r, language, relation));
-        } else {
-            for (std::size_t offset = 0; offset < step.indices.size(); ++offset) {
-                auto item_label = offset == 0 ? String(relation, r) : current();
-                std::string_view classifier =
-                    language == Language::Chinese || language == Language::TraditionalChinese ? "项"
-                                                                                              : "";
-                if (step.field) {
-                    if (auto found = step.field->classifiers.find(language);
-                        found != step.field->classifiers.end()) {
-                        classifier = found->second;
-                    }
+            continue;
+        }
+        for (std::size_t offset = 0; offset < step.indices.size(); ++offset) {
+            auto item_label = offset == 0 ? String(relation, r) : current();
+            std::string_view classifier =
+                language == Language::Chinese || language == Language::TraditionalChinese ? "项"
+                                                                                          : "";
+            if (step.field) {
+                if (auto found = step.field->classifiers.find(language);
+                    found != step.field->classifiers.end()) {
+                    classifier = found->second;
                 }
-                owners.emplace_back(catalog.item(r,
-                                                 language,
-                                                 item_label,
-                                                 step.indices[offset],
-                                                 detail::sanitize(r, classifier)));
             }
+            owners.emplace_back(catalog.item(
+                r, language, item_label, step.indices[offset], detail::sanitize(r, classifier)));
         }
     }
     args.emplace("object", owners.empty() ? root : owners.front());
     String path(r);
-    if (owners.empty()) {
-        path = root;
-    } else {
+    const auto build_owner_path = [&]() {
+        if (owners.empty()) {
+            path = root;
+            return;
+        }
         auto separator = catalog.separator(r, language);
         for (std::size_t i = 0; i < owners.size(); ++i) {
             if (i != 0) {
@@ -437,7 +439,8 @@ CheckerMessageOutput CheckerPresentation::render(Memory r,
             }
             path += owners[i];
         }
-    }
+    };
+    build_owner_path();
     args.emplace("objectPath", std::move(path));
     output.message = selection.render(r, args);
     return output;

@@ -49,12 +49,12 @@ void RuntimeLogger::set_path(std::optional<std::string_view> value) {
         String owned(*value, memory_);
         if (path_) {
             path_->swap(owned);
-        } else {
-            path_.emplace(std::move(owned));
+            return;
         }
-    } else {
-        path_.reset();
+        path_.emplace(std::move(owned));
+        return;
     }
+    path_.reset();
 }
 
 void RuntimeLogger::set_max_size(std::uint64_t value) {

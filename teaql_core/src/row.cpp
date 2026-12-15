@@ -29,9 +29,9 @@ void row_debug_optional(DebugWriter& writer, const T* value) {
         writer.tuple("Some", [&](auto& out) {
             write_debug(out, *value);
         });
-    } else {
-        writer.raw("None");
+        return;
     }
+    writer.raw("None");
 }
 }
 
@@ -101,9 +101,9 @@ void write_debug(DebugWriter& writer, const LoadedSnapshot& value) {
                         "{",
                         "}");
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("selected_names", [&](auto& out) {
             if (const auto* names = value.selected_names()) {
@@ -116,9 +116,9 @@ void write_debug(DebugWriter& writer, const LoadedSnapshot& value) {
                         "{",
                         "}");
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("dynamic_properties", [&](auto& out) {
             row_debug_optional(out, value.dynamic_property_definitions());
@@ -145,9 +145,9 @@ void write_debug(DebugWriter& writer, const ColumnLayout& value) {
             out.tuple("OnceLock", [&](auto& inner) {
                 if (value.primary_) {
                     write_debug(inner, value.primary_->get());
-                } else {
-                    inner.raw("<uninit>");
+                    return;
                 }
+                inner.raw("<uninit>");
             });
         });
         fields.field("other_types", [&](auto& out) {
@@ -367,9 +367,9 @@ eval::LoadState ColumnLayout::load_state(SnapshotPool& pool, const FieldLayout& 
     state = LoadedSnapshot::with_property_schema(pool, state, dynamic_property_definitions());
     if (!primary_) {
         primary_ = state;
-    } else {
-        other_types_.emplace(binding.identity(), state);
+        return eval::LoadState::indexed(owner, state);
     }
+    other_types_.emplace(binding.identity(), state);
     return eval::LoadState::indexed(owner, state);
 }
 
@@ -463,11 +463,13 @@ CompactRow::CompactRow(std::allocator_arg_t, Allocator a, const Record& record)
 }
 
 CompactRow::CompactRow(std::allocator_arg_t, Allocator a, Record&& record) : values_(a.resource()) {
-    if (record.get_allocator().resource() != a.resource()) {
-        CompactRow copy(std::allocator_arg, a, std::as_const(record));
-        shared_ = copy.shared_;
-        values_ = std::move(copy.values_);
-    } else {
+    const auto copy_record = [&]() {
+        if (record.get_allocator().resource() != a.resource()) {
+            CompactRow copy(std::allocator_arg, a, std::as_const(record));
+            shared_ = copy.shared_;
+            values_ = std::move(copy.values_);
+            return;
+        }
         Vector<String> names(a.resource());
         names.reserve(record.size());
         values_.reserve(record.size());
@@ -478,7 +480,8 @@ CompactRow::CompactRow(std::allocator_arg_t, Allocator a, Record&& record) : val
         for (auto& [name, value] : record) {
             values_.emplace_back(std::move(value));
         }
-    }
+    };
+    copy_record();
     record.clear();
 }
 
@@ -506,11 +509,11 @@ CompactRow::CompactRow(std::allocator_arg_t,
         columns.memory_resource() == a.resource() ? &columns : copy_layout(a.resource(), columns);
     if (values.get_allocator().resource() == a.resource()) {
         values_ = std::move(values);
-    } else {
-        values_.reserve(values.size());
-        for (const auto& value : values) {
-            values_.emplace_back(value);
-        }
+        return;
+    }
+    values_.reserve(values.size());
+    for (const auto& value : values) {
+        values_.emplace_back(value);
     }
 }
 
@@ -717,12 +720,12 @@ CompactRow& CompactRow::operator=(CompactRow&& other) {
         shared_ = other.shared_;
         other.shared_ = nullptr;
         other.values_.clear();
-    } else {
-        CompactRow copy(std::allocator_arg, Allocator(memory_resource()), other);
-        values_ = std::move(copy.values_);
-        loaded_relations_ = std::move(copy.loaded_relations_);
-        shared_ = copy.shared_;
+        return *this;
     }
+    CompactRow copy(std::allocator_arg, Allocator(memory_resource()), other);
+    values_ = std::move(copy.values_);
+    loaded_relations_ = std::move(copy.loaded_relations_);
+    shared_ = copy.shared_;
     return *this;
 }
 
@@ -871,9 +874,9 @@ Result<std::monostate, DynamicFieldError> CompactRow::try_extend(const CompactRo
         if (found == names.end()) {
             names.emplace_back(name);
             values.emplace_back(value);
-        } else {
-            values[std::size_t(found - names.begin())] = Value(r, value);
+            continue;
         }
+        values[std::size_t(found - names.begin())] = Value(r, value);
     }
     Vector<String> relations = copy_names(r, shared_columns()->relation_names());
     for (const auto& name : other.shared_columns()->relation_names()) {

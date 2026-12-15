@@ -46,7 +46,9 @@ Result<std::monostate, EntityError> require_json_layout(Memory r) {
                 if constexpr (std::same_as<std::remove_cvref_t<decltype(layout.error())>,
                                            EntityError>) {
                     return Output::err(r, clone_in(r, layout.error()));
-                } else {
+                }
+                if constexpr (!(std::same_as<std::remove_cvref_t<decltype(layout.error())>,
+                                             EntityError>)) {
                     return Output::err(
                         r,
                         EntityError(
@@ -58,12 +60,14 @@ Result<std::monostate, EntityError> require_json_layout(Memory r) {
                     return missing();
                 }
             }
-        } else if constexpr (requires { layout.has_value(); }) {
+        }
+        if constexpr (requires { layout.has_value(); }) {
             if (!layout) {
                 return missing();
             }
         }
-    } else {
+    }
+    if constexpr (!(requires { T::field_layout(r); })) {
         return missing();
     }
     return Output::ok(r, std::monostate{});

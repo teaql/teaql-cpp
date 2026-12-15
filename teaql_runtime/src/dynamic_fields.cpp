@@ -137,13 +137,15 @@ public:
             if (!provider) {
                 if constexpr (std::same_as<T, std::monostate>) {
                     return Output::ok(r, {});
-                } else {
+                }
+                if constexpr (!(std::same_as<T, std::monostate>)) {
                     return invalid<T>(r, "DYNAMIC_FIELD_PROVIDER_MISSING", owner_);
                 }
             }
             if constexpr (std::same_as<T, std::monostate>) {
                 pending_ = &provider->ensure_schema(user_context_);
-            } else {
+            }
+            if constexpr (!(std::same_as<T, std::monostate>)) {
                 pending_ =
                     &provider->load_values(user_context_, owner_, ids_, selection_, *intent_);
             }
@@ -236,9 +238,9 @@ DynamicFieldBatch::into_values(std::string_view owner_type,
         if (--occurrences[id] == 0) {
             payloads.emplace_back(std::move(found->second));
             rows.erase(found);
-        } else {
-            payloads.emplace_back(found->second);
+            continue;
         }
+        payloads.emplace_back(found->second);
     }
     return DynamicFieldValues::from_batch(r, definitions.get(), payloads);
 }

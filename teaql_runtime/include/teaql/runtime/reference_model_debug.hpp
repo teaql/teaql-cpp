@@ -32,13 +32,18 @@ inline void write_debug(DebugWriter& writer, UtcDateTime value) {
     digits(second, 2);
     if (nanos) {
         writer.raw(".");
-        if (nanos % 1'000'000 == 0) {
-            digits(nanos / 1'000'000, 3);
-        } else if (nanos % 1'000 == 0) {
-            digits(nanos / 1'000, 6);
-        } else {
+        const auto append_subseconds = [&]() {
+            if (nanos % 1'000'000 == 0) {
+                digits(nanos / 1'000'000, 3);
+                return;
+            }
+            if (nanos % 1'000 == 0) {
+                digits(nanos / 1'000, 6);
+                return;
+            }
             digits(nanos, 9);
-        }
+        };
+        append_subseconds();
     }
     writer.raw("Z");
 }
@@ -50,9 +55,9 @@ void write_reference_optional(DebugWriter& writer, const std::optional<T>& value
         writer.tuple("Some", [&](auto& out) {
             write_debug(out, *value);
         });
-    } else {
-        writer.raw("None");
+        return;
     }
+    writer.raw("None");
 }
 }
 
@@ -192,17 +197,17 @@ inline void write_debug(DebugWriter& writer, const ExternalEntityReference& valu
         writer.tuple("Governed", [&](auto& out) {
             out.text(*token);
         });
-    } else {
-        const auto raw = std::get<RawEntityReference>(value.data);
-        writer.structure("Raw", [&](auto& fields) {
-            fields.field("id", [&](auto& out) {
-                out.integer(raw.id);
-            });
-            fields.field("version", [&](auto& out) {
-                out.integer(raw.version);
-            });
-        });
+        return;
     }
+    const auto raw = std::get<RawEntityReference>(value.data);
+    writer.structure("Raw", [&](auto& fields) {
+        fields.field("id", [&](auto& out) {
+            out.integer(raw.id);
+        });
+        fields.field("version", [&](auto& out) {
+            out.integer(raw.version);
+        });
+    });
 }
 
 inline void write_debug(DebugWriter& writer, const ResolvedEntityReference& value) {

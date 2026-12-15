@@ -75,17 +75,19 @@ public:
         String digits(memory_resource());
         bool negative = false;
         String prefix(memory_resource());
-        if (options_.numbers == DebugNumbers::Decimal) {
-            auto [end, error] = std::to_chars(buffer, buffer + sizeof(buffer), value);
-            if (error != std::errc{}) {
-                throw std::length_error("Debug integer formatting failed");
+        const auto format_digits = [&]() {
+            if (options_.numbers == DebugNumbers::Decimal) {
+                auto [end, error] = std::to_chars(buffer, buffer + sizeof(buffer), value);
+                if (error != std::errc{}) {
+                    throw std::length_error("Debug integer formatting failed");
+                }
+                digits.assign(buffer, end);
+                if (digits.starts_with('-')) {
+                    negative = true;
+                    digits.erase(0, 1);
+                }
+                return;
             }
-            digits.assign(buffer, end);
-            if (digits.starts_with('-')) {
-                negative = true;
-                digits.erase(0, 1);
-            }
-        } else {
             auto unsigned_value = static_cast<std::make_unsigned_t<T>>(value);
             auto [end, error] = std::to_chars(buffer, buffer + sizeof(buffer), unsigned_value, 16);
             if (error != std::errc{}) {
@@ -102,7 +104,8 @@ public:
             if (options_.pretty) {
                 prefix = "0x";
             }
-        }
+        };
+        format_digits();
         numeric(digits, negative, prefix);
     }
 
@@ -118,26 +121,31 @@ public:
         requires(std::same_as<Float, float> || std::same_as<Float, double>)
     void floating(Float value) {
         String digits(memory_resource());
-        if (options_.precision) {
-            digits.resize(*options_.precision + 326);
-            auto [end, error] = std::to_chars(digits.data(),
-                                              digits.data() + digits.size(),
-                                              value,
-                                              std::chars_format::fixed,
-                                              int(*options_.precision));
-            if (error != std::errc{}) {
-                throw std::length_error("Debug floating formatting failed");
+        const auto format_digits = [&]() {
+            if (options_.precision) {
+                digits.resize(*options_.precision + 326);
+                auto [end, error] = std::to_chars(digits.data(),
+                                                  digits.data() + digits.size(),
+                                                  value,
+                                                  std::chars_format::fixed,
+                                                  int(*options_.precision));
+                if (error != std::errc{}) {
+                    throw std::length_error("Debug floating formatting failed");
+                }
+                digits.resize(end - digits.data());
+                if (digits == "nan" || digits == "-nan") {
+                    digits = "NaN";
+                }
+                return;
             }
-            digits.resize(end - digits.data());
-            if (digits == "nan" || digits == "-nan") {
-                digits = "NaN";
+            if constexpr (std::same_as<Float, float>) {
+                digits = detail::debug_float32(memory_resource(), value);
+                return;
             }
-        } else if constexpr (std::same_as<Float, float>) {
-            digits = detail::debug_float32(memory_resource(), value);
-        } else {
             auto wrapped = detail::debug_value(memory_resource(), Value(memory_resource(), value));
             digits.assign(std::string_view(wrapped).substr(4, wrapped.size() - 5));
-        }
+        };
+        format_digits();
         bool negative = digits.starts_with('-');
         if (negative) {
             digits.erase(0, 1);
@@ -168,12 +176,17 @@ public:
             raw("\n");
         }
         std::invoke(element, *this);
-        if (options_.pretty) {
-            raw(",\n");
-            --depth_;
-        } else if (name.empty()) {
-            raw(",");
-        }
+        const auto close_sequence = [&]() {
+            if (options_.pretty) {
+                raw(",\n");
+                --depth_;
+                return;
+            }
+            if (name.empty()) {
+                raw(",");
+            }
+        };
+        close_sequence();
         raw(")");
     }
 
@@ -183,14 +196,19 @@ public:
 
         template <class Element>
         void field(std::string_view name, Element&& element) {
-            if (count_++ == 0) {
-                writer_.raw(writer_.options_.pretty ? " {\n" : " { ");
-                if (writer_.options_.pretty) {
-                    ++writer_.depth_;
+            const auto delimit_element = [&]() {
+                if (count_++ == 0) {
+                    writer_.raw(writer_.options_.pretty ? " {\n" : " { ");
+                    if (writer_.options_.pretty) {
+                        ++writer_.depth_;
+                    }
+                    return;
                 }
-            } else if (!writer_.options_.pretty) {
-                writer_.raw(", ");
-            }
+                if (!writer_.options_.pretty) {
+                    writer_.raw(", ");
+                }
+            };
+            delimit_element();
             writer_.raw(name);
             writer_.raw(": ");
             std::invoke(element, writer_);
@@ -211,14 +229,19 @@ public:
         Fields fields(*this);
         std::invoke(body, fields);
         if (non_exhaustive) {
-            if (fields.count_++ == 0) {
-                raw(options_.pretty ? " {\n" : " { ");
-                if (options_.pretty) {
-                    ++depth_;
+            const auto open_structure = [&]() {
+                if (fields.count_++ == 0) {
+                    raw(options_.pretty ? " {\n" : " { ");
+                    if (options_.pretty) {
+                        ++depth_;
+                    }
+                    return;
                 }
-            } else if (!options_.pretty) {
-                raw(", ");
-            }
+                if (!options_.pretty) {
+                    raw(", ");
+                }
+            };
+            open_structure();
             raw("..");
             if (options_.pretty) {
                 raw("\n");
@@ -228,9 +251,9 @@ public:
             if (options_.pretty) {
                 --depth_;
                 raw("}");
-            } else {
-                raw(" }");
+                return;
             }
+            raw(" }");
         }
     }
 
@@ -242,15 +265,20 @@ public:
         raw(opening);
         bool first = true;
         for (auto&& item : items) {
-            if (first) {
-                first = false;
-                if (options_.pretty) {
-                    ++depth_;
-                    raw("\n");
+            const auto begin_element = [&]() {
+                if (first) {
+                    first = false;
+                    if (options_.pretty) {
+                        ++depth_;
+                        raw("\n");
+                    }
+                    return;
                 }
-            } else if (!options_.pretty) {
-                raw(", ");
-            }
+                if (!options_.pretty) {
+                    raw(", ");
+                }
+            };
+            begin_element();
             std::invoke(element, *this, item);
             if (options_.pretty) {
                 raw(",\n");
@@ -265,21 +293,28 @@ public:
 private:
     void fill(std::size_t count, char32_t code) {
         String encoded(memory_resource());
-        if (code < 0x80) {
-            encoded += char(code);
-        } else if (code < 0x800) {
-            encoded += char(0xc0 | (code >> 6));
-            encoded += char(0x80 | (code & 63));
-        } else if (code < 0x10000) {
-            encoded += char(0xe0 | (code >> 12));
-            encoded += char(0x80 | ((code >> 6) & 63));
-            encoded += char(0x80 | (code & 63));
-        } else {
+        const auto encode_scalar = [&]() {
+            if (code < 0x80) {
+                encoded += char(code);
+                return;
+            }
+            if (code < 0x800) {
+                encoded += char(0xc0 | (code >> 6));
+                encoded += char(0x80 | (code & 63));
+                return;
+            }
+            if (code < 0x10000) {
+                encoded += char(0xe0 | (code >> 12));
+                encoded += char(0x80 | ((code >> 6) & 63));
+                encoded += char(0x80 | (code & 63));
+                return;
+            }
             encoded += char(0xf0 | (code >> 18));
             encoded += char(0x80 | ((code >> 12) & 63));
             encoded += char(0x80 | ((code >> 6) & 63));
             encoded += char(0x80 | (code & 63));
-        }
+        };
+        encode_scalar();
         if (count > output_.max_size() / encoded.size()) {
             throw std::length_error("Debug padding overflow");
         }
@@ -320,12 +355,12 @@ private:
             raw(prefix);
             fill(options_.width > length ? options_.width - length : 0, U'0');
             raw(digits);
-        } else {
-            String whole(sign, memory_resource());
-            whole += prefix;
-            whole += digits;
-            padded(whole, DebugAlignment::Right);
+            return;
         }
+        String whole(sign, memory_resource());
+        whole += prefix;
+        whole += digits;
+        padded(whole, DebugAlignment::Right);
     }
 
     String& output_;
@@ -361,7 +396,9 @@ inline void write_debug(DebugWriter& writer, const Json& value) {
         writer.sequence(*items, [](auto& out, const auto& item) {
             write_debug(out, item);
         });
-    } else if (const auto* items = std::get_if<Json::Object>(&value.data)) {
+        return;
+    }
+    if (const auto* items = std::get_if<Json::Object>(&value.data)) {
         writer.raw("Object ");
         writer.sequence(
             *items,
@@ -372,11 +409,11 @@ inline void write_debug(DebugWriter& writer, const Json& value) {
             },
             "{",
             "}");
-    } else {
-        auto wrapped =
-            detail::debug_value(writer.memory_resource(), Value(writer.memory_resource(), value));
-        writer.raw(std::string_view(wrapped).substr(5, wrapped.size() - 6));
+        return;
     }
+    auto wrapped =
+        detail::debug_value(writer.memory_resource(), Value(writer.memory_resource(), value));
+    writer.raw(std::string_view(wrapped).substr(5, wrapped.size() - 6));
 }
 
 inline void write_debug(DebugWriter& writer, const Value& value) {
@@ -386,66 +423,88 @@ inline void write_debug(DebugWriter& writer, const Value& value) {
             using T = std::decay_t<decltype(item)>;
             if constexpr (std::same_as<T, std::monostate>) {
                 writer.raw("Null");
-            } else {
+            }
+            if constexpr (!(std::same_as<T, std::monostate>)) {
                 constexpr auto name = [] {
                     if constexpr (std::same_as<T, bool>) {
                         return "Bool";
-                    } else if constexpr (std::same_as<T, std::int64_t>) {
-                        return "I64";
-                    } else if constexpr (std::same_as<T, std::uint64_t>) {
-                        return "U64";
-                    } else if constexpr (std::same_as<T, double>) {
-                        return "F64";
-                    } else if constexpr (std::same_as<T, String>) {
-                        return "Text";
-                    } else if constexpr (std::same_as<T, Value::Binary>) {
-                        return "Binary";
-                    } else if constexpr (std::same_as<T, Decimal>) {
-                        return "Decimal";
-                    } else if constexpr (std::same_as<T, Json>) {
-                        return "Json";
-                    } else if constexpr (std::same_as<T, Date>) {
-                        return "Date";
-                    } else if constexpr (std::same_as<T, Timestamp>) {
-                        return "Timestamp";
-                    } else if constexpr (std::same_as<T, TypedNull>) {
-                        return "TypedNull";
-                    } else if constexpr (std::same_as<T, Value::List>) {
-                        return "List";
-                    } else {
-                        return "Object";
                     }
+                    if constexpr (std::same_as<T, std::int64_t>) {
+                        return "I64";
+                    }
+                    if constexpr (std::same_as<T, std::uint64_t>) {
+                        return "U64";
+                    }
+                    if constexpr (std::same_as<T, double>) {
+                        return "F64";
+                    }
+                    if constexpr (std::same_as<T, String>) {
+                        return "Text";
+                    }
+                    if constexpr (std::same_as<T, Value::Binary>) {
+                        return "Binary";
+                    }
+                    if constexpr (std::same_as<T, Decimal>) {
+                        return "Decimal";
+                    }
+                    if constexpr (std::same_as<T, Json>) {
+                        return "Json";
+                    }
+                    if constexpr (std::same_as<T, Date>) {
+                        return "Date";
+                    }
+                    if constexpr (std::same_as<T, Timestamp>) {
+                        return "Timestamp";
+                    }
+                    if constexpr (std::same_as<T, TypedNull>) {
+                        return "TypedNull";
+                    }
+                    if constexpr (std::same_as<T, Value::List>) {
+                        return "List";
+                    }
+                    return "Object";
                 }();
                 writer.tuple(name, [&](auto& out) {
                     if constexpr (std::same_as<T, bool>) {
                         out.boolean(item);
-                    } else if constexpr (std::integral<T>) {
+                    }
+                    if constexpr ((std::integral<T>) && !std::same_as<T, bool>) {
                         out.integer(item);
-                    } else if constexpr (std::same_as<T, double>) {
+                    }
+                    if constexpr (std::same_as<T, double>) {
                         out.floating(item);
-                    } else if constexpr (std::same_as<T, String>) {
+                    }
+                    if constexpr (std::same_as<T, String>) {
                         out.text(item);
-                    } else if constexpr (std::same_as<T, Value::Binary>) {
+                    }
+                    if constexpr (std::same_as<T, Value::Binary>) {
                         out.sequence(item, [](auto& inner, auto byte) {
                             inner.integer(byte);
                         });
-                    } else if constexpr (std::same_as<T, Decimal>) {
+                    }
+                    if constexpr (std::same_as<T, Decimal>) {
                         out.decimal(item);
-                    } else if constexpr (std::same_as<T, Json>) {
+                    }
+                    if constexpr (std::same_as<T, Json>) {
                         write_debug(out, item);
-                    } else if constexpr (std::same_as<T, Date>) {
+                    }
+                    if constexpr (std::same_as<T, Date>) {
                         out.raw(item.to_string(owner));
-                    } else if constexpr (std::same_as<T, Timestamp>) {
+                    }
+                    if constexpr (std::same_as<T, Timestamp>) {
                         out.tuple("Timestamp", [&](auto& inner) {
                             inner.integer(item.as_millis());
                         });
-                    } else if constexpr (std::same_as<T, TypedNull>) {
+                    }
+                    if constexpr (std::same_as<T, TypedNull>) {
                         write_debug(out, item.type);
-                    } else if constexpr (std::same_as<T, Value::List>) {
+                    }
+                    if constexpr (std::same_as<T, Value::List>) {
                         out.sequence(item, [](auto& inner, const auto& child) {
                             write_debug(inner, child);
                         });
-                    } else {
+                    }
+                    if constexpr (std::same_as<T, Value::Object>) {
                         out.sequence(
                             item,
                             [](auto& inner, const auto& pair) {
@@ -542,9 +601,9 @@ void write_debug(DebugWriter& writer, const SmartList<T>& list, Element&& elemen
                 out.tuple("Some", [&](auto& inner) {
                     inner.integer(*list.total_count);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         auto record = [](auto& out, const Record& items) {
             out.sequence(
@@ -586,7 +645,8 @@ String debug_string(Memory owner, const T& value, DebugOptions options = {}) {
     DebugWriter writer(result, options);
     if constexpr (requires { write_debug(writer, value); }) {
         write_debug(writer, value);
-    } else {
+    }
+    if constexpr (!(requires { write_debug(writer, value); })) {
         write_debug(writer, value, DefaultDebugElement{});
     }
     return result;

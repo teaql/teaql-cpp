@@ -32,13 +32,22 @@ bool valid_type(std::string_view text) {
             continue;
         }
         unsigned count;
-        if (first >= 0xc2 && first <= 0xdf) {
-            count = 1;
-        } else if (first >= 0xe0 && first <= 0xef) {
-            count = 2;
-        } else if (first >= 0xf0 && first <= 0xf4) {
-            count = 3;
-        } else {
+        const auto read_lead_byte = [&]() -> bool {
+            if (first >= 0xc2 && first <= 0xdf) {
+                count = 1;
+                return true;
+            }
+            if (first >= 0xe0 && first <= 0xef) {
+                count = 2;
+                return true;
+            }
+            if (first >= 0xf0 && first <= 0xf4) {
+                count = 3;
+                return true;
+            }
+            return false;
+        };
+        if (!read_lead_byte()) {
             return false;
         }
         if (text.size() - i < count) {

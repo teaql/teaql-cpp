@@ -21,7 +21,8 @@ Value value_from_utc(Memory owner,
             throw std::overflow_error("UTC instant exceeds signed millisecond range");
         }
         milliseconds = ticks * 1000;
-    } else {
+    }
+    if constexpr (!(std::ratio_equal_v<Period, std::ratio<1>>)) {
         constexpr auto divisor = std::int64_t(Period::den / 1000);
         milliseconds = ticks / divisor;
         if (ticks < 0 && ticks % divisor != 0) {

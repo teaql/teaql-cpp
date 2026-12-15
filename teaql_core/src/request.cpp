@@ -679,24 +679,31 @@ Value dynamic_json_value_to_teaql_value(Memory r, const Json& input) {
             using T = std::decay_t<decltype(item)>;
             if constexpr (std::same_as<T, std::monostate>) {
                 return Value(r);
-            } else if constexpr (std::same_as<T, std::uint64_t>) {
+            }
+            if constexpr (std::same_as<T, std::uint64_t>) {
                 return item <= std::uint64_t(INT64_MAX) ? Value(r, std::int64_t(item))
                                                         : Value(r, item);
-            } else if constexpr (std::same_as<T, String>) {
+            }
+            if constexpr (std::same_as<T, String>) {
                 auto view = std::string_view(item);
                 detail::trim(view);
                 return Value(r, view);
-            } else if constexpr (std::same_as<T, Json::Array>) {
+            }
+            if constexpr (std::same_as<T, Json::Array>) {
                 Value::List values(r);
                 for (const auto& v : item) {
                     values.emplace_back(dynamic_json_value_to_teaql_value(r, v));
                 }
                 return Value(r, values);
-            } else if constexpr (std::same_as<T, Json::Object>) {
+            }
+            if constexpr (std::same_as<T, Json::Object>) {
                 auto it = item.find("id");
                 return it == item.end() ? Value(r)
                                         : dynamic_json_value_to_teaql_value(r, it->second);
-            } else {
+            }
+            if constexpr (!((std::same_as<T, std::monostate>) || (std::same_as<T, std::uint64_t>) ||
+                            (std::same_as<T, String>) || (std::same_as<T, Json::Array>) ||
+                            (std::same_as<T, Json::Object>))) {
                 return Value(r, item);
             }
         },
@@ -709,9 +716,9 @@ Vector<Value> dynamic_json_values(Memory r, const Json& value) {
         for (const auto& v : *items) {
             values.emplace_back(dynamic_json_value_to_teaql_value(r, v));
         }
-    } else {
-        values.emplace_back(dynamic_json_value_to_teaql_value(r, value));
+        return values;
     }
+    values.emplace_back(dynamic_json_value_to_teaql_value(r, value));
     return values;
 }
 

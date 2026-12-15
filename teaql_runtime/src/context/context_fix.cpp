@@ -12,15 +12,16 @@ bool finite_json(const Json& value) {
             using T = std::decay_t<decltype(item)>;
             if constexpr (std::same_as<T, double>) {
                 return std::isfinite(item);
-            } else if constexpr (std::same_as<T, Json::Array>) {
+            }
+            if constexpr (std::same_as<T, Json::Array>) {
                 return std::ranges::all_of(item, finite_json);
-            } else if constexpr (std::same_as<T, Json::Object>) {
+            }
+            if constexpr (std::same_as<T, Json::Object>) {
                 return std::ranges::all_of(item, [](const auto& member) {
                     return finite_json(member.second);
                 });
-            } else {
-                return true;
             }
+            return true;
         },
         value.data);
 }
@@ -31,17 +32,19 @@ bool finite(const Value& value) {
             using T = std::decay_t<decltype(item)>;
             if constexpr (std::same_as<T, double>) {
                 return std::isfinite(item);
-            } else if constexpr (std::same_as<T, Value::List>) {
+            }
+            if constexpr (std::same_as<T, Value::List>) {
                 return std::ranges::all_of(item, finite);
-            } else if constexpr (std::same_as<T, Value::Object>) {
+            }
+            if constexpr (std::same_as<T, Value::Object>) {
                 return std::ranges::all_of(item, [](const auto& member) {
                     return finite(member.second);
                 });
-            } else if constexpr (std::same_as<T, Json>) {
-                return finite_json(item);
-            } else {
-                return true;
             }
+            if constexpr (std::same_as<T, Json>) {
+                return finite_json(item);
+            }
+            return true;
         },
         value.data);
 }

@@ -191,12 +191,12 @@ Json Error::to_wire(Memory r) const {
                                                       Allocator(r),
                                                       std::get<String>(segment.data))
                                       .to_json(r));
-        } else {
-            segments.emplace_back(WireLocationSegment(std::allocator_arg,
-                                                      Allocator(r),
-                                                      std::get<std::size_t>(segment.data))
-                                      .to_json(r));
+            continue;
         }
+        segments.emplace_back(WireLocationSegment(std::allocator_arg,
+                                                  Allocator(r),
+                                                  std::get<std::size_t>(segment.data))
+                                  .to_json(r));
     }
     Json encoded(r);
     encoded.data = std::move(segments);
@@ -277,11 +277,13 @@ String pointer(Memory r, std::string_view path, std::string_view key) {
     for (char character : key) {
         if (character == '~') {
             result += "~0";
-        } else if (character == '/') {
-            result += "~1";
-        } else {
-            result += character;
+            continue;
         }
+        if (character == '/') {
+            result += "~1";
+            continue;
+        }
+        result += character;
     }
     return result;
 }

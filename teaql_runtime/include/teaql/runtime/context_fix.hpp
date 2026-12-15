@@ -63,6 +63,13 @@ template <class T>
 struct ContextFixDecoder {
     static std::optional<T> decode(Memory memory, const Json& value) {
         using Target = detail::ContextFixTarget<T>;
+        constexpr bool uses_builtin_conversion =
+            (Target::shape == detail::ContextFixShape::Optional) ||
+            (Target::shape == detail::ContextFixShape::List) ||
+            (Target::shape == detail::ContextFixShape::Map) || (std::same_as<T, Json>) ||
+            (std::same_as<T, String>) || (std::same_as<T, bool>) ||
+            (std::integral<T> && !std::same_as<T, char>) || (std::floating_point<T>) ||
+            (std::same_as<T, Decimal>) || (std::same_as<T, Date>) || (std::same_as<T, Timestamp>);
         if constexpr (Target::shape == detail::ContextFixShape::Optional) {
             if (std::holds_alternative<std::monostate>(value.data)) {
                 return std::optional<T>(std::in_place, std::nullopt);
@@ -71,7 +78,8 @@ struct ContextFixDecoder {
             if (converted) {
                 return T(std::move(*converted));
             }
-        } else if constexpr (Target::shape == detail::ContextFixShape::List) {
+        }
+        if constexpr (Target::shape == detail::ContextFixShape::List) {
             if (const auto* items = std::get_if<Json::Array>(&value.data)) {
                 T output(memory);
                 output.reserve(items->size());
@@ -85,7 +93,8 @@ struct ContextFixDecoder {
                 }
                 return output;
             }
-        } else if constexpr (Target::shape == detail::ContextFixShape::Map) {
+        }
+        if constexpr (Target::shape == detail::ContextFixShape::Map) {
             if (const auto* items = std::get_if<Json::Object>(&value.data)) {
                 T output(memory);
                 for (const auto& [name, item] : *items) {
@@ -98,17 +107,21 @@ struct ContextFixDecoder {
                 }
                 return output;
             }
-        } else if constexpr (std::same_as<T, Json>) {
+        }
+        if constexpr (std::same_as<T, Json>) {
             return Json(memory, value);
-        } else if constexpr (std::same_as<T, String>) {
+        }
+        if constexpr (std::same_as<T, String>) {
             if (const auto* text = std::get_if<String>(&value.data)) {
                 return String(*text, memory);
             }
-        } else if constexpr (std::same_as<T, bool>) {
+        }
+        if constexpr (std::same_as<T, bool>) {
             if (const auto* boolean = std::get_if<bool>(&value.data)) {
                 return *boolean;
             }
-        } else if constexpr (std::integral<T> && !std::same_as<T, char>) {
+        }
+        if constexpr (std::integral<T> && !std::same_as<T, char> && !std::same_as<T, bool>) {
             if (const auto* number = std::get_if<std::int64_t>(&value.data);
                 number && std::in_range<T>(*number)) {
                 return static_cast<T>(*number);
@@ -117,7 +130,8 @@ struct ContextFixDecoder {
                 number && std::in_range<T>(*number)) {
                 return static_cast<T>(*number);
             }
-        } else if constexpr (std::floating_point<T>) {
+        }
+        if constexpr (std::floating_point<T>) {
             if (const auto* number = std::get_if<double>(&value.data)) {
                 return static_cast<T>(*number);
             }
@@ -127,20 +141,27 @@ struct ContextFixDecoder {
             if (const auto* number = std::get_if<std::uint64_t>(&value.data)) {
                 return static_cast<T>(*number);
             }
-        } else if constexpr (std::same_as<T, Decimal>) {
+        }
+        if constexpr (std::same_as<T, Decimal>) {
             return Decimal::from_json_value(value);
-        } else if constexpr (std::same_as<T, Date>) {
+        }
+        if constexpr (std::same_as<T, Date>) {
             if (const auto* text = std::get_if<String>(&value.data)) {
                 return Date::parse(*text);
             }
-        } else if constexpr (std::same_as<T, Timestamp>) {
+        }
+        if constexpr (std::same_as<T, Timestamp>) {
             return Timestamp::from_json_value(value);
-        } else if constexpr (requires { T::from_json_value(memory, value); }) {
+        }
+        if constexpr (!uses_builtin_conversion &&
+                      (requires { T::from_json_value(memory, value); })) {
             auto converted = T::from_json_value(memory, value);
             if (converted) {
                 return std::move(converted).value();
             }
-        } else {
+        }
+        if constexpr (!((uses_builtin_conversion) ||
+                        (requires { T::from_json_value(memory, value); }))) {
             static_assert(detail::unsupported_context_fix_target<T>,
                           "Provide ContextFixDecoder for a Context-owned JSON target type");
         }

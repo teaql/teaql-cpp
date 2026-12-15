@@ -92,9 +92,9 @@ inline void write_debug(DebugWriter& writer, const BusinessIdPlan& value) {
                 out.tuple("Some", [&](auto& inner) {
                     inner.text(*value.date_text);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("preserve_digits", [&](auto& out) {
             out.integer(value.preserve_digits);

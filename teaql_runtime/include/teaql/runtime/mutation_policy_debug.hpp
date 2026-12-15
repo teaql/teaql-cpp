@@ -66,9 +66,9 @@ void write_policy_optional(DebugWriter& writer, const std::optional<T>& value) {
         writer.tuple("Some", [&](auto& out) {
             write_debug(out, *value);
         });
-    } else {
-        writer.raw("None");
+        return;
     }
+    writer.raw("None");
 }
 
 template <class T>

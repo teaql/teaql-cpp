@@ -51,9 +51,9 @@ bool LocalLocks::acquire(std::string_view key,
             auto expires = expiry ? std::optional(now.add_millis(expiry)) : std::nullopt;
             if (current == entries_.end()) {
                 entries_.emplace(String(key, resource_), Entry{owner, expires});
-            } else {
-                current->second = Entry{owner, expires};
+                return true;
             }
+            current->second = Entry{owner, expires};
             return true;
         }
         if (!timeout || now >= deadline) {
@@ -100,25 +100,29 @@ const String& ContextLockAccess::remote_owner(const UserContext& user) {
         };
 #if defined(_WIN32)
         append(::_getpid());
-#else
+#endif
+#if !defined(_WIN32)
         append(::getpid());
 #endif
         token += ':';
         append(owner(user));
         token += ':';
         auto created = user.remote_lock_created_at_;
-        if (created.unix_seconds() > 0) {
-            append(created.unix_seconds());
-            char ns[9];
-            auto rest = created.subsec_nanos();
-            for (std::size_t i = 9; i != 0; --i) {
-                ns[i - 1] = '0' + rest % 10;
-                rest /= 10;
+        const auto append_creation_time = [&]() {
+            if (created.unix_seconds() > 0) {
+                append(created.unix_seconds());
+                char ns[9];
+                auto rest = created.subsec_nanos();
+                for (std::size_t i = 9; i != 0; --i) {
+                    ns[i - 1] = '0' + rest % 10;
+                    rest /= 10;
+                }
+                token.append(ns, 9);
+                return;
             }
-            token.append(ns, 9);
-        } else {
             append(created.unix_seconds() < 0 ? 0u : created.subsec_nanos());
-        }
+        };
+        append_creation_time();
         user.remote_lock_owner_ =
             &const_cast<ContextArena&>(user.memory_).make_payload<String>(std::move(token));
     }

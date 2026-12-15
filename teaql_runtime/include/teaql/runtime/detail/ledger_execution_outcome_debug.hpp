@@ -40,9 +40,9 @@ inline void write_debug(DebugWriter& writer, const LedgerExecutionOutcome& value
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.dynamic_readbacks);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
     });
 }

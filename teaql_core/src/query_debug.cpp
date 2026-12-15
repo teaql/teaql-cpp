@@ -20,9 +20,9 @@ void optional_debug(DebugWriter& writer, const T& value) {
         writer.tuple("Some", [&](auto& out) {
             write_debug(out, *value);
         });
-    } else {
-        writer.raw("None");
+        return;
     }
+    writer.raw("None");
 }
 
 template <class T>
@@ -148,18 +148,18 @@ void write_debug(DebugWriter& writer, const Expr& value) {
                                  fields.field("right", [&](auto& out) {
                                      write_debug(out, value.args.at(1));
                                  });
-                             } else {
-                                 if (!value.subquery_data) {
-                                     throw std::invalid_argument(
-                                         "SubQuery diagnostics require entity and query data");
-                                 }
-                                 fields.field("entity", [&](auto& out) {
-                                     write_debug(out, value.subquery_data->entity);
-                                 });
-                                 fields.field("query", [&](auto& out) {
-                                     write_debug(out, value.subquery_data->query);
-                                 });
+                                 return;
                              }
+                             if (!value.subquery_data) {
+                                 throw std::invalid_argument(
+                                     "SubQuery diagnostics require entity and query data");
+                             }
+                             fields.field("entity", [&](auto& out) {
+                                 write_debug(out, value.subquery_data->entity);
+                             });
+                             fields.field("query", [&](auto& out) {
+                                 write_debug(out, value.subquery_data->query);
+                             });
                          });
         return;
     case Expr::Kind::Between:
@@ -482,32 +482,32 @@ void write_debug(DebugWriter& writer, const SelectQuery& value) {
                         });
                     });
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("dynamic_field_selection", [&](auto& out) {
             if (value.dynamic_field_selection) {
                 out.tuple("Some", [&](auto& inner) {
                     if (value.dynamic_field_selection->selects_all()) {
                         inner.raw("All");
-                    } else {
-                        inner.tuple("Fields", [&](auto& selected) {
-                            selected.sequence(
-                                value.dynamic_field_selection->selected_fields(),
-                                [](auto& element, const auto& field) {
-                                    element.text(field.first);
-                                    element.raw(": ");
-                                    write_debug(element, field.second);
-                                },
-                                "{",
-                                "}");
-                        });
+                        return;
                     }
+                    inner.tuple("Fields", [&](auto& selected) {
+                        selected.sequence(
+                            value.dynamic_field_selection->selected_fields(),
+                            [](auto& element, const auto& field) {
+                                element.text(field.first);
+                                element.raw(": ");
+                                write_debug(element, field.second);
+                            },
+                            "{",
+                            "}");
+                    });
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("raw_projections", [&](auto& out) {
             sequence_debug(out, value.raw_projections);

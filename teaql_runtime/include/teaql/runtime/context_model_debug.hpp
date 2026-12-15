@@ -25,9 +25,9 @@ inline void write_debug(DebugWriter& writer, const ContextRootError& value) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *value.actual_root);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
     });
 }

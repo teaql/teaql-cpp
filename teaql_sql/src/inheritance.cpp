@@ -230,9 +230,9 @@ physical_entity_descriptors(Memory memory, std::span<const EntityDescriptor* con
                 if (*previous != physical) {
                     invalid(memory, "conflicting descriptors for one inheritance table");
                 }
-            } else {
-                result.push_back(std::move(physical));
+                continue;
             }
+            result.push_back(std::move(physical));
         }
     }
     return result;

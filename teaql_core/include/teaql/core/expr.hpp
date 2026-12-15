@@ -261,7 +261,9 @@ private:
             if constexpr (!std::is_lvalue_reference_v<Items> &&
                           !std::ranges::borrowed_range<Items>) {
                 result.emplace_back(std::move(item));
-            } else {
+            }
+            if constexpr (!(!std::is_lvalue_reference_v<Items> &&
+                            !std::ranges::borrowed_range<Items>)) {
                 result.emplace_back(std::forward<decltype(item)>(item));
             }
         }
@@ -284,7 +286,10 @@ private:
                 // before advancing the iterator, as Rust's IntoIterator does.
                 Expr current(std::move(item));
                 retain_unique(std::move(current));
-            } else {
+            }
+            if constexpr (!(!std::is_lvalue_reference_v<Parts> &&
+                            !std::ranges::borrowed_range<Parts> &&
+                            !std::is_const_v<std::remove_reference_t<decltype(item)>>)) {
                 retain_unique(std::forward<decltype(item)>(item));
             }
         }

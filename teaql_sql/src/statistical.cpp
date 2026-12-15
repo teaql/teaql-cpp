@@ -227,12 +227,14 @@ ParentCells compile_parent_cells(Memory memory,
     }
     const auto dimension_sql = join(memory, labels, ", ");
     String body(memory);
-    if (measures.empty()) {
-        body =
-            dimensions.empty()
-                ? cat(memory, {"SELECT 1 AS ", quote("__teaql_unit")})
-                : cat(memory, {"SELECT DISTINCT ", dimension_sql, " FROM ", quote("__teaql_base")});
-    } else {
+    const auto select_population = [&]() {
+        if (measures.empty()) {
+            body = dimensions.empty()
+                       ? cat(memory, {"SELECT 1 AS ", quote("__teaql_unit")})
+                       : cat(memory,
+                             {"SELECT DISTINCT ", dimension_sql, " FROM ", quote("__teaql_base")});
+            return;
+        }
         const auto id = quote(indexed(memory, "__teaql_id", owner));
         const auto grain = quote(indexed(memory, "__teaql_parent_grain", owner));
         Vector<String> fields(memory);
@@ -274,7 +276,8 @@ ParentCells compile_parent_cells(Memory memory,
                  " FROM ",
                  grain,
                  dimensions.empty() ? String(memory) : cat(memory, {" GROUP BY ", dimension_sql})});
-    }
+    };
+    select_population();
     const auto cells = indexed(memory, "__teaql_parent_cells", owner);
     ctes.emplace_back(cat(memory, {quote(cells), " AS (", body, ")"}));
     EntityDescriptor descriptor(std::allocator_arg, Allocator(memory), cells);
@@ -478,27 +481,27 @@ String compile_statistical_plan_sql(Memory memory,
         const auto name = quote(indexed(memory, "__teaql_q", index));
         if (expressions.empty()) {
             ctes.emplace_back(cat(memory, {name, " AS (", sql, ")"}));
-        } else {
-            const auto raw = indexed(memory, "__teaql_raw", index);
-            ctes.emplace_back(cat(memory, {quote(raw), " AS (", sql, ")"}));
-            EntityDescriptor logical(std::allocator_arg, Allocator(memory), layer.descriptor);
-            logical.table(raw);
-            for (auto& property : logical.properties) {
-                property.column_name = property.name;
-            }
-            Vector<String> selected(memory);
-            selected.emplace_back("*");
-            for (const auto position : expressions) {
-                const auto& measure = plan.measures[position];
-                const auto operand = dialect.compile_statistical_operand(
-                    memory, logical, *measure.operand, measure.input_type, params);
-                selected.emplace_back(
-                    cat(memory, {operand, " AS ", quote(measure_input(memory, plan, position))}));
-            }
-            ctes.emplace_back(cat(
-                memory,
-                {name, " AS (SELECT ", join(memory, selected, ", "), " FROM ", quote(raw), ")"}));
+            continue;
         }
+        const auto raw = indexed(memory, "__teaql_raw", index);
+        ctes.emplace_back(cat(memory, {quote(raw), " AS (", sql, ")"}));
+        EntityDescriptor logical(std::allocator_arg, Allocator(memory), layer.descriptor);
+        logical.table(raw);
+        for (auto& property : logical.properties) {
+            property.column_name = property.name;
+        }
+        Vector<String> selected(memory);
+        selected.emplace_back("*");
+        for (const auto position : expressions) {
+            const auto& measure = plan.measures[position];
+            const auto operand = dialect.compile_statistical_operand(
+                memory, logical, *measure.operand, measure.input_type, params);
+            selected.emplace_back(
+                cat(memory, {operand, " AS ", quote(measure_input(memory, plan, position))}));
+        }
+        ctes.emplace_back(
+            cat(memory,
+                {name, " AS (SELECT ", join(memory, selected, ", "), " FROM ", quote(raw), ")"}));
     }
     auto field = [&](std::size_t layer, std::string_view name) {
         if (layer >= plan.layers.size()) {

@@ -7,7 +7,8 @@
 #include <thread>
 #if defined(_WIN32)
 #include <process.h>
-#else
+#endif
+#if !defined(_WIN32)
 #include <unistd.h>
 #endif
 #if defined(__linux__)
@@ -63,13 +64,15 @@ inline String default_user_identifier(Memory r) {
     result += "@pid-";
 #if defined(_WIN32)
     append(::_getpid());
-#else
+#endif
+#if !defined(_WIN32)
     append(::getpid());
 #endif
     result += ".tid-";
 #if defined(__linux__)
     append(::syscall(SYS_gettid));
-#else
+#endif
+#if !defined(__linux__)
     append(std::hash<std::thread::id>{}(std::this_thread::get_id()));
 #endif
     return result;
@@ -84,13 +87,15 @@ inline String default_trace_id(Memory r) {
     };
 #if defined(_WIN32)
     append(::_getpid());
-#else
+#endif
+#if !defined(_WIN32)
     append(::getpid());
 #endif
     result += '-';
 #if defined(__linux__)
     append(::syscall(SYS_gettid));
-#else
+#endif
+#if !defined(__linux__)
     append(std::hash<std::thread::id>{}(std::this_thread::get_id()));
 #endif
     result += '-';

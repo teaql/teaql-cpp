@@ -13,11 +13,13 @@ inline void write_debug(DebugWriter& writer, const MutationExecutorError& error)
     writer.tuple(names[kind], [&](auto& out) {
         if (error.kind() == MutationExecutorError::Kind::Sqlite) {
             write_debug(out, error.driver_error());
-        } else if (error.kind() == MutationExecutorError::Kind::SqlCompile) {
-            write_debug(out, error.compile_error());
-        } else {
-            out.text(error.detail());
+            return;
         }
+        if (error.kind() == MutationExecutorError::Kind::SqlCompile) {
+            write_debug(out, error.compile_error());
+            return;
+        }
+        out.text(error.detail());
     });
 }
 }

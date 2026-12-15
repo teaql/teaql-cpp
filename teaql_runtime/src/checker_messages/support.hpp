@@ -36,15 +36,20 @@ inline Json strict_value(const entity_json::detail::Node& node) {
                     out.emplace(key, strict_value(child));
                 }
                 return Json(r, out);
-            } else if constexpr (std::same_as<T, entity_json::detail::Node::Array>) {
+            }
+            if constexpr (std::same_as<T, entity_json::detail::Node::Array>) {
                 Json::Array out(r);
                 for (const auto& child : value) {
                     out.emplace_back(strict_value(child));
                 }
                 return Json(r, out);
-            } else if constexpr (std::same_as<T, std::monostate>) {
+            }
+            if constexpr (std::same_as<T, std::monostate>) {
                 return Json(r);
-            } else {
+            }
+            if constexpr (!((std::same_as<T, entity_json::detail::Node::Object>) ||
+                            (std::same_as<T, entity_json::detail::Node::Array>) ||
+                            (std::same_as<T, std::monostate>))) {
                 return Json(r, value);
             }
         },
@@ -127,9 +132,9 @@ inline String sanitize(Memory r, std::string_view input) {
             (codepoint >= 0x2028 && codepoint <= 0x202e) ||
             (codepoint >= 0x2060 && codepoint <= 0x206f) || codepoint == 0xfeff) {
             output += ' ';
-        } else {
-            output.append(input.substr(start, i - start));
+            continue;
         }
+        output.append(input.substr(start, i - start));
     }
     std::string_view trimmed = output;
     teaql::detail::trim(trimmed);

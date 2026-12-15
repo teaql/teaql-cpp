@@ -199,7 +199,8 @@ void register_entities(EntityDescriptorStore& store) {
     auto register_one = [&]<class Model>() {
         if constexpr (requires { Model::register_into(store); }) {
             Model::register_into(store);
-        } else {
+        }
+        if constexpr (!(requires { Model::register_into(store); })) {
             store.register_descriptor(Model::entity_descriptor(store.memory_resource()));
         }
     };
@@ -356,7 +357,11 @@ public:
             using State = std::remove_cvref_t<decltype(derived().load_state)>;
             derived().load_state = State::indexed(resource, state);
             return Result<std::monostate, EntityError>::ok(resource, {});
-        } else {
+        }
+        if constexpr (!(requires {
+                          Derived::field_layout(resource);
+                          derived().load_state;
+                      })) {
             return Result<std::monostate, EntityError>::err(
                 resource,
                 EntityError(std::allocator_arg,
@@ -784,7 +789,10 @@ public:
                           std::move(relation).inject_into_json_values(values, loaded);
                       }) {
             std::move(*inner_).inject_into_json_values(values, loaded);
-        } else {
+        }
+        if constexpr (!(requires(T&& relation) {
+                          std::move(relation).inject_into_json_values(values, loaded);
+                      })) {
             std::move(*inner_).inject_into_values(values);
         }
     }

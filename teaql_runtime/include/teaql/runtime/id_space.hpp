@@ -14,9 +14,9 @@ inline String canonical_id_space_entity(Memory destination, std::string_view ent
                 result += '_';
             }
             result += char(c + ('a' - 'A'));
-        } else {
-            result += c;
+            continue;
         }
+        result += c;
     }
     return result;
 }

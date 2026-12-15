@@ -97,23 +97,25 @@ public:
                                !query_.continuous_page_fetch && query_.object_group_bys.empty() &&
                                query_.child_enhancements.empty() && bool(plans_);
                 }
-                if (direct_ || compact_) {
-                    try {
-                        query_ = query_.prepare_for_list();
-                    } catch (const std::invalid_argument& error) {
-                        return runtime(RuntimeError::graph(r, error.what()));
+                const auto start_fetch = [&]() -> std::optional<R> {
+                    if (direct_ || compact_) {
+                        try {
+                            query_ = query_.prepare_for_list();
+                        } catch (const std::invalid_argument& error) {
+                            return runtime(RuntimeError::graph(r, error.what()));
+                        }
+                        const bool layered = query_.requires_statistical_plan();
+                        auto statistical = EntityDataServiceAccess::prepare_statistics(
+                            service_, std::move(query_), layered);
+                        if (!statistical) {
+                            return runtime(std::move(statistical).error());
+                        }
+                        query_ = std::move(statistical).value();
+                        row_work_ =
+                            &make_operation<RelationRowsResult<E>, PreparedEntityQueryOperation<E>>(
+                                r, service_, query_, true, compact_);
+                        return {};
                     }
-                    const bool layered = query_.requires_statistical_plan();
-                    auto statistical = EntityDataServiceAccess::prepare_statistics(
-                        service_, std::move(query_), layered);
-                    if (!statistical) {
-                        return runtime(std::move(statistical).error());
-                    }
-                    query_ = std::move(statistical).value();
-                    row_work_ =
-                        &make_operation<RelationRowsResult<E>, PreparedEntityQueryOperation<E>>(
-                            r, service_, query_, true, compact_);
-                } else {
                     row_work_ = &make_operation<RelationRowsResult<E>, EntityRowsOperation<E>>(
                         r,
                         service_,
@@ -121,6 +123,10 @@ public:
                         std::span<const RelationAggregate>(aggregates_),
                         true,
                         true);
+                    return {};
+                };
+                if (auto outcome = start_fetch()) {
+                    return outcome;
                 }
                 phase_ = Phase::Fetch;
             }
@@ -144,26 +150,32 @@ public:
                 traced_ = &context().template make<EntityDataService<E>>(
                     EntityDataServiceAccess::scoped(service_, query_.entity));
                 traced_->with_trace_context(query_.trace_chain);
-                if (plans_) {
-                    root_ = &context().template make<EntityRuntimeState>();
-                    graph_ = &context().template make<EntityGraphBuilder>();
-                    if constexpr (requires { requires T::requires_flat_graph_hydration(); }) {
-                        if (!compact_) {
-                            auto embedded = attach_flat_relation_graph(
-                                context(), query_.entity, rows_, *root_, *graph_);
-                            if (!embedded) {
-                                return entity(std::move(embedded).error());
+                const auto assemble_entities = [&]() -> std::optional<R> {
+                    if (plans_) {
+                        root_ = &context().template make<EntityRuntimeState>();
+                        graph_ = &context().template make<EntityGraphBuilder>();
+                        if constexpr (requires { requires T::requires_flat_graph_hydration(); }) {
+                            if (!compact_) {
+                                auto embedded = attach_flat_relation_graph(
+                                    context(), query_.entity, rows_, *root_, *graph_);
+                                if (!embedded) {
+                                    return entity(std::move(embedded).error());
+                                }
                             }
                         }
+                        phase_ = Phase::QueryPlans;
+                        return {};
                     }
-                    phase_ = Phase::QueryPlans;
-                } else {
                     auto plans = traced_->relation_plans();
                     if (!plans) {
                         return runtime(std::move(plans).error());
                     }
                     hydration_ = &enhance_relation_plans(*traced_, rows_, plans.value(), fetch_);
                     phase_ = Phase::Embedded;
+                    return {};
+                };
+                if (auto outcome = assemble_entities()) {
+                    return outcome;
                 }
             }
             if (phase_ == Phase::QueryPlans || phase_ == Phase::BehaviorPlans) {

@@ -42,7 +42,8 @@ MutationExecutorError prepare_error(Memory r, sqlite3* db, int code, std::string
                 r, SqliteDriverError::sql_input(r, code, sqlite3_errmsg(db), sql, offset));
         }
     }
-#else
+#endif
+#if SQLITE_VERSION_NUMBER < 3038000
     (void)sql;
 #endif
     return native_error(r, db, code);
@@ -280,25 +281,28 @@ struct SqliteConnectionState {
         }
         sqlite3_reset(statement);
         sqlite3_clear_bindings(statement);
-        if (entry) {
-            // Concurrent checkouts of one key return a single idle cache entry,
-            // matching the source map's replacement behavior.
-            for (auto position = recency.begin(); position != recency.end(); ++position) {
-                auto& other = statements[*position];
-                if (other.key == entry->key) {
-                    sqlite3_finalize(other.statement);
-                    other.statement = nullptr;
-                    recency.erase(position);
-                    break;
+        const auto release_statement = [&]() {
+            if (entry) {
+                // Concurrent checkouts of one key return a single idle cache entry,
+                // matching the source map's replacement behavior.
+                for (auto position = recency.begin(); position != recency.end(); ++position) {
+                    auto& other = statements[*position];
+                    if (other.key == entry->key) {
+                        sqlite3_finalize(other.statement);
+                        other.statement = nullptr;
+                        recency.erase(position);
+                        break;
+                    }
                 }
+                entry->statement = statement;
+                entry->loaned = false;
+                recency.insert(recency.begin(), std::size_t(entry - statements.data()));
+                entry = nullptr;
+                return;
             }
-            entry->statement = statement;
-            entry->loaned = false;
-            recency.insert(recency.begin(), std::size_t(entry - statements.data()));
-            entry = nullptr;
-        } else {
             sqlite3_finalize(statement);
-        }
+        };
+        release_statement();
         statement = nullptr;
     }
 };
@@ -353,16 +357,22 @@ struct SqliteLease {
         if (!queued) {
             return;
         }
-        if (previous) {
-            previous->next = next;
-        } else {
+        const auto unlink_previous = [&]() {
+            if (previous) {
+                previous->next = next;
+                return;
+            }
             connection.first = next;
-        }
-        if (next) {
-            next->previous = previous;
-        } else {
+        };
+        unlink_previous();
+        const auto unlink_next = [&]() {
+            if (next) {
+                next->previous = previous;
+                return;
+            }
             connection.last = previous;
-        }
+        };
+        unlink_next();
         previous = next = nullptr;
         queued = false;
     }
@@ -410,11 +420,14 @@ struct SqliteLease {
         }
         if (!queued) {
             previous = connection.last;
-            if (previous) {
-                previous->next = this;
-            } else {
+            const auto link_previous = [&]() {
+                if (previous) {
+                    previous->next = this;
+                    return;
+                }
                 connection.first = this;
-            }
+            };
+            link_previous();
             connection.last = this;
             queued = true;
         }
@@ -771,7 +784,8 @@ struct SqliteCall {
                 cursor.reset();
                 return Output::ok(resource,
                                   std::uint64_t(sqlite3_changes64(cursor.provider.connection.db)));
-            } else {
+            }
+            if constexpr (!(std::is_same_v<T, std::uint64_t>)) {
                 T rows(resource);
                 while (cursor.next()) {
                     rows.push_back(cursor.row());
@@ -960,7 +974,8 @@ struct SqliteDynamicCall {
             if constexpr (std::same_as<T, DynamicStorageRows>) {
                 return sqlite_dynamic_load(
                     resource, cache, namespace_name, definitions->get(), ids, *selection);
-            } else {
+            }
+            if constexpr (!(std::same_as<T, DynamicStorageRows>)) {
                 return apply ? sqlite_dynamic_apply(resource, cache, writes)
                              : sqlite_dynamic_ensure_schema(resource, provider.connection.db);
             }
@@ -1290,15 +1305,20 @@ struct SqliteStream {
             }
             StreamChunk chunk(std::allocator_arg, Allocator(resource), index, false);
             while (cursor.next()) {
-                if (chunk.rows.capacity() == 0) {
-                    // Match the source's short prefix without allocating for EOF.
-                    // Its zero-size compatibility path also starts with four rows.
-                    chunk.rows.reserve(chunk_size == 0 ? std::size_t{4}
-                                                       : std::min(chunk_size, std::size_t{4}));
-                } else if (chunk.rows.size() == chunk.rows.capacity() &&
-                           chunk.rows.size() < chunk_size) {
-                    chunk.rows.reserve(chunk_size);
-                }
+                const auto prepare_chunk = [&]() {
+                    if (chunk.rows.capacity() == 0) {
+                        // Match the source's short prefix without allocating for EOF.
+                        // Its zero-size compatibility path also starts with four rows.
+                        chunk.rows.reserve(chunk_size == 0 ? std::size_t{4}
+                                                           : std::min(chunk_size, std::size_t{4}));
+                        return;
+                    }
+                    if (chunk.rows.size() == chunk.rows.capacity() &&
+                        chunk.rows.size() < chunk_size) {
+                        chunk.rows.reserve(chunk_size);
+                    }
+                };
+                prepare_chunk();
                 chunk.rows.push_back(cursor.row());
                 if (chunk.rows.size() == chunk_size) {
                     ++index;
@@ -1757,33 +1777,35 @@ SqliteIdSpaceGenerator::next_id(Memory r, std::string_view name) const {
         try {
             detail::SqliteIdAccess access(r, executor_.state_);
             auto current = access.current(select, key);
-            if (current) {
-                if (*current == INT64_MAX) {
-                    auto message = id_message(
-                        r, "SQLite ID provider overflow for ID space ", entity, table_name_);
-                    message += " on optimistic-lock attempt ";
-                    detail::append_number(message, attempt);
-                    return Output::err(r, MutationExecutorError::bind(r, message));
-                }
-                auto next = *current + 1;
-                Vector<Value> params(r);
-                params.emplace_back(next);
-                params.emplace_back(entity);
-                params.emplace_back(*current);
-                if (access.execute(update, params) == 1) {
-                    if (next < 0) {
-                        String message("SQLite ID provider generated id ", r);
-                        detail::append_number(message, next);
-                        message += " for ID space ";
-                        message += entity;
-                        message += " in table ";
-                        message += table_name_;
-                        message += " that cannot be represented as u64";
+            const auto claim_sequence = [&]() -> std::optional<Output> {
+                if (current) {
+                    if (*current == INT64_MAX) {
+                        auto message = id_message(
+                            r, "SQLite ID provider overflow for ID space ", entity, table_name_);
+                        message += " on optimistic-lock attempt ";
+                        detail::append_number(message, attempt);
                         return Output::err(r, MutationExecutorError::bind(r, message));
                     }
-                    return Output::ok(r, std::uint64_t(next));
+                    auto next = *current + 1;
+                    Vector<Value> params(r);
+                    params.emplace_back(next);
+                    params.emplace_back(entity);
+                    params.emplace_back(*current);
+                    if (access.execute(update, params) == 1) {
+                        if (next < 0) {
+                            String message("SQLite ID provider generated id ", r);
+                            detail::append_number(message, next);
+                            message += " for ID space ";
+                            message += entity;
+                            message += " in table ";
+                            message += table_name_;
+                            message += " that cannot be represented as u64";
+                            return Output::err(r, MutationExecutorError::bind(r, message));
+                        }
+                        return Output::ok(r, std::uint64_t(next));
+                    }
+                    return {};
                 }
-            } else {
                 try {
                     auto changed = access.execute(insert, key);
                     if (changed == 1) {
@@ -1802,6 +1824,10 @@ SqliteIdSpaceGenerator::next_id(Memory r, std::string_view name) const {
                         throw;
                     }
                 }
+                return {};
+            };
+            if (auto result = claim_sequence()) {
+                return std::move(*result);
             }
         } catch (MutationExecutorError& error) {
             if (!retryable_id_lock(error)) {
@@ -1862,18 +1888,18 @@ SqliteIdSpaceGenerator::ensure_floor(Memory r, std::string_view name, std::uint6
                 if (access.execute(update, params) == 1) {
                     return Output::ok(r, std::monostate{});
                 }
-            } else {
-                params.emplace_back(entity);
-                params.emplace_back(std::int64_t(floor));
-                try {
-                    if (access.execute(insert, params) == 1) {
-                        return Output::ok(r, std::monostate{});
-                    }
-                } catch (MutationExecutorError& error) {
-                    if (error.kind() != MutationExecutorError::Kind::Sqlite ||
-                        (error.sqlite_extended_code() & 0xff) != SQLITE_CONSTRAINT) {
-                        throw;
-                    }
+                continue;
+            }
+            params.emplace_back(entity);
+            params.emplace_back(std::int64_t(floor));
+            try {
+                if (access.execute(insert, params) == 1) {
+                    return Output::ok(r, std::monostate{});
+                }
+            } catch (MutationExecutorError& error) {
+                if (error.kind() != MutationExecutorError::Kind::Sqlite ||
+                    (error.sqlite_extended_code() & 0xff) != SQLITE_CONSTRAINT) {
+                    throw;
                 }
             }
         }
@@ -2001,29 +2027,32 @@ SqliteBusinessIdAllocator::allocate(Memory r, const BusinessIdPlan& plan) const 
                 sequence = [&]() -> std::optional<std::uint64_t> {
                     auto current = access.current_business(select, key);
                     std::uint64_t next;
-                    if (current) {
-                        if (current->first == INT64_MAX) {
-                            throw business_error(r,
-                                                 BusinessIdErrorCode::Exhausted,
-                                                 "business ID sequence overflow for scope ",
-                                                 scope);
+                    const auto advance_sequence = [&]() {
+                        if (current) {
+                            if (current->first == INT64_MAX) {
+                                throw business_error(r,
+                                                     BusinessIdErrorCode::Exhausted,
+                                                     "business ID sequence overflow for scope ",
+                                                     scope);
+                            }
+                            auto candidate = current->first + 1;
+                            Vector<Value> params(r);
+                            params.emplace_back(candidate);
+                            params.emplace_back(scope);
+                            params.emplace_back(current->second);
+                            if (access.execute(update, params) != 1) {
+                                return false;
+                            }
+                            if (candidate < 0) {
+                                throw business_error(
+                                    r,
+                                    BusinessIdErrorCode::Allocation,
+                                    "negative business ID sequence stored by SQLite",
+                                    {});
+                            }
+                            next = std::uint64_t(candidate);
+                            return true;
                         }
-                        auto candidate = current->first + 1;
-                        Vector<Value> params(r);
-                        params.emplace_back(candidate);
-                        params.emplace_back(scope);
-                        params.emplace_back(current->second);
-                        if (access.execute(update, params) != 1) {
-                            return {};
-                        }
-                        if (candidate < 0) {
-                            throw business_error(r,
-                                                 BusinessIdErrorCode::Allocation,
-                                                 "negative business ID sequence stored by SQLite",
-                                                 {});
-                        }
-                        next = std::uint64_t(candidate);
-                    } else {
                         if (plan.initial_sequence > std::uint64_t(INT64_MAX)) {
                             throw business_error(
                                 r,
@@ -2036,6 +2065,10 @@ SqliteBusinessIdAllocator::allocate(Memory r, const BusinessIdPlan& plan) const 
                         params.emplace_back(std::int64_t(plan.initial_sequence));
                         access.execute(insert, params);
                         next = plan.initial_sequence;
+                        return true;
+                    };
+                    if (!advance_sequence()) {
+                        return {};
                     }
                     if (next > plan.max_sequence) {
                         throw business_error(r,

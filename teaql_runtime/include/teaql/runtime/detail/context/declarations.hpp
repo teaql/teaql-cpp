@@ -1323,9 +1323,9 @@ public:
         ensure_mutable();
         if (value) {
             user_identifier_ = &make<String>(*value);
-        } else {
-            user_identifier_ = nullptr;
+            return;
         }
+        user_identifier_ = nullptr;
     }
 
     UserContext& with_user_identifier(std::string_view value) {

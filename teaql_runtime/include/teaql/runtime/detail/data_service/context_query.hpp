@@ -106,11 +106,14 @@ public:
 
 private:
     static void complete(FailOpenRuntimeTelemetryScope& scope, bool success, Memory r) {
-        if (success) {
-            scope.success(RuntimeAttributes(r));
-        } else {
+        const auto complete_scope = [&]() {
+            if (success) {
+                scope.success(RuntimeAttributes(r));
+                return;
+            }
             scope.failure("data_service_error");
-        }
+        };
+        complete_scope();
         scope.close();
     }
 
@@ -173,9 +176,11 @@ public:
             auto& work = [&]() -> AsyncOperation<R>& {
                 if constexpr (!List) {
                     return base.fetch_all(query_);
-                } else if constexpr (std::same_as<T, CompactRow>) {
+                }
+                if constexpr (List && (std::same_as<T, CompactRow>)) {
                     return base.fetch_smart_list(query_);
-                } else {
+                }
+                if constexpr (List && !std::same_as<T, CompactRow>) {
                     return base.template fetch_entities<T>(query_);
                 }
             }();

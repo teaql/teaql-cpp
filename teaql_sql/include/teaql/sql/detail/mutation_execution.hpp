@@ -93,7 +93,8 @@ public:
                 }
                 if constexpr (std::same_as<T, std::uint64_t>) {
                     pending_ = &owner_.inner.execute_sql(resource_, query_);
-                } else {
+                }
+                if constexpr (!(std::same_as<T, std::uint64_t>)) {
                     pending_ = &owner_.inner.fetch_all_compact_sql(resource_, query_);
                 }
                 if (pending_->memory_resource() != resource_) {
@@ -123,7 +124,8 @@ public:
                     if constexpr (std::same_as<T, std::uint64_t>) {
                         metadata->affected_rows = value;
                         owner_.successful_write.emplace(clone_in(resource_, *metadata));
-                    } else {
+                    }
+                    if constexpr (!(std::same_as<T, std::uint64_t>)) {
                         metadata->result_count = value.size();
                         owner_.successful_readbacks.emplace_back(*metadata);
                     }
@@ -310,13 +312,16 @@ public:
                                           mutation_entity_name(request_));
                         auto filter = Expr::eq(resource_, "id", *id);
                         const auto& readback_guard = storage_ ? readback_guard_ : guard_;
-                        if (readback_guard) {
-                            const Expr parts[]{std::move(filter),
-                                               clone_in(resource_, *readback_guard)};
-                            query.filter(Expr::all_of(resource_, parts));
-                        } else {
+                        const auto collect_predicates = [&]() {
+                            if (readback_guard) {
+                                const Expr parts[]{std::move(filter),
+                                                   clone_in(resource_, *readback_guard)};
+                                query.filter(Expr::all_of(resource_, parts));
+                                return;
+                            }
                             query.filter(std::move(filter));
-                        }
+                        };
+                        collect_predicates();
                         compiled_.emplace(cache_.compile_select_cached(
                             resource_,
                             dialect_,
@@ -354,18 +359,23 @@ public:
             }
             auto successful_write = std::move(observed_->successful_write);
             observed_->successful_write.reset();
-            if (!observed_->successful_readbacks.empty()) {
-                auto write = successful_write ? std::move(*successful_write)
-                                              : clone_in(resource_, *metadata_);
-                metadata_->statements.clear();
-                metadata_->statements.emplace_back(std::move(write));
-                for (const auto& readback : observed_->successful_readbacks) {
-                    metadata_->statements.emplace_back(readback);
+            const auto record_result = [&]() {
+                if (!observed_->successful_readbacks.empty()) {
+                    auto write = successful_write ? std::move(*successful_write)
+                                                  : clone_in(resource_, *metadata_);
+                    metadata_->statements.clear();
+                    metadata_->statements.emplace_back(std::move(write));
+                    for (const auto& readback : observed_->successful_readbacks) {
+                        metadata_->statements.emplace_back(readback);
+                    }
+                    observed_->successful_readbacks.clear();
+                    return;
                 }
-                observed_->successful_readbacks.clear();
-            } else if (successful_write) {
-                *metadata_ = std::move(*successful_write);
-            }
+                if (successful_write) {
+                    *metadata_ = std::move(*successful_write);
+                }
+            };
+            record_result();
             MutationResult result(std::allocator_arg,
                                   Allocator(resource_),
                                   *metadata_->affected_rows,
@@ -582,11 +592,14 @@ private:
             }
             *metadata_->affected_rows += value.affected_rows;
             if (value.metadata.parameterized_query) {
-                if (!metadata_->parameterized_query) {
-                    metadata_->parameterized_query.emplace(resource_);
-                } else {
+                const auto set_parameter_count = [&]() {
+                    if (!metadata_->parameterized_query) {
+                        metadata_->parameterized_query.emplace(resource_);
+                        return;
+                    }
                     *metadata_->parameterized_query += "; ";
-                }
+                };
+                set_parameter_count();
                 *metadata_->parameterized_query += *value.metadata.parameterized_query;
             }
             for (const auto& param : value.metadata.params) {
@@ -688,9 +701,9 @@ public:
             auto output = copy_or_take_completed(*completed, *result);
             if (output) {
                 journal_->disarm();
-            } else {
-                journal_->flush();
+                return output;
             }
+            journal_->flush();
             return output;
         } catch (...) {
             stop();

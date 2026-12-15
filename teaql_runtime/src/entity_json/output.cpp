@@ -41,11 +41,13 @@ void check_json(const Model& model,
                 if (std::trunc(number) == number && std::abs(number) > 9'007'199'254'740'991.0) {
                     fail(r, "WIRE_UNTYPED_INTEGER_PRECISION", location, path);
                 }
-            } else if constexpr (std::same_as<T, String>) {
+            }
+            if constexpr (std::same_as<T, String>) {
                 if (item.size() > ModelAccess::limits(model).max_bytes) {
                     fail(r, "WIRE_JSON_LIMIT", location, path);
                 }
-            } else if constexpr (std::same_as<T, Json::Array>) {
+            }
+            if constexpr (std::same_as<T, Json::Array>) {
                 for (std::size_t i = 0; i < item.size(); ++i) {
                     auto child = teaql::detail::clone_in(r, location).element(i);
                     check_json(model,
@@ -55,7 +57,8 @@ void check_json(const Model& model,
                                depth + 1,
                                budget);
                 }
-            } else if constexpr (std::same_as<T, Json::Object>) {
+            }
+            if constexpr (std::same_as<T, Json::Object>) {
                 for (const auto& [name, nested] : item) {
                     auto child = teaql::detail::clone_in(r, location).member(name);
                     check_json(model, nested, child, pointer(r, path, name), depth + 1, budget);
@@ -81,14 +84,16 @@ Json dynamic(const Model& model,
                 auto result = value.to_json_value(r);
                 check_json(model, result, location, path, depth, budget);
                 return result;
-            } else if constexpr (std::same_as<T, double>) {
+            }
+            if constexpr (std::same_as<T, double>) {
                 if (!std::isfinite(item)) {
                     fail(r, "WIRE_DYNAMIC_TYPE_REQUIRED", location, path);
                 }
                 Json result(r, item);
                 check_json(model, result, location, path, depth, budget);
                 return result;
-            } else if constexpr (std::same_as<T, Value::List>) {
+            }
+            if constexpr (std::same_as<T, Value::List>) {
                 tick(model, location, path, depth, budget);
                 Json::Array result(r);
                 result.reserve(item.size());
@@ -104,7 +109,8 @@ Json dynamic(const Model& model,
                 Json encoded(r);
                 encoded.data = std::move(result);
                 return encoded;
-            } else if constexpr (std::same_as<T, Value::Object>) {
+            }
+            if constexpr (std::same_as<T, Value::Object>) {
                 tick(model, location, path, depth, budget);
                 Json::Object result(r);
                 for (const auto& [name, nested] : item) {
@@ -114,9 +120,8 @@ Json dynamic(const Model& model,
                         dynamic(model, nested, child, pointer(r, path, name), depth + 1, budget));
                 }
                 return Json(r, result);
-            } else {
-                fail(r, "WIRE_DYNAMIC_TYPE_REQUIRED", location, path);
             }
+            fail(r, "WIRE_DYNAMIC_TYPE_REQUIRED", location, path);
         },
         value.data);
 }
@@ -194,59 +199,74 @@ Json write_entity(const Model& model,
             continue;
         }
         Json encoded(r);
-        if (field.kind.type == Kind::Type::One) {
-            if (std::holds_alternative<std::monostate>(value->data) && field.is_nullable) {
+        const auto write_relation = [&]() {
+            if (field.kind.type == Kind::Type::One) {
+                const auto validate_null_relation = [&]() {
+                    if (std::holds_alternative<std::monostate>(value->data) && field.is_nullable) {
+                        tick(model, child, child_path, depth + 1, budget);
+                        return;
+                    }
+                    if (const auto* graph = value->as_object()) {
+                        encoded = write_entity(model,
+                                               field.kind.target,
+                                               *graph,
+                                               profile,
+                                               child,
+                                               child_path,
+                                               depth + 1,
+                                               budget);
+                        return;
+                    }
+                    fail(r, "WIRE_ENTITY_OBJECT_REQUIRED", child, child_path);
+                };
+                validate_null_relation();
+                return;
+            }
+            if (field.kind.type == Kind::Type::Many) {
                 tick(model, child, child_path, depth + 1, budget);
-            } else if (const auto* graph = value->as_object()) {
-                encoded = write_entity(model,
-                                       field.kind.target,
-                                       *graph,
-                                       profile,
-                                       child,
-                                       child_path,
-                                       depth + 1,
-                                       budget);
-            } else {
-                fail(r, "WIRE_ENTITY_OBJECT_REQUIRED", child, child_path);
-            }
-        } else if (field.kind.type == Kind::Type::Many) {
-            tick(model, child, child_path, depth + 1, budget);
-            const auto* values = value->as_list();
-            if (!values) {
-                fail(r, "WIRE_INVALID_TYPE", child, child_path);
-            }
-            Json::Array items(r);
-            items.reserve(std::min(values->size(), budget));
-            for (std::size_t index = 0; index < values->size(); ++index) {
-                auto item_location = teaql::detail::clone_in(r, child).element(index);
-                const auto item_path = pointer(r, child_path, Json(r, index).dump(r));
-                const auto* graph = (*values)[index].as_object();
-                if (!graph) {
-                    fail(r, "WIRE_ENTITY_OBJECT_REQUIRED", item_location, item_path);
+                const auto* values = value->as_list();
+                if (!values) {
+                    fail(r, "WIRE_INVALID_TYPE", child, child_path);
                 }
-                items.emplace_back(write_entity(model,
-                                                field.kind.target,
-                                                *graph,
-                                                profile,
-                                                item_location,
-                                                item_path,
-                                                depth + 2,
-                                                budget));
+                Json::Array items(r);
+                items.reserve(std::min(values->size(), budget));
+                for (std::size_t index = 0; index < values->size(); ++index) {
+                    auto item_location = teaql::detail::clone_in(r, child).element(index);
+                    const auto item_path = pointer(r, child_path, Json(r, index).dump(r));
+                    const auto* graph = (*values)[index].as_object();
+                    if (!graph) {
+                        fail(r, "WIRE_ENTITY_OBJECT_REQUIRED", item_location, item_path);
+                    }
+                    items.emplace_back(write_entity(model,
+                                                    field.kind.target,
+                                                    *graph,
+                                                    profile,
+                                                    item_location,
+                                                    item_path,
+                                                    depth + 2,
+                                                    budget));
+                }
+                encoded.data = std::move(items);
+                return;
             }
-            encoded.data = std::move(items);
-        } else if (field.kind.type == Kind::Type::Json) {
-            encoded = write_scalar(field, *value, child, child_path);
-            check_json(model, encoded, child, child_path, depth + 1, budget);
-        } else {
-            tick(model, child, child_path, depth + 1, budget);
-            if (field.kind.type == Kind::Type::Reference) {
-                Field identity(r, field.canonical, field.record, Kind(r, Kind::Type::Id));
-                identity.is_nullable = field.is_nullable;
-                encoded = write_scalar(identity, *value, child, child_path);
-            } else {
+            if (field.kind.type == Kind::Type::Json) {
                 encoded = write_scalar(field, *value, child, child_path);
+                check_json(model, encoded, child, child_path, depth + 1, budget);
+                return;
             }
-        }
+            tick(model, child, child_path, depth + 1, budget);
+            const auto write_identity = [&]() {
+                if (field.kind.type == Kind::Type::Reference) {
+                    Field identity(r, field.canonical, field.record, Kind(r, Kind::Type::Id));
+                    identity.is_nullable = field.is_nullable;
+                    encoded = write_scalar(identity, *value, child, child_path);
+                    return;
+                }
+                encoded = write_scalar(field, *value, child, child_path);
+            };
+            write_identity();
+        };
+        write_relation();
         output.insert_or_assign(spelling, std::move(encoded));
     }
     for (const auto& [name, value] : record) {

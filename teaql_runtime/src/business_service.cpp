@@ -41,11 +41,14 @@ InMemoryBusinessIdAllocator::allocate(Memory r, const BusinessIdPlan& plan) cons
                                           BusinessIdErrorCode::Exhausted,
                                           "business ID sequence overflow"));
         }
-        if (found == levels_.end()) {
-            levels_.emplace(String(key, resource_), current + 1);
-        } else {
+        const auto update_level = [&]() {
+            if (found == levels_.end()) {
+                levels_.emplace(String(key, resource_), current + 1);
+                return;
+            }
             found->second = current + 1;
-        }
+        };
+        update_level();
         return R::ok(r,
                      BusinessIdAllocation(std::allocator_arg, Allocator(r), plan.scope, current));
     } catch (...) {
@@ -71,30 +74,37 @@ BusinessIdService::ensure_value(Memory r,
     DailySequenceBusinessIdProfile legacy;
     std::optional<PermutedDailyBusinessIdProfile> permuted;
     const BusinessIdProfile* profile = nullptr;
-    if (definition.profile == DEFAULT_BUSINESS_ID_PROFILE) {
-        if (!key_provider_) {
-            return R::err(
-                r,
-                BusinessIdError(std::allocator_arg,
-                                Allocator(r),
-                                BusinessIdErrorCode::KeyNotFound,
-                                "BusinessIdKeyProvider is not registered for daily-permuted-v1"));
+    const auto select_profile = [&]() -> std::optional<Result<BusinessIdValue, BusinessIdError>> {
+        if (definition.profile == DEFAULT_BUSINESS_ID_PROFILE) {
+            if (!key_provider_) {
+                return R::err(r,
+                              BusinessIdError(
+                                  std::allocator_arg,
+                                  Allocator(r),
+                                  BusinessIdErrorCode::KeyNotFound,
+                                  "BusinessIdKeyProvider is not registered for daily-permuted-v1"));
+            }
+            auto key = key_provider_->get().current_key(r, context, definition);
+            if (!key) {
+                return R::err(r, detail::clone_in(r, key.error()));
+            }
+            permuted.emplace(key.value());
+            profile = &*permuted;
+            return {};
         }
-        auto key = key_provider_->get().current_key(r, context, definition);
-        if (!key) {
-            return R::err(r, detail::clone_in(r, key.error()));
+        if (definition.profile == LEGACY_DAILY_SEQUENCE_PROFILE) {
+            profile = &legacy;
+            return {};
         }
-        permuted.emplace(key.value());
-        profile = &*permuted;
-    } else if (definition.profile == LEGACY_DAILY_SEQUENCE_PROFILE) {
-        profile = &legacy;
-    } else {
         String message("unsupported business ID profile ", r);
         message += definition.profile;
         return R::err(
             r,
             BusinessIdError(
                 std::allocator_arg, Allocator(r), BusinessIdErrorCode::InvalidDefinition, message));
+    };
+    if (auto result = select_profile()) {
+        return std::move(*result);
     }
     if (auto value = current(); value && !value->empty()) {
         return profile->validate(r, definition, *value);

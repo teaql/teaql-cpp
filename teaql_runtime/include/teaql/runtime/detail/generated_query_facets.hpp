@@ -129,26 +129,28 @@ public:
                     Error::runtime(
                         r, RuntimeError::graph(r, "grouped projections require executeForRows")));
             }
-            if (!body.aggregates.empty()) {
-                if (!scalar_) {
-                    scalar_ = &service_.fetch_all(query_);
-                }
-                forwarding_.attach(scalar_->wake_signal(), wake);
-                if (!scalar_->poll()) {
+            const auto poll_rows = [&]() -> std::optional<Output> {
+                if (!body.aggregates.empty()) {
+                    if (!scalar_) {
+                        scalar_ = &service_.fetch_all(query_);
+                    }
+                    forwarding_.attach(scalar_->wake_signal(), wake);
+                    if (!scalar_->poll()) {
+                        return {};
+                    }
+                    forwarding_.reset();
+                    auto result = scalar_->take_result();
+                    scalar_ = nullptr;
+                    if (!result) {
+                        return Output::err(r, generated_query_error(r, result.error()));
+                    }
+                    rows_.emplace(std::allocator_arg, Allocator(r));
+                    rows_->is_loaded = true;
+                    if (!result.value().empty()) {
+                        rows_->aggregations = std::move(result.value().front()).into_map(r);
+                    }
                     return {};
                 }
-                forwarding_.reset();
-                auto result = scalar_->take_result();
-                scalar_ = nullptr;
-                if (!result) {
-                    return Output::err(r, generated_query_error(r, result.error()));
-                }
-                rows_.emplace(std::allocator_arg, Allocator(r));
-                rows_->is_loaded = true;
-                if (!result.value().empty()) {
-                    rows_->aggregations = std::move(result.value().front()).into_map(r);
-                }
-            } else {
                 if (!main_) {
                     main_ = &service_.template fetch_enhanced_entities_with_relation_aggregates<T>(
                         query_, body.relation_aggregates);
@@ -164,6 +166,13 @@ public:
                     return Output::err(r, generated_query_error(r, result.error()));
                 }
                 rows_.emplace(std::move(result).value());
+                return {};
+            };
+            if (auto outcome = poll_rows()) {
+                return outcome;
+            }
+            if (!rows_) {
+                return {};
             }
         }
         if (!facets_done_) {

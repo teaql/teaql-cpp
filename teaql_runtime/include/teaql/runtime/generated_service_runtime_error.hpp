@@ -121,15 +121,17 @@ public:
     friend void write_debug(DebugWriter& writer, const GeneratedServiceRuntimeError& error) {
         if (auto* preparation = error.preparation_error()) {
             write_debug(writer, *preparation);
-        } else if (auto* provider = error.provider_error()) {
+            return;
+        }
+        if (auto* provider = error.provider_error()) {
             writer.tuple("Rusqlite", [&](auto& output) {
                 write_debug(output, *provider);
             });
-        } else {
-            writer.tuple("Runtime", [&](auto& output) {
-                write_debug(output, *error.runtime_error());
-            });
+            return;
         }
+        writer.tuple("Runtime", [&](auto& output) {
+            write_debug(output, *error.runtime_error());
+        });
     }
 
 private:

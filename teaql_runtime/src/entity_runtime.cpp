@@ -105,11 +105,13 @@ struct OriginalVersions {
     void insert(const EntityKey& key, std::int64_t version) {
         if (!first) {
             first.emplace(clone_in(overflow.get_allocator().resource(), key), version);
-        } else if (first->first == key) {
-            first->second = version;
-        } else {
-            overflow.insert_or_assign(key, version);
+            return;
         }
+        if (first->first == key) {
+            first->second = version;
+            return;
+        }
+        overflow.insert_or_assign(key, version);
     }
 
     void merge_from(const OriginalVersions& other) {
@@ -136,7 +138,8 @@ OriginalSnapshot clone_original(Memory r, const OriginalSnapshot& value) {
             using T = std::remove_cvref_t<decltype(snapshot)>;
             if constexpr (std::same_as<T, EntitySnapshot>) {
                 return clone_in(r, snapshot);
-            } else {
+            }
+            if constexpr (!(std::same_as<T, EntitySnapshot>)) {
                 if (r == snapshot.memory_resource()) {
                     return CompactOriginalSnapshot(std::allocator_arg, Allocator(r), snapshot);
                 }
@@ -520,13 +523,16 @@ void EntityChangeSet::set_slot(const EntityKey& key,
     auto r = memory_resource();
     if (symbols.name() != std::optional<std::string_view>(key.entity)) {
         String message("assertion `left == right` failed: field owner mismatch\n  left: ", r);
-        if (auto name = symbols.name()) {
-            message += "Some(";
-            message += detail::debug_text(r, *name);
-            message += ')';
-        } else {
+        const auto describe_reference = [&]() {
+            if (auto name = symbols.name()) {
+                message += "Some(";
+                message += detail::debug_text(r, *name);
+                message += ')';
+                return;
+            }
             message += "None";
-        }
+        };
+        describe_reference();
         message += "\n right: Some(";
         message += detail::debug_text(r, key.entity);
         message += ')';
@@ -719,12 +725,15 @@ EntityRuntimeState EntityRuntimeState::fresh_with_shared_graph(Memory r,
                                                                const EntityRuntimeState& source) {
     EntityRuntimeState result(std::allocator_arg, Allocator(r));
     source.shared_graph_slot();
-    if (r == source.resource_) {
-        result.graph_ = source.graph_.preserve();
-    } else {
+    const auto copy_graph = [&]() {
+        if (r == source.resource_) {
+            result.graph_ = source.graph_.preserve();
+            return;
+        }
         detail::EntityCloneScope scope(r);
         result.graph_.slot = scope.get().graph(source.graph_.slot);
-    }
+    };
+    copy_graph();
     result.graph_.is_weak = source.graph_.is_weak;
     result.json_view_ = source.json_view_;
     return result;
@@ -733,12 +742,15 @@ EntityRuntimeState EntityRuntimeState::fresh_with_shared_graph(Memory r,
 EntityRuntimeState EntityRuntimeState::with_shared_graph(const EntityRuntimeState& source) const& {
     EntityRuntimeState result(std::allocator_arg, Allocator(resource_), *this);
     source.shared_graph_slot();
-    if (resource_ == source.resource_) {
-        result.graph_ = source.graph_.preserve();
-    } else {
+    const auto retain_graph = [&]() {
+        if (resource_ == source.resource_) {
+            result.graph_ = source.graph_.preserve();
+            return;
+        }
         detail::EntityCloneScope scope(resource_);
         result.graph_.slot = scope.get().graph(source.graph_.slot);
-    }
+    };
+    retain_graph();
     result.graph_.is_weak = source.graph_.is_weak;
     result.json_view_ = source.json_view_;
     return result;
@@ -747,12 +759,15 @@ EntityRuntimeState EntityRuntimeState::with_shared_graph(const EntityRuntimeStat
 EntityRuntimeState EntityRuntimeState::with_shared_graph(const EntityRuntimeState& source) && {
     detail::resource_arena(resource_);
     source.shared_graph_slot();
-    if (resource_ == source.resource_) {
-        graph_ = source.graph_.preserve();
-    } else {
+    const auto assign_graph = [&]() {
+        if (resource_ == source.resource_) {
+            graph_ = source.graph_.preserve();
+            return;
+        }
         detail::EntityCloneScope scope(resource_);
         graph_.slot = scope.get().graph(source.graph_.slot);
-    }
+    };
+    assign_graph();
     graph_.is_weak = source.graph_.is_weak;
     json_view_ = source.json_view_;
     return std::move(*this);
@@ -770,12 +785,14 @@ void EntityRuntimeState::copy_loaded_view_from(const EntityRuntimeState& other) 
     if (const auto* snapshot = other.loaded_snapshot()) {
         if (resource_ == other.resource_) {
             shared_snapshot_ = other.shared_loaded_snapshot();
-        } else if (other.shared_snapshot_) {
+            return;
+        }
+        if (other.shared_snapshot_) {
             auto& copied = detail::clone_loaded_snapshot(resource_, *snapshot);
             shared_snapshot_.emplace(std::allocator_arg, Allocator(resource_), copied);
-        } else {
-            loaded_snapshot_.emplace(std::allocator_arg, Allocator(resource_), *snapshot);
+            return;
         }
+        loaded_snapshot_.emplace(std::allocator_arg, Allocator(resource_), *snapshot);
     }
 }
 
@@ -1404,7 +1421,8 @@ const EntitySnapshot* EntityRuntimeState::original_values_borrow(const EntityKey
                     using T = std::remove_cvref_t<decltype(value)>;
                     if constexpr (std::same_as<T, EntitySnapshot>) {
                         return &value;
-                    } else {
+                    }
+                    if constexpr (!(std::same_as<T, EntitySnapshot>)) {
                         return &value.get().values();
                     }
                 },
@@ -1433,7 +1451,8 @@ std::optional<EntitySnapshot> EntityRuntimeState::original_snapshot() const {
         [&](const auto& value) -> EntitySnapshot {
             if constexpr (std::same_as<std::decay_t<decltype(value)>, EntitySnapshot>) {
                 return detail::clone_in(resource_, value);
-            } else {
+            }
+            if constexpr (!(std::same_as<std::decay_t<decltype(value)>, EntitySnapshot>)) {
                 return detail::clone_in(resource_, value.get().values());
             }
         },
@@ -1586,9 +1605,9 @@ void EntityRuntimeState::enrich_allocated_trace_scopes(
                 auto& replacement = detail::resource_arena(resource_).make<TraceScopeToken>(
                     parent, track, token->node_index);
                 cache.emplace(token, &replacement);
-            } else {
-                cache.emplace(token, token);
+                continue;
             }
+            cache.emplace(token, token);
         }
         return cache.at(scope);
     };
@@ -1816,9 +1835,9 @@ void write_runtime_optional(DebugWriter& writer, const std::optional<T>& value) 
         writer.tuple("Some", [&](auto& out) {
             write_debug(out, *value);
         });
-    } else {
-        writer.raw("None");
+        return;
     }
+    writer.raw("None");
 }
 
 void write_runtime_versions(DebugWriter& writer, const detail::OriginalVersions& versions) {
@@ -1831,16 +1850,16 @@ void write_runtime_versions(DebugWriter& writer, const detail::OriginalVersions&
                         [&](auto& item, int index) {
                             if (index == 0) {
                                 write_debug(item, versions.first->first);
-                            } else {
-                                item.integer(versions.first->second);
+                                return;
                             }
+                            item.integer(versions.first->second);
                         },
                         "(",
                         ")");
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("overflow", [&](auto& out) {
             write_runtime_map(out, versions.overflow, [](auto& inner, auto value) {
@@ -1862,9 +1881,9 @@ void write_runtime_loaded_snapshot(DebugWriter& writer, const detail::LoadedEnti
             out.tuple("OnceLock", [&](auto& item) {
                 if (value.materialized) {
                     write_debug(item, *value.materialized);
-                } else {
-                    item.raw("<uninit>");
+                    return;
                 }
+                item.raw("<uninit>");
             });
         });
     });
@@ -1932,9 +1951,9 @@ void write_runtime_ledger(DebugWriter& writer, const detail::EntityMutationLedge
                         },
                         *value.original_snapshot);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("trace_chains", [&](auto& out) {
             write_runtime_map(out, value.trace_chains, [](auto& inner, const auto* token) {
@@ -1987,11 +2006,14 @@ void write_runtime_mutex(DebugWriter& writer, const detail::EntityMutationLedger
             out.boolean(false);
         });
     });
-    if (writer.options().pretty) {
-        text.insert(text.size() - 1, "    ..\n");
-    } else {
+    const auto append_fraction = [&]() {
+        if (writer.options().pretty) {
+            text.insert(text.size() - 1, "    ..\n");
+            return;
+        }
         text.insert(text.size() - 2, ", ..");
-    }
+    };
+    append_fraction();
     writer.raw(text);
 }
 
@@ -2025,9 +2047,9 @@ void write_debug(DebugWriter& writer, const EntityChangeSet& value) {
                                     mutation_writer.tuple("Set", [&](auto& item) {
                                         write_debug(item, *set);
                                     });
-                                } else {
-                                    mutation_writer.raw("Delete");
+                                    return;
                                 }
+                                mutation_writer.raw("Delete");
                             });
                     });
             });
@@ -2103,9 +2125,9 @@ void write_debug(DebugWriter& writer, const EntityRuntimeState& value) {
                         binding.tuple("OnceLock", [&](auto& ledger) {
                             if (value.inner_->value) {
                                 write_runtime_mutex(ledger, *value.inner_->value);
-                            } else {
-                                ledger.raw("<uninit>");
+                                return;
                             }
+                            ledger.raw("<uninit>");
                         });
                     });
                 });
@@ -2115,15 +2137,15 @@ void write_debug(DebugWriter& writer, const EntityRuntimeState& value) {
             out.tuple(value.graph_.is_weak ? "Weak" : "Strong", [&](auto& inner) {
                 if (value.graph_.is_weak) {
                     inner.raw("(Weak)");
-                } else {
-                    inner.tuple("OnceLock", [&](auto& item) {
-                        if (value.graph_.slot && value.graph_.slot->value) {
-                            write_runtime_frozen(item, value.graph_.slot->value->contents);
-                        } else {
-                            item.raw("<uninit>");
-                        }
-                    });
+                    return;
                 }
+                inner.tuple("OnceLock", [&](auto& item) {
+                    if (value.graph_.slot && value.graph_.slot->value) {
+                        write_runtime_frozen(item, value.graph_.slot->value->contents);
+                        return;
+                    }
+                    item.raw("<uninit>");
+                });
             });
         });
         // Ordinary C++ graphs isolate JSON result views in their graph domains;
@@ -2161,18 +2183,18 @@ void write_debug(DebugWriter& writer, const EntityRuntimeState& value) {
                 out.tuple("Some", [&](auto& inner) {
                     write_debug(inner, *dynamic);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("view_subtype", [&](auto& out) {
             if (value.view_subtype_) {
                 out.tuple("Some", [&](auto& tag) {
                     write_debug(tag, *value.view_subtype_);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
     });
 }

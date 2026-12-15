@@ -22,15 +22,20 @@ criteria_alternatives_excluding_version(Memory destination, const std::optional<
         }
     };
     Expr alternatives(destination, Expr::Kind::Or);
-    if (filter->kind == Expr::Kind::And) {
-        for (const auto& part : filter->args) {
-            if (!version(part)) {
-                alternatives.args.emplace_back(part.clone(destination));
+    const auto compare_parameters = [&]() {
+        if (filter->kind == Expr::Kind::And) {
+            for (const auto& part : filter->args) {
+                if (!version(part)) {
+                    alternatives.args.emplace_back(part.clone(destination));
+                }
             }
+            return;
         }
-    } else if (!version(*filter)) {
-        alternatives.args.emplace_back(filter->clone(destination));
-    }
+        if (!version(*filter)) {
+            alternatives.args.emplace_back(filter->clone(destination));
+        }
+    };
+    compare_parameters();
     if (alternatives.args.empty()) {
         return {};
     }

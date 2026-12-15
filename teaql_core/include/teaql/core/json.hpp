@@ -32,9 +32,9 @@ struct Json {
     Json(Memory r, T v) : resource_(r) {
         if (v < 0) {
             data = std::int64_t(v);
-        } else {
-            data = std::uint64_t(v);
+            return;
         }
+        data = std::uint64_t(v);
     }
 
     template <std::unsigned_integral T>

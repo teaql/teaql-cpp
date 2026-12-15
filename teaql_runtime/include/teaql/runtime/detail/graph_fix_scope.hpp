@@ -87,7 +87,8 @@ std::invoke_result_t<F> with_fix_time(const UserContext& user_context, F&& opera
     if constexpr (std::is_void_v<std::invoke_result_t<F>>) {
         invoke();
         ContextFixAccess::replace_last(user_context, state.evidence);
-    } else {
+    }
+    if constexpr (!(std::is_void_v<std::invoke_result_t<F>>)) {
         decltype(auto) result = invoke();
         ContextFixAccess::replace_last(user_context, state.evidence);
         return result;
@@ -147,12 +148,15 @@ public:
         closing_.reset();
         forwarding_.reset();
         if (child_) {
-            if (state_) {
-                GraphFixActivation active(context_, *state_);
+            const auto activate_fix = [&]() {
+                if (state_) {
+                    GraphFixActivation active(context_, *state_);
+                    child_->cancel();
+                    return;
+                }
                 child_->cancel();
-            } else {
-                child_->cancel();
-            }
+            };
+            activate_fix();
             child_ = nullptr;
         }
         // Cancellation and exceptions do not reach source last-evidence publication.

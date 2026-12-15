@@ -15,7 +15,9 @@ RuntimeHookResult validate_versions(Memory resource, const MutationPlan& plan) {
             if (!version) {
                 return RuntimeHookResult::err(resource, std::move(version).error());
             }
-        } else if (operation.kind == MutationOperationKind::Recover) {
+            continue;
+        }
+        if (operation.kind == MutationOperationKind::Recover) {
             if (!operation.original_version) {
                 return RuntimeHookResult::err(
                     resource,
@@ -27,8 +29,9 @@ RuntimeHookResult validate_versions(Memory resource, const MutationPlan& plan) {
             if (!version) {
                 return RuntimeHookResult::err(resource, std::move(version).error());
             }
-        } else if (operation.kind == MutationOperationKind::Update &&
-                   !operation.changed_values.empty()) {
+            continue;
+        }
+        if (operation.kind == MutationOperationKind::Update && !operation.changed_values.empty()) {
             auto version = mutation_version::updated(
                 resource, operation.entity.entity, operation.original_version);
             if (!version) {
@@ -114,8 +117,9 @@ Result<MutationPlan, RuntimeError> graph_policy_plan(const UserContext& context,
         }
         if (kind == MutationOperationKind::Create) {
             operation.changed_values = MutationValues(r, values);
-        } else if (kind == MutationOperationKind::Update ||
-                   kind == MutationOperationKind::Recover) {
+            continue;
+        }
+        if (kind == MutationOperationKind::Update || kind == MutationOperationKind::Recover) {
             if (const auto* symbols = values.symbols()) {
                 operation.changed_values = MutationValues::indexed(r, *symbols);
             }

@@ -94,13 +94,20 @@ Value scalar(Memory r,
         break;
     case DataType::F64: {
         std::optional<double> number;
-        if (auto* v = std::get_if<double>(&value.data)) {
-            number = *v;
-        } else if (auto* v = std::get_if<std::uint64_t>(&value.data)) {
-            number = static_cast<double>(*v);
-        } else if (auto* v = std::get_if<std::int64_t>(&value.data)) {
-            number = static_cast<double>(*v);
-        }
+        const auto read_number = [&]() {
+            if (auto* v = std::get_if<double>(&value.data)) {
+                number = *v;
+                return;
+            }
+            if (auto* v = std::get_if<std::uint64_t>(&value.data)) {
+                number = static_cast<double>(*v);
+                return;
+            }
+            if (auto* v = std::get_if<std::int64_t>(&value.data)) {
+                number = static_cast<double>(*v);
+            }
+        };
+        read_number();
         if (number && std::isfinite(*number)) {
             return Value(r, *number);
         }
@@ -256,9 +263,11 @@ CompactRow JsonReadSession::scalar_row(const EntityDescriptor& descriptor,
     }
     auto found = shapes_.find(names);
     const ColumnLayout* layout;
-    if (found != shapes_.end()) {
-        layout = found->second;
-    } else {
+    const auto resolve_layout = [&]() {
+        if (found != shapes_.end()) {
+            layout = found->second;
+            return;
+        }
         Vector<String> owned_names(resource_);
         owned_names.reserve(names.size());
         for (const auto name : names) {
@@ -270,7 +279,8 @@ CompactRow JsonReadSession::scalar_row(const EntityDescriptor& descriptor,
             names.emplace_back(name);
         }
         shapes_.emplace(std::move(names), layout);
-    }
+    };
+    resolve_layout();
     return CompactRow(std::allocator_arg, Allocator(resource_), *layout, std::move(payload));
 }
 
@@ -352,29 +362,36 @@ JsonReadSession::Parsed JsonReadSession::parse_graph(const EntityDescriptor& des
         }
         (void)capability(*target);
         Vector<Parsed> children(resource_);
-        if (relation.many) {
-            const auto* array = std::get_if<Json::Array>(&payload->data);
-            if (!array) {
-                fail("to-many relation requires an array");
-            }
-            if (array->size() > 100000 - plan.nodes) {
-                fail("graph input exceeds depth or node limit");
-            }
-            children.reserve(array->size());
-            for (const auto& child : *array) {
-                if (!object(child)) {
-                    fail("relation item must be an entity object");
+        const auto read_relation = [&]() {
+            if (relation.many) {
+                const auto* array = std::get_if<Json::Array>(&payload->data);
+                if (!array) {
+                    fail("to-many relation requires an array");
                 }
-                children.emplace_back(parse_graph(*target, child, plan, depth + 1));
+                if (array->size() > 100000 - plan.nodes) {
+                    fail("graph input exceeds depth or node limit");
+                }
+                children.reserve(array->size());
+                for (const auto& child : *array) {
+                    if (!object(child)) {
+                        fail("relation item must be an entity object");
+                    }
+                    children.emplace_back(parse_graph(*target, child, plan, depth + 1));
+                }
+                return;
             }
-        } else if (object(*payload)) {
-            if (plan.nodes == 100000) {
-                fail("graph input exceeds depth or node limit");
+            if (object(*payload)) {
+                if (plan.nodes == 100000) {
+                    fail("graph input exceeds depth or node limit");
+                }
+                children.emplace_back(parse_graph(*target, *payload, plan, depth + 1));
+                return;
             }
-            children.emplace_back(parse_graph(*target, *payload, plan, depth + 1));
-        } else if (!null(*payload)) {
-            fail("to-one relation requires object or null");
-        }
+            if (!null(*payload)) {
+                fail("to-one relation requires object or null");
+            }
+        };
+        read_relation();
         const auto* local = property(descriptor, relation.local_key);
         if (!local) {
             fail("relation local key is not a model property");
@@ -394,15 +411,18 @@ JsonReadSession::Parsed JsonReadSession::parse_graph(const EntityDescriptor& des
                 }
                 supplied = clone_in(resource_, *key);
             }
-            if (const auto* existing = row.get(local->name)) {
-                if (!same_key(*existing, supplied)) {
-                    fail("relation target conflicts with the loaded foreign key");
+            const auto register_reference = [&]() {
+                if (const auto* existing = row.get(local->name)) {
+                    if (!same_key(*existing, supplied)) {
+                        fail("relation target conflicts with the loaded foreign key");
+                    }
+                    return;
                 }
-            } else {
                 row.insert(
                     local->name,
                     scalar(resource_, descriptor, *local, supplied.to_json_value(resource_)));
-            }
+            };
+            register_reference();
         }
         if (relation.many || local->is_id) {
             const auto* foreign = property(*target, relation.foreign_key);

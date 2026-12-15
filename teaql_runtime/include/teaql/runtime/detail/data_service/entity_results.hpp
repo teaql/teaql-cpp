@@ -117,11 +117,14 @@ public:
 
 private:
     void stop(WakeSignal* wake = nullptr) noexcept {
-        if (wake) {
-            source_.get().cancel_in_context(*wake);
-        } else {
+        const auto cancel_source = [&]() {
+            if (wake) {
+                source_.get().cancel_in_context(*wake);
+                return;
+            }
             source_.get().cancel();
-        }
+        };
+        cancel_source();
         forwarding_.reset();
         entities_.reset();
         ended_ = true;

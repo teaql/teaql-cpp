@@ -33,34 +33,44 @@ String debug_text(Memory r, std::string_view text) {
         }
         if (code == '\n') {
             out += "\\n";
-        } else if (code == '\r') {
-            out += "\\r";
-        } else if (code == '\t') {
-            out += "\\t";
-        } else if (!code) {
-            out += "\\0";
-        } else if (code == '\\') {
-            out += "\\\\";
-        } else if (code == '"') {
-            out += "\\\"";
-        } else {
-            auto it = std::lower_bound(detail::debug_escape_ranges.begin(),
-                                       detail::debug_escape_ranges.end(),
-                                       code,
-                                       [](const auto& range, char32_t c) {
-                                           return range.second < c;
-                                       });
-            if (it != detail::debug_escape_ranges.end() && it->first <= code) {
-                char buf[8];
-                auto [end, error] = std::to_chars(buf, buf + sizeof(buf), std::uint32_t(code), 16);
-                (void)error;
-                out += "\\u{";
-                out.append(buf, end);
-                out += '}';
-            } else {
-                out.append(text.substr(start, i - start));
-            }
+            continue;
         }
+        if (code == '\r') {
+            out += "\\r";
+            continue;
+        }
+        if (code == '\t') {
+            out += "\\t";
+            continue;
+        }
+        if (!code) {
+            out += "\\0";
+            continue;
+        }
+        if (code == '\\') {
+            out += "\\\\";
+            continue;
+        }
+        if (code == '"') {
+            out += "\\\"";
+            continue;
+        }
+        auto it = std::lower_bound(detail::debug_escape_ranges.begin(),
+                                   detail::debug_escape_ranges.end(),
+                                   code,
+                                   [](const auto& range, char32_t c) {
+                                       return range.second < c;
+                                   });
+        if (it != detail::debug_escape_ranges.end() && it->first <= code) {
+            char buf[8];
+            auto [end, error] = std::to_chars(buf, buf + sizeof(buf), std::uint32_t(code), 16);
+            (void)error;
+            out += "\\u{";
+            out.append(buf, end);
+            out += '}';
+            continue;
+        }
+        out.append(text.substr(start, i - start));
     }
     out += '"';
     return out;
@@ -135,13 +145,16 @@ String json_debug(Memory r, const Json& value) {
             String out(r);
             if constexpr (std::same_as<T, std::monostate>) {
                 out = "Null";
-            } else if constexpr (std::same_as<T, bool>) {
+            }
+            if constexpr (std::same_as<T, bool>) {
                 out = v ? "Bool(true)" : "Bool(false)";
-            } else if constexpr (std::same_as<T, String>) {
+            }
+            if constexpr (std::same_as<T, String>) {
                 out = "String(";
                 out += debug_text(r, v);
                 out += ')';
-            } else if constexpr (std::same_as<T, Json::Array>) {
+            }
+            if constexpr (std::same_as<T, Json::Array>) {
                 out = "Array [";
                 bool first = true;
                 for (const auto& item : v) {
@@ -152,7 +165,8 @@ String json_debug(Memory r, const Json& value) {
                     out += json_debug(r, item);
                 }
                 out += ']';
-            } else if constexpr (std::same_as<T, Json::Object>) {
+            }
+            if constexpr (std::same_as<T, Json::Object>) {
                 out = "Object {";
                 bool first = true;
                 for (const auto& [key, item] : v) {
@@ -165,7 +179,10 @@ String json_debug(Memory r, const Json& value) {
                     out += json_debug(r, item);
                 }
                 out += '}';
-            } else {
+            }
+            if constexpr (!((std::same_as<T, std::monostate>) || (std::same_as<T, bool>) ||
+                            (std::same_as<T, String>) || (std::same_as<T, Json::Array>) ||
+                            (std::same_as<T, Json::Object>))) {
                 out = "Number(";
                 out += value.dump(r);
                 out += ')';
@@ -187,42 +204,59 @@ String debug_value(Memory r, const Value& value) {
             String out(r);
             if constexpr (std::same_as<T, std::monostate>) {
                 return String("Null", r);
-            } else if constexpr (std::same_as<T, bool>) {
+            }
+            if constexpr (std::same_as<T, bool>) {
                 return String(v ? "Bool(true)" : "Bool(false)", r);
-            } else if constexpr (std::same_as<T, std::int64_t>) {
+            }
+            if constexpr (std::same_as<T, std::int64_t>) {
                 out = "I64(";
-            } else if constexpr (std::same_as<T, std::uint64_t>) {
+            }
+            if constexpr (std::same_as<T, std::uint64_t>) {
                 out = "U64(";
-            } else if constexpr (std::same_as<T, double>) {
+            }
+            if constexpr (std::same_as<T, double>) {
                 out = "F64(";
-            } else if constexpr (std::same_as<T, Decimal>) {
+            }
+            if constexpr (std::same_as<T, Decimal>) {
                 out = "Decimal(";
-            } else if constexpr (std::same_as<T, String>) {
+            }
+            if constexpr (std::same_as<T, String>) {
                 out = "Text(";
-            } else if constexpr (std::same_as<T, Value::Binary>) {
+            }
+            if constexpr (std::same_as<T, Value::Binary>) {
                 out = "Binary([";
-            } else if constexpr (std::same_as<T, Json>) {
+            }
+            if constexpr (std::same_as<T, Json>) {
                 out = "Json(";
-            } else if constexpr (std::same_as<T, Date>) {
+            }
+            if constexpr (std::same_as<T, Date>) {
                 out = "Date(";
-            } else if constexpr (std::same_as<T, Timestamp>) {
+            }
+            if constexpr (std::same_as<T, Timestamp>) {
                 out = "Timestamp(Timestamp(";
-            } else if constexpr (std::same_as<T, TypedNull>) {
+            }
+            if constexpr (std::same_as<T, TypedNull>) {
                 out = "TypedNull(";
-            } else if constexpr (std::same_as<T, Value::List>) {
+            }
+            if constexpr (std::same_as<T, Value::List>) {
                 out = "List([";
-            } else if constexpr (std::same_as<T, Value::Object>) {
+            }
+            if constexpr (std::same_as<T, Value::Object>) {
                 out = "Object({";
             }
             if constexpr (std::same_as<T, std::int64_t> || std::same_as<T, std::uint64_t>) {
                 out += number(r, v);
-            } else if constexpr (std::same_as<T, double>) {
+            }
+            if constexpr (std::same_as<T, double>) {
                 out += debug_float(r, v);
-            } else if constexpr (std::same_as<T, Decimal> || std::same_as<T, Date>) {
+            }
+            if constexpr (std::same_as<T, Decimal> || std::same_as<T, Date>) {
                 out += v.to_string(r);
-            } else if constexpr (std::same_as<T, String>) {
+            }
+            if constexpr (std::same_as<T, String>) {
                 out += debug_text(r, v);
-            } else if constexpr (std::same_as<T, Value::Binary>) {
+            }
+            if constexpr (std::same_as<T, Value::Binary>) {
                 bool first = true;
                 for (auto byte : v) {
                     if (!first) {
@@ -232,12 +266,15 @@ String debug_value(Memory r, const Value& value) {
                     out += number(r, static_cast<unsigned>(byte));
                 }
                 out += ']';
-            } else if constexpr (std::same_as<T, Json>) {
+            }
+            if constexpr (std::same_as<T, Json>) {
                 out += json_debug(r, v);
-            } else if constexpr (std::same_as<T, Timestamp>) {
+            }
+            if constexpr (std::same_as<T, Timestamp>) {
                 out += number(r, v.as_millis());
                 out += ')';
-            } else if constexpr (std::same_as<T, TypedNull>) {
+            }
+            if constexpr (std::same_as<T, TypedNull>) {
                 constexpr std::string_view names[]{"Bool",
                                                    "I64",
                                                    "U64",
@@ -250,7 +287,8 @@ String debug_value(Memory r, const Value& value) {
                                                    "Timestamp",
                                                    "Binary"};
                 out += names[unsigned(v.type)];
-            } else if constexpr (std::same_as<T, Value::List>) {
+            }
+            if constexpr (std::same_as<T, Value::List>) {
                 bool first = true;
                 for (const auto& item : v) {
                     if (!first) {
@@ -260,7 +298,8 @@ String debug_value(Memory r, const Value& value) {
                     out += debug_value(r, item);
                 }
                 out += ']';
-            } else if constexpr (std::same_as<T, Value::Object>) {
+            }
+            if constexpr (std::same_as<T, Value::Object>) {
                 bool first = true;
                 for (const auto& [key, item] : v) {
                     if (!first) {

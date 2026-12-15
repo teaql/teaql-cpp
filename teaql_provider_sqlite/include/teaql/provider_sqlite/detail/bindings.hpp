@@ -21,7 +21,8 @@ struct SqliteBoundValue {
                 using T = std::decay_t<decltype(value)>;
                 if constexpr (std::is_same_v<T, String> || std::is_same_v<T, Value::Binary>) {
                     data.emplace<T>(value, resource_);
-                } else {
+                }
+                if constexpr (!(std::is_same_v<T, String> || std::is_same_v<T, Value::Binary>)) {
                     data = value;
                 }
             },

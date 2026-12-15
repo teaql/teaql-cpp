@@ -119,7 +119,8 @@ public:
                 throw std::overflow_error("SystemTime duration exceeds its seconds range");
             }
             seconds_ = ticks * multiplier;
-        } else {
+        }
+        if constexpr (!(Period::den == 1)) {
             static_assert(Period::num == 1 && 1'000'000'000 % Period::den == 0,
                           "SystemTime requires whole seconds or exact nanosecond units");
             seconds_ = ticks / Period::den;
@@ -232,9 +233,9 @@ public:
                 return {};
             }
             result->nanos_ = nanos_ + 1'000'000'000 - elapsed.nanos;
-        } else {
-            result->nanos_ = nanos_ - elapsed.nanos;
+            return result;
         }
+        result->nanos_ = nanos_ - elapsed.nanos;
         return result;
     }
 

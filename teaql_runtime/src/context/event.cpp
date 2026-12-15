@@ -112,9 +112,9 @@ UserContext::deliver_audit_event(const RawAuditEvent& event) const {
     auto result = send();
     if (result) {
         scope.success(RuntimeAttributes(r));
-    } else {
-        scope.failure("audit_error");
+        return result;
     }
+    scope.failure("audit_error");
     return result;
 }
 }

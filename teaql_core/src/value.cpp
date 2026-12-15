@@ -6,26 +6,26 @@ namespace teaql {
 Value::Value(Memory r, String&& text) : Value(r) {
     if (text.get_allocator().resource() == r) {
         data.emplace<String>(std::move(text));
-    } else {
-        data.emplace<String>(text, r);
+        return;
     }
+    data.emplace<String>(text, r);
 }
 
 Value::Value(Memory r, List&& values) : Value(r) {
     if (values.get_allocator().resource() == r) {
         data.emplace<List>(std::move(values));
-    } else {
-        Value copy(r, std::as_const(values));
-        data = std::move(copy.data);
+        return;
     }
+    Value copy(r, std::as_const(values));
+    data = std::move(copy.data);
 }
 
 Value::Value(Memory r, Object&& values) : Value(r) {
     if (values.get_allocator().resource() == r) {
         data.emplace<Object>(std::move(values));
-    } else {
-        data.emplace<Object>(clone_record(r, values));
+        return;
     }
+    data.emplace<Object>(clone_record(r, values));
 }
 
 Value::Value(Memory r, const List& values) : Value(r) {
@@ -47,20 +47,27 @@ Value::Value(Memory r, const Value& value) : Value(r) {
             using T = std::decay_t<decltype(item)>;
             if constexpr (std::same_as<T, String>) {
                 data = String(item, r);
-            } else if constexpr (std::same_as<T, Binary>) {
+            }
+            if constexpr (std::same_as<T, Binary>) {
                 data = Binary(item, r);
-            } else if constexpr (std::same_as<T, Json>) {
+            }
+            if constexpr (std::same_as<T, Json>) {
                 data = Json(r, item);
-            } else if constexpr (std::same_as<T, List>) {
+            }
+            if constexpr (std::same_as<T, List>) {
                 List copy(r);
                 copy.reserve(item.size());
                 for (const auto& nested : item) {
                     copy.emplace_back(nested);
                 }
                 data = std::move(copy);
-            } else if constexpr (std::same_as<T, Object>) {
+            }
+            if constexpr (std::same_as<T, Object>) {
                 data = clone_record(r, item);
-            } else {
+            }
+            if constexpr (!((std::same_as<T, String>) || (std::same_as<T, Binary>) ||
+                            (std::same_as<T, Json>) || (std::same_as<T, List>) ||
+                            (std::same_as<T, Object>))) {
                 data = item;
             }
         },
@@ -70,10 +77,10 @@ Value::Value(Memory r, const Value& value) : Value(r) {
 Value::Value(Memory r, Value&& other) : Value(r) {
     if (r == other.memory_resource()) {
         data = std::move(other.data);
-    } else {
-        Value copy(r, static_cast<const Value&>(other));
-        data = std::move(copy.data);
+        return;
     }
+    Value copy(r, static_cast<const Value&>(other));
+    data = std::move(copy.data);
 }
 
 Value& Value::operator=(Value&& other) {
@@ -172,13 +179,17 @@ Json Value::to_json_value(Memory r) const {
             using T = std::decay_t<decltype(v)>;
             if constexpr (std::same_as<T, std::monostate> || std::same_as<T, TypedNull>) {
                 return Json(r);
-            } else if constexpr (std::same_as<T, Decimal> || std::same_as<T, Date>) {
+            }
+            if constexpr (std::same_as<T, Decimal> || std::same_as<T, Date>) {
                 return Json(r, v.to_string(r));
-            } else if constexpr (std::same_as<T, Timestamp>) {
+            }
+            if constexpr (std::same_as<T, Timestamp>) {
                 return Json(r, v.as_millis());
-            } else if constexpr (std::same_as<T, Binary>) {
+            }
+            if constexpr (std::same_as<T, Binary>) {
                 return Json(r, detail::binary_base64(r, v));
-            } else if constexpr (std::same_as<T, List>) {
+            }
+            if constexpr (std::same_as<T, List>) {
                 Json result(r);
                 Json::Array array(r);
                 array.reserve(v.size());
@@ -187,7 +198,8 @@ Json Value::to_json_value(Memory r) const {
                 }
                 result.data = std::move(array);
                 return result;
-            } else if constexpr (std::same_as<T, Object>) {
+            }
+            if constexpr (std::same_as<T, Object>) {
                 Json result(r);
                 Json::Object object(r);
                 for (const auto& [key, item] : v) {
@@ -195,7 +207,11 @@ Json Value::to_json_value(Memory r) const {
                 }
                 result.data = std::move(object);
                 return result;
-            } else {
+            }
+            if constexpr (!((std::same_as<T, std::monostate> || std::same_as<T, TypedNull>) ||
+                            (std::same_as<T, Decimal> || std::same_as<T, Date>) ||
+                            (std::same_as<T, Timestamp>) || (std::same_as<T, Binary>) ||
+                            (std::same_as<T, List>) || (std::same_as<T, Object>))) {
                 return Json(r, v);
             }
         },

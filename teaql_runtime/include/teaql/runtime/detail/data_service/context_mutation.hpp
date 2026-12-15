@@ -50,15 +50,20 @@ public:
             auto& work = [&]() -> AsyncOperation<R>& {
                 if constexpr (std::same_as<C, InsertCommand>) {
                     return base.insert(command_);
-                } else if constexpr (std::same_as<C, UpdateCommand>) {
+                }
+                if constexpr (std::same_as<C, UpdateCommand>) {
                     return base.update(command_);
-                } else if constexpr (std::same_as<C, DeleteCommand>) {
+                }
+                if constexpr (std::same_as<C, DeleteCommand>) {
                     return base.delete_command(command_);
-                } else if constexpr (std::same_as<C, RecoverCommand>) {
+                }
+                if constexpr (std::same_as<C, RecoverCommand>) {
                     return base.recover(command_);
-                } else if constexpr (std::same_as<C, BatchInsertCommand>) {
+                }
+                if constexpr (std::same_as<C, BatchInsertCommand>) {
                     return base.batch_insert(command_);
-                } else {
+                }
+                if constexpr (std::same_as<C, BatchUpdateCommand>) {
                     return base.batch_update(command_);
                 }
             }();

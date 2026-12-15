@@ -66,7 +66,9 @@ bool credentials(const Json& value) {
                 return true;
             }
         }
-    } else if (auto* values = std::get_if<Json::Array>(&value.data)) {
+        return false;
+    }
+    if (auto* values = std::get_if<Json::Array>(&value.data)) {
         for (const auto& v : *values) {
             if (credentials(v)) {
                 return true;
@@ -83,13 +85,17 @@ bool credentials(const Value& value) {
                 return true;
             }
         }
-    } else if (auto* values = value.as_list()) {
+        return false;
+    }
+    if (auto* values = value.as_list()) {
         for (const auto& v : *values) {
             if (credentials(v)) {
                 return true;
             }
         }
-    } else if (auto* json = std::get_if<Json>(&value.data)) {
+        return false;
+    }
+    if (auto* json = std::get_if<Json>(&value.data)) {
         return credentials(*json);
     }
     return false;
@@ -101,15 +107,21 @@ void collect(const Json& value, Vector<String>& out) {
         if (!s->empty()) {
             out.emplace_back(*s);
         }
-    } else if (auto* values = std::get_if<Json::Array>(&value.data)) {
+        return;
+    }
+    if (auto* values = std::get_if<Json::Array>(&value.data)) {
         for (const auto& v : *values) {
             collect(v, out);
         }
-    } else if (auto* fields = std::get_if<Json::Object>(&value.data)) {
+        return;
+    }
+    if (auto* fields = std::get_if<Json::Object>(&value.data)) {
         for (const auto& [_, v] : *fields) {
             collect(v, out);
         }
-    } else if (!std::holds_alternative<std::monostate>(value.data)) {
+        return;
+    }
+    if (!std::holds_alternative<std::monostate>(value.data)) {
         out.emplace_back(value.dump(r));
     }
 }
@@ -130,29 +142,38 @@ void collect(const Value& value, Vector<String>& out) {
                 if (!v.empty()) {
                     out.emplace_back(v);
                 }
-            } else if constexpr (std::same_as<T, Value::Binary>) {
+            }
+            if constexpr (std::same_as<T, Value::Binary>) {
                 detail::collect_binary_strings(v, out);
-            } else if constexpr (std::same_as<T, Value::Object>) {
+            }
+            if constexpr (std::same_as<T, Value::Object>) {
                 for (const auto& [_, x] : v) {
                     collect(x, out);
                 }
-            } else if constexpr (std::same_as<T, Value::List>) {
+            }
+            if constexpr (std::same_as<T, Value::List>) {
                 for (const auto& x : v) {
                     collect(x, out);
                 }
-            } else if constexpr (std::same_as<T, Json>) {
+            }
+            if constexpr (std::same_as<T, Json>) {
                 collect(v, out);
-            } else if constexpr (std::same_as<T, bool>) {
+            }
+            if constexpr (std::same_as<T, bool>) {
                 out.emplace_back(v ? "true" : "false");
-            } else if constexpr (std::same_as<T, std::int64_t> || std::same_as<T, std::uint64_t>) {
+            }
+            if constexpr (std::same_as<T, std::int64_t> || std::same_as<T, std::uint64_t>) {
                 out.emplace_back(number(r, v));
-            } else if constexpr (std::same_as<T, double>) {
+            }
+            if constexpr (std::same_as<T, double>) {
                 String text(r);
                 detail::append_float(text, v, false);
                 out.emplace_back(std::move(text));
-            } else if constexpr (std::same_as<T, Decimal> || std::same_as<T, Date>) {
+            }
+            if constexpr (std::same_as<T, Decimal> || std::same_as<T, Date>) {
                 out.emplace_back(v.to_string(r));
-            } else if constexpr (std::same_as<T, Timestamp>) {
+            }
+            if constexpr (std::same_as<T, Timestamp>) {
                 out.emplace_back(number(r, v.as_millis()));
             }
         },
@@ -368,15 +389,22 @@ SafeAuditEvent RawAuditEvent::build_safe_event_inner(Memory r,
         std::optional<String> raw;
         if (change.new_value) {
             auto& value = *change.new_value;
-            if (auto* text = std::get_if<String>(&value.data)) {
-                raw.emplace(*text, r);
-            } else if (auto* n = std::get_if<std::int64_t>(&value.data)) {
-                raw.emplace(number(r, *n));
-            } else if (auto* n = std::get_if<std::uint64_t>(&value.data)) {
-                raw.emplace(number(r, *n));
-            } else {
+            const auto render_raw_value = [&]() {
+                if (auto* text = std::get_if<String>(&value.data)) {
+                    raw.emplace(*text, r);
+                    return;
+                }
+                if (auto* n = std::get_if<std::int64_t>(&value.data)) {
+                    raw.emplace(number(r, *n));
+                    return;
+                }
+                if (auto* n = std::get_if<std::uint64_t>(&value.data)) {
+                    raw.emplace(number(r, *n));
+                    return;
+                }
                 raw.emplace(detail::debug_value(r, value));
-            }
+            };
+            render_raw_value();
         }
         auto field =
             build_safe_audit_field_inner(r,
@@ -385,16 +413,21 @@ SafeAuditEvent RawAuditEvent::build_safe_event_inner(Memory r,
                                          masks,
                                          maximum,
                                          allow);
-        if (nested_credentials(change)) {
-            field.value.emplace("[REDACTED]", r);
-            field.masked = true;
-            field.output_length = 10;
-            field.truncated = false;
-        } else if (field.value &&
-                   (field.masked || (change.field != "id" && change.field != "version"))) {
-            scrub(*field.value, secrets);
-            field.output_length = boundaries(r, *field.value).size() - 1;
-        }
+        const auto redact_field = [&]() {
+            if (nested_credentials(change)) {
+                field.value.emplace("[REDACTED]", r);
+                field.masked = true;
+                field.output_length = 10;
+                field.truncated = false;
+                return;
+            }
+            if (field.value &&
+                (field.masked || (change.field != "id" && change.field != "version"))) {
+                scrub(*field.value, secrets);
+                field.output_length = boundaries(r, *field.value).size() - 1;
+            }
+        };
+        redact_field();
         out.fields.emplace_back(std::move(field));
     }
     for (const auto& node : trace_chain) {
@@ -402,13 +435,18 @@ SafeAuditEvent RawAuditEvent::build_safe_event_inner(Memory r,
     }
     if (auto id = values.find("id"); id != values.end()) {
         collect(id->second, secrets);
-        if (const auto* unsigned_id = std::get_if<std::uint64_t>(&id->second.data);
-            unsigned_id && *unsigned_id > 0) {
-            out.entity_id = *unsigned_id;
-        } else if (const auto* signed_id = std::get_if<std::int64_t>(&id->second.data);
-                   signed_id && *signed_id > 0) {
-            out.entity_id = static_cast<std::uint64_t>(*signed_id);
-        }
+        const auto append_identifier = [&]() {
+            if (const auto* unsigned_id = std::get_if<std::uint64_t>(&id->second.data);
+                unsigned_id && *unsigned_id > 0) {
+                out.entity_id = *unsigned_id;
+                return;
+            }
+            if (const auto* signed_id = std::get_if<std::int64_t>(&id->second.data);
+                signed_id && *signed_id > 0) {
+                out.entity_id = static_cast<std::uint64_t>(*signed_id);
+            }
+        };
+        append_identifier();
     }
     sort_secrets(secrets);
     scrub_trace(out.trace_chain, secrets);
@@ -586,14 +624,16 @@ SqlLogEntry sql_entry_inner(Memory r, const SqlLogEntry& entry, bool allow, bool
     std::string_view mode = allow ? "DEBUG PLAINTEXT; EXPLICIT OPT-IN" : "SAFE";
     result.debug_sql = "-- TeaQL ";
     result.debug_sql += mode;
-    if (rendered) {
-        result.log_context.omission_reason.reset();
-        if (has_masked) {
-            result.debug_sql += "; MASKED; NOT REPLAYABLE";
+    const auto retain_presentation = [&]() {
+        if (rendered) {
+            result.log_context.omission_reason.reset();
+            if (has_masked) {
+                result.debug_sql += "; MASKED; NOT REPLAYABLE";
+            }
+            result.debug_sql += '\n';
+            result.debug_sql += rendered.value();
+            return;
         }
-        result.debug_sql += '\n';
-        result.debug_sql += rendered.value();
-    } else {
         for (const auto& value : entry.params) {
             collect(value, secrets);
         }
@@ -633,7 +673,8 @@ SqlLogEntry sql_entry_inner(Memory r, const SqlLogEntry& entry, bool allow, bool
         result.debug_sql += "; MASKED; NOT REPLAYABLE\n[SQL omitted: ";
         result.debug_sql += reason;
         result.debug_sql += ']';
-    }
+    };
+    retain_presentation();
     result.pretty_sql = result.debug_sql;
     if (hide_intent) {
         for (auto* text :
@@ -671,13 +712,18 @@ SqlLogEntry sql_entry_inner(Memory r, const SqlLogEntry& entry, bool allow, bool
     }
     std::optional<std::uint64_t> count;
     std::string_view verb;
-    if (entry.result_count) {
-        count = std::uint64_t(*entry.result_count);
-        verb = "returned";
-    } else if (entry.affected_rows) {
-        count = entry.affected_rows;
-        verb = "affected";
-    }
+    const auto summarize_result = [&]() {
+        if (entry.result_count) {
+            count = std::uint64_t(*entry.result_count);
+            verb = "returned";
+            return;
+        }
+        if (entry.affected_rows) {
+            count = entry.affected_rows;
+            verb = "affected";
+        }
+    };
+    summarize_result();
     if (count) {
         auto singular = number(r, *count);
         singular += " row ";
@@ -687,7 +733,9 @@ SqlLogEntry sql_entry_inner(Memory r, const SqlLogEntry& entry, bool allow, bool
         plural += verb;
         if (entry.result_summary == singular || entry.result_summary == plural) {
             result.result_summary = entry.result_summary;
-        } else if (hide_intent) {
+            return result;
+        }
+        if (hide_intent) {
             result.result_summary = plural;
         }
     }

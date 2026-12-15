@@ -89,7 +89,8 @@ private:
             if constexpr (!detail::relocatable_callable<F> || !detail::domain_copyable<F>) {
                 throw std::invalid_argument(
                     "Cross-context callback captures require allocator-aware state");
-            } else {
+            }
+            if constexpr (!(!detail::relocatable_callable<F> || !detail::domain_copyable<F>)) {
                 return &arena.make<F>(*static_cast<const F*>(state));
             }
         }};

@@ -10,10 +10,10 @@ String ContextRootError::to_string(Memory r) const {
         text += actual_root->entity_type;
         text += ", expected ";
         text += expected_entity_type;
-    } else {
-        text += expected_entity_type;
-        text += " is missing from UserContext";
+        return text;
     }
+    text += expected_entity_type;
+    text += " is missing from UserContext";
     return text;
 }
 

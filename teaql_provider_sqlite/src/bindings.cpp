@@ -21,9 +21,11 @@ Result<SqliteBoundValue, MutationExecutorError> bind_sqlite_value(Memory r, cons
         [&](const auto& value) -> Output {
             using T = std::decay_t<decltype(value)>;
             if constexpr (std::is_same_v<T, std::monostate> || std::is_same_v<T, TypedNull>) {
-            } else if constexpr (std::is_same_v<T, bool> || std::is_same_v<T, std::int64_t>) {
+            }
+            if constexpr (std::is_same_v<T, bool> || std::is_same_v<T, std::int64_t>) {
                 bound.data = std::int64_t(value);
-            } else if constexpr (std::is_same_v<T, std::uint64_t>) {
+            }
+            if constexpr (std::is_same_v<T, std::uint64_t>) {
                 if (value > std::uint64_t(INT64_MAX)) {
                     String message("u64 value ", r);
                     append_number(message, value);
@@ -31,21 +33,29 @@ Result<SqliteBoundValue, MutationExecutorError> bind_sqlite_value(Memory r, cons
                     return Output::err(r, MutationExecutorError::bind(r, message));
                 }
                 bound.data = std::int64_t(value);
-            } else if constexpr (std::is_same_v<T, double>) {
+            }
+            if constexpr (std::is_same_v<T, double>) {
                 bound.data = value;
-            } else if constexpr (std::is_same_v<T, String>) {
+            }
+            if constexpr (std::is_same_v<T, String>) {
                 bound.data.emplace<String>(value, r);
-            } else if constexpr (std::is_same_v<T, Value::Binary>) {
+            }
+            if constexpr (std::is_same_v<T, Value::Binary>) {
                 bound.data.emplace<Value::Binary>(value, r);
-            } else if constexpr (std::is_same_v<T, Decimal> || std::is_same_v<T, Date>) {
+            }
+            if constexpr (std::is_same_v<T, Decimal> || std::is_same_v<T, Date>) {
                 bound.data = value.to_string(r);
-            } else if constexpr (std::is_same_v<T, Json>) {
+            }
+            if constexpr (std::is_same_v<T, Json>) {
                 bound.data = value.dump(r);
-            } else if constexpr (std::is_same_v<T, Timestamp>) {
+            }
+            if constexpr (std::is_same_v<T, Timestamp>) {
                 bound.data = value.as_millis();
-            } else if constexpr (std::is_same_v<T, Value::Object>) {
+            }
+            if constexpr (std::is_same_v<T, Value::Object>) {
                 return Output::err(r, MutationExecutorError::unsupported_value(r, "object"));
-            } else if constexpr (std::is_same_v<T, Value::List>) {
+            }
+            if constexpr (std::is_same_v<T, Value::List>) {
                 return Output::err(r, MutationExecutorError::unsupported_value(r, "list"));
             }
             return Output::ok(r, std::move(bound));
@@ -78,11 +88,14 @@ bind_statement(Memory r, sqlite3_stmt& statement, std::span<const SqliteBoundVal
                 using T = std::decay_t<decltype(value)>;
                 if constexpr (std::is_same_v<T, std::monostate>) {
                     return sqlite3_bind_null(&statement, index);
-                } else if constexpr (std::is_same_v<T, std::int64_t>) {
+                }
+                if constexpr (std::is_same_v<T, std::int64_t>) {
                     return sqlite3_bind_int64(&statement, index, value);
-                } else if constexpr (std::is_same_v<T, double>) {
+                }
+                if constexpr (std::is_same_v<T, double>) {
                     return sqlite3_bind_double(&statement, index, value);
-                } else if constexpr (std::is_same_v<T, Value::Binary>) {
+                }
+                if constexpr (std::is_same_v<T, Value::Binary>) {
                     // A null pointer means SQL NULL even with zero bytes.
                     constexpr std::uint8_t empty_blob = 0;
                     return sqlite3_bind_blob64(&statement,
@@ -90,7 +103,8 @@ bind_statement(Memory r, sqlite3_stmt& statement, std::span<const SqliteBoundVal
                                                value.empty() ? &empty_blob : value.data(),
                                                value.size(),
                                                SQLITE_TRANSIENT);
-                } else {
+                }
+                if constexpr (std::is_same_v<T, String>) {
                     return sqlite3_bind_text64(&statement,
                                                index,
                                                value.data(),

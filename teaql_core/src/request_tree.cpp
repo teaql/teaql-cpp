@@ -113,11 +113,16 @@ String QueryOperation::comment() const {
     if (method_) {
         String result(*method_, memory_);
         result += '(';
-        if (alias_) {
-            result += detail::debug_text(memory_, *alias_);
-        } else if (kind_ == QueryOperationKind::RelationSelect) {
-            result += "...";
-        }
+        const auto append_alias = [&]() {
+            if (alias_) {
+                result += detail::debug_text(memory_, *alias_);
+                return;
+            }
+            if (kind_ == QueryOperationKind::RelationSelect) {
+                result += "...";
+            }
+        };
+        append_alias();
         result += ')';
         return result;
     }
@@ -384,16 +389,19 @@ QueryRequestTraceNode::from_scopes(Memory memory, std::span<const QueryRequestSc
                 continue;
             }
             std::size_t parent_id;
-            if (const auto* parent = scope.parent_request()) {
-                parent_id = indices.at(parent->identity());
-            } else {
+            const auto resolve_parent = [&]() {
+                if (const auto* parent = scope.parent_request()) {
+                    parent_id = indices.at(parent->identity());
+                    return;
+                }
                 parent_id = nodes.size();
                 nodes.emplace_back(parent_id,
                                    std::nullopt,
                                    TraceKind::Purpose,
                                    scope.request_name(),
                                    scope.purpose());
-            }
+            };
+            resolve_parent();
             auto id = nodes.size();
             auto* operation = scope.operation();
             nodes.emplace_back(id,
@@ -414,11 +422,14 @@ Json QueryRequestTraceNode::to_json_value(Memory memory,
     for (const auto& node : nodes) {
         auto value = detail::model_json(memory);
         detail::model_put(value, "id", std::uint64_t(node.id));
-        if (node.parent_id) {
-            detail::model_put(value, "parentId", std::uint64_t(*node.parent_id));
-        } else {
+        const auto write_parent = [&]() {
+            if (node.parent_id) {
+                detail::model_put(value, "parentId", std::uint64_t(*node.parent_id));
+                return;
+            }
             detail::model_put(value, "parentId", Json(memory));
-        }
+        };
+        write_parent();
         detail::model_put(value, "kind", node.kind == TraceKind::Purpose ? "purpose" : "comment");
         detail::model_put(value, "name", node.name);
         detail::model_put(value, "detail", node.detail);
@@ -444,9 +455,9 @@ void write_debug(DebugWriter& writer, const QueryOperation& value) {
                 out.tuple("Some", [&](auto& inner) {
                     inner.text(*method);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("has_alias", [&](auto& out) {
             out.boolean(value.alias().has_value());
@@ -475,9 +486,9 @@ void write_debug(DebugWriter& writer, const QueryRequestTraceNode& value) {
                 out.tuple("Some", [&](auto& inner) {
                     inner.integer(*value.parent_id);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
         fields.field("kind", [&](auto& out) {
             write_debug(out, value.kind);
@@ -493,9 +504,9 @@ void write_debug(DebugWriter& writer, const QueryRequestTraceNode& value) {
                 out.tuple("Some", [&](auto& inner) {
                     inner.text(*value.method);
                 });
-            } else {
-                out.raw("None");
+                return;
             }
+            out.raw("None");
         });
     });
 }

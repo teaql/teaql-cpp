@@ -49,9 +49,12 @@ UserContext::review_mutation_plan(const MutationPlan& plan) const {
                                         plan.request_key,
                                         MutationPolicySource::GeneratedDefault,
                                         MutationPolicyApprovalStatus::NotApplicable);
-    if (!policy) {
-        snapshot.warning_codes.emplace_back(missing_mutation_policy_warning);
-    } else {
+    const auto review_policy =
+        [&]() -> std::optional<Result<MutationGovernanceSnapshot, RuntimeError>> {
+        if (!policy) {
+            snapshot.warning_codes.emplace_back(missing_mutation_policy_warning);
+            return {};
+        }
         auto identity = policy->get().identity(r);
         auto decision = policy->get().review(r, *this, plan);
         if (!decision.is_allowed()) {
@@ -78,6 +81,10 @@ UserContext::review_mutation_plan(const MutationPlan& plan) const {
         if (!approved) {
             snapshot.warning_codes.emplace_back(missing_mutation_policy_approval_warning);
         }
+        return {};
+    };
+    if (auto result = review_policy()) {
+        return std::move(*result);
     }
     for (const auto& operation : plan.operations) {
         snapshot.operations.emplace_back(operation.kind, operation.entity);
@@ -96,15 +103,18 @@ void UserContext::emit_mutation_governance_warning(const MutationGovernanceSnaps
     auto r = memory_resource();
     String key(snapshot.request_key, r);
     key += '|';
-    if (snapshot.policy) {
-        key += snapshot.policy->id;
-        key += ':';
-        key += snapshot.policy->version;
-        key += ':';
-        key += snapshot.policy->fingerprint;
-    } else {
+    const auto append_policy_key = [&]() {
+        if (snapshot.policy) {
+            key += snapshot.policy->id;
+            key += ':';
+            key += snapshot.policy->version;
+            key += ':';
+            key += snapshot.policy->fingerprint;
+            return;
+        }
         key += "none";
-    }
+    };
+    append_policy_key();
     key += '|';
     key += code;
     if (!emitted_mutation_governance_warnings_) {

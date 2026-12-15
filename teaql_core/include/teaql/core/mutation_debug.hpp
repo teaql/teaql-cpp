@@ -27,9 +27,9 @@ void mutation_debug_element(DebugWriter& writer, const std::optional<T>& value) 
         writer.tuple("Some", [&](auto& out) {
             write_debug(out, *value);
         });
-    } else {
-        writer.raw("None");
+        return;
     }
+    writer.raw("None");
 }
 
 template <class T>
@@ -66,9 +66,9 @@ inline void write_debug(DebugWriter& writer, const MutationValues& value) {
                                 [&](auto& element, int position) {
                                     if (position == 0) {
                                         write_debug(element, pair.first);
-                                    } else {
-                                        write_debug(element, pair.second);
+                                        return;
                                     }
+                                    write_debug(element, pair.second);
                                 },
                                 "(",
                                 ")");
@@ -81,22 +81,22 @@ inline void write_debug(DebugWriter& writer, const MutationValues& value) {
                         inner.tuple("OnceLock", [&](auto& contents) {
                             if (indexed->legacy) {
                                 map(contents, *indexed->legacy);
-                            } else {
-                                contents.raw("<uninit>");
+                                return;
                             }
+                            contents.raw("<uninit>");
                         });
                     });
                 });
             });
-        } else {
-            out.tuple("Named", [&](auto& inner) {
-                if (auto* named = value.named_data()) {
-                    map(inner, *named);
-                } else {
-                    inner.raw("{}");
-                }
-            });
+            return;
         }
+        out.tuple("Named", [&](auto& inner) {
+            if (auto* named = value.named_data()) {
+                map(inner, *named);
+                return;
+            }
+            inner.raw("{}");
+        });
     });
 }
 
@@ -109,17 +109,17 @@ inline void write_debug(DebugWriter& writer, const MutationField& value) {
             [&](auto& out, int position) {
                 if (position == 0) {
                     write_debug(out, *value.symbols_);
-                } else {
-                    write_debug(out, value.slot_);
+                    return;
                 }
+                write_debug(out, value.slot_);
             },
             "(",
             ")");
-    } else {
-        writer.tuple("Named", [&](auto& out) {
-            out.text(value.name());
-        });
+        return;
     }
+    writer.tuple("Named", [&](auto& out) {
+        out.text(value.name());
+    });
 }
 
 inline void write_debug(DebugWriter& writer, const GeneratedValues& value) {

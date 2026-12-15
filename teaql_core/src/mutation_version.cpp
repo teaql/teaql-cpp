@@ -32,7 +32,9 @@ String MutationVersionError::to_string(Memory resource) const {
     message.append(digits, converted.ptr);
     if (code == Code::InvalidDelete) {
         message += "; use explicit recovery for a tombstone";
-    } else if (code == Code::Exhausted) {
+        return message;
+    }
+    if (code == Code::Exhausted) {
         message += " within signed 64-bit range";
     }
     return message;

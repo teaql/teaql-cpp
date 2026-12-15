@@ -319,7 +319,8 @@ public:
                 }
             }
             return SampleDataStepResult::ok(resource_, {});
-        } else {
+        }
+        if constexpr (!(Recipe::load_references)) {
             if (!initialized_) {
                 for (auto dependency : Recipe::required_dependencies) {
                     if (state.ids(dependency).empty()) {

@@ -191,7 +191,9 @@ graph_node_from_values(const UserContext& context, std::string_view entity, Muta
         };
         if (std::holds_alternative<std::monostate>(value.data)) {
             node.relations.try_emplace(String(field, r));
-        } else if (auto* record = value.as_object()) {
+            continue;
+        }
+        if (auto* record = value.as_object()) {
             MutationValues child_values(r);
             child_values.fields = clone_record(r, *record);
             auto child =
@@ -201,7 +203,9 @@ graph_node_from_values(const UserContext& context, std::string_view entity, Muta
             }
             node.relations.try_emplace(String(field, r))
                 .first->second.emplace_back(std::move(child).value());
-        } else if (auto* list = value.as_list()) {
+            continue;
+        }
+        if (auto* list = value.as_list()) {
             auto& children = node.relations.try_emplace(String(field, r)).first->second;
             for (const auto& value : *list) {
                 auto* record = value.as_object();
@@ -217,9 +221,9 @@ graph_node_from_values(const UserContext& context, std::string_view entity, Muta
                 }
                 children.emplace_back(std::move(child).value());
             }
-        } else {
-            return invalid(" expects object/list/null, got ", value);
+            continue;
         }
+        return invalid(" expects object/list/null, got ", value);
     }
     return Output::ok(r, std::move(node));
 }
@@ -337,9 +341,9 @@ RuntimeHookResult preflight_graph(const UserContext& context,
             for (const auto& segment : path.segments()) {
                 if (const auto* name = std::get_if<String>(&segment.data)) {
                     resolved.member(*name);
-                } else {
-                    resolved.element(std::get<std::size_t>(segment.data));
+                    continue;
                 }
+                resolved.element(std::get<std::size_t>(segment.data));
             }
             selected.emplace(key, std::move(resolved));
         }
@@ -452,39 +456,49 @@ RuntimeHookResult merge_relation_mutations_into_root(const UserContext& context,
             if (!descriptor) {
                 return RuntimeHookResult::err(r, std::move(descriptor).error());
             }
-            if (child.operation == GraphOperation::Create) {
-                root.mark_as_new(key);
-                auto admitted = canonical_values_from_storage(
-                    r, descriptor.value().get(), child.values.mutation_values());
-                if (!admitted) {
-                    return RuntimeHookResult::err(r, std::move(admitted).error());
-                }
-                for (const auto& [field, value] : child.values.fields) {
-                    auto merged =
-                        merge_graph_value(root, key, descriptor.value().get(), field, value);
-                    if (!merged) {
-                        return merged;
+            const auto merge_child = [&]() -> std::optional<RuntimeHookResult> {
+                if (child.operation == GraphOperation::Create) {
+                    root.mark_as_new(key);
+                    auto admitted = canonical_values_from_storage(
+                        r, descriptor.value().get(), child.values.mutation_values());
+                    if (!admitted) {
+                        return RuntimeHookResult::err(r, std::move(admitted).error());
                     }
+                    for (const auto& [field, value] : child.values.fields) {
+                        auto merged =
+                            merge_graph_value(root, key, descriptor.value().get(), field, value);
+                        if (!merged) {
+                            return merged;
+                        }
+                    }
+                    return {};
                 }
-            } else if (child.operation == GraphOperation::Upsert ||
-                       child.operation == GraphOperation::Recover) {
-                if (child.operation == GraphOperation::Recover) {
-                    root.mark_as_recover(key);
-                }
-                if (child.dirty_fields) {
-                    for (const auto& field : *child.dirty_fields) {
-                        if (auto value = child.values.fields.find(field);
-                            value != child.values.fields.end()) {
-                            auto merged = merge_graph_value(
-                                root, key, descriptor.value().get(), field, value->second);
-                            if (!merged) {
-                                return merged;
+                if (child.operation == GraphOperation::Upsert ||
+                    child.operation == GraphOperation::Recover) {
+                    if (child.operation == GraphOperation::Recover) {
+                        root.mark_as_recover(key);
+                    }
+                    if (child.dirty_fields) {
+                        for (const auto& field : *child.dirty_fields) {
+                            if (auto value = child.values.fields.find(field);
+                                value != child.values.fields.end()) {
+                                auto merged = merge_graph_value(
+                                    root, key, descriptor.value().get(), field, value->second);
+                                if (!merged) {
+                                    return merged;
+                                }
                             }
                         }
                     }
+                    return {};
                 }
-            } else if (child.operation == GraphOperation::Remove) {
-                root.mark_as_delete(key);
+                if (child.operation == GraphOperation::Remove) {
+                    root.mark_as_delete(key);
+                }
+                return {};
+            };
+            if (auto result = merge_child()) {
+                return std::move(*result);
             }
             if (child.original_values) {
                 if (auto version = child.original_values->fields.find("version");

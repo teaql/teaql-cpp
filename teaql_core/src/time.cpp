@@ -103,11 +103,10 @@ std::optional<Timestamp> parse_timestamp(std::string_view s, bool rfc) {
     if (!date) {
         return {};
     }
-    if (rfc) {
-        if (!(p.take('T') || p.take('t') || p.take(' '))) {
-            return {};
-        }
-    } else {
+    if (rfc && !(p.take('T') || p.take('t') || p.take(' '))) {
+        return {};
+    }
+    if (!rfc) {
         p.whitespace();
     }
     auto h = p.number(rfc ? 2 : 1, 2, !rfc);
@@ -214,11 +213,16 @@ std::optional<Date> Date::parse(std::string_view s) {
 String Date::to_string(Memory r) const {
     String out(r);
     char buffer[16];
-    if (year_ < 0) {
-        out += '-';
-    } else if (year_ > 9999) {
-        out += '+';
-    }
+    const auto append_year_sign = [&]() {
+        if (year_ < 0) {
+            out += '-';
+            return;
+        }
+        if (year_ > 9999) {
+            out += '+';
+        }
+    };
+    append_year_sign();
     auto [end, ec] = std::to_chars(buffer, buffer + sizeof(buffer), year_ < 0 ? -year_ : year_);
     (void)ec;
     auto size = std::size_t(end - buffer);

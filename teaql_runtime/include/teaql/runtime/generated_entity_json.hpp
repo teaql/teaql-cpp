@@ -60,14 +60,21 @@ public:
             return;
         }
         const T* target = nullptr;
-        if (const auto* edge = root_.resolve_relation_option<T>(entity_, id_, name)) {
-            target = *edge ? &**edge : nullptr;
-        } else if (auto id = local.try_u64()) {
-            target = root_.resolve_entity<T>(*id);
-        }
+        const auto resolve_target = [&]() {
+            if (const auto* edge = root_.resolve_relation_option<T>(entity_, id_, name)) {
+                target = *edge ? &**edge : nullptr;
+                return;
+            }
+            if (auto id = local.try_u64()) {
+                target = root_.resolve_entity<T>(*id);
+            }
+        };
+        resolve_target();
         if (target) {
             child(name, *target);
-        } else if (std::holds_alternative<std::monostate>(local.data)) {
+            return;
+        }
+        if (std::holds_alternative<std::monostate>(local.data)) {
             values_.insert_or_assign(String(name, resource_), Value(resource_));
         }
     }
@@ -78,9 +85,9 @@ public:
             if (const auto* edge = root_.resolve_relation_option<T>(entity_, id_, name)) {
                 if (*edge) {
                     child(name, **edge);
-                } else {
-                    values_.insert_or_assign(String(name, resource_), Value(resource_));
+                    return;
                 }
+                values_.insert_or_assign(String(name, resource_), Value(resource_));
             }
         }
     }

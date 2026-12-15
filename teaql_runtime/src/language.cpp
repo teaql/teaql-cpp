@@ -109,19 +109,23 @@ char32_t decode(std::string_view input, std::size_t& index) {
 void append(String& out, char32_t value) {
     if (value < 128) {
         out += char(value);
-    } else if (value < 0x800) {
+        return;
+    }
+    if (value < 0x800) {
         out += char(0xc0 | (value >> 6));
         out += char(0x80 | (value & 63));
-    } else if (value < 0x10000) {
+        return;
+    }
+    if (value < 0x10000) {
         out += char(0xe0 | (value >> 12));
         out += char(0x80 | ((value >> 6) & 63));
         out += char(0x80 | (value & 63));
-    } else {
-        out += char(0xf0 | (value >> 18));
-        out += char(0x80 | ((value >> 12) & 63));
-        out += char(0x80 | ((value >> 6) & 63));
-        out += char(0x80 | (value & 63));
+        return;
     }
+    out += char(0xf0 | (value >> 18));
+    out += char(0x80 | ((value >> 12) & 63));
+    out += char(0x80 | ((value >> 6) & 63));
+    out += char(0x80 | (value & 63));
 }
 
 template <class Ranges>
@@ -164,22 +168,22 @@ void case_append(String& out, char32_t value, bool upper) {
             return;
         }
         append(out, map_case(value, detail::uppercase_ranges));
-    } else {
-        const auto& expansions = detail::language_lower_expansions;
-        auto it = std::lower_bound(
-            expansions.begin(), expansions.end(), value, [](const auto& expansion, char32_t value) {
-                return expansion.source < value;
-            });
-        if (it != expansions.end() && it->source == value) {
-            for (auto c : it->target) {
-                if (c) {
-                    append(out, c);
-                }
-            }
-            return;
-        }
-        append(out, map_case(value, detail::language_lower_ranges));
+        return;
     }
+    const auto& expansions = detail::language_lower_expansions;
+    auto it = std::lower_bound(
+        expansions.begin(), expansions.end(), value, [](const auto& expansion, char32_t value) {
+            return expansion.source < value;
+        });
+    if (it != expansions.end() && it->source == value) {
+        for (auto c : it->target) {
+            if (c) {
+                append(out, c);
+            }
+        }
+        return;
+    }
+    append(out, map_case(value, detail::language_lower_ranges));
 }
 }
 

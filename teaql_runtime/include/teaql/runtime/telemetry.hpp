@@ -45,7 +45,8 @@ struct RuntimeAttributeValue {
                   using V = std::decay_t<decltype(v)>;
                   if constexpr (std::same_as<V, String>) {
                       return String(v, a.resource());
-                  } else {
+                  }
+                  if constexpr (!(std::same_as<V, String>)) {
                       return v;
                   }
               },

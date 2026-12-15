@@ -144,18 +144,23 @@ Aes256::Aes256(const CryptoKey& key) noexcept {
     for (unsigned position = 32; position < expanded_.size(); position += 4) {
         std::array<std::uint8_t, 4> temp{};
         std::copy_n(expanded_.begin() + position - 4, 4, temp.begin());
-        if (position % 32 == 0) {
-            std::rotate(temp.begin(), temp.begin() + 1, temp.end());
-            for (auto& byte : temp) {
-                byte = substitute(byte);
+        const auto expand_key_word = [&]() {
+            if (position % 32 == 0) {
+                std::rotate(temp.begin(), temp.begin() + 1, temp.end());
+                for (auto& byte : temp) {
+                    byte = substitute(byte);
+                }
+                temp[0] ^= rcon;
+                rcon = xtime(rcon);
+                return;
             }
-            temp[0] ^= rcon;
-            rcon = xtime(rcon);
-        } else if (position % 32 == 16) {
-            for (auto& byte : temp) {
-                byte = substitute(byte);
+            if (position % 32 == 16) {
+                for (auto& byte : temp) {
+                    byte = substitute(byte);
+                }
             }
-        }
+        };
+        expand_key_word();
         for (unsigned i = 0; i < 4; ++i) {
             expanded_[position + i] = expanded_[position - 32 + i] ^ temp[i];
         }

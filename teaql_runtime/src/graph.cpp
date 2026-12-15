@@ -28,11 +28,11 @@ clone_trace_scope(Memory r, const TraceScopeToken* token, TraceScopeCopyCache& c
         auto* parent = original->parent() ? cache.at(original->parent()) : nullptr;
         if (original->memory_resource() == r && parent == original->parent()) {
             cache.emplace(original, original);
-        } else {
-            auto& copied = resource_arena(r).make<TraceScopeToken>(
-                parent, original->track, original->node_index);
-            cache.emplace(original, &copied);
+            continue;
         }
+        auto& copied =
+            resource_arena(r).make<TraceScopeToken>(parent, original->track, original->node_index);
+        cache.emplace(original, &copied);
     }
     return cache.at(token);
 }

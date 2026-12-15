@@ -79,7 +79,10 @@ EntityDescriptor typed_entity_descriptor(const UserContext& user_context) {
                           { T::entity_descriptor(context) } -> std::same_as<EntityDescriptor>;
                       }) {
             return T::entity_descriptor(context);
-        } else {
+        }
+        if constexpr (!(requires {
+                          { T::entity_descriptor(context) } -> std::same_as<EntityDescriptor>;
+                      })) {
             return T::entity_descriptor(memory);
         }
     };
@@ -224,9 +227,9 @@ private:
         auto found = checkers_.find(name);
         if (found == checkers_.end()) {
             checkers_.emplace(std::move(name), std::move(borrow));
-        } else {
-            detail::assign_scoped(found->second, std::move(borrow));
+            return;
         }
+        detail::assign_scoped(found->second, std::move(borrow));
     }
 
     std::pmr::map<String, CheckerBorrow, std::less<>> checkers_;
@@ -392,9 +395,11 @@ private:
         }
         bool eligible = status == CheckObjectStatus::Create;
         if (!eligible) {
-            if (changed) {
-                eligible = *changed;
-            } else {
+            const auto select_fields = [&]() {
+                if (changed) {
+                    eligible = *changed;
+                    return;
+                }
                 auto business = [&](std::string_view field) {
                     return detail::checker_business_field(r,
                                                           descriptor,
@@ -402,16 +407,20 @@ private:
                                                           checker_.get().managed_context_fields(),
                                                           checker_.get().custom_context_fields());
                 };
-                if (dirty) {
-                    for (const auto& field : *dirty) {
-                        eligible = eligible || business(field);
+                const auto visit_fields = [&]() {
+                    if (dirty) {
+                        for (const auto& field : *dirty) {
+                            eligible = eligible || business(field);
+                        }
+                        return;
                     }
-                } else {
                     for (const auto& [field, value] : original.named_entries()) {
                         eligible = eligible || business(field);
                     }
-                }
-            }
+                };
+                visit_fields();
+            };
+            select_fields();
         }
         auto decoded = T::from_compact_row(r, original.to_compact_row(r));
         if (!decoded) {
@@ -460,14 +469,18 @@ private:
         };
         auto before_intent = intent();
         try {
-            if (checker_.get().separate_fix_and_check()) {
-                if (eligible) {
-                    checker_.get().fix_typed(context, entity, status, location, results);
+            const auto apply_checker = [&]() {
+                if (checker_.get().separate_fix_and_check()) {
+                    if (eligible) {
+                        checker_.get().fix_typed(context, entity, status, location, results);
+                    }
+                    checker_.get().check_typed(
+                        context, entity, status, location, results, eligible);
+                    return;
                 }
-                checker_.get().check_typed(context, entity, status, location, results, eligible);
-            } else {
                 checker_.get().check_and_fix_typed(context, entity, status, location, results);
-            }
+            };
+            apply_checker();
         } catch (...) {
             values = std::move(original);
             (void)detail::map_checker_values(descriptor, values, true);
@@ -540,9 +553,9 @@ private:
             }
             if (duplicate) {
                 results.erase(results.begin() + index);
-            } else {
-                ++index;
+                continue;
             }
+            ++index;
         }
     }
 

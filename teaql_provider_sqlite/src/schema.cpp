@@ -44,7 +44,8 @@ MutationExecutorError prepare_error(Memory r, sqlite3& db, int code, std::string
             SqliteDriverError::sql_input(
                 r, code, sqlite3_errmsg(&db), sql, sqlite3_error_offset(&db)));
     }
-#else
+#endif
+#if SQLITE_VERSION_NUMBER < 3038000
     (void)sql;
 #endif
     return error(r, db, code);
@@ -386,13 +387,16 @@ void index_shapes(Memory r, sqlite3& db, const EntityDescriptor& e) {
                 keys += ", ";
                 number(keys, cid);
                 keys += ", ";
-                if (name) {
-                    keys += "Some(";
-                    keys += debug_text(r, *name);
-                    keys += ')';
-                } else {
+                const auto append_key = [&]() {
+                    if (name) {
+                        keys += "Some(";
+                        keys += debug_text(r, *name);
+                        keys += ')';
+                        return;
+                    }
                     keys += "None";
-                }
+                };
+                append_key();
                 keys += ", ";
                 number(keys, desc);
                 keys += ", ";
@@ -491,15 +495,21 @@ Vector<String> schema_tokens(Memory memory, std::string_view sql) {
         const auto character = static_cast<unsigned char>(sql[position]);
         if (character == ' ' || (character >= '\t' && character <= '\r')) {
             ++position;
-        } else if (sql.substr(position, 2) == "--") {
+            continue;
+        }
+        if (sql.substr(position, 2) == "--") {
             position += 2;
             while (position < sql.size() && sql[position] != '\n') {
                 ++position;
             }
-        } else if (sql.substr(position, 2) == "/*") {
+            continue;
+        }
+        if (sql.substr(position, 2) == "/*") {
             const auto end = sql.find("*/", position + 2);
             position = end == sql.npos ? sql.size() : end + 2;
-        } else if (character == '\'' || character == '"' || character == '`' || character == '[') {
+            continue;
+        }
+        if (character == '\'' || character == '"' || character == '`' || character == '[') {
             const char close = character == '[' ? ']' : static_cast<char>(character);
             ++position;
             String value(memory);
@@ -517,16 +527,18 @@ Vector<String> schema_tokens(Memory memory, std::string_view sql) {
             }
             tokens.emplace_back(character == '\'' ? String("<sql-string>", memory)
                                                   : lower_ascii(memory, value));
-        } else if (word(character)) {
+            continue;
+        }
+        if (word(character)) {
             const auto start = position++;
             while (position < sql.size() && word(static_cast<unsigned char>(sql[position]))) {
                 ++position;
             }
             tokens.emplace_back(lower_ascii(memory, sql.substr(start, position - start)));
-        } else {
-            tokens.emplace_back(1, static_cast<char>(character));
-            ++position;
+            continue;
         }
+        tokens.emplace_back(1, static_cast<char>(character));
+        ++position;
     }
     return tokens;
 }
@@ -552,7 +564,9 @@ bool has_decimal_check(Memory memory, std::string_view ddl, std::string_view col
             }
             if (*token == "(") {
                 ++depth;
-            } else if (*token == ")" && depth) {
+                continue;
+            }
+            if (*token == ")" && depth) {
                 --depth;
             }
         }
@@ -563,11 +577,15 @@ bool has_decimal_check(Memory memory, std::string_view ddl, std::string_view col
     for (auto token = begin; token != tokens.end(); ++token) {
         if (*token == "(") {
             ++depth;
-        } else if (*token == ")") {
+            continue;
+        }
+        if (*token == ")") {
             if (--depth == 0) {
                 return column_valid(begin, token);
             }
-        } else if (*token == "," && depth == 1) {
+            continue;
+        }
+        if (*token == "," && depth == 1) {
             if (column_valid(begin, token)) {
                 return true;
             }
@@ -675,11 +693,13 @@ void ensure_sqlite_physical_schema(Memory r,
             db,
             "CREATE TABLE IF NOT EXISTS teaql_id_space (type_name VARCHAR(100) PRIMARY KEY, current_level BIGINT NOT NULL)");
         for (auto* entity : entities) {
-            if (!table_exists(r, db, entity->table_name)) {
-                execute(r, db, compile_sqlite_create_table(r, dialect, *entity, entities));
-                (void)context.send_event(RawAuditEvent::schema_created(
-                    r, entity->name, entity->table_name, entity->properties.size()));
-            } else {
+            const auto ensure_table = [&]() {
+                if (!table_exists(r, db, entity->table_name)) {
+                    execute(r, db, compile_sqlite_create_table(r, dialect, *entity, entities));
+                    (void)context.send_event(RawAuditEvent::schema_created(
+                        r, entity->name, entity->table_name, entity->properties.size()));
+                    return;
+                }
                 auto columns = table_columns(r, db, entity->table_name);
                 for (const auto& property : entity->properties) {
                     auto name = sqlite_identifier_lower(
@@ -695,7 +715,8 @@ void ensure_sqlite_physical_schema(Memory r,
                     (void)context.send_event(RawAuditEvent::field_added(
                         r, entity->name, entity->table_name, property.column_name));
                 }
-            }
+            };
+            ensure_table();
             for (const auto& sql : dialect.schema_indexes_sqls(r, *entity)) {
                 execute(r, db, sql);
             }

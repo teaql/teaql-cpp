@@ -38,7 +38,9 @@ Json::Json(Memory r, const Json& v) : Json(r) {
                           std::same_as<T, Object>) {
                 Json copy(r, item);
                 data = std::move(copy.data);
-            } else {
+            }
+            if constexpr (!(std::same_as<T, String> || std::same_as<T, Array> ||
+                            std::same_as<T, Object>)) {
                 data = item;
             }
         },
@@ -48,10 +50,10 @@ Json::Json(Memory r, const Json& v) : Json(r) {
 Json::Json(Memory r, Json&& v) : Json(r) {
     if (r == v.resource_) {
         data = std::move(v.data);
-    } else {
-        Json copy(r, std::as_const(v));
-        data = std::move(copy.data);
+        return;
     }
+    Json copy(r, std::as_const(v));
+    data = std::move(copy.data);
 }
 
 Json& Json::operator=(Json&& v) {
@@ -88,13 +90,16 @@ void quoted(String& out, std::string_view s) {
             out += "\\t";
             break;
         default:
-            if (c < 32) {
-                out += "\\u00";
-                out += hex[c >> 4];
-                out += hex[c & 15];
-            } else {
+            const auto append_character = [&]() {
+                if (c < 32) {
+                    out += "\\u00";
+                    out += hex[c >> 4];
+                    out += hex[c & 15];
+                    return;
+                }
                 out += char(c);
-            }
+            };
+            append_character();
         }
     }
     out += '"';
@@ -106,20 +111,26 @@ void dump_into(String& out, const Json& v) {
             using T = std::decay_t<decltype(item)>;
             if constexpr (std::same_as<T, std::monostate>) {
                 out += "null";
-            } else if constexpr (std::same_as<T, bool>) {
+            }
+            if constexpr (std::same_as<T, bool>) {
                 out += item ? "true" : "false";
-            } else if constexpr (std::same_as<T, double>) {
+            }
+            if constexpr (std::same_as<T, double>) {
                 detail::append_float(out, item, true);
-            } else if constexpr (std::is_arithmetic_v<T>) {
+            }
+            if constexpr ((std::is_arithmetic_v<T>) && !std::same_as<T, bool> &&
+                          !std::same_as<T, double>) {
                 char buffer[64];
                 auto [end, ec] = std::to_chars(buffer, buffer + sizeof(buffer), item);
                 if (ec != std::errc{}) {
                     throw std::runtime_error("JSON number formatting failed");
                 }
                 out.append(buffer, end);
-            } else if constexpr (std::same_as<T, String>) {
+            }
+            if constexpr (std::same_as<T, String>) {
                 quoted(out, item);
-            } else if constexpr (std::same_as<T, Json::Array>) {
+            }
+            if constexpr (std::same_as<T, Json::Array>) {
                 out += '[';
                 bool comma = false;
                 for (const auto& e : item) {
@@ -130,7 +141,8 @@ void dump_into(String& out, const Json& v) {
                     comma = true;
                 }
                 out += ']';
-            } else {
+            }
+            if constexpr (std::same_as<T, Json::Object>) {
                 out += '{';
                 bool comma = false;
                 for (const auto& [k, e] : item) {

@@ -102,29 +102,40 @@ String literal(Memory r, const Value& value) {
             String out(r);
             if constexpr (std::same_as<T, std::monostate> || std::same_as<T, TypedNull>) {
                 out = "NULL";
-            } else if constexpr (std::same_as<T, bool>) {
+            }
+            if constexpr (std::same_as<T, bool>) {
                 out = v ? "TRUE" : "FALSE";
-            } else if constexpr (std::same_as<T, std::int64_t> || std::same_as<T, std::uint64_t>) {
+            }
+            if constexpr (std::same_as<T, std::int64_t> || std::same_as<T, std::uint64_t>) {
                 number(out, v);
-            } else if constexpr (std::same_as<T, double>) {
+            }
+            if constexpr (std::same_as<T, double>) {
                 detail::append_float(out, v, false);
-            } else if constexpr (std::same_as<T, Decimal>) {
+            }
+            if constexpr (std::same_as<T, Decimal>) {
                 out = v.to_string(r);
-            } else if constexpr (std::same_as<T, String>) {
+            }
+            if constexpr (std::same_as<T, String>) {
                 out = quote(r, v);
-            } else if constexpr (std::same_as<T, Value::Binary>) {
+            }
+            if constexpr (std::same_as<T, Value::Binary>) {
                 out = "X'";
                 detail::append_binary_hex(out, v);
                 out += '\'';
-            } else if constexpr (std::same_as<T, Json>) {
+            }
+            if constexpr (std::same_as<T, Json>) {
                 out = quote(r, v.dump(r));
-            } else if constexpr (std::same_as<T, Date>) {
+            }
+            if constexpr (std::same_as<T, Date>) {
                 out = quote(r, v.to_string(r));
-            } else if constexpr (std::same_as<T, Timestamp>) {
+            }
+            if constexpr (std::same_as<T, Timestamp>) {
                 number(out, v.as_millis());
-            } else if constexpr (std::same_as<T, Value::Object>) {
+            }
+            if constexpr (std::same_as<T, Value::Object>) {
                 out = quote(r, value.to_json_value(r).dump(r));
-            } else if constexpr (std::same_as<T, Value::List>) {
+            }
+            if constexpr (std::same_as<T, Value::List>) {
                 out += '(';
                 bool first = true;
                 for (const auto& item : v) {
@@ -180,37 +191,45 @@ SqlRenderResult render_sql_with(Memory r,
                 if (sql[i++] == close) {
                     if (i < sql.size() && sql[i] == close && c != '[') {
                         ++i;
-                    } else {
-                        break;
+                        continue;
                     }
+                    break;
                 }
             }
             out.append(sql.substr(start, i - start));
-        } else if (sql.substr(i).starts_with("--")) {
+            continue;
+        }
+        if (sql.substr(i).starts_with("--")) {
             i += 2;
             while (i < sql.size() && sql[i] != '\n' && sql[i] != '\r') {
                 ++i;
             }
             out.append(sql.substr(start, i - start));
-        } else if (sql.substr(i).starts_with("/*")) {
+            continue;
+        }
+        if (sql.substr(i).starts_with("/*")) {
             i += 2;
             std::size_t depth = 1;
             while (i < sql.size() && depth) {
                 if (sql.substr(i).starts_with("/*")) {
                     ++depth;
                     i += 2;
-                } else if (sql.substr(i).starts_with("*/")) {
+                    continue;
+                }
+                if (sql.substr(i).starts_with("*/")) {
                     --depth;
                     i += 2;
-                } else {
-                    ++i;
+                    continue;
                 }
+                ++i;
             }
             if (depth) {
                 return error("unterminated SQL comment");
             }
             out.append(sql.substr(start, i - start));
-        } else if (c == '?') {
+            continue;
+        }
+        if (c == '?') {
             if (i + 1 < sql.size() && sql[i + 1] >= '0' && sql[i + 1] <= '9') {
                 return error("unsupported numbered positional binding");
             }
@@ -223,12 +242,13 @@ SqlRenderResult render_sql_with(Memory r,
             }
             out += rendered.value();
             ++i;
-        } else if (c == ':' || c == '@' || c == '$') {
-            return error("unsupported named binding");
-        } else {
-            out += c;
-            ++i;
+            continue;
         }
+        if (c == ':' || c == '@' || c == '$') {
+            return error("unsupported named binding");
+        }
+        out += c;
+        ++i;
     }
     if (positional != count) {
         return error("unused binding");
@@ -245,9 +265,9 @@ String CompiledQuery::sql_with_comment(Memory r) const {
         if ((*comment)[i] == '*' && i + 1 < comment->size() && (*comment)[i + 1] == '/') {
             out += "* /";
             ++i;
-        } else {
-            out += (*comment)[i];
+            continue;
         }
+        out += (*comment)[i];
     }
     out += " */ ";
     out += sql;

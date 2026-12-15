@@ -160,11 +160,13 @@ NamedEntries::Iterator::value_type NamedEntries::Iterator::operator*() const {
 NamedEntries::Iterator& NamedEntries::Iterator::operator++() {
     if (is_fixed()) {
         ++fixed_position_;
-    } else if (named_ && named_position_ != named_->end()) {
-        ++named_position_;
-    } else {
-        throw std::out_of_range("Mutation entry iterator is exhausted");
+        return *this;
     }
+    if (named_ && named_position_ != named_->end()) {
+        ++named_position_;
+        return *this;
+    }
+    throw std::out_of_range("Mutation entry iterator is exhausted");
     return *this;
 }
 
@@ -207,12 +209,15 @@ MutationValues::MutationValues(Memory memory, const Record& values) : MutationVa
 
 MutationValues::MutationValues(Memory memory, Record&& values) : MutationValues(memory) {
     auto named = mutation_payload<detail::NamedMutationValues>(memory);
-    if (memory == values.get_allocator().resource()) {
-        named->values.swap(values);
-    } else {
+    const auto adopt_values = [&]() {
+        if (memory == values.get_allocator().resource()) {
+            named->values.swap(values);
+            return;
+        }
         named->values = clone_record(memory, values);
         values.clear();
-    }
+    };
+    adopt_values();
     storage_ = std::move(named);
 }
 
@@ -296,9 +301,9 @@ void MutationValues::bind_symbols(const EntitySymbols& symbols) {
             if (auto slot = symbols.slot(current->first)) {
                 slot_position(*target, *slot)->second = std::move(current->second);
                 old->erase(current);
-            } else {
-                target->extras.insert(old->extract(current));
+                continue;
             }
+            target->extras.insert(old->extract(current));
         }
     }
     clear_storage();
@@ -435,7 +440,9 @@ Record& MutationValues::legacy_mut() {
         auto named = mutation_payload<detail::NamedMutationValues>(memory);
         named->values = std::move(*this).into_map(memory);
         storage_ = std::move(named);
-    } else if (!named_data()) {
+        return *named_data();
+    }
+    if (!named_data()) {
         storage_ = mutation_payload<detail::NamedMutationValues>(memory);
     }
     return *named_data();
@@ -450,13 +457,18 @@ Record MutationValues::copy_map(Memory destination) const {
 }
 
 void MutationValues::clear_storage() {
-    if (auto* indexed = indexed_data()) {
-        indexed->values.clear();
-        indexed->extras.clear();
-        indexed->legacy.reset();
-    } else if (auto* named = named_data()) {
-        named->clear();
-    }
+    const auto clear_storage = [&]() {
+        if (auto* indexed = indexed_data()) {
+            indexed->values.clear();
+            indexed->extras.clear();
+            indexed->legacy.reset();
+            return;
+        }
+        if (auto* named = named_data()) {
+            named->clear();
+        }
+    };
+    clear_storage();
     storage_.emplace<std::monostate>();
 }
 
@@ -516,9 +528,9 @@ Vector<std::pair<MutationField, Value>> MutationValues::into_fields(Memory desti
     auto transfer = [&](Value& value) {
         if (destination == memory) {
             result[position++].second = std::move(value);
-        } else {
-            result[position++].second = Value(destination, value);
+            return;
         }
+        result[position++].second = Value(destination, value);
     };
     if (indexed) {
         for (auto& [slot, value] : indexed->values) {
@@ -593,11 +605,11 @@ MutationValues::LegacyFields& MutationValues::LegacyFields::operator=(Record&& o
     if (memory == other.get_allocator().resource()) {
         writable() = std::move(other);
         other.clear();
-    } else {
-        auto replacement = clone_record(memory, other);
-        writable() = std::move(replacement);
-        other.clear();
+        return *this;
     }
+    auto replacement = clone_record(memory, other);
+    writable() = std::move(replacement);
+    other.clear();
     return *this;
 }
 

@@ -163,7 +163,9 @@ private:
                     if constexpr (std::same_as<std::remove_cvref_t<decltype(layout.error())>,
                                                EntityError>) {
                         return R::err(r, detail::clone_in(r, layout.error()));
-                    } else {
+                    }
+                    if constexpr (!(std::same_as<std::remove_cvref_t<decltype(layout.error())>,
+                                                 EntityError>)) {
                         return R::err(
                             r,
                             EntityError(
@@ -175,12 +177,14 @@ private:
                         return mismatch();
                     }
                 }
-            } else if constexpr (requires { layout.has_value(); }) {
+            }
+            if constexpr (requires { layout.has_value(); }) {
                 if (!layout) {
                     return mismatch();
                 }
             }
-        } else {
+        }
+        if constexpr (!(requires { T::field_layout(r); })) {
             return mismatch();
         }
         return R::ok(r, T::supports_dynamic_property_load());
@@ -217,22 +221,22 @@ private:
             }
             graph.install_json_relation_list(
                 root.json_view_id(), edge.owner, edge.id, edge.relation, std::move(list));
-        } else {
-            std::optional<T> value;
-            if (!rows.empty()) {
-                auto scoped =
-                    detail::EntityRuntimeAccess::fresh_with_weak_graph(r, root).with_json_view(
-                        rows.front().first);
-                auto entity = detail::decode_compact_row_with_read_metadata<T>(
-                    r, std::move(rows.front().second), scoped, shapes);
-                if (!entity) {
-                    return EntityGraphDecodeResult::err(r, std::move(entity).error());
-                }
-                value.emplace(std::move(entity).value());
-            }
-            graph.install_typed_relation_option(
-                root.json_view_id(), edge.owner, edge.id, edge.relation, std::move(value));
+            return EntityGraphDecodeResult::ok(r, {});
         }
+        std::optional<T> value;
+        if (!rows.empty()) {
+            auto scoped =
+                detail::EntityRuntimeAccess::fresh_with_weak_graph(r, root).with_json_view(
+                    rows.front().first);
+            auto entity = detail::decode_compact_row_with_read_metadata<T>(
+                r, std::move(rows.front().second), scoped, shapes);
+            if (!entity) {
+                return EntityGraphDecodeResult::err(r, std::move(entity).error());
+            }
+            value.emplace(std::move(entity).value());
+        }
+        graph.install_typed_relation_option(
+            root.json_view_id(), edge.owner, edge.id, edge.relation, std::move(value));
         return EntityGraphDecodeResult::ok(r, {});
     }
 

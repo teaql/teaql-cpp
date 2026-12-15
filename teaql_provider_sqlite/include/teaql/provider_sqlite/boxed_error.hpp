@@ -109,7 +109,8 @@ private:
             if constexpr (detail::domain_copyable<T>) {
                 return std::pmr::polymorphic_allocator<Model<T>>(owner)
                     .template new_object<Model<T>>(std::in_place, value);
-            } else {
+            }
+            if constexpr (!(detail::domain_copyable<T>)) {
                 throw std::invalid_argument(
                     "Boxed error payload has no explicit destination-scope copy");
             }
