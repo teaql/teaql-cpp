@@ -1,0 +1,6 @@
+[requires]
+teaql-cpp/0.2.0
+
+[generators]
+CMakeDeps
+CMakeToolchain

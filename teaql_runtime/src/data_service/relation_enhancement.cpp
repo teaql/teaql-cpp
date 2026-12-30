@@ -6,6 +6,36 @@ Value default_aggregate_value(Memory r, bool single) {
     return single ? Value(r, std::uint64_t(0)) : Value(r, Value::List(r));
 }
 
+bool prepare_relation_grouping(SelectQuery& query, std::string_view foreign_key) {
+    query.projection.clear();
+    // Generated groupByFieldAs uses groupBy(field) and selectAs(field, alias).
+    // Normalize that pair to the same representation as group_by_expr.
+    for (auto& key : query.group_by_fields) {
+        auto named = std::find_if(
+            query.expr_projection.begin(), query.expr_projection.end(), [&](const NamedExpr& item) {
+                return item.alias == key;
+            });
+        if (named != query.expr_projection.end()) {
+            continue;
+        }
+        for (const auto& item : query.expr_projection) {
+            if (item.expr.kind == Expr::Kind::Column && item.expr.name == key) {
+                key = item.alias;
+                break;
+            }
+        }
+    }
+    // Ordinary detail projections must never leak into a grouped result.
+    std::erase_if(query.expr_projection, [&](const NamedExpr& item) {
+        return std::find(query.group_by_fields.begin(), query.group_by_fields.end(), item.alias) ==
+               query.group_by_fields.end();
+    });
+    return std::none_of(
+        query.expr_projection.begin(), query.expr_projection.end(), [&](const NamedExpr& item) {
+            return item.alias == foreign_key;
+        });
+}
+
 void attach_empty_relation_aggregate(std::span<CompactRow> rows,
                                      std::string_view alias,
                                      bool single) {

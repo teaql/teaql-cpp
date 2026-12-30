@@ -1,6 +1,7 @@
 #define main teaql_typed_aggregate_probe_main
 #include "../../tests/parity/typed_aggregate_scope_probe.cpp"
 #undef main
+#include <teaql/runtime/detail/data_service/relation_enhancement.hpp>
 
 static void check_aggregate(bool value, const char* message) {
     if (!value) {
@@ -63,10 +64,35 @@ static void retained_typed_aggregate() {
                     "explicit Global retention owns both nested row storage and runtime state");
 }
 
+static void relation_group_aliases() {
+    GlobalContext global;
+    auto owner = global.make_user_context();
+    auto& user_context = *owner;
+    auto r = user_context.memory_resource();
+    auto& child = user_context.make<SelectQuery>("Child");
+    child.project("version")
+        .project_expr("detail", Expr::column(r, "id"))
+        .group_by("status_id")
+        .project_expr("status", Expr::column(r, "status_id"))
+        .group_by_expr("day", Expr::column(r, "business_date"));
+    check_aggregate(detail::prepare_relation_grouping(child, "parent_id") &&
+                        child.projection.empty() && child.expr_projection.size() == 2 &&
+                        child.group_by_fields.size() == 2 && child.group_by_fields[0] == "status" &&
+                        child.group_by_fields[1] == "day" &&
+                        child.expr_projection[0].expr.name == "status_id" &&
+                        child.expr_projection[1].expr.name == "business_date",
+                    "Keep both grouped sources and discard detail projections");
+    auto& collision = user_context.make<SelectQuery>("Child");
+    collision.group_by("status_id").project_expr("parent_id", Expr::column(r, "status_id"));
+    check_aggregate(!detail::prepare_relation_grouping(collision, "parent_id"),
+                    "Reject aliases that would overwrite the parent key");
+}
+
 int main() {
     try {
         auto* previous = std::pmr::set_default_resource(std::pmr::null_memory_resource());
         retained_typed_aggregate();
+        relation_group_aliases();
         std::pmr::set_default_resource(previous);
         std::cout << "Typed aggregate lifecycle contracts passed\n";
     } catch (const std::exception& error) {

@@ -125,6 +125,9 @@ their historical SDKs and evidence.
 
 ## See a business operation execute
 
+In [Case 008](examples/retail_stats_from/README.md), one typed store query returns
+order counts and amounts by status, channel, member and business day.
+
 The [generated Order example](examples/generated_query_expression.cpp)
 initializes SQLite, saves a product and an order graph with audit reasons, then
 loads the order, its lines and their products through generated APIs.
