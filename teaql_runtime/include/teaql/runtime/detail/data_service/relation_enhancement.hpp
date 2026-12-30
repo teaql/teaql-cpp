@@ -3,6 +3,7 @@
 
 namespace teaql::detail {
 Value default_aggregate_value(Memory, bool single);
+bool prepare_relation_grouping(SelectQuery&, std::string_view foreign_key);
 void attach_empty_relation_aggregate(std::span<CompactRow>, std::string_view alias, bool single);
 void attach_relation_aggregate_rows(std::span<CompactRow>,
                                     const RelationLoadPlan&,
@@ -145,8 +146,13 @@ public:
                     query.aggregation_cache = AggregationCacheOptions{
                         .cache_expired_millis = cache_->propagate_cache_expired_millis};
                 }
-                query.projection.clear();
-                query.expr_projection.clear();
+                if (!prepare_relation_grouping(query, plan_->foreign_key)) {
+                    return R::err(
+                        r,
+                        DataServiceError<typename E::Error>::runtime(
+                            r,
+                            RuntimeError::graph(r, "grouping alias conflicts with relation key")));
+                }
                 query.order_by.clear();
                 query.slice.reset();
                 query.relations.clear();

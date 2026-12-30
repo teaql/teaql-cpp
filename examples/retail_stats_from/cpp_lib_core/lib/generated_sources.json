@@ -1,0 +1,19 @@
+{
+  "schema" : "teaql.cpp.generated_sources.v1",
+  "runtime_package" : "teaql_cpp",
+  "runtime_version" : "0.2.0",
+  "files" : {
+    ".agent-no-read.md" : "4cd975b66a1a446e627e0ed8c753f8cd9f248b7a48790e304f0336af05710ff3",
+    "CMakeLists.txt" : "4fa15d6ff439ccdf18f522442b5d93be4f507ee0f971acb1ec83dcc6c8cdc69f",
+    "MODEL_CONFIGURATION.json" : "6452acde21c09f881a8feeb9abdc915b463d600350c4c30fc043a21849e2b2d4",
+    "include/retail_insight_service.hpp" : "d01bc8d63cdc6fcb352161542ff06b207b0d7d92b0a35503a7c07198b6f45801",
+    "include/retail_insight_service/checkers.hpp" : "860f4172731fa34b46d1eaf08f8cc636c7d4e5e411f71bc1fc1c4c761f450fc7",
+    "include/retail_insight_service/expressions.hpp" : "d5258a4a12513b584bd1e831eb707d119ecf18c23a10066a1d2454381b2bbc02",
+    "include/retail_insight_service/models.hpp" : "0dca6f2eb64a78a2313f2bb9f53bbc3917186afc6ff6897a5a2dc67675a8408d",
+    "include/retail_insight_service/queries.hpp" : "f31ee26010162855c469a9b7ab9b8ef8c6aecb6cac91de086c399ae3538cc0cb",
+    "include/retail_insight_service/runtime.hpp" : "3187fd2b5fec4bd85b9d5e544f72227a87e3e4692758068d16bd744d54a0bd10",
+    "include/retail_insight_service/sample_data.hpp" : "aef3899bf427bb5ceed9dadd7cbec0622abaee7bd7dbf7734d96578039cc9ecb",
+    "include/retail_insight_service/support.hpp" : "961c9d142cc18ab0e76ceb3e04d85d58ea26fd834feab969b189442190d3eb48",
+    "teaql-i18n.json" : "d24e34ad3f14034535a57cef70502f8f426f6b1c94e9a7fdcef1c70e3b69d702"
+  }
+}
